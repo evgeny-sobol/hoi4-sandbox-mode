@@ -1,0 +1,35 @@
+ROM_communist_ttbe:
+  enable:
+    is_sandbox_mode_on(no)
+  -abort:
+  +abort:
+    OR:
+      AND:
+        is_subject(yes)
+        OVERLORD:
+          not has_government(communism)
+      is_sandbox_mode_on(yes)
+
+ROM_democratic_ttbe:
+  enable:
+    is_sandbox_mode_on(no)
+  +abort:
+    is_sandbox_mode_on(yes)
+
+ROM_fascist_ttbe:
+  enable:
+    is_sandbox_mode_on(no)
+  +abort:
+    is_sandbox_mode_on(yes)
+
+ROM_monarchist_ttbe:
+  enable:
+    is_sandbox_mode_on(no)
+  +abort:
+    is_sandbox_mode_on(yes)
+
+ROM_balkan_dominance_ttbe:
+  enable:
+    is_sandbox_mode_on(no)
+  +abort:
+    is_sandbox_mode_on(yes)

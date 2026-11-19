@@ -257,19 +257,9 @@ focus_tree[id = danish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = DEN_align_with_overlord]:
-    available:
-      $DEN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($DEN)
-      +modifier:
-        $ai_rivalry_modifier($DEN)
-      +modifier:
-        $ai_betrayal_modifier_vs($DEN)
 
   focus[id = DEN_seek_industrial_investments]:
     ai_will_do:
@@ -313,19 +303,9 @@ focus_tree[id = danish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = DEN_contribute_to_the_war]:
-    available:
-      $DEN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($DEN)
-      +modifier:
-        $ai_rivalry_modifier($DEN)
-      +modifier:
-        $ai_betrayal_modifier_vs($DEN)
 
   focus[id = DEN_secure_the_norwegian_coast]:
     available:

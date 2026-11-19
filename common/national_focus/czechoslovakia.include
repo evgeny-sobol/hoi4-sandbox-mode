@@ -197,8 +197,6 @@ focus_tree[id = czech_focus]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_german_minor_ally]:
-    available:
-      $CZE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -206,14 +204,6 @@ focus_tree[id = czech_focus]:
         f = (mtth:fascism_factor) / (2 * mtth:fascism_factor) * 3
         factor(f)
         is_sandbox_mode_on()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($CZE)
-      +modifier:
-        $ai_rivalry_modifier($CZE)
-      +modifier:
-        $ai_betrayal_modifier_vs($CZE)
 
   focus[id = CZE_german_ally]:
     ai_will_do:
@@ -232,21 +222,11 @@ focus_tree[id = czech_focus]:
         $root_modifier()
 
   focus[id = CZE_german_leanings]:
-    available:
-      $CZE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(3)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($CZE)
-      +modifier:
-        $ai_rivalry_modifier($CZE)
-      +modifier:
-        $ai_betrayal_modifier_vs($CZE)
 
   focus[id = CZE_german_puppet]:
     ai_will_do:

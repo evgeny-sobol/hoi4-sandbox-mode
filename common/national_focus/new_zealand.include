@@ -1,20 +1,10 @@
 focus_tree[id = new_zealander_focus]:
   focus[id = NZL_transfer_the_new_zealand_division]:
-    available:
-      $NZL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $root_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($NZL)
-      +modifier:
-        $ai_rivalry_modifier($NZL)
-      +modifier:
-        $ai_betrayal_modifier_vs($NZL)
 
   focus[id = NZL_form_the_rnzn]:
     ai_will_do:
@@ -332,7 +322,6 @@ focus_tree[id = new_zealander_focus]:
   focus[id = NZL_strengthen_the_commonwealth]:
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
-      $NZL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -374,19 +363,9 @@ focus_tree[id = new_zealander_focus]:
       +modifier:
         $ai_sandbox_modifier()
   focus[id = NZL_empower_the_working_class]:
-    available:
-      $NZL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($NZL)
-      +modifier:
-        $ai_rivalry_modifier($NZL)
-      +modifier:
-        $ai_betrayal_modifier_vs($NZL)
 
   focus[id = NZL_join_comintern]:
     ai_will_do:

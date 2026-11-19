@@ -1,20 +1,10 @@
 focus_tree[id = greek_focus]:
   focus[id = GRE_bring_home_the_exiled_republicans]:
-    available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $root_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_compromise_with_the_monarchists]:
     ai_will_do:
@@ -31,19 +21,9 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GRE_restoring_our_home]:
-    available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_the_birthplace_of_democracy]:
     ai_will_do:
@@ -150,19 +130,9 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GRE_nationalized_banks]:
-    +available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_agricultural_communes]:
     ai_will_do:
@@ -195,24 +165,13 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GRE_prepare_for_the_great_anti_fascist_war]:
-    available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_tow_the_stalinist_line]:
     available:
       $TUR->can_PREV_get_wargoal_on_THIS()
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -338,19 +297,9 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GRE_petition_britain_for_aid]:
-    available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_utilize_british_capital]:
     ai_will_do:
@@ -459,19 +408,9 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GRE_following_in_the_footsteps_of_giants]:
-    +available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_the_modern_movement]:
     ai_will_do:
@@ -564,19 +503,9 @@ focus_tree[id = greek_focus]:
         $crossroad_modifier(2)
 
   focus[id = GRE_open_foreign_subsidized_factories]:
-    +available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_paying_back_our_debts_in_bulk]:
     ai_will_do:
@@ -599,19 +528,9 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
 
   focus[id = GRE_bedrock_of_balkan_financial_stability]:
-    +available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_exporting_more_luxury_commodoties]:
     ai_will_do:
@@ -772,21 +691,11 @@ focus_tree[id = greek_focus]:
         $crossroad_modifier(2)
 
   focus[id = GRE_abandon_the_greek_turkish_naval_treaty]:
-    +available:
-      $GRE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($GRE)
-      +modifier:
-        $ai_rivalry_modifier($GRE)
-      +modifier:
-        $ai_betrayal_modifier_vs($GRE)
 
   focus[id = GRE_a_fleet_fit_for_the_aegean]:
     ai_will_do:

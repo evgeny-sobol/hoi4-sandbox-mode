@@ -24,7 +24,6 @@ focus_tree[id = portuguese_focus]:
     available:
       $ANG->can_PREV_get_wargoal_on_THIS()
       $MZB->can_PREV_get_wargoal_on_THIS()
-      $POR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -355,21 +354,11 @@ focus_tree[id = portuguese_focus]:
         $ai_sandbox_modifier()
 
   focus[id = POR_reorganization_of_the_communist_party]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_civil_war_ignition_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
     completion_reward:
       $sandbox_log_cw_ignition(POR_reorganization_of_the_communist_party)
 
@@ -409,7 +398,6 @@ focus_tree[id = portuguese_focus]:
 
   focus[id = POR_support_the_spanish_republic]:
     available:
-      $POR->can_PREV_get_wargoal_on_THIS()
       $can_get_wargoal_on($SPD)
     +ai_will_do:
       modifier:
@@ -444,8 +432,6 @@ focus_tree[id = portuguese_focus]:
         $ai_sandbox_modifier()
 
   focus[id = POR_the_popular_front_bloc]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -453,29 +439,11 @@ focus_tree[id = portuguese_focus]:
         f = (mtth:communism_factor) / (2 * mtth:communism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
 
   focus[id = POR_latin_american_communism]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
 
   focus[id = POR_our_comrades_overseas]:
     +ai_will_do:
@@ -507,19 +475,9 @@ focus_tree[id = portuguese_focus]:
         $ai_sandbox_modifier()
 
   focus[id = POR_strict_neutrality_in_the_spanish_civil_war]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
 
   focus[id = POR_british_investment_in_mines]:
     +ai_will_do:
@@ -537,21 +495,11 @@ focus_tree[id = portuguese_focus]:
         $ai_sandbox_modifier()
 
   focus[id = POR_allow_free_elections]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_civil_war_ignition_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
     completion_reward:
       $sandbox_log_cw_ignition(POR_allow_free_elections)
 
@@ -595,7 +543,6 @@ focus_tree[id = portuguese_focus]:
         $root_modifier()
   focus[id = POR_support_the_spanish_nationalists]:
     available:
-      $POR->can_PREV_get_wargoal_on_THIS()
       $can_get_wargoal_on($SPA)
     +ai_will_do:
       modifier:
@@ -662,19 +609,9 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_sandbox_modifier()
   focus[id = POR_national_gold_reserves]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
 
   focus[id = POR_proudly_alone]:
     +ai_will_do:
@@ -705,21 +642,11 @@ focus_tree[id = portuguese_focus]:
       modifier:
         $ai_sandbox_modifier()
   focus[id = POR_ditadura_militar]:
-    available:
-      $POR->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $ai_civil_war_ignition_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($POR)
-      modifier:
-        $ai_rivalry_modifier($POR)
-      modifier:
-        $ai_betrayal_modifier_vs($POR)
     completion_reward:
       $sandbox_log_cw_ignition(POR_ditadura_militar)
 
@@ -773,7 +700,6 @@ focus_tree[id = portuguese_focus]:
 
   focus[id = POR_refuse_the_naval_blockade]:
     available:
-      $POR->can_PREV_get_wargoal_on_THIS()
       $ENG->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
@@ -828,7 +754,6 @@ focus_tree[id = portuguese_focus]:
 
   focus[id = POR_support_a_spanish_monarchy_in_the_war]:
     available:
-      $POR->can_PREV_get_wargoal_on_THIS()
       $can_get_wargoal_on($SPB)
     +ai_will_do:
       modifier:

@@ -341,21 +341,11 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
 
   focus[id = HOL_protect_against_britain]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($HOL)
-      +modifier:
-        $ai_rivalry_modifier($HOL)
-      +modifier:
-        $ai_betrayal_modifier_vs($HOL)
 
   focus[id = HOL_further_reinforce_the_ports]:
     +ai_will_do:
@@ -368,21 +358,11 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
 
   focus[id = HOL_germany_is_the_greater_threat]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($HOL)
-      modifier:
-        $ai_rivalry_modifier($HOL)
-      modifier:
-        $ai_betrayal_modifier_vs($HOL)
 
   focus[id = HOL_fortress_holland]:
     +ai_will_do:
@@ -548,9 +528,6 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
 
   focus[id = HOL_cave_to_the_germans]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
-      $INS->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -571,7 +548,6 @@ focus_tree[id = netherlands_focus]:
   focus[id = HOL_maintain_trade_neutrality]:
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
-      $HOL->can_PREV_get_wargoal_on_THIS()
       $ENG->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
@@ -598,9 +574,6 @@ focus_tree[id = netherlands_focus]:
           $ENG->is_friend_of_PREV()
 
   focus[id = HOL_cave_to_the_british]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
-      $INS->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -648,21 +621,11 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
 
   focus[id = HOL_beginnings_of_a_dutch_blitzkrieg]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($HOL)
-      modifier:
-        $ai_rivalry_modifier($HOL)
-      modifier:
-        $ai_betrayal_modifier_vs($HOL)
 
   focus[id = HOL_placate_the_japanese]:
     +ai_will_do:
@@ -967,19 +930,9 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
 
   focus[id = HOL_wilhelminism]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($HOL)
-      +modifier:
-        $ai_rivalry_modifier($HOL)
-      +modifier:
-        $ai_betrayal_modifier_vs($HOL)
 
   focus[id = HOL_unity_through_democracy]:
     ai_will_do:
@@ -1022,15 +975,15 @@ focus_tree[id = netherlands_focus]:
 
   focus[id = HOL_american_west_indies_protectorate]:
     available:
-      $not_rival_of_PREV($HOL)
+      $not_rival_of_PREV($USA)
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_cooperation_modifier($HOL)
+        $ai_cooperation_modifier($USA)
       +modifier:
         factor(0)
-        $HOL in rivals[]
+        $USA in rivals[]
         is_sandbox_mode_on()
 
   focus[id = HOL_combined_chiefs_of_staff_representation]:
@@ -1049,19 +1002,9 @@ focus_tree[id = netherlands_focus]:
         $ai_sandbox_modifier()
 
   focus[id = HOL_lead_the_minor_democracies]:
-    available:
-      $HOL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($HOL)
-      +modifier:
-        $ai_rivalry_modifier($HOL)
-      +modifier:
-        $ai_betrayal_modifier_vs($HOL)
 
   focus[id = HOL_form_the_benelux]:
     +ai_will_do:

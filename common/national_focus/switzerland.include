@@ -393,19 +393,9 @@ focus_tree[id = swiss_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SWI_the_second_helvetic_republic]:
-    available:
-      $SWI->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SWI)
-      +modifier:
-        $ai_rivalry_modifier($SWI)
-      +modifier:
-        $ai_betrayal_modifier_vs($SWI)
 
   focus[id = SWI_alpine_aspirations]:
     ai_will_do:

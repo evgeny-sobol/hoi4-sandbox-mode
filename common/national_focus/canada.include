@@ -273,8 +273,6 @@ focus_tree[id = canadian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = CAN_patriation]:
-    available:
-      $CAN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -282,14 +280,6 @@ focus_tree[id = canadian_focus]:
         $root_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($CAN)
-      +modifier:
-        $ai_rivalry_modifier($CAN)
-      +modifier:
-        $ai_betrayal_modifier_vs($CAN)
 
   focus[id = CAN_permanent_joint_defense_board]:
     available:

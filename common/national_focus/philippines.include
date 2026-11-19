@@ -28,21 +28,11 @@ focus_tree[id = philippines_focus]:
         $crossroad_modifier(2)
 
   focus[id = PHI_leverage_the_peso]:
-    available:
-      $PHI->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($PHI)
-      modifier:
-        $ai_rivalry_modifier($PHI)
-      modifier:
-        $ai_betrayal_modifier_vs($PHI)
 
   focus[id = PHI_quezon_city]:
     +ai_will_do:
@@ -67,7 +57,6 @@ focus_tree[id = philippines_focus]:
   focus[id = PHI_encourage_foreign_investment]:
     available:
       $JAP->can_PREV_get_wargoal_on_THIS()
-      $PHI->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -233,38 +222,18 @@ focus_tree[id = philippines_focus]:
         $ai_sandbox_modifier()
 
   focus[id = PHI_break_chinese_monopoly]:
-    available:
-      $PHI->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($PHI)
-      modifier:
-        $ai_rivalry_modifier($PHI)
-      modifier:
-        $ai_betrayal_modifier_vs($PHI)
 
   focus[id = PHI_encourage_chinese_immigration]:
-    available:
-      $PHI->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($PHI)
-      modifier:
-        $ai_rivalry_modifier($PHI)
-      modifier:
-        $ai_betrayal_modifier_vs($PHI)
 
   focus[id = PHI_japanese_observers]:
     +ai_will_do:
@@ -272,19 +241,9 @@ focus_tree[id = philippines_focus]:
         $ai_sandbox_modifier()
 
   focus[id = PHI_treaty_of_manila]:
-    available:
-      $PHI->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($PHI)
-      +modifier:
-        $ai_rivalry_modifier($PHI)
-      +modifier:
-        $ai_betrayal_modifier_vs($PHI)
 
   focus[id = PHI_universal_sufferage]:
     +ai_will_do:
@@ -768,19 +727,9 @@ focus_tree[id = philippines_focus]:
         $root_modifier()
 
   focus[id = PHI_legalize_the_communist_party]:
-    available:
-      $PHI->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($PHI)
-      modifier:
-        $ai_rivalry_modifier($PHI)
-      modifier:
-        $ai_betrayal_modifier_vs($PHI)
 
   focus[id = PHI_return_of_the_exiles]:
     +ai_will_do:

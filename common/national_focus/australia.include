@@ -378,19 +378,9 @@ focus_tree[id = australian_focus]:
         $ai_betrayal_modifier_vs($JAP)
 
   focus[id = AST_sever_ties_with_uk]:
-    available:
-      $AST->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($AST)
-      +modifier:
-        $ai_rivalry_modifier($AST)
-      +modifier:
-        $ai_betrayal_modifier_vs($AST)
 
   focus[id = AST_woo_usa]:
     available:
@@ -468,19 +458,9 @@ focus_tree[id = australian_focus]:
       $sandbox_log_cw_ignition(AST_support_indonesian_uprising)
 
   focus[id = AST_demand_new_zealand]:
-    available:
-      $AST->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($AST)
-      +modifier:
-        $ai_rivalry_modifier($AST)
-      +modifier:
-        $ai_betrayal_modifier_vs($AST)
 
   focus[id = AST_protect_the_south_west_pacific]:
     ai_will_do:
@@ -488,38 +468,18 @@ focus_tree[id = australian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = AST_a_deal_with_japan]:
-    available:
-      $AST->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($AST)
-      +modifier:
-        $ai_rivalry_modifier($AST)
-      +modifier:
-        $ai_betrayal_modifier_vs($AST)
 
   focus[id = AST_our_own_empire]:
-    available:
-      $AST->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($AST)
-      +modifier:
-        $ai_rivalry_modifier($AST)
-      +modifier:
-        $ai_betrayal_modifier_vs($AST)
 
   focus[id = AST_japan_tech_sharing]:
     ai_will_do:
@@ -556,19 +516,9 @@ focus_tree[id = australian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = AST_commitment_to_the_cause]:
-    available:
-      $AST->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($AST)
-      +modifier:
-        $ai_rivalry_modifier($AST)
-      +modifier:
-        $ai_betrayal_modifier_vs($AST)
 
   focus[id = AST_indirect_support]:
     ai_will_do:

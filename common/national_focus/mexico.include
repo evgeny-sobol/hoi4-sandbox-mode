@@ -150,21 +150,11 @@ focus_tree[id = mexico_focus_tree]:
         $ai_sandbox_modifier()
 
   focus[id = MEX_focus_nationalize_the_oil_fields]:
-    available:
-      $MEX->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($MEX)
-      +modifier:
-        $ai_rivalry_modifier($MEX)
-      +modifier:
-        $ai_betrayal_modifier_vs($MEX)
 
   focus[id = MEX_focus_northern_steel_plants]:
     ai_will_do:
@@ -172,21 +162,11 @@ focus_tree[id = mexico_focus_tree]:
         $ai_sandbox_modifier()
 
   focus[id = MEX_focus_german_resource_exchange]:
-    available:
-      $MEX->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(3)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($MEX)
-      +modifier:
-        $ai_rivalry_modifier($MEX)
-      +modifier:
-        $ai_betrayal_modifier_vs($MEX)
 
   focus[id = MEX_focus_new_world_order]:
     available:

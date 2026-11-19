@@ -62,38 +62,18 @@ focus_tree[id = sweden_focus]:
         $ai_sandbox_modifier()
 
   focus[id = SWE_sieze_landsverk]:
-    available:
-      $SWE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SWE)
-      +modifier:
-        $ai_rivalry_modifier($SWE)
-      +modifier:
-        $ai_betrayal_modifier_vs($SWE)
 
   focus[id = SWE_allow_landsverk_to_operate]:
-    available:
-      $SWE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(2)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SWE)
-      +modifier:
-        $ai_rivalry_modifier($SWE)
-      +modifier:
-        $ai_betrayal_modifier_vs($SWE)
 
   focus[id = SWE_as_the_barometer_falls]:
     ai_will_do:
@@ -469,7 +449,6 @@ focus_tree[id = sweden_focus]:
   focus[id = SWE_the_nordic_defense_council]:
     available:
       $NOR->can_PREV_get_wargoal_on_THIS()
-      $SWE->can_PREV_get_wargoal_on_THIS()
       $DEN->can_PREV_get_wargoal_on_THIS()
       $FIN->can_PREV_get_wargoal_on_THIS()
       $ICE->can_PREV_get_wargoal_on_THIS()
