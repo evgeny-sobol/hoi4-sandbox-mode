@@ -965,8 +965,6 @@ focus_tree[id = ethiopia_tree]:
         $crossroad_modifier(2)
 
   focus[id = ETH_soviet-ethiopian_trade_agreement]:
-    available:
-      $ETH->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -974,46 +972,18 @@ focus_tree[id = ethiopia_tree]:
         f = 1 + mtth:communism_factor
         factor(f)
         is_sandbox_mode_on()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($ETH)
-      modifier:
-        $ai_rivalry_modifier($ETH)
-      modifier:
-        $ai_betrayal_modifier_vs($ETH)
 
   focus[id = ETH_seek_new_trading_partners]:
-    available:
-      $ETH->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
       modifier:
         $crossroad_modifier(2)
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($ETH)
-      modifier:
-        $ai_rivalry_modifier($ETH)
-      modifier:
-        $ai_betrayal_modifier_vs($ETH)
 
   focus[id = ETH_our_own_path]:
-    available:
-      $ETH->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($ETH)
-      modifier:
-        $ai_rivalry_modifier($ETH)
-      modifier:
-        $ai_betrayal_modifier_vs($ETH)
 
   focus[id = ETH_freedom_at_gunpoint]:
     available:

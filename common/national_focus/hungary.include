@@ -110,7 +110,6 @@ focus_tree[id = hungarian_focus]:
       $CZE->can_PREV_get_wargoal_on_THIS()
       $ROM->can_PREV_get_wargoal_on_THIS()
       $YUG->can_PREV_get_wargoal_on_THIS()
-      $HUN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

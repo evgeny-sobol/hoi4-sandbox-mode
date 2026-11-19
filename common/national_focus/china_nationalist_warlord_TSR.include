@@ -302,7 +302,6 @@ focus_tree[id = china_nationalist_warlord_focus]:
 
   focus[id = CHI_tsr_never_another_national_protection_war]:
     available:
-      $CHI->can_PREV_get_wargoal_on_THIS()
       $PRC->can_PREV_get_wargoal_on_THIS()
       $GXC->can_PREV_get_wargoal_on_THIS()
       $YUN->can_PREV_get_wargoal_on_THIS()

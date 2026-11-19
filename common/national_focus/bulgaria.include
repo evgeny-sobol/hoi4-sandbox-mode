@@ -55,8 +55,6 @@ focus_tree[id = bulgarian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = BUL_nationalization]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -64,14 +62,6 @@ focus_tree[id = bulgarian_focus]:
         f = 1 + mtth:democracy_factor
         factor(f)
         is_sandbox_mode_on()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_increase_industry_investments]:
     +ai_will_do:
@@ -382,19 +372,9 @@ focus_tree[id = bulgarian_focus]:
       modifier:
         $ai_sandbox_modifier()
   focus[id = BUL_the_spanish_struggle]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_overthrow_the_tsar]:
     +ai_will_do:
@@ -470,34 +450,14 @@ focus_tree[id = bulgarian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = BUL_soviet_bulgarian_war_industry]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_carry_the_revolution_abroad]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_liberation_of_the_proletariat]:
     +ai_will_do:
@@ -689,7 +649,6 @@ focus_tree[id = bulgarian_focus]:
   focus[id = BUL_approach_the_united_kingdom]:
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -760,34 +719,14 @@ focus_tree[id = bulgarian_focus]:
       modifier:
         $root_modifier()
   focus[id = BUL_condemn_macedonian_organizations]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_support_macedonian_organizations]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_dissolve_the_military_union]:
     +ai_will_do:
@@ -958,19 +897,9 @@ focus_tree[id = bulgarian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = BUL_support_the_spanish_coup]:
-    available:
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      modifier:
-        $ai_war_support_modifier()
-      modifier:
-        $ai_antagonism_modifier($BUL)
-      modifier:
-        $ai_rivalry_modifier($BUL)
-      modifier:
-        $ai_betrayal_modifier_vs($BUL)
 
   focus[id = BUL_allow_far_right_organizations]:
     +ai_will_do:
@@ -1000,7 +929,6 @@ focus_tree[id = bulgarian_focus]:
   focus[id = BUL_approach_germany]:
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
@@ -1021,7 +949,6 @@ focus_tree[id = bulgarian_focus]:
   focus[id = BUL_cooperation_with_italy]:
     available:
       $ITA->can_PREV_get_wargoal_on_THIS()
-      $BUL->can_PREV_get_wargoal_on_THIS()
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()

@@ -365,6 +365,23 @@ focus_tree[id = indonesia_focus]:
       +modifier:
         $ai_sandbox_modifier()
 
+  focus[id = INS_centralization]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $crossroad_modifier(2)
+
+  focus[id = INS_abolish_national_committee]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_pancasila_achieved]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
   focus[id = INS_destroy_pacific_colonialism]:
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
@@ -386,9 +403,24 @@ focus_tree[id = indonesia_focus]:
           $ENG->is_friend_of_PREV()
           $MAL->is_friend_of_PREV()
 
+  focus[id = INS_the_co_prosperity_sphere]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
   focus[id = INS_rapid_mobilization]:
     +ai_will_do:
       modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_restore_order]:
+    ai_will_do:
+      +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_nationalize]:
+    ai_will_do:
+      +modifier:
         $ai_sandbox_modifier()
 
   focus[id = INS_secularism]:
@@ -399,6 +431,53 @@ focus_tree[id = indonesia_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+  focus[id = INS_strengthen_ins_jap_trade]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_all_toward_the_war_effort]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_seek_recognition_of_mal_claims]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_demand_northern_malay]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_siam_agreement]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_local_autonomy]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $crossroad_modifier(2)
+
+  focus[id = INS_union_of_ins_states]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_indonesian_inter_province_trade_agreement]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_expanding_the_union]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
   focus[id = INS_guided_economy]:
     +ai_will_do:
       modifier:
@@ -439,6 +518,25 @@ focus_tree[id = indonesia_focus]:
       modifier:
         $ai_sandbox_modifier()
 
+  focus[id = INS_utilize_comintern_connections]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $crossroad_modifier(2)
+
+  focus[id = INS_united_against_japan]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+      +modifier:
+        $crossroad_modifier(2)
+
+  focus[id = INS_revolutionary_economic_cooperation]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
   focus[id = INS_soviet_aid]:
     ai_will_do:
       +modifier:
@@ -455,9 +553,24 @@ focus_tree[id = indonesia_focus]:
     available:
       is_liberal_leader(no)
 
+  focus[id = INS_the_maphilindo_speech]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_pan_asian_union]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
   focus[id = INS_federation_of_aslia]:
     ai_will_do:
       +modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_pan_economic_area]:
+    +ai_will_do:
+      modifier:
         $ai_sandbox_modifier()
 
   focus[id = INS_musso_ascends]:
@@ -468,6 +581,26 @@ focus_tree[id = indonesia_focus]:
         f = 1 + mtth:communism_factor
         factor(f)
         is_sandbox_mode_on()
+
+  focus[id = INS_the_three_year_plan]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_realign_export_markets]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_divert_javanese_education_funding_the_east]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
+
+  focus[id = INS_eastern_universities]:
+    +ai_will_do:
+      modifier:
+        $ai_sandbox_modifier()
 
   focus[id = INS_recovering_from_the_great_depression]:
     +ai_will_do:
@@ -624,19 +757,9 @@ focus_tree[id = indonesia_focus]:
         $ai_sandbox_modifier()
 
   focus[id = INS_coopereate_with_chinese_businessmen]:
-    available:
-      $INS->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($INS)
-      +modifier:
-        $ai_rivalry_modifier($INS)
-      +modifier:
-        $ai_betrayal_modifier_vs($INS)
 
   focus[id = INS_prioritize_sugar_economy]:
     +ai_will_do:

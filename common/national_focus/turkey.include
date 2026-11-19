@@ -89,19 +89,9 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_cooperate_with_the_debt_council]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_utilize_foreign_capital]:
     ai_will_do:
@@ -191,19 +181,9 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
   focus[id = TUR_kemalism_and_the_modern_movement]:
-    +available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_integrate_the_fascist_council]:
     ai_will_do:
@@ -294,19 +274,9 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_pivot_to_the_past]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_purge_the_kemalists]:
     ai_will_do:
@@ -320,19 +290,9 @@ focus_tree[id = turkish_focus]:
       is_liberal_leader(no)
 
   focus[id = TUR_restore_the_divan]:
-    +available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_rebuilding_our_nation]:
     ai_will_do:
@@ -489,19 +449,9 @@ focus_tree[id = turkish_focus]:
         $ai_betrayal_modifier_vs($JAP)
 
   focus[id = TUR_continue_to_prioritise_balkan_integrity]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_reaffirm_the_balkan_pact]:
     ai_will_do:
@@ -559,19 +509,9 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_extend_an_olive_branch_to_bulgaria]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_preempt_bulgarian_alignment]:
     available:
@@ -634,34 +574,14 @@ focus_tree[id = turkish_focus]:
         $ai_betrayal_modifier_vs($SOV)
 
   focus[id = TUR_reconfigure_our_foreign_policy]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_the_anglo_turkish_agreement]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_applying_british_oil_embargoes_on_iraq]:
     ai_will_do:
@@ -763,34 +683,14 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_the_german_turkish_friendship_treaty]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_the_clodius_agreement]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_purchase_italian_light_tanks]:
     ai_will_do:
@@ -996,19 +896,9 @@ focus_tree[id = turkish_focus]:
         $ai_betrayal_modifier_vs($GRE)
 
   focus[id = TUR_turkish_panzers]:
-    +available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_establish_the_committee_of_pan_turkism]:
     ai_will_do:
@@ -1046,19 +936,9 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_dissolve_the_ODPA]:
-    +available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_adana_to_baku_highway]:
     ai_will_do:
@@ -1066,19 +946,9 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = TUR_anti_bolshevik_mediterranean_bloc]:
-    available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_readdress_the_montreux_convention]:
     ai_will_do:
@@ -1264,19 +1134,9 @@ focus_tree[id = turkish_focus]:
         $ai_betrayal_modifier_vs($BUL)
 
   focus[id = TUR_cypriot_and_oniki_ilhak]:
-    +available:
-      $TUR->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($TUR)
-      +modifier:
-        $ai_rivalry_modifier($TUR)
-      +modifier:
-        $ai_betrayal_modifier_vs($TUR)
 
   focus[id = TUR_reuniting_thrace_through_force]:
     ai_will_do:

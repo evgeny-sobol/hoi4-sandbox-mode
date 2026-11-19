@@ -970,7 +970,6 @@ focus_tree[id = china_nationalist_sea_focus]:
 
   focus[id = CHI_postpone_the_tutelage]:
     available:
-      $CHI->can_PREV_get_wargoal_on_THIS()
       $PRC->can_PREV_get_wargoal_on_THIS()
       $GXC->can_PREV_get_wargoal_on_THIS()
       $YUN->can_PREV_get_wargoal_on_THIS()

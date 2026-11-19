@@ -75,34 +75,14 @@ focus_tree[id = lithuania_tree]:
       is_liberal_leader(no)
 
   focus[id = LIT_anti_communist_militia]:
-    available:
-      $LIT->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($LIT)
-      +modifier:
-        $ai_rivalry_modifier($LIT)
-      +modifier:
-        $ai_betrayal_modifier_vs($LIT)
 
   focus[id = LIT_arrest_nazis_in_memel]:
-    available:
-      $LIT->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($LIT)
-      +modifier:
-        $ai_rivalry_modifier($LIT)
-      +modifier:
-        $ai_betrayal_modifier_vs($LIT)
 
   focus[id = LIT_reminder_of_true_enemy]:
     ai_will_do:
@@ -126,7 +106,6 @@ focus_tree[id = lithuania_tree]:
   focus[id = LIT_appease_soviets]:
     available:
       $can_get_wargoal_on($SOU)
-      $LIT->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -149,7 +128,6 @@ focus_tree[id = lithuania_tree]:
   focus[id = LIT_appease_nazis]:
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
-      $LIT->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

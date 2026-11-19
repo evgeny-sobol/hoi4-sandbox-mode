@@ -470,7 +470,6 @@ focus_tree[id = argentine_focus_tree]:
   focus[id = ARG_british_gaurantee]:
     available:
       $ENG->can_PREV_get_wargoal_on_THIS()
-      $ARG->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -495,7 +494,6 @@ focus_tree[id = argentine_focus_tree]:
   focus[id = ARG_seek_american_support]:
     available:
       $USA->can_PREV_get_wargoal_on_THIS()
-      $ARG->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

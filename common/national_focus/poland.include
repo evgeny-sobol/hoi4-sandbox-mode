@@ -669,8 +669,6 @@ focus_tree[id = polish_focus]:
         $ai_sandbox_modifier()
 
   focus[id = POL_surrender_the_east]:
-    available:
-      $POL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -678,14 +676,6 @@ focus_tree[id = polish_focus]:
         f = 1 + mtth:communism_factor
         factor(f)
         is_sandbox_mode_on()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($POL)
-      +modifier:
-        $ai_rivalry_modifier($POL)
-      +modifier:
-        $ai_betrayal_modifier_vs($POL)
 
   focus[id = POL_polish_peoples_republic]:
     ai_will_do:
@@ -710,7 +700,6 @@ focus_tree[id = polish_focus]:
   focus[id = POL_com_independence]:
     +available:
       $can_get_wargoal_on($SOU)
-      $POL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -1565,19 +1554,9 @@ focus_tree[id = polish_focus]:
         $crossroad_modifier(2)
 
   focus[id = POL_request_autonomous_status]:
-    available:
-      $POL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($POL)
-      +modifier:
-        $ai_rivalry_modifier($POL)
-      +modifier:
-        $ai_betrayal_modifier_vs($POL)
 
   focus[id = POL_reach_out_to_underground_state]:
     ai_will_do:
@@ -1590,7 +1569,6 @@ focus_tree[id = polish_focus]:
   focus[id = POL_declare_independence]:
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
-      $POL->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()

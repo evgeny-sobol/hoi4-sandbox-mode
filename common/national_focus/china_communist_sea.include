@@ -583,7 +583,6 @@ focus_tree[id = china_communist_focus_sea]:
 
   focus[id = PRC_demand_warlord_loyalty]:
     available:
-      $PRC->can_PREV_get_wargoal_on_THIS()
       $GXC->can_PREV_get_wargoal_on_THIS()
       $YUN->can_PREV_get_wargoal_on_THIS()
       $SHX->can_PREV_get_wargoal_on_THIS()
@@ -752,7 +751,6 @@ focus_tree[id = china_communist_focus_sea]:
   focus[id = PRC_towards_one_china]:
     available:
       $CHI->can_PREV_get_wargoal_on_THIS()
-      $PRC->can_PREV_get_wargoal_on_THIS()
       $GXC->can_PREV_get_wargoal_on_THIS()
       $YUN->can_PREV_get_wargoal_on_THIS()
       $SHX->can_PREV_get_wargoal_on_THIS()

@@ -200,7 +200,6 @@ focus_tree[id = romanian_focus]:
 
   focus[id = ROM_balkans_dominance]:
     available:
-      $ROM->can_PREV_get_wargoal_on_THIS()
       $BUL->can_PREV_get_wargoal_on_THIS()
       $HUN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
@@ -374,7 +373,6 @@ focus_tree[id = romanian_focus]:
   focus[id = ROM_appoint_soviet_friendly_government]:
     available:
       $SOV->can_PREV_get_wargoal_on_THIS()
-      $ROM->can_PREV_get_wargoal_on_THIS()
       $BUL->can_PREV_get_wargoal_on_THIS()
       $HUN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
@@ -411,7 +409,6 @@ focus_tree[id = romanian_focus]:
   focus[id = ROM_appoint_german_friendly_government]:
     available:
       $GER->can_PREV_get_wargoal_on_THIS()
-      $ROM->can_PREV_get_wargoal_on_THIS()
       $BUL->can_PREV_get_wargoal_on_THIS()
       $HUN->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
@@ -460,19 +457,9 @@ focus_tree[id = romanian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = ROM_king_michaels_coup]:
-    available:
-      $ROM->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($ROM)
-      +modifier:
-        $ai_rivalry_modifier($ROM)
-      +modifier:
-        $ai_betrayal_modifier_vs($ROM)
 
   focus[id = ROM_appoint_allied_friendly_government]:
     available:

@@ -639,19 +639,9 @@ focus_tree[id = mu_czech_focus]:
         $ai_sandbox_modifier()
 
   focus[id = CZE_outreach_to_the_western_powers]:
-    available:
-      $CZE->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($CZE)
-      +modifier:
-        $ai_rivalry_modifier($CZE)
-      +modifier:
-        $ai_betrayal_modifier_vs($CZE)
 
   focus[id = CZE_grow_the_anglo_czechoslovak_prague_credit_bank]:
     ai_will_do:

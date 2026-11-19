@@ -228,8 +228,6 @@ focus_tree[id = yugoslavian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = YUG_join_axis]:
-    available:
-      $YUG->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -237,14 +235,6 @@ focus_tree[id = yugoslavian_focus]:
         f = 1 + mtth:fascism_factor
         factor(f)
         is_sandbox_mode_on()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($YUG)
-      +modifier:
-        $ai_rivalry_modifier($YUG)
-      +modifier:
-        $ai_betrayal_modifier_vs($YUG)
 
   focus[id = YUG_zara_for_axis]:
     ai_will_do:
@@ -350,8 +340,6 @@ focus_tree[id = yugoslavian_focus]:
         $ai_sandbox_modifier()
 
   focus[id = YUG_recognize_the_soviet_union]:
-    available:
-      $YUG->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
@@ -361,14 +349,6 @@ focus_tree[id = yugoslavian_focus]:
         f = 1 + mtth:communism_factor
         factor(f)
         is_sandbox_mode_on()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($YUG)
-      +modifier:
-        $ai_rivalry_modifier($YUG)
-      +modifier:
-        $ai_betrayal_modifier_vs($YUG)
 
   focus[id = YUG_form_peasant_councils]:
     ai_will_do:

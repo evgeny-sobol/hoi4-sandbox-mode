@@ -7,21 +7,11 @@ focus_tree[id = china_warlord_sea_focus]:
         $root_modifier()
 
   focus[id = CHI_sea_cooperation_with_the_nationalists]:
-    available:
-      $CHI->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(3)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($CHI)
-      +modifier:
-        $ai_rivalry_modifier($CHI)
-      +modifier:
-        $ai_betrayal_modifier_vs($CHI)
 
   focus[id = CHI_sea_anti_opposition_campaigns]:
     ai_will_do:
@@ -501,21 +491,11 @@ focus_tree[id = china_warlord_sea_focus]:
         $crossroad_modifier(3)
 
   focus[id = SIK_reaffirm_soviet_connections]:
-    available:
-      $SIK->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
         $crossroad_modifier(3)
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($SIK)
-      +modifier:
-        $ai_rivalry_modifier($SIK)
-      +modifier:
-        $ai_betrayal_modifier_vs($SIK)
 
   focus[id = KHM_call_for_aid]:
     ai_will_do:
@@ -708,19 +688,9 @@ focus_tree[id = china_warlord_sea_focus]:
         $ai_sandbox_modifier()
 
   focus[id = KHM_indian_expeditionary_forces_plan]:
-    available:
-      $KHM->can_PREV_get_wargoal_on_THIS()
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_war_support_modifier()
-      +modifier:
-        $ai_antagonism_modifier($KHM)
-      +modifier:
-        $ai_rivalry_modifier($KHM)
-      +modifier:
-        $ai_betrayal_modifier_vs($KHM)
 
   focus[id = KHM_expand_the_madrasas]:
     ai_will_do:
