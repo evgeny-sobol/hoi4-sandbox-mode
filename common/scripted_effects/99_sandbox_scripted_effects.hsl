@@ -19,6 +19,14 @@ initialize_country_for_sandbox_mode():
   # between slots cannot dodge it.
   &feud_alert_tag[].resize(3)
   &feud_alert_month[].resize(3)
+  # Statecraft header (spec .salient-mechanics section 1, docs/adr/0010): the
+  # reverse view of rivalry, bounded to three entries. Rebuilt monthly for
+  # humans only; the engine has no reverse query on rivals[].
+  &incoming_threats[].resize(3)
+  # Block 1 of the Statecraft header prints both drift terms on their own; the
+  # weekly factor passes only write them after the first tick.
+  &honor_zero_drift = 0
+  &tyranny_home_drift = 0
   # Law drift is read weekly; seed it so the first census line has a number.
   &tyranny_law_rate = 0
   initialize_new_country_leader()
@@ -555,6 +563,8 @@ update_honor_gain_monthly_factor():
     drift = 0.25
   else:
     drift = 0
+  # See the tyranny factor: the Statecraft header prints the drift on its own.
+  &honor_zero_drift = drift
   &honor_gain_monthly_factor = obligation + drift
   if is_sandbox_census_country():
     if honor_gain_monthly_factor != prev_honor_gain_monthly_factor:
@@ -1094,6 +1104,9 @@ update_tyranny_gain_monthly_factor():
   &tyranny_war_rate = war_rate
   &tyranny_stability_rate = stability_rate
   &tyranny_law_rate = law_rate
+  # Stored, not just used: the Statecraft header prints each term separately
+  # (docs/adr/0010), and a loc string cannot recompute the clamp.
+  &tyranny_home_drift = drift
   &tyranny_gain_monthly_factor = war_rate + stability_rate + law_rate + drift
   if is_sandbox_census_country():
     if tyranny_gain_monthly_factor != prev_tyranny_gain_monthly_factor:
@@ -1860,4 +1873,34 @@ sandbox_embargo_alert():
           id(sandbox_rivals.2)
           days(1)
 
+
+
+# ---------------------------------------------------------------------------
+# Statecraft header support (spec .scratch/salient-mechanics section 1,
+# docs/adr/0010; docs/gdd/Honor System.md, Tyranny System.md, Rivals System.md,
+# Scenarios.md). Read-only except sandbox_refresh_incoming_threats().
+# ---------------------------------------------------------------------------
+
+
+# THIS = a country. Rebuilds incoming_threats[]: every other country that holds
+# us in one of its own three rival slots at Rival or above, or that embargoes us
+# right now. Rebuilt for humans only - the array exists so the header can show
+# a bounded list without a per-frame world scan on the interface side, and an
+# AI never reads it. Bounded by construction: the loop walks the world once a
+# month and the list stops at three entries, which is what the header renders.
+sandbox_refresh_incoming_threats():
+  &incoming_threats[].clear()
+  for other in every_other_country():
+    threat_hit = 0
+    for slot in range(3):
+      if rivals[slot] == ROOT:
+        if rivalry[slot] >= 25:
+          threat_hit = 1
+    if is_embargoing(ROOT):
+      threat_hit = 1
+    # Appended into our own array, not the actor's: the loop runs in the
+    # candidate's scope, so the write needs ROOT to reach us.
+    if threat_hit == 1:
+      if ROOT.&incoming_threats[].size() < 3:
+        ROOT.&incoming_threats[].add(THIS)
 

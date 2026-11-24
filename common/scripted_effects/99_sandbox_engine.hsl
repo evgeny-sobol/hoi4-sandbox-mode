@@ -5,6 +5,11 @@
 # functions with no arc ids and no focus/event ids.
 
 sandbox_seed_from_targets():
+  # Captured for the Statecraft header (docs/adr/0010): the header cannot walk
+  # the world per frame to find who is driving the arc, so the aggressor's own
+  # scope writes its tag once, at seed time. Every pick and repick seeds again,
+  # so the value tracks the live arc; the header only reads it at phase 1-2.
+  global.&sandbox_aggressor = THIS
   add_war_support(0.10)
   if global.sandbox_targets[0] != 0:
     var:global.sandbox_targets[0]:

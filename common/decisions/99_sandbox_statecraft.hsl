@@ -1,0 +1,91 @@
+# docs/adr/0010: the player-facing sandbox levers are country decisions, all
+# `is_ai = no`: the AI keeps running its calibrated monthly loops and never
+# spends political power on player levers. The category shell (icon, priority,
+# visibility) lives in common/decisions/categories/99_sandbox_statecraft.hsl;
+# this file is the container the engine expects around the decision blocks,
+# vanilla MEX.txt:1290 defines MEX_category_church_power the same way. The
+# header text is in common/scripted_localisation/99_sandbox_scripted_localisation.hsl.
+sandbox_statecraft:
+
+
+  # Not Libertarian (tyranny >= -75). Coercion always works; the bill arrives
+  # as lost stability, and the political power comes back as a one-off grant.
+  sandbox_emergency_crackdown:
+    icon(generic_civil_support)
+    cost(0)
+    days_re_enable(365)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      tyranny >= -75
+    complete_effect:
+      add_stability(-0.05)
+      add_political_power(50)
+      # $add_tyranny is a macro whose first argument becomes a variable NAME, so
+      # a literal compiles to `var=15` - a number, not a variable. The delta
+      # travels in a temp, the same way every other $add_honor / $add_tyranny
+      # caller passes it.
+      crackdown_delta = 15
+      $add_tyranny(crackdown_delta, tyranny_decision_crackdown)
+
+
+  # Not Despotic (tyranny < 75). The mirror lever: political power buys back
+  # stability and cools the regime.
+  sandbox_constitutional_concessions:
+    icon(generic_political_discourse)
+    cost(75)
+    days_re_enable(365)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      tyranny < 75
+    complete_effect:
+      add_stability(0.05)
+      concessions_delta = -15
+      $add_tyranny(concessions_delta, tyranny_decision_concessions)
+
+
+  # The deferred Authoritarian coup advantage (spec .scratch/salient-mechanics
+  # section 3): instead of rewriting vanilla focus `available` blocks, the
+  # player buys ruling-party popularity on demand at tyranny >= 25
+  # (is_authoritarian_leader is the Authoritarian-or-Despotic trait pair).
+  sandbox_suppress_opposition:
+    icon(generic_nationalism)
+    cost(75)
+    days_re_enable(365)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      is_authoritarian_leader()
+    complete_effect:
+      add_stability(-0.05)
+      $add_popularity(ROOT, 0.10)
+      suppress_delta = 10
+      $add_tyranny(suppress_delta, tyranny_decision_suppress)
+
+
+  # Honor is only worth reaffirming while a commitment is left to keep: at
+  # least one guarantee or faction ally, and no open friend justification (the
+  # Honor System's own abstention signal).
+  sandbox_reaffirm_commitments:
+    icon(generic_political_discourse)
+    cost(100)
+    days_re_enable(730)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      OR:
+        &guaranting[].size() > 0
+        is_in_faction(yes)
+      honor_justify_pulses == 0
+    complete_effect:
+      reaffirm_delta = 10
+      $add_honor(reaffirm_delta, honor_decision_reaffirm)

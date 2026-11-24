@@ -266,9 +266,12 @@ Shipped (issue 01, both mods):
 - **Scaled Opinion and systemic band modifiers (ADR-0011)**: Honor trait opinion is `-30/-60` and `+20/+40` in vanilla, `-60/-120` and `+40/+80` in Rt56, without adding per-tag `ai_strategy` plans (the plan count stays at 825). Pariah penalties (`enemy_justify_war_goal_time`, `subjects_autonomy_gain`, `guarantee_cost`) and coalition-anchor bonuses (`guarantee_cost`, `guarantee_tension`, `send_volunteers_tension`, `subjects_autonomy_gain`, `defensive_war_stability_factor`) ship on the four band traits.
 - **Day-1 friend justification shock**: `-10 Honor` on the first pulse of a justification cycle against a friend, and the 30-pulse drip raised from `-2` to `-5`.
 
-Still to come:
+Shipped (issue 04, both mods):
 
-- **Statecraft lever (ADR-0010)**: `Reaffirm Commitments` (`+10 Honor`, 730-day cooldown) in `sandbox_statecraft` when carrying active guarantees or allies with zero friend-justification pulses (ticket 04).
+- **Statecraft lever (ADR-0010)**: `Reaffirm Commitments` in `sandbox_statecraft`. A country decision, `is_ai = no`, `cost = 100`, `days_re_enable = 730`. The gate is "a commitment is still worth restating": at least one country in `guaranting[]` or faction membership, and `honor_justify_pulses = 0` (an open justification against a friend is the Honor System's own abstention signal). The effect is `$add_honor(10, honor_decision_reaffirm)`, so the change logs through the normal Honor channel with `honor_decision_reaffirm` as its event tag.
+- **Statecraft header, Honor half**: the category description prints `honor`, `GetSandboxHonorBand` (the band trait's own name, so the text cannot drift from the trait the leader carries), `honor_gain_monthly_factor`, and the two terms separately - `honor_obligation_gain` and a new `honor_zero_drift`. `update_honor_gain_monthly_factor()` now stores the clamp result in `honor_zero_drift` instead of keeping it in a local, because a loc string cannot recompute `clamp(±0.25)`. Both new variables are seeded to 0 in `initialize_country_for_sandbox_mode()`.
+
+The four levers and the header blocks together are the whole `sandbox_statecraft` surface; the targeted Rivalry decisions and `Press Casus Belli` belong to ticket 05.
 
 ## Out of scope for this iteration
 

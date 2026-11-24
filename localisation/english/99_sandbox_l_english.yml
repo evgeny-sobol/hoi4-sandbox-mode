@@ -205,3 +205,41 @@
   RULE_OPTION_SANDBOX_MONARCHICAL_GREAT_BRITAIN_DESC: "The Crown presses its primacy across the globe; any strong power may join."
   RULE_OPTION_SANDBOX_FASCIST_AMERICA:      "Fascist American expansion"
   RULE_OPTION_SANDBOX_FASCIST_AMERICA_DESC: "A fascist America presses its neighbours in the hemisphere; any strong power may join."
+
+  # Statecraft category and header (docs/adr/0010, spec
+  # .scratch/salient-mechanics section 1). The description is the dashboard: one
+  # concatenated string of four live blocks, each built by a defined_text in
+  # common/scripted_localisation/99_sandbox_scripted_localisation.hsl.
+  sandbox_statecraft:      "Statecraft"
+  sandbox_statecraft_desc: "[GetSandboxStatecraftStats]\n\n[GetSandboxStatecraftRivals][GetSandboxStatecraftThreats][GetSandboxStatecraftCrisis]"
+
+  LocKey_statecraft_stats:                    "§YHonor§!: [?honor|.0] ([GetSandboxHonorBand], [?honor_gain_monthly_factor|.2=+] monthly)\n§Y  - obligations§!: [?honor_obligation_gain|.2+]   §Y - drift§!: [?honor_zero_drift|.2+]\n§YTyranny§!: [?tyranny|.0] ([GetSandboxTyrannyBand], [?tyranny_gain_monthly_factor|.2=+] monthly)\n§Y  - war§!: [?tyranny_war_rate|.2+]   §Y - stability§!: [?tyranny_stability_rate|.2+]   §Y - law§!: [?tyranny_law_rate|.2+]   §Y - drift§!: [?tyranny_home_drift|.2+]"
+
+  LocKey_statecraft_rivals:                   "\n\n§YOur rivals§!\n[GetSandboxRivalEntry0][GetSandboxRivalEntry1][GetSandboxRivalEntry2]"
+  LocKey_statecraft_rivals_none:              "\n\n§YOur rivals§!: we count no country as a rival."
+  LocKey_statecraft_rival_0:                  "§Y  - our own rival§!: [?rivals^0.GetFlag][?rivals^0.GetName] ([GetSandboxRivalBand0], [?rivalry^0|.0])\n"
+  LocKey_statecraft_rival_1:                  "§Y  - national rival§!: [?rivals^1.GetFlag][?rivals^1.GetName] ([GetSandboxRivalBand1], [?rivalry^1|.0])\n"
+  LocKey_statecraft_rival_2:                  "§Y  - national rival§!: [?rivals^2.GetFlag][?rivals^2.GetName] ([GetSandboxRivalBand2], [?rivalry^2|.0])\n"
+
+  LocKey_statecraft_threats:                  "\n\n§YExternal threats§!\n[GetSandboxThreat0][GetSandboxThreat1][GetSandboxThreat2]"
+  LocKey_statecraft_threat_entry_0:           "§R  - hostile intent§!: [?incoming_threats^0.GetFlag][?incoming_threats^0.GetName]\n"
+  LocKey_statecraft_threat_entry_1:           "§R  - hostile intent§!: [?incoming_threats^1.GetFlag][?incoming_threats^1.GetName]\n"
+  LocKey_statecraft_threat_entry_2:           "§R  - hostile intent§!: [?incoming_threats^2.GetFlag][?incoming_threats^2.GetName]\n"
+
+  LocKey_statecraft_crisis:                   "\n\n§YWorld crisis§!\n[GetSandboxCrisisAggressor][GetSandboxCrisisTargets]§Y  - stage§!: [GetSandboxCrisisStage]"
+  LocKey_statecraft_crisis_aggressor:         "§R  - the driving power§!: [?global.sandbox_aggressor.GetFlag][?global.sandbox_aggressor.GetName]\n"
+  LocKey_statecraft_crisis_targets:           "§Y  - under threat§!:\n[GetSandboxCrisisTarget0][GetSandboxCrisisTarget1][GetSandboxCrisisTarget2]"
+  LocKey_statecraft_crisis_target_0:          "      [?global.sandbox_targets^0.GetFlag][?global.sandbox_targets^0.GetName]\n"
+  LocKey_statecraft_crisis_target_1:          "      [?global.sandbox_targets^1.GetFlag][?global.sandbox_targets^1.GetName]\n"
+  LocKey_statecraft_crisis_target_2:          "      [?global.sandbox_targets^2.GetFlag][?global.sandbox_targets^2.GetName]\n"
+  LocKey_statecraft_stage_crises:             "tension is rising, no shot fired yet"
+  LocKey_statecraft_stage_peak:               "the ultimatum stands, war may follow"
+
+  sandbox_emergency_crackdown:                "Emergency Crackdown"
+  sandbox_emergency_crackdown_desc:           "Suspend the niceties and let the security services work. It costs us the confidence of the street, gains the political capital to push our programme through, and hardens the regime."
+  sandbox_constitutional_concessions:         "Constitutional Concessions"
+  sandbox_constitutional_concessions_desc:    "Trade coercion for consent. Political capital buys back order and cools the regime, at the price of the levers we give up."
+  sandbox_suppress_opposition:                "Suppress Opposition"
+  sandbox_suppress_opposition_desc:           "Our ruling party is not popular enough to carry the country. A targeted campaign of pressure raises it by 10 points, at the cost of order and a further hardening of the regime."
+  sandbox_reaffirm_commitments:               "Reaffirm Commitments"
+  sandbox_reaffirm_commitments_desc:          "Restate our obligations before our own allies and the world. Only worth doing while a guarantee or an alliance still stands, and never in the middle of justifying a war against a friend."
