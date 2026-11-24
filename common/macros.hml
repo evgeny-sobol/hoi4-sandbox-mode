@@ -638,6 +638,14 @@ macro add_rivalry(_slot_, _var_):
       sandbox_log_slot = _slot_
       sandbox_log_other = rivals[_slot_]
       $sandbox_log_rivals(rivals_intensity)
+    # Crossing into Feud against a human player: warn them, subject to the
+    # 12-month per-pair cooldown (spec .salient-mechanics section 4). Deliberately
+    # outside both branches above: a monthly +1 and a discrete +15/+25 jump (a
+    # war declaration, an event rival) both have to be able to fire it, and only
+    # the monthly case used to reach the band-crossing block.
+    if cur_rivalry < 75 and new_rivalry >= 75:
+      feud_alert_slot = _slot_
+      sandbox_feud_alert()
     if rivalry[_slot_] == 0:
       rival_slot = _slot_
       sandbox_clear_kind = 4

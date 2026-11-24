@@ -1,0 +1,45 @@
+# docs/gdd/Rivals System.md "Incoming Feud alerts" and
+# docs/gdd/Economic Posture.md "Incoming embargo notice": the two player-facing
+# notifications of the second iteration (spec .scratch/salient-mechanics
+# section 4). Both are fired from a sandbox scripted effect onto the human, never
+# from a decision, so neither adds a per-tag table.
+add_namespace(sandbox_rivals)
+
+
+# Incoming Feud warning. THIS = the human player, FROM = the AI country whose
+# slot holding us just crossed into Feud (rivalry >= 75). The anti-spam filter
+# and the 12-month cooldown are applied by sandbox_feud_alert() before this
+# event is sent, so arriving here already means "worth interrupting the player".
+country_event:
+  id(sandbox_rivals.1)
+  title(sandbox_rivals_1_t)
+  desc(sandbox_rivals_1_d)
+  picture(GFX_report_event_generic_sign_treaty2)
+  is_triggered_only(yes)
+  # Acknowledge: the warning itself is the leverage, so the option only records
+  # that we read it. No rivalry change either way.
+  option:
+    name(sandbox_rivals_1_a)
+    ai_chance:
+      factor(85)
+  # Reciprocate: +15 rivalry toward the actor when we already list it, or a
+  # national slot through the event-rival rule when one is free or its holder
+  # sits below 25 (become_event_rival refuses to displace anything above that).
+  option:
+    name(sandbox_rivals_1_b)
+    ai_chance:
+      factor(15)
+    sandbox_feud_alert_reciprocate()
+
+
+# Incoming embargo notice. THIS = the human player, FROM = the AI country that
+# sent the embargo. Unconditional: the AI caps itself at two embargoes per
+# actor, so the volume is bounded on the sender's side.
+country_event:
+  id(sandbox_rivals.2)
+  title(sandbox_rivals_2_t)
+  desc(sandbox_rivals_2_d)
+  picture(GFX_report_event_generic_sign_treaty1)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_rivals_2_a)

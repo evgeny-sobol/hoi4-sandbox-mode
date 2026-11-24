@@ -14,6 +14,11 @@ initialize_country_for_sandbox_mode():
   # Friend-justification shock ledger (docs/gdd/Honor System.md): created here so
   # the monthly prune reads a defined array instead of logging an undefined one.
   &justify_shocked_friends[].clear()
+  # Feud alert ledger (spec .salient-mechanics section 4): the 12-month
+  # per-(actor, human) cooldown, one entry per rival slot so a tag moving
+  # between slots cannot dodge it.
+  &feud_alert_tag[].resize(3)
+  &feud_alert_month[].resize(3)
   # Law drift is read weekly; seed it so the first census line has a number.
   &tyranny_law_rate = 0
   initialize_new_country_leader()
@@ -1594,6 +1599,10 @@ sandbox_economic_embargo_send():
                     sandbox_log_delta = 1
                     sandbox_log_slot = i
                     $sandbox_log_economic(ec_embargo_sent)
+                    # Incoming-threat notice for a human target (spec
+                    # .salient-mechanics section 4). Reads the same temp `t`,
+                    # so it has to run before the ledger loop below reuses it.
+                    sandbox_embargo_alert()
                     for k in range(3):
                       if embargoes[k] == 0:
                         &embargoes[k] = t
@@ -1695,4 +1704,160 @@ sandbox_economic_license_grant():
                           $sandbox_log_economic(ec_license_granted_infantry_equipment_1)
                     &last_license_month = months_elapsed
                     sandbox_ec_granted = 1
+
+
+# ---------------------------------------------------------------------------
+# Feud stakes and incoming threat alerts (spec .scratch/salient-mechanics
+# section 4, ADR-0011; docs/gdd/Rivals System.md "Feud war spirit").
+# One country-level spirit instead of a 275-tag targeted_modifier table: the
+# engine rejects var: in add_ideas/remove_ideas, so a per-tag idea would need a
+# 275-arm dispatcher on every band crossing. Everything below is bounded by our
+# own three rival slots; no hook walks the world.
+# ---------------------------------------------------------------------------
+
+
+# THIS = any country. Holds exactly one spirit: it is active while we are at war
+# with at least one current rival whose slot stands at Feud (rivalry >= 75).
+# Called from on_declare_war (both parties), on_peaceconference_ended,
+# on_capitulation and the monthly pass, so a war that ends or a rivalry that
+# drops out of the band loses the spirit on the next hook rather than never.
+sandbox_feud_war_spirit():
+  feud_war = 0
+  for i in range(3):
+    if feud_war == 0:
+      if rivals[i] != 0:
+        if rivalry[i] >= 75:
+          rival_tag = rivals[i]
+          if has_war_with(var:rival_tag):
+            feud_war = 1
+  if feud_war == 1:
+    if not has_idea(sandbox_feud_war_spirit):
+      add_ideas(sandbox_feud_war_spirit)
+      # Triplet rule: the spirit is a flag-like act, so 0 -> 1 and d = 1.
+      sandbox_log_old = 0
+      sandbox_log_new = 1
+      sandbox_log_delta = 1
+      sandbox_log_slot = -1
+      $sandbox_log_rivals(rivals_feud_spirit_on)
+  elif has_idea(sandbox_feud_war_spirit):
+    remove_ideas(sandbox_feud_war_spirit)
+    sandbox_log_old = 1
+    sandbox_log_new = 0
+    sandbox_log_delta = -1
+    sandbox_log_slot = -1
+    $sandbox_log_rivals(rivals_feud_spirit_off)
+
+
+# THIS = the AI country whose temp `feud_alert_slot` (set by the caller) just
+# crossed upward into Feud - called from $add_rivalry, the single writer of
+# rivalry[]. Warns the human in that slot at most once per 12 months, and only
+# when we are a major power, a neighbour of them, or already listed in their own
+# rivals[] - a distant unrelated minor crossing into Feud stays silent.
+# Temp-driven, not parameterised: HSL scripted effects take no arguments.
+sandbox_feud_alert():
+  if is_sandbox_mode_on():
+    feud_alert_target = rivals[feud_alert_slot]
+    feud_alert_worth = 0
+    feud_alert_neighbor = 0
+    # Three facts are needed from the target's own scope: whether it is human,
+    # whether it already lists us, and whether it borders us. A temp written
+    # inside a hop does not travel back, so each lands in this country's own
+    # temps through PREV. Neighbourhood is read from their side because
+    # `is_neighbor_of` has no `var:` precedent in vanilla; PREV is a scope
+    # keyword the whole codebase already relies on. The existence test comes
+    # first: a tag that has ceased to exist would otherwise log `Invalid Scope`
+    # from every hop below.
+    if country_exists(var:feud_alert_target):
+      var:feud_alert_target:
+        if is_ai(no):
+          PREV:
+            feud_alert_worth = 1
+        if PREV in rivals[]:
+          PREV:
+            feud_alert_worth = 2
+        if is_neighbor_of(PREV):
+          PREV:
+            feud_alert_neighbor = 1
+    if feud_alert_worth > 0:
+      feud_alert_ok = 0
+      # Only an AI actor warns a human; a human's own rivalry is the human's own
+      # business, and human-to-human warnings make no sense in multiplayer.
+      if not is_ai(yes):
+        pass
+      elif feud_alert_worth == 2:
+        feud_alert_ok = 1
+      elif is_major(yes):
+        feud_alert_ok = 1
+      elif feud_alert_neighbor == 1:
+        feud_alert_ok = 1
+    if feud_alert_ok == 1:
+      # 12-month cooldown per (actor, human) pair: a 74 <-> 75 oscillation
+      # cannot re-fire the warning, and the ledger keeps the tag even when the
+      # human later moves to another slot. The loop variable has its own name:
+      # this effect runs inside update_rivalry_monthly's `for i in range(3)`.
+      feud_alert_cool = 1
+      for feud_alert_i in range(3):
+        if feud_alert_tag[feud_alert_i] == feud_alert_target:
+          if months_elapsed - feud_alert_month[feud_alert_i] < 12:
+            feud_alert_cool = 0
+      if feud_alert_cool == 1:
+        &feud_alert_tag[feud_alert_slot] = feud_alert_target
+        &feud_alert_month[feud_alert_slot] = months_elapsed
+        # Triplet rule: the warning is an act, so 0 -> 1 and d = 1. The band
+        # crossing itself is already reported by rivals_feud.
+        sandbox_log_other = feud_alert_target
+        sandbox_log_old = 0
+        sandbox_log_new = 1
+        sandbox_log_delta = 1
+        sandbox_log_slot = feud_alert_slot
+        $sandbox_log_rivals(rivals_alert_feud)
+        # Fired from our scope onto theirs, so the delivered event reads us as
+        # FROM - the country whose rivalry just turned hostile.
+        var:feud_alert_target:
+          country_event:
+            id(sandbox_rivals.1)
+            days(1)
+
+
+# THIS = the human who answered the warning; FROM = the AI actor. Acknowledge is
+# a pure acknowledgement (the event itself is the leverage), reciprocate raises
+# our own rivalry toward the actor, or seeds a national slot through the
+# event-rival rule when a slot is free or its holder sits below 25. Everything
+# below runs in the human's own scope on purpose: the lever is the player's
+# rivalry toward the actor, not the actor's toward the player.
+sandbox_feud_alert_reciprocate():
+  rival_tag = FROM
+  if FROM in rivals[]:
+    rivalry_delta = 15
+    add_rivalry_vs()
+  else:
+    become_event_rival()
+
+
+# THIS = the AI that just embargoed someone; the temp `t` (set by
+# sandbox_economic_embargo_send) holds the target. Only a human target gets the
+# notice - an AI does not read its own event log - and the volume is already
+# bounded because an AI caps itself at two embargoes per actor.
+sandbox_embargo_alert():
+  if is_sandbox_mode_on():
+    # `t` is set by sandbox_economic_embargo_send() just before this call. Only a
+    # human target gets the notice - an AI does not read its own event log - and
+    # the volume is already bounded because an AI caps itself at two embargoes
+    # per actor. The log line runs in our own scope (the actor's), so `sandbox_log_other`
+    # still reads `t` after the hop comes back.
+    var:t:
+      if is_ai(no):
+        PREV:
+          sandbox_log_other = t
+          sandbox_log_old = 0
+          sandbox_log_new = 1
+          sandbox_log_delta = 1
+          sandbox_log_slot = -1
+          $sandbox_log_economic(ec_alert_embargo)
+        # Fired from the actor's scope onto the target, so the notice reads the
+        # embargoing country as FROM.
+        country_event:
+          id(sandbox_rivals.2)
+          days(1)
+
 

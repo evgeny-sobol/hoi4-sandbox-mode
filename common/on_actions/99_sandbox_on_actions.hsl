@@ -89,6 +89,10 @@ on_actions:
         review_rivals()
         update_rivalry_monthly()
         fill_rival_vacancies()
+        # Feud war spirit (spec .salient-mechanics section 4, ADR-0011): re-read
+        # after the rival pass, so a band change or a dead rival is already
+        # settled when the spirit is decided.
+        sandbox_feud_war_spirit()
         # Economic posture (docs/gdd/Economic Posture.md): reads rivals[] after
         # the three calls above, so the bands are settled for this month.
         sandbox_economic_posture_monthly()
@@ -151,6 +155,11 @@ on_actions:
       if is_sandbox_mode_on():
         apply_honor_on_declare_war()
         apply_rivalry_on_declare_war()
+        # Feud war spirit: a war against a Feud rival is what turns it on, and
+        # the defender's own Feud rival may be the attacker, so both sides run
+        # the check.
+        sandbox_feud_war_spirit()
+        FROM->sandbox_feud_war_spirit()
         # Scenario ignition (docs/gdd/Scenarios.md "Lifecycle").
         sandbox_scenario_ignite()
         if has_civil_war() and FROM->has_civil_war():
@@ -249,6 +258,15 @@ on_actions:
     effect:
       if is_sandbox_mode_on():
         apply_rivalry_on_capitulation()
+        # The war is over for us: the Feud spirit has to go the same hour.
+        sandbox_feud_war_spirit()
+
+  # ROOT = country that just went to peace. A peace deal ends wars the same way
+  # a capitulation does, so the Feud spirit is re-decided here too.
+  on_peaceconference_ended:
+    effect:
+      if is_sandbox_mode_on():
+        sandbox_feud_war_spirit()
 
   # ROOT = released nation, FROM = releaser
   on_release_as_free:

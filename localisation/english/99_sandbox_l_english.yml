@@ -50,6 +50,17 @@
   anti_monarchist_sentiments: "Public Sentiment"
   anti_communist_sentiments:  "Public Sentiment"
   anti_fascist_sentiments:    "Public Sentiment"
+  sandbox_feud_war_spirit:    "War Spirit Against a Feud Rival"
+
+  # Feud warning and embargo notice (docs/gdd/Rivals System.md, docs/gdd/Economic
+  # Posture.md). This = the human player, FROM = the AI actor.
+  sandbox_rivals_1_t: "A Hostile Rivalry"
+  sandbox_rivals_1_d: "The rivalry between [FROM.GetNameDef] and [ROOT.GetNameDef] has passed the point of posturing. Their general staff now plans for war against us specifically, and their diplomatic service treats every negotiation as a prelude to it.\n\nWe can acknowledge the warning and prepare quietly, or answer in kind and let them know the feeling is mutual."
+  sandbox_rivals_1_a: "We will be ready"
+  sandbox_rivals_1_b: "Answer in kind"
+  sandbox_rivals_2_t: "An Embargo From [FROM.GetNameDefCap]"
+  sandbox_rivals_2_d: "[FROM.GetNameDefCap] has closed their markets to our exporters and barred their firms from trading with us. It is not war, but it is a warning that they no longer consider us a partner."
+  sandbox_rivals_2_a: "We will manage"
 
   RULE_GROUP_SANDBOX:                  "Sandbox"
   RULE_SANDBOX_SCENARIO:               "Sandbox scenario"
