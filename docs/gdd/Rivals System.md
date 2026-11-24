@@ -286,10 +286,14 @@ Log-first: raise `sandbox_log_rivals` and read the `#sandbox rivals_*` lines plu
 - [ ] A rival at war with one, two, or five of our friends gains exactly +1 per month from that term.
 - [x] No `Invalid Scope` lines in `error.log` from rival effects when a rival slot holds a country that has ceased to exist mid-month.
 
+## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
+
+- **Statecraft levers (ADR-0010)**: player-only `Seek Detente` (`-20 rivalry`), `Stoke Rivalry` (`+20 rivalry`), `Declare National Rival` (over `neighbors U global.majors`, displacing a national slot at `rivalry <= 50` outside `scenario_enemies[]` and active wars), and `Press Casus Belli` (at `Feud >= 75`, Honor-gated).
+- **Feud war spirit instead of per-tag ideas (ADR-0011)**: a single `sandbox_feud_war_spirit` active while at war with any current `Feud` rival replaces the rejected 275-tag `targeted_modifier` idea table.
+- **Incoming `Feud` alerts**: diplomatic warning `country_event` for the player when a major, neighbor, or listed rival crosses into `Feud` against them (12-month cooldown per pair), plus live incoming-threat readout in the `sandbox_statecraft` header.
+
 ## Out of scope for this iteration
 
-- Player decisions "declare rival" / "seek detente": no decision touches rivalry today. (`common/decisions/` is no longer empty - it holds the civil-war overlays - so the earlier reason wording is stale; the gap is the missing player-facing lever, not the directory.)
-- Targeted ideas per rival (`targeted_modifier`: `attack_bonus_against`, `generate_wargoal_tension_against`); requires per-tag generation like the AI-strategy file.
-- News events and notifications about rivalry changes.
+- Per-tag `targeted_modifier` rival ideas (rejected in ADR-0011).
 - Opinion by Tyranny band distance (listed under "Second iteration" in `docs/gdd/Tyranny System.md`; independent of rivals).
 - Historical-mode behaviour: everything here is sandbox-only.

@@ -315,6 +315,7 @@ Log-first. Observer sandbox unless the item says human or aiview. Tick only when
 
 ## Second iteration (not blocking)
 
+- **Human `Civil-war backing` via Statecraft (`.scratch/salient-mechanics/spec.md`, ADR-0010)**: `Back Kin Side` and `Withdraw Backing` decisions in `sandbox_statecraft` let a human major enroll in `cw_back_kin[]` / `cw_back_rival[]` (sharing the monthly stockpile equipment grant and prune passes while keeping auto-enrollment AI-only).
 - If the 1936 cluster is still too hot because many AIs *finish* the branch the week Spain starts: lower root 0.25, or delay ignition with `days = 30` only when the cap is reached (hidden event) - that second option is a content change, not a weight change, and needs a separate pass.
 - Reserve a slot for Spain so 1936 always fires even if another war went first - only if testers want Spain guaranteed.
 - Count "player's civil war" toward the cap or not (currently it does, which is what we want: the player's Spanish playthrough still occupies a slot for the AI).

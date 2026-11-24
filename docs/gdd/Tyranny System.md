@@ -212,16 +212,15 @@ Log-first (the `sandbox_log_tyranny` gate), plus the monthly census line. A box 
 - [ ] In the `SIA_an_absolute_monarchy` / `SIA_a_constitutional_monarchy` fork a Despotic AI weighs the options 1.5 : 0.5, a Libertarian AI 0.5 : 1.5, a Moderate AI 0.5 : 0.5; no `$crossroad_modifier` is applied on top.
 - [x] With the aligned breakpoints, `high_tyranny_factor` is 0 at 25, 0.5 at 50, 1 at 75; `low_tyranny_factor` mirrors it; `medium_tyranny_factor` is 1 at 0, 0.5 at +/-50, 0 at +/-75. Code-verified: those are the exact `clamp(...)` bodies in `common/mtth/99_sandbox_factors_mtth.hsl`.
 
-## Second iteration (not blocking)
+## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
-- **Liberal focus coverage.** The tagging pass is skewed toward repression: the `+20` and `+10` classes dominate the tree, `-10` is the only well-used liberal class, `-20` appears a handful of times, and the `+5` class is unused. Democracies can therefore move down only through drift and elections. A content pass over the vanilla trees for elections, constitutions, civil rights, press freedom, amnesties, and autonomy focuses is needed to tag the liberal side, and the `+5` / `-5` classes should be used for the softer items in the classification table.
-- **Authoritarian gate** once the include system can replace a vanilla condition (see "Gating focuses by band").
-- Opinion by band distance between two countries: same band +5, one band apart 0, two apart -5, three apart -10, opposite extremes -20. Gives democracies and despotisms a natural mutual dislike independent of ideology.
-- Linking Tyranny to laws (total mobilisation, universal conscription) through `on_idea_added`, if that hook is confirmed to exist.
+- **Amplified band trade-offs**: widen leader-trait modifiers to spirit-scale trade-offs (`research_speed_factor`, `consumer_goods_factor`, `compliance_growth` vs `political_power_factor`, `justify_war_goal_time`, `war_stability_factor`, `resistance_target`).
+- **Domestic law drift (`tyranny_law_rate`)**: evaluate economy, trade, and conscription laws weekly inside `update_tyranny_gain_monthly_factor()` via `has_idea` checks (no `on_idea_added` hook or `common/ideas/` includes needed).
+- **Statecraft levers and Authoritarian party grip (ADR-0010)**: `Emergency Crackdown` (`+15 Tyranny`), `Constitutional Concessions` (`-15 Tyranny`), and `Suppress Opposition` (`tyranny >= 25`, `+10%` ruling-party popularity) in `sandbox_statecraft`, replacing brittle `-available:` focus overrides for the Authoritarian coup advantage.
+- **Liberal focus coverage**: content pass over vanilla focus trees to balance `-20/-10/-5/+5` classes against `+10/+20`.
+- Opinion by band distance between two countries: same band +5, one band apart 0, two apart -5, three apart -10, opposite extremes -20.
 
 ## Out of scope for this iteration
 
-- Opinion, trade, or intel effects beyond the trait modifiers listed above.
 - Tyranny effects on subjects or overlords.
-- Player-facing decisions to raise or lower Tyranny outside focus trees.
 - Historical-mode behaviour: everything here is sandbox-only.

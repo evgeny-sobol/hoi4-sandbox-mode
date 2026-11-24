@@ -76,10 +76,17 @@ The arc's success: any war between declared scenario enemies, in either
 direction, detected at declaration or by the monthly ongoing-war sweep.
 _Avoid_: trigger, success (success is logged separately as `sc_success`)
 
+**Appeasement**:
+The arc's bloodless resolution: every live target of the active variant yields
+to its peak ultimatum, handing over the demanded states or concessions without
+war. Ends the arc at phase 3 and repicks on random sessions like ignition or
+derail, but logs separately from both (`sc_appeased`).
+_Avoid_: derail (that is a failed arc), ignition (that requires war), surrender
+
 **Join lever**:
-The peak-phase mechanism that invites the top-N scored outsiders (`joiners.n`,
-default 2) to the aggressor's side. One shared scorer, per-arc filters (see
-Join filter); no faction forms.
+The peak-phase mechanism that aligns the top-N scored AI outsiders (plus an
+optional human statecraft alignment) with the aggressor without forming a
+pre-war faction, then calls those aligned states into the war on ignition.
 _Avoid_: recruitment, alliance, ally system, bloc
 
 **Join filter**:
@@ -116,6 +123,12 @@ The mod's own 0-100 per-slot intensity toward a declared rival; it feeds
 opinion through fixed modifiers and never reads it.
 _Avoid_: opinion, hostility
 
+**Statecraft**:
+The player-only decision category that surfaces a country's live sandbox state
+(Honor, Tyranny, Rivalry, external hostility, and active world crises) and
+offers paid political and diplomatic levers between national focuses.
+_Avoid_: sandbox menu, custom GUI, cheat panel
+
 **Economic posture**:
 The economic-diplomacy behaviour a country derives from its attitude towards
 another country. Two axes, and every act reads exactly one: hostility (Rivalry
@@ -151,7 +164,8 @@ side whose ruling government matches the major's own.
 _Avoid_: support (the scenario join lever), intervention
 
 **Backer**:
-A major power that backs a side of a civil war. Backing is AI-only.
+A major power that backs the kin side of an ongoing civil war, automatically
+for AI majors and by statecraft decision for a human major.
 _Avoid_: patron, sponsor
 
 **Kin side**:

@@ -246,10 +246,14 @@ Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (
 - [ ] A leader at Honor -30 can take a "break pact" and "attack guaranteed" focus but not a "leave faction to attack ally" focus; at -80 all three are available. Unblocked by code: `can_PREV_get_wargoal_on_THIS` is tiered (`is_honored_leader(no)` for a pact, `is_dishonorable_leader()` for a guarantee, `is_treacherous_leader()` for a faction ally). What is still missing is the run itself.
 - [x] The monthly factor shown in `LocKey_honor_tt` does not grow week over week when the diplomatic situation is unchanged (regression test for the array-clear bug).
 
+## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
+
+- **Scaled Opinion and systemic band modifiers (ADR-0011)**: raise Honor trait opinion to `-30/-60` and `+20/+40` (`-60/-120` and `+40/+80` in Rt56) without adding per-tag `ai_strategy` plans; add pariah penalties (`enemy_justify_war_goal_time`, `subjects_autonomy_gain`, `guarantee_cost`) and coalition-anchor bonuses (`guarantee_cost`, `guarantee_tension`, `send_volunteers_tension`, `subjects_autonomy_gain`, `defensive_war_stability_factor`).
+- **Day-1 friend justification shock**: charge `-10 Honor` immediately when manual wargoal justification starts against a friend, and raise the 30-pulse drip from `-2` to `-5`.
+- **Statecraft lever (ADR-0010)**: `Reaffirm Commitments` (`+10 Honor`, 730-day cooldown) in `sandbox_statecraft` when carrying active guarantees or allies with zero friend-justification pulses.
+
 ## Out of scope for this iteration
 
-- Honor effects on trade, licensing, and opinion beyond the existing trait modifiers.
-- Player-facing decisions to "restore honor" (apologies, reparations).
 - Honor for subjects toward their overlord (a puppet leaving its overlord's faction is not a betrayal).
 - Attributing a cancelled non-aggression pact to the side that cancelled it (the game does not expose it; see "Withdrawing a guarantee without war").
 - Historical-mode behaviour: everything here is sandbox-only.
