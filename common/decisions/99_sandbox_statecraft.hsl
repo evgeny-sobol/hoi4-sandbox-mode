@@ -89,3 +89,138 @@ sandbox_statecraft:
     complete_effect:
       reaffirm_delta = 10
       $add_honor(reaffirm_delta, honor_decision_reaffirm)
+
+
+  # -------------------------------------------------------------------------
+  # Rivalry levers (spec .salient-mechanics section 1, issue 05;
+  # docs/gdd/Rivals System.md, "Statecraft levers").
+  #
+  # All four bind to `target_array`, so the panel draws its target list from a
+  # bounded array and never runs an `every_country` / `any_country` scan:
+  # `rivals` holds at most three entries and `rival_candidates` at most ten.
+  # In every trigger below ROOT is the human and FROM is the candidate target,
+  # which is the scope pair a targeted decision passes to `target_trigger`,
+  # `available` and the completion effects.
+  #
+  # Per-target cooldown is the engine's own `days_re_enable`, tracked per
+  # (decision, target): vanilla relies on exactly that for a multi-target
+  # decision (BUL_balkan_federation_propaganda, common/decisions/BUL.txt:8621),
+  # so no cooldown ledger of our own is needed.
+  #
+  # The gate that belongs to the target rather than to us lives in
+  # `target_trigger` (FROM as the subject) and not in `available` (ROOT as the
+  # subject): a failing `target_trigger` drops that country from the list
+  # instead of greying the whole lever out, which is what the player needs to
+  # read. Conditions that are about ROOT - not human, rivalry band, free slot -
+  # sit in `available`.
+  # -------------------------------------------------------------------------
+
+  # 50 PP to cool one rivalry by 20. At 0 the standard detente path takes over:
+  # the slot clears, the opinion modifier goes, former_rivals[] starts its
+  # 24-month cooldown, and the 1-2 partner cooperation focuses gated by
+  # `$not_rival_of_PREV` become available again.
+  #
+  # Unavailable at war: a detente with a country we are fighting is a peace
+  # deal, not a lever, and against a declared scenario enemy it is off the table
+  # by design.
+  sandbox_seek_detente:
+    icon(generic_political_discourse)
+    cost(50)
+    days_re_enable(180)
+    fire_only_once(no)
+    target_array(rivals)
+    target_trigger:
+      not has_war_with(FROM)
+      FROM not in scenario_enemies[]
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      FROM->NOT->tag(ROOT)
+      $is_rivalry_at_least(FROM, 1)
+    complete_effect:
+      sandbox_rival_lever_detente()
+      custom_effect_tooltip(LocKey_statecraft_detente_tt)
+
+  # 35 PP to heat one rivalry by 20, plus a war-support bump: a visible enemy is
+  # what a government rallies the country against. Blocked on a friend, because
+  # stoking a rivalry with an ally or a pact partner is an act the Honor system
+  # charges for elsewhere and this lever should not offer it for free.
+  sandbox_stoke_rivalry:
+    icon(generic_nationalism)
+    cost(35)
+    days_re_enable(180)
+    fire_only_once(no)
+    target_array(rivals)
+    target_trigger:
+      # A friend is not a target for stoking: whipping up hostility against an
+      # ally, a guaranteed country or a pact partner is the betrayal the Honor
+      # system charges for elsewhere (docs/gdd/Honor System.md), and this lever
+      # should not hand it out for 35 political power. Written out rather than
+      # through $is_friend_of, because the negation of that macro's OR block has
+      # no one-line form in HSL.
+      not is_ally_with(FROM)
+      not FROM->is_guaranteed_by(ROOT)
+      not has_non_aggression_pact_with(FROM)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      FROM->NOT->tag(ROOT)
+      $is_rivalry_below(FROM, 100)
+    complete_effect:
+      sandbox_rival_lever_stoke()
+      custom_effect_tooltip(LocKey_statecraft_stoke_tt)
+      add_war_support(0.02)
+
+  # 75 PP to name a national rival outright. The pool is rebuilt monthly for
+  # humans by `sandbox_refresh_rival_candidates()`; `target_trigger` re-tests the
+  # same rule per element, so a candidate that joins our faction, becomes our
+  # subject or enters the 24-month cooldown drops out of the menu between two
+  # rebuilds.
+  sandbox_declare_national_rival:
+    icon(generic_political_rally)
+    cost(75)
+    days_re_enable(180)
+    fire_only_once(no)
+    target_array(rival_candidates)
+    target_trigger:
+      FROM->sandbox_is_rival_candidate()
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      sandbox_national_rival_slot_free()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_declare_tt)
+      sandbox_rival_lever_declare()
+
+  # 75 PP and 60 days to turn a Feud into a casus belli. The Honor gate is
+  # `can_PREV_get_wargoal_on_THIS`, the same tiered test every betrayal focus
+  # uses: a NAP partner needs Inglorious or worse, a guaranteed country
+  # Dishonorable or worse, a faction ally Treacherous, and a declared scenario
+  # enemy passes unconditionally (the documented exemption).
+  #
+  # The wargoal lands in `remove_effect`, not on the click: the 60 days are the
+  # ultimatum, and cancelling the timer means no wargoal. No `days_re_enable`
+  # here - the spec gives this lever a 60-day timer, not a re-enable cooldown, so
+  # the button returns as soon as the timer resolves.
+  sandbox_press_casus_belli:
+    icon(generic_break_treaty)
+    cost(75)
+    days_remove(60)
+    fire_only_once(no)
+    target_array(rivals)
+    target_trigger:
+      not has_war_with(FROM)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      FROM->NOT->tag(ROOT)
+      $is_feud(FROM)
+      FROM->can_PREV_get_wargoal_on_THIS()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_casus_belli_tt)
+    remove_effect:
+      sandbox_rival_lever_press_casus()

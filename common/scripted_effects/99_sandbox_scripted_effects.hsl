@@ -23,6 +23,9 @@ initialize_country_for_sandbox_mode():
   # reverse view of rivalry, bounded to three entries. Rebuilt monthly for
   # humans only; the engine has no reverse query on rivals[].
   &incoming_threats[].resize(3)
+  # Rivalry levers (issue 05): nothing to seed. `rival_candidates[]` is built by
+  # `sandbox_refresh_rival_candidates()` at the end of this effect for a human and
+  # rebuilt monthly after that, and a country that never runs it never reads it.
   # Block 1 of the Statecraft header prints both drift terms on their own; the
   # weekly factor passes only write them after the first tick.
   &honor_zero_drift = 0
@@ -33,6 +36,11 @@ initialize_country_for_sandbox_mode():
   shuffle_political_party_popularities()
   for i in range(2):
     select_minor_rival()
+  # The `Declare National Rival` menu, built here as well as monthly so a human
+  # has targets on day one. Both walks read rivals[], so this runs after the
+  # scorers above have filled the slots.
+  if is_ai(no):
+    sandbox_refresh_rival_candidates()
 
 
 initialize_new_country_leader():
@@ -1903,4 +1911,142 @@ sandbox_refresh_incoming_threats():
     if threat_hit == 1:
       if ROOT.&incoming_threats[].size() < 3:
         ROOT.&incoming_threats[].add(THIS)
+
+
+# ---------------------------------------------------------------------------
+# Rival candidates (spec .scratch/salient-mechanics section 1, issue 05;
+# docs/gdd/Rivals System.md, "Statecraft levers").
+# ---------------------------------------------------------------------------
+
+
+# THIS = a country. Rebuilds rival_candidates[] for `Declare National Rival`:
+# `(neighbors U global.majors) \ (self U allies U subjects/overlord U rivals[] U
+# former_rivals[])`. Humans only - the AI never opens the panel and never reads
+# the array, so an AI country leaves it empty and pays nothing.
+#
+# The engine has no set arithmetic, so the union is two walks and the
+# deduplication is a membership test on the pool: a country that is both a
+# neighbour and a major is appended by the first pass and rejected by the second,
+# so the cap below is not spent twice on it.
+#
+# Both walks are already bounded: `every_neighbor_country` enumerates the border
+# countries of one country, and `global.majors` is a fixed game array. Neither
+# is an `every_country` scan, so the monthly cost is a handful of tests per human
+# in the session, and the decision binds to this array - picking a target is an
+# array read, not a world scan.
+sandbox_refresh_rival_candidates():
+  &rival_candidates[].clear()
+  # `cand` is bound only to name the scope loop; the body addresses the
+  # candidate as THIS and the pool builder as ROOT, which is what the shared
+  # candidate trigger expects.
+  for cand in every_neighbor_country().which(sandbox_is_rival_candidate()):
+    if ROOT.&rival_candidates[].size() < 10:
+      ROOT.&rival_candidates[].add(THIS)
+  # global.majors carries non-existing entries, so existence is tested first;
+  # for_each_scope_loop moves the scope onto each element (THIS), which is what
+  # lets the shared candidate trigger read `THIS in ROOT.rivals[]` unchanged.
+  #
+  # The duplicate test lives here and not in the trigger: a neighbouring major is
+  # already in the array from the walk above, and the trigger cannot say so
+  # without also emptying the decision's menu (which draws its targets FROM this
+  # array). Deduplicating where the duplicate is created is the only place the
+  # test is both correct and useful.
+  for_each_scope_loop:
+    array(global.majors)
+    if exists():
+      if sandbox_is_rival_candidate():
+        if THIS not in ROOT.rival_candidates[]:
+          if ROOT.&rival_candidates[].size() < 10:
+            ROOT.&rival_candidates[].add(THIS)
+
+
+# ---------------------------------------------------------------------------
+# Rivalry lever completions (spec .salient-mechanics section 1, issue 05;
+# docs/gdd/Rivals System.md, "Statecraft levers"). All four run in the human's
+# scope with FROM = the picked target and no cooldown bookkeeping of their own:
+# the decision's `days_re_enable` is tracked per (decision, target) by the
+# engine, which is the same per-target cooldown the spec asks for (vanilla
+# precedent: BUL_balkan_federation_propaganda, common/decisions/BUL.txt:8621).
+# ---------------------------------------------------------------------------
+
+
+# THIS = the human, FROM = the target. Moves rivalry toward the target by 20 in
+# one direction, through `$sandbox_add_rivalry_vs` - the shipped single-charge
+# helper (issue 07), so a tag duplicated across slots cannot be charged twice.
+#
+# Everything else is $add_rivalry's job: the clamp, the log line, the detente
+# clear at 0 (which removes the opinion modifier and stamps former_rivals[] with
+# the 24-month cooldown), and the Feud alert on an upward crossing. That is what
+# makes a detente unlock the 1-2 partner cooperation focuses gated by
+# `$not_rival_of_PREV` with no extra code here.
+#
+# Two effects rather than one parameterised effect: HSL scripted effects take no
+# arguments, and the only thing that differs between the levers is the sign, so a
+# shared body would need the sign smuggled in a temp the caller must remember to
+# set - the same class of bug as the `lever_delta` name mismatch this ticket
+# already had to fix.
+sandbox_rival_lever_detente():
+  lever_delta = -20
+  $sandbox_add_rivalry_vs(FROM, lever_delta)
+  $sandbox_log_statecraft(statecraft_seek_detente, 50)
+
+
+sandbox_rival_lever_stoke():
+  lever_delta = 20
+  $sandbox_add_rivalry_vs(FROM, lever_delta)
+  $sandbox_log_statecraft(statecraft_stoke_rivalry, 35)
+
+
+# `Declare National Rival` completion. THIS = the human, FROM = the target.
+# Delegates to `$sandbox_seed_rival(FROM, 50)` - the scenario director's seeding
+# path, which already implements exactly this rule: an empty national slot wins,
+# otherwise the lower of the two is replaced with `sandbox_clear_kind = 7` (the
+# standard 24-month cooldown), and slot 0 is never touched. The gate that makes
+# that displacement legal is `sandbox_national_rival_slot_free`, read by
+# `available`, and `sandbox_is_rival_candidate` already excluded a tag that is in
+# `rivals[]`, so the macro's "raise an existing rival" branch is unreachable.
+#
+# The hop is the macro's required calling convention, not decoration:
+# `$sandbox_seed_rival` reads `rivals[]` in the caller's scope and takes the
+# target from PREV, so it must be entered as `TARGET->{ CALLER->{ ... } }` - the
+# same shape `sandbox_seed_from_targets()` uses.
+sandbox_rival_lever_declare():
+  FROM:
+    PREV:
+      $sandbox_seed_rival(PREV, 50)
+  $sandbox_log_statecraft(statecraft_declare_national_rival, 75)
+
+
+# `Press Casus Belli` completion. THIS = the human, FROM = the target. Grants
+# the wargoal the 60-day timer was preparing: `take_claimed_state` when we hold
+# a claim or core on land they own, else `topple_government` - the same pair the
+# vanilla intervention decisions use (common/decisions/USA.txt:2187,
+# common/decisions/ROM.txt:9704).
+#
+# The Honor gate ran in `available` and is deliberately not re-tested: a pact
+# signed or a war declared in the 60 days since the pick does not retroactively
+# remove a wargoal already paid for in political power.
+#
+# The claim test runs inside the target's scope, where `any_owned_state`
+# enumerates their land, and writes its result back through PREV: a temp written
+# inside a hop does not travel out (the same pattern as sandbox_feud_alert).
+sandbox_rival_lever_press_casus():
+  # The 60-day timer can outlive the target: an annexed or released country has
+  # no scope to grant a wargoal in, and every hop below would log
+  # `Invalid Scope`. The player loses the wargoal, not the game.
+  if not country_exists(FROM):
+    pass
+  elif FROM in rivals[]:
+    lever_claimed = 0
+    FROM:
+      # Their state that we claim, or that cores our country - either way the war
+      # would be about land, so the annexation wargoal is the honest one.
+      if any_owned_state->is_claimed_by(ROOT) or any_owned_state->is_core_of(ROOT):
+        PREV:
+          lever_claimed = 1
+    if lever_claimed == 1:
+      $create_wargoal(FROM, take_claimed_state)
+    else:
+      $create_wargoal(FROM, topple_government)
+    $sandbox_log_statecraft(statecraft_press_casus_belli, 75)
 

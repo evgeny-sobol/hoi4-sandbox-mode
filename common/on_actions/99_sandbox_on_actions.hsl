@@ -22,6 +22,10 @@ on_actions:
         HAI->$set_global_flag(sandbox_log_national_focuses, 1)
         HAI->$set_global_flag(sandbox_log_rivals, 1)
         HAI->$set_global_flag(sandbox_log_tyranny, 1)
+        # Statecraft panel (spec .salient-mechanics section 8): one line per
+        # lever pulled, with its cost and target. On with the other gates so a
+        # full-telemetry run shows which levers the player actually uses.
+        HAI->$set_global_flag(sandbox_log_statecraft, 1)
         # Per-term rivalry probe (Rivals System.md "Telemetry"). ON: one line per
         # slot per month naming every term, which is what makes a delta
         # explainable instead of merely visible. Comment it out for a quiet run;
@@ -101,6 +105,9 @@ on_actions:
         # embargoes[] by the time the list is rebuilt.
         if is_ai(no):
           sandbox_refresh_incoming_threats()
+          # The Declare National Rival menu (issue 05), same human-only rule
+          # and the same reason: it is a panel input, not a game state.
+          sandbox_refresh_rival_candidates()
         sandbox_log_census()
         # Scenario ladder tick (docs/gdd/Scenarios.md "Lifecycle"). on_monthly
         # runs per country, so the tick fires in exactly one host per month:

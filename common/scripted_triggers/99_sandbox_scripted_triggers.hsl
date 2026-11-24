@@ -168,6 +168,82 @@ GER_sandbox_three_inner_circle_chosen:
 is_rival_of_ROOT:
   $is_rival_of(ROOT)
 
+# Rival candidate rule for `Declare National Rival` (spec .salient-mechanics
+# section 1, issue 05; docs/gdd/Rivals System.md, "Statecraft levers").
+# THIS = the candidate, ROOT = the human considering it.
+#
+# Two callers, one body: `sandbox_refresh_rival_candidates()` filters its two
+# walks with it, and the decision's `target_trigger` re-tests it per element
+# through the scope hop `FROM->sandbox_is_rival_candidate()`. The body reads only
+# THIS and ROOT (no PREV), so the hop is all the decision form needs - a picked
+# target inside that hop is THIS again.
+#
+# Deliberately NOT tested here: whether the candidate is already in
+# `ROOT.rival_candidates[]`. That is a property of the pool, not of the
+# candidate, and testing it here would be actively wrong for the decision caller:
+# a targeted decision draws FROM *from* that very array, so the test is always
+# true there and would empty the menu. The deduplication of the two walks lives
+# in `sandbox_refresh_rival_candidates()`, in the walk that can actually see a
+# duplicate.
+sandbox_is_rival_candidate:
+  # Never ourselves: a neighbour walk can return the caller. Inside THIS (the
+  # candidate), `tag` compares the CURRENT scope's tag to its argument, so this
+  # reads "is this candidate the pool builder".
+  not tag(ROOT)
+  # One rival, one slot - the same invariant set_rival() enforces at the write.
+  THIS not in ROOT.rivals[]
+  # 24-month cooldown after a clear (docs/gdd/Rivals System.md, "Losing a rival").
+  THIS not in ROOT.former_rivals[]
+  # Faction allies and subject ties: review_rivals() clears such a slot on its
+  # next monthly pass, so offering them would create a slot that deletes itself.
+  not is_in_faction_with(ROOT)
+  not is_subject_of(ROOT)
+  ROOT->NOT->is_subject_of(THIS)
+
+# The slot `Declare National Rival` would fill: a free national slot 1 or 2, or
+# - when both are held - the LOWER of them provided that one is at
+# `rivalry <= 50` and its holder is neither a declared scenario enemy nor a
+# country we are fighting. Only the slot that would actually be displaced has to
+# clear those tests; the other one is untouched and may sit at any intensity.
+# Slot 0 (the ruler's personal rival) is never a candidate: it is re-rolled with
+# the ruler, so displacing it from a decision would fight the lifecycle rule.
+#
+# The completion effect relies on this gate: when both slots are held it
+# displaces the lower one without re-testing. `rivalry[1] <= rivalry[2]` therefore
+# picks the same slot here and there.
+#
+# The holder tests run inside the holder's own scope (`var:rivals[n]:`), where
+# THIS is the holder, ROOT is still us, and PREV is still us - so
+# `is_scenario_enemy_of_PREV` reads "is this holder in our scenario_enemies[]",
+# and `has_war_with(ROOT)` reads "are we at war with it". An array element is
+# never handed straight to `has_war_with` or `country_exists`: a rejected
+# argument there fails at runtime, silently, rather than at compile time.
+#
+# Existence is tested before the hop, through a temp, exactly as
+# `sandbox_feud_alert()` does it: stepping into a dead scope is what logs
+# `Invalid Scope`, and this trigger runs daily for every candidate in the menu.
+sandbox_national_rival_slot_free:
+  OR:
+    rivals[1] == 0
+    rivals[2] == 0
+    AND:
+      OR:
+        AND:
+          rivalry[1] <= rivalry[2]
+          rivalry[1] <= 50
+          var:rivals[1]:
+            exists()
+            NOT->is_scenario_enemy_of_PREV()
+            NOT->has_war_with(ROOT)
+        AND:
+          rivalry[2] < rivalry[1]
+          rivalry[2] <= 50
+          var:rivals[2]:
+            exists()
+            NOT->is_scenario_enemy_of_PREV()
+            NOT->has_war_with(ROOT)
+
+
 # Distinct original_tags currently in a civil war. Cap is 1 (docs/gdd/Civil Wars.md).
 sandbox_civil_war_cap_reached:
   is_sandbox_mode_on()

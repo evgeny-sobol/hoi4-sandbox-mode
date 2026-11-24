@@ -38,6 +38,19 @@ macro sandbox_log_economic(_event_):
   if has_global_flag(sandbox_log_economic):
     $sandbox_log(_event_)
 
+# Statecraft levers (spec .salient-mechanics section 8). One gate for the whole
+# panel: `statecraft_<decision>` under a `sandbox_log_statecraft` flag, which is
+# what lets a playtest read "which lever did the player pull, at what cost" apart
+# from the axis line the lever also writes (`rivals_intensity` through
+# $add_rivalry). The axis lines stay the source of truth for the value change;
+# this line is the act itself, with the target and the political power it cost.
+#
+# Both arguments are inlined literally: macro parameters are textual, so passing
+# a temp name here would print that name instead of the value.
+macro sandbox_log_statecraft(_event_, _cost_):
+  if is_sandbox_mode_on() and has_global_flag(sandbox_log_statecraft):
+    log("#sandbox [GetDateText] [THIS.GetTag] _event_ cost=_cost_ other=[?FROM.GetTag] t=[?months_elapsed] home=[?tyranny_home|.1]")
+
 # GER inner-circle: slot = completed count among the 7 foci. The triplet is
 # filled by the caller, which knows the count before and after its focus; the
 # state-only variant below passes the same count on both sides and a zero delta,
@@ -271,6 +284,30 @@ macro is_rivalry_at_least(_tag_, _value_):
 # whatever the opinion (rule 1 of the model).
 macro is_rival_or_above(_tag_):
   $is_rivalry_at_least(_tag_, 25)
+
+# Mirror of $is_rivalry_at_least: at least one slot holding _tag_ is below
+# _value_. The mirror of a "some slot" predicate is another "some slot"
+# predicate, which is all `Stoke Rivalry`'s `rivalry < 100` ceiling needs -
+# `set_rival()` enforces one rival, one slot (issue 06), so "some slot" and
+# "the peak slot" are the same slot in every state the system can produce.
+macro is_rivalry_below(_tag_, _value_):
+  OR:
+    AND:
+      rivals[0] == _tag_
+      rivalry[0] < _value_
+    AND:
+      rivals[1] == _tag_
+      rivalry[1] < _value_
+    AND:
+      rivals[2] == _tag_
+      rivalry[2] < _value_
+
+# The PEAK form is deliberately absent. The levers gate on the plain "some slot"
+# predicates above, and `sandbox_rival_lever_add()` charges through
+# `$sandbox_add_rivalry_vs`, the shipped single-charge helper: both mean "the one
+# slot holding this tag", and `set_rival()` enforces that there is only one
+# (issue 06). A peak form would be a second definition of the same slot for a
+# state the system cannot produce.
 
 macro is_feud(_tag_):
   $is_rivalry_at_least(_tag_, 75)
