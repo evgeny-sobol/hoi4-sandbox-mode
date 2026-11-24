@@ -14,6 +14,8 @@ initialize_country_for_sandbox_mode():
   # Friend-justification shock ledger (docs/gdd/Honor System.md): created here so
   # the monthly prune reads a defined array instead of logging an undefined one.
   &justify_shocked_friends[].clear()
+  # Law drift is read weekly; seed it so the first census line has a number.
+  &tyranny_law_rate = 0
   initialize_new_country_leader()
   shuffle_political_party_popularities()
   for i in range(2):
@@ -1058,10 +1060,36 @@ update_tyranny_gain_monthly_factor():
   stability_rate = 0
   if $compare(has_stability, "<", 0.25):
     stability_rate = 0.25
+  # Domestic law drift: the laws a country runs on say how much coercion the
+  # regime already carries, so a mobilized command economy and mass
+  # conscription push Tyranny up, a civilian free-trade volunteer state pulls
+  # it down. Law ids are identical in vanilla and Rt56, so no common/ideas
+  # overlay is needed. Only one law of each category is active, so the
+  # elif chains cannot double-count.
+  law_rate = 0
+  if has_idea(tot_economic_mobilisation) or has_idea(totaler_krieg_economy):
+    law_rate += 0.20
+  elif has_idea(war_economy):
+    law_rate += 0.05
+  elif has_idea(civilian_economy):
+    law_rate += -0.10
+  if has_idea(closed_economy) or has_idea(autarkic_economy) or has_idea(autarkic_economy_improved):
+    law_rate += 0.10
+  elif has_idea(free_trade) or has_idea(uncontrolled_exports):
+    law_rate += -0.10
+  if has_idea(scraping_the_barrel):
+    law_rate += 0.25
+  elif has_idea(all_adults_serve):
+    law_rate += 0.15
+  elif has_idea(service_by_requirement):
+    law_rate += 0.10
+  elif has_idea(disarmed_nation) or has_idea(volunteer_only):
+    law_rate += -0.10
   drift = clamp(tyranny_home - tyranny, -0.25, 0.25)
   &tyranny_war_rate = war_rate
   &tyranny_stability_rate = stability_rate
-  &tyranny_gain_monthly_factor = war_rate + stability_rate + drift
+  &tyranny_law_rate = law_rate
+  &tyranny_gain_monthly_factor = war_rate + stability_rate + law_rate + drift
   if is_sandbox_census_country():
     if tyranny_gain_monthly_factor != prev_tyranny_gain_monthly_factor:
       sandbox_log_old = prev_tyranny_gain_monthly_factor
@@ -1432,7 +1460,7 @@ sandbox_log_census():
         # the temporary's VALUE, not the text it holds, so `[?r0_text]` printed a
         # float and broke all 524 census rows in the 1941 session. Keep the
         # conditional inline.
-        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
         if original_tag(GER):
           GER_sandbox_count_inner_circle_foci()
           # A reading of the count, not a change: the census has no before-value
