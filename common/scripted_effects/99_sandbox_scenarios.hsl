@@ -78,6 +78,10 @@ sandbox_pick_scenario():
   # empty. Without this, a repick whose variant shares a target with the arc
   # just ended would read the stale entry as "already yielded".
   global.&sandbox_submitted_targets[].clear()
+  # Issue 09: so does the alignment ledger. A joiner of the arc that just ended
+  # must not answer a call from the next arc's war, and an emptied ledger is
+  # what makes `sandbox_join_call_send()` free on an arc nobody joined.
+  global.&sandbox_joiners[].clear()
   gen_nazi_germany_scenario_roll_variant()
   gen_fascist_italy_scenario_roll_variant()
   gen_militarist_japan_scenario_roll_variant()
@@ -165,6 +169,10 @@ sandbox_scenario_maybe_repick():
       global.&sandbox_scenario_repick_pending = 0
       # Issue 08: same reason as the initial pick - the ledger is per arc.
       global.&sandbox_submitted_targets[].clear()
+      # Issue 09: alignment is per arc too (spec section 5, "cleared on startup
+      # and every repick"). An old joiner must never be pulled into a later
+      # arc's war.
+      global.&sandbox_joiners[].clear()
       gen_nazi_germany_scenario_roll_variant()
       gen_fascist_italy_scenario_roll_variant()
       gen_militarist_japan_scenario_roll_variant()

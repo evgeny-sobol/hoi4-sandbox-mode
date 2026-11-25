@@ -132,6 +132,10 @@ country_event:
     $sandbox_log_sc(sc_crisis, soviet_west_ult_5_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 country_event:
   id(sandbox_soviet_west.4)
   title(sandbox_soviet_west_4_t)
@@ -148,10 +152,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(SOV)
-    SOV:
-      give_military_access(PREV)
-    $add_opinion_modifier(SOV, scenario_ally)
+    $sandbox_joiner_enroll(SOV)
     $sandbox_log_sc(sc_join, soviet_west_joined)
   option:
     name(sandbox_soviet_west_4_b)

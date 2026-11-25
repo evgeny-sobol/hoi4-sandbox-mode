@@ -99,6 +99,10 @@ country_event:
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 country_event:
   id(sandbox_militarist_japan.4)
   title(sandbox_militarist_japan_4_t)
@@ -115,10 +119,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(JAP)
-    JAP:
-      give_military_access(PREV)
-    $add_opinion_modifier(JAP, scenario_ally)
+    $sandbox_joiner_enroll(JAP)
     $sandbox_log_sc(sc_join, militarist_japan_joined)
   option:
     name(sandbox_militarist_japan_4_b)

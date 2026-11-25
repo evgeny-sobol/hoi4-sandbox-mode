@@ -36,6 +36,12 @@ initialize_country_for_sandbox_mode():
   # weekly factor passes only write them after the first tick.
   &honor_zero_drift = 0
   &tyranny_home_drift = 0
+  # World-crisis lever lock-out ledger (issue 09): the arc id the human last
+  # acted in and which side it took (1 = align, 2 = guarantee). Seeded to 0 -
+  # "no arc" - so the gates can compare against `global.sandbox_scenario`
+  # without reading an undefined name.
+  &sandbox_crisis_arc = 0
+  &sandbox_crisis_side = 0
   # Law drift is read weekly; seed it so the first census line has a number.
   &tyranny_law_rate = 0
   initialize_new_country_leader()

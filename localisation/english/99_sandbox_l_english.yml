@@ -346,3 +346,17 @@
   sandbox_withdraw_backing_desc:              "End our support for this civil-war side. The monthly equipment shipments stop, our officers come home, and the resentment we cultivated against the other side is allowed to fade. Free of charge: a programme we cannot afford to end is a trap, not a lever."
   LocKey_statecraft_back_kin_tt:              "We back §Y[?FROM.GetName]§! for the rest of its civil war: military access now, rifles every month from our stockpile, and a lasting positive opinion between us."
   LocKey_statecraft_withdraw_backing_tt:      "Our backing of §Y[?FROM.GetName]§! ends here, along with the equipment shipments and both opinion markers."
+
+  sandbox_align_with_revisionist_camp:        "Align with Revisionist Camp"
+  sandbox_align_with_revisionist_camp_desc:   "The crisis has a direction, and we can be on the winning side of it before a shot is fired. Signing on with the driving power buys us access, a pact and a friend in the coming war, and the call to march will follow. It also costs us every promise we hold to the country they mean to break. Our choice here is our choice for the rest of this crisis: once we have taken a side we cannot take the other."
+  sandbox_guarantee_crisis_target:            "Guarantee Crisis Target"
+  sandbox_guarantee_crisis_target_desc:       "Promise our protection to a country under threat. If the ultimatum is refused and they fight, we will be called to their side, and the world will remember that we came. A crisis will not let us promise protection to one side and a place in the other camp at once."
+  LocKey_statecraft_align_tt:                 "We align with §Y[?global.sandbox_aggressor.GetName]§!: military access, a non-aggression pact and a place in their camp. When their war begins, they will call on us to march - and the world will be watching how we answer."
+  LocKey_statecraft_guarantee_target_tt:      "We guarantee §Y[?FROM.GetName]§!. If they are attacked, honouring that promise pays its own reward - and breaking it costs us dearly."
+
+  sandbox_join_1_t: "The Bloc Calls"
+  sandbox_join_1_d: "The war [FROM.GetNameDef] has been preparing for has begun, and the alignment we accepted at the height of the crisis now has a price. Their envoy is at our door with a simple request: march with them against the country they have named their enemy.
+
+We promised them nothing more than friendship and a place at their table. We did not promise them our army - but this is the moment they will remember either way."
+  sandbox_join_1_a: "We march with them"
+  sandbox_join_1_b: "We stay out of it"

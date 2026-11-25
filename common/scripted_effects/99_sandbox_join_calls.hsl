@@ -1,0 +1,159 @@
+# docs/gdd/Scenarios.md "Join lever" (spec .scratch/salient-mechanics section 5,
+# issue 09): aligned states are enrolled at `peak` and called into the war at
+# `Ignition`. Nothing here names an arc, so it lives in core; each arc's own
+# invite event hands its aggressor to `$sandbox_joiner_enroll(_agg_)` literally,
+# and the call-to-arms event below is shared by all six.
+
+# `Ignition` call to arms. Runs from both ignition paths: `sandbox_scenario_ignite()`
+# on a direct declaration (where THIS is whoever declared, and the aggressor may
+# be the other side) and `sandbox_ignite_if_at_war()` on the monthly sweep. Both
+# land here, and this function enters the aggressor's own scope, so the send loop
+# always reads the driving power as THIS and hands it to the event as FROM.
+#
+# Nothing is sent when nobody was aligned, and the aggressor is re-read from the
+# ledger rather than taken from a caller, because a repick between the war and
+# this tick would otherwise address a dead tag.
+sandbox_join_call_broadcast():
+  if global.sandbox_joiners[].size() > 0:
+    if global.sandbox_aggressor != 0:
+      if country_exists(var:global.sandbox_aggressor):
+        var:global.sandbox_aggressor:
+          sandbox_join_call_send()
+
+
+# THIS = aggressor. Three joiners get no note: one already fighting a declared
+# target (it answered on its own, and the war it would be asked to join is its
+# own), one already at war with the aggressor (no side left to join), and one
+# that has capitulated since the peak.
+sandbox_join_call_send():
+  if global.sandbox_joiners[].size() > 0:
+    for v, _ in global.sandbox_joiners[]:
+      if country_exists(var:v):
+        if not has_war_with(var:v):
+          var:v:
+            if not has_capitulated():
+              # The declared targets, iterated as the bounded array they are:
+              # `global.sandbox_targets[]` holds at most three tags, and the loop
+              # variable is a plain temp, so every `var:` hop sits behind an
+              # existence test - an array element is never handed straight to a
+              # scope transition.
+              join_taken = 0
+              for jt, _ in global.sandbox_targets[]:
+                if jt != 0:
+                  if country_exists(var:jt):
+                    var:jt:
+                      # In the target's scope, PREV is the joiner. `has_war_with`
+                      # is symmetric, so reading it from this side is the same
+                      # question and needs no `PREV->` hop (whose `THIS` argument
+                      # would resolve in the wrong scope anyway).
+                      if has_war_with(PREV):
+                        PREV:
+                          join_taken = 1
+              if join_taken == 0:
+                country_event:
+                  id(sandbox_join.1)
+
+
+# Option A of the call to arms: THIS = joiner, FROM = aggressor. Joins the
+# aggressor's war against the declared target it is fighting; `add_to_war` then
+# pulls the joiner into the whole war, not just that front (no
+# `single_target_only`).
+#
+# Honor (spec section 5, "Honor Double-Obligation Rule"): attacking a country the
+# joiner promised to protect or not to attack is the standard betrayal, and the
+# charge follows the promise broken, hardest first - -50 for a non-aggression
+# pact, -40 for a guarantee it holds, -50 for an alliance (the pact-tier constant
+# `$break_non_aggression_pact_with` charges). A joiner with no promise to the
+# victim was simply honouring its alignment: +10.
+#
+# Every relation is read in the joiner's own scope with the target as PREV,
+# which is the direction that costs Honor: `has_guaranteed(PREV)` there means
+# "we promised the victim", not "the victim promised us".
+#
+# `honor_answered_call` is stamped before the join so the engine's own
+# `on_join_allies` hook does not pay a second +10 for the same war; that ledger
+# is the "once per war" guard the guarantee path already uses.
+sandbox_joiner_accept():
+  join_break_pact = 0
+  join_break_guarantee = 0
+  join_break_ally = 0
+  join_enemy = 0
+  for jt, _ in global.sandbox_targets[]:
+    if jt != 0:
+      if country_exists(var:jt):
+        var:jt:
+          if has_war_with(FROM):
+            PREV:
+              if join_enemy == 0:
+                join_enemy = PREV
+              if has_non_aggression_pact_with(PREV):
+                join_break_pact = 1
+              elif has_guaranteed(PREV):
+                join_break_guarantee = 1
+              elif is_ally_with(PREV):
+                join_break_ally = 1
+  if join_break_pact == 1:
+    $add_honor(-50, honor_join_call_break_pact)
+  elif join_break_guarantee == 1:
+    $add_honor(-40, honor_join_call_break_guarantee)
+  elif join_break_ally == 1:
+    $add_honor(-50, honor_join_call_break_ally)
+  else:
+    $add_honor(10, honor_join_scenario_call)
+  # The war itself. The hop into the victim is what turns it into keywords: from
+  # there PREV is us (the joiner) and FROM is still the event's sender, the
+  # aggressor, so no runtime tag has to be passed to `add_to_war`.
+  if join_enemy != 0:
+    if FROM not in &honor_answered_call[]:
+      &honor_answered_call[].add(FROM)
+    var:join_enemy:
+      PREV:
+        add_to_war:
+          targeted_alliance(FROM)
+          enemy(PREV)
+        $sandbox_log_sc(sc_join_call_accept, honored)
+
+
+# Option B: stand aside. The alignment is torn up from both sides, so neither
+# country keeps the bloc opinion of a partner that would not march. The access
+# and the pact signed at the peak stay: they were the price of the invitation,
+# not a promise to fight.
+sandbox_joiner_shirk():
+  $remove_opinion_modifier(FROM, scenario_ally)
+  FROM:
+    $remove_opinion_modifier(PREV, scenario_ally)
+  $add_honor(-15, honor_shirk_scenario_pact)
+  $sandbox_log_sc(sc_join_call_shirk, declined)
+
+
+# `Align with Revisionist Camp` (statecraft, spec section 1): THIS = the human
+# third party. Every term of the AI invitation, written by the shared enrolment
+# macro, so the campaign that follows ignition reads the same however a country
+# was recruited.
+#
+# `sandbox_crisis_arc` / `sandbox_crisis_side` are the per-arc lock-out ledger:
+# the arc id the act belongs to and which lever was pulled (1 = align, 2 =
+# guarantee). Aligning blocks both levers for the rest of that arc; guaranteeing
+# only blocks the alignment, so the second threatened country of the same arc can
+# still be promised protection. Both are written once per arc, never refreshed.
+sandbox_statecraft_align():
+  align_agg = global.sandbox_aggressor
+  if country_exists(var:align_agg):
+    var:align_agg:
+      PREV:
+        $sandbox_joiner_enroll(PREV)
+        &sandbox_crisis_arc = global.sandbox_scenario
+        &sandbox_crisis_side = 1
+        $sandbox_log_statecraft(statecraft_align_with_revisionist_camp, 50)
+
+
+# `Guarantee Crisis Target`: THIS = the human, FROM = the threatened target. The
+# Honor for this lever is the Honor System's own: a held guarantee that is
+# answered in war pays +15 through `apply_honor_on_declare_war`, so nothing is
+# charged or granted here.
+sandbox_statecraft_guarantee():
+  give_guarantee(FROM)
+  if sandbox_crisis_arc != global.sandbox_scenario:
+    &sandbox_crisis_arc = global.sandbox_scenario
+    &sandbox_crisis_side = 2
+  $sandbox_log_statecraft(statecraft_guarantee_crisis_target, 25)

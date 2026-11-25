@@ -48,6 +48,7 @@ sandbox_snapshot_join_industry():
 sandbox_scenario_ignite():
   if global.sandbox_scenario > 0 and global.sandbox_scenario_phase < 3 and FROM in &scenario_enemies[]:
     global.&sandbox_scenario_phase = 3
+    sandbox_join_call_broadcast()
     sandbox_log_scenario_success()
 
 # Runs in the aggressor's scope (THIS = aggressor): fires when THIS is at
@@ -59,24 +60,28 @@ sandbox_ignite_if_at_war():
       PREV:
         if has_war_with(PREV):
           global.&sandbox_scenario_phase = 3
+          sandbox_join_call_broadcast()
           sandbox_log_scenario_success()
   if global.sandbox_scenario_phase < 3 and global.sandbox_targets[1] != 0:
     var:global.sandbox_targets[1]:
       PREV:
         if has_war_with(PREV):
           global.&sandbox_scenario_phase = 3
+          sandbox_join_call_broadcast()
           sandbox_log_scenario_success()
   if global.sandbox_scenario_phase < 3 and global.sandbox_targets[2] != 0:
     var:global.sandbox_targets[2]:
       PREV:
         if has_war_with(PREV):
           global.&sandbox_scenario_phase = 3
+          sandbox_join_call_broadcast()
           sandbox_log_scenario_success()
   if global.sandbox_scenario_phase < 3 and global.sandbox_targets[3] != 0:
     var:global.sandbox_targets[3]:
       PREV:
         if has_war_with(PREV):
           global.&sandbox_scenario_phase = 3
+          sandbox_join_call_broadcast()
           sandbox_log_scenario_success()
 
 

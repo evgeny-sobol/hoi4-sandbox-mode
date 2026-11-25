@@ -396,7 +396,7 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 - Monthly host chain: `on_monthly` runs per country, so the tick fires in exactly one host per month. HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts()` (the per-mod fallback, `pass` in vanilla, FRA-then-HUN in Rt56). The same HAI host also runs `sandbox_civil_war_cooldown_tick()` and `sandbox_cw_backing_monthly()`.
 - Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
 - Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_capitulation` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`), and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_end`, `sc_derail`, `sc_repick`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.
@@ -447,6 +447,87 @@ The invitation event's own trigger re-checks `is_ai(yes)` and
 `not is_in_faction_with(<aggressor>)`, so a candidate that joined the
 aggressor's faction between the sort and the event simply gets no invitation.
 
+**Alignment ledger** (issue 09). Accepting an invitation runs
+`$sandbox_joiner_enroll(<aggressor>)` in the joiner's scope: `THIS` is appended
+to `global.sandbox_joiners[]`, access is granted **both ways**, the
+`scenario_ally` opinion is written **from both sides**, and the same mutual
+non-aggression pact the ultimatum `Submit` price signs (`$sandbox_mutual_nap`)
+is concluded. A country already in the ledger is not appended twice, so the AI
+invitation and the human `Align with Revisionist Camp` lever cannot duplicate an
+entry. The ledger is cleared on `on_startup`'s pick and on every repick, beside
+`global.sandbox_submitted_targets[]`, so a joiner of an ended arc can never be
+called into a later arc's war.
+
+**Call to arms at `Ignition`** (issue 09). Both ignition paths -
+`sandbox_scenario_ignite()` on a declaration and `sandbox_ignite_if_at_war()` on
+the monthly sweep - call `sandbox_join_call_broadcast()` immediately before they
+log the arc's end. The function enters the aggressor's scope from
+`global.sandbox_aggressor` and sends `sandbox_join.1` to every ledger entry that
+is alive, not capitulated, not already at war with the aggressor, and not
+already fighting one of the declared targets (that joiner has answered on its
+own). Firing the event from the joiner's own scope makes the aggressor the
+delivered event's `FROM`, the same direction `sandbox_feud_alert()` uses.
+
+Two options, and the Honor accounting is in the effects
+(`sandbox_joiner_accept` / `sandbox_joiner_shirk`), not in the event:
+
+- **Honor the alignment** joins via `add_to_war { targeted_alliance = <aggressor>
+  enemy = <the declared target the aggressor is fighting> }`, so the joiner
+  enters the whole war and not just that front. The charge follows the promise
+  broken, hardest first: `-50` for a non-aggression pact, `-40` for a guarantee
+  the joiner holds, `-50` for an alliance (`honor_join_call_break_*`). A joiner
+  with no promise to the victim earns `+10` (`honor_join_scenario_call`). The
+  relation tests run in the joiner's scope with the target as `PREV`, which is
+  the direction that costs Honor: `has_guaranteed(PREV)` there is the promise
+  the joiner gave.
+- **Stand aside** strips `scenario_ally` in both directions, pays
+  `-15` (`honor_shirk_scenario_pact`), and logs `sc_join_call_shirk`. The access
+  and the pact signed at the peak stay: they were the price of the invitation,
+  not a promise to fight.
+
+`honor_answered_call` is stamped before the join, so the engine's own
+`on_join_allies` hook does not pay a second `+10` for a war that was already
+priced here - the same "once per war" ledger the guarantee path uses.
+
+The AI weight is the spec's Honor rule: `sandbox_join_call_betrays_friend()`
+is true when a declared target is an ally, a guaranteed country or a pact
+partner of the joiner, and an `is_honored_leader()` joiner weights acceptance at
+`factor = 0` (and standing aside at `factor = 4`) in that case. A dishonorable
+leader takes the call whatever it promised, which is exactly what its `-50` /
+`-40` buys.
+
+### Human crisis intervention (issue 09)
+
+Two `sandbox_statecraft` decisions let a human third party take a side while an
+arc is at `crises` or `peak`; ADR-0009 is untouched, because the human is acting
+on a crisis the director started, never being rolled as its aggressor.
+`is_scenario_third_party()` gates both: sandbox on, `is_ai(no)`, phase 1-2, the
+human is not `global.sandbox_targets[]` and not the driving power.
+
+| Decision | Cost | Gate beyond the third-party one | Effect |
+|---|---|---|---|
+| `Align with Revisionist Camp` | 50 PP | `sandbox_crisis_align_open()` | `$sandbox_joiner_enroll(<aggressor>)` - the AI invitation's exact terms, so the same `Ignition` call to arms follows |
+| `Guarantee Crisis Target` | 25 PP | `sandbox_crisis_no_guarantee_yet()` and not enrolled | `give_guarantee(FROM)` over `target_array = global.sandbox_targets` |
+
+`Align with Revisionist Camp` is also closed to a human already at war with the
+driving power, one whose government is the aggressor's enemy ideology, and one
+that guarantees a threatened country - a promise to a victim and a seat in the
+attacking camp cannot both be held. The guarantee test walks
+`any_guaranteed_country`, bounded by the human's own promises, rather than the
+world; the menu for `Guarantee Crisis Target` binds to the two declared slots and
+filters out a target already guaranteed or already fought.
+
+Both decisions write the per-arc lock-out ledger: `sandbox_crisis_arc` stores
+the arc id the act belongs to and `sandbox_crisis_side` which of the two was
+played (1 = align, 2 = guarantee). Aligning greys out both levers for the rest
+of that arc. Guaranteeing greys out only the alignment - a promise to one victim
+already rules out a seat in the attacking camp, but the second threatened
+country of the same arc can still be promised protection, which is the
+decision's own per-target state. `sandbox_crisis_levers_free` and
+`sandbox_crisis_no_guarantee_yet` compare the stored id against
+`global.sandbox_scenario`, so a repick makes both available again with no reset
+sweep over the world. The variables are seeded to `0` at country init.
+
 ## Acceptance checklist
 
 Log-first. Observer sandbox. Tick only when the grep holds.
@@ -477,6 +558,20 @@ Log-first. Observer sandbox. Tick only when the grep holds.
   `peak_timeout`.
 - [ ] An arc with one `Defy` and one `Submit` stays at `phase = 2` and the
   aggressor presses its wargoal against the defying target.
+- [ ] Accepting a peak join offer creates no faction before `Ignition`, so the
+  `is_in_faction = no` focuses stay open, and the joiner lands in
+  `global.sandbox_joiners[]` with access and a pact on both sides.
+- [ ] On `Ignition` - from a declaration and from the monthly sweep alike - every
+  live ledger member gets `sandbox_join.1` and, on acceptance, is in the war via
+  `add_to_war` (`sc_join_call_accept`).
+- [ ] A joiner bound by a pact or a guarantee to the victim pays `-50` / `-40`
+  on accepting, a joiner with no promise earns `+10`, and an Honorable or
+  Righteous joiner facing a friend refuses and takes the `-15` shirk path
+  (`sc_join_call_shirk`).
+- [ ] A human third party sees both crisis decisions at phases 1-2 and, having
+  picked one, cannot pick the other for the rest of that arc.
+- [ ] A repick clears `global.sandbox_joiners[]`, so no joiner of an ended arc is
+  called into a later arc's war.
 
 Observer note (first vanilla session, `italian` / variant a / YUG+GRE): phases
 ran on schedule, the chosen variant was honoured, and the join lever fired
@@ -524,8 +619,9 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
 ## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
 - **Ultimatum stakes and `Appeasement` outcome**: shipped with issue 08. Real state transfers or concession spirits on every `Submit` (base AI weight 15, doubled only against a hopeless target), and a fully yielded arc closes as `Appeasement` (`sc_appeased` + `sc_end`, phase 3, repick) with its own settlement broadcast. The `Defy` wargoals, the variant-aware `crises` functions and the split `nazi_germany` ultimatum texts shipped with issue 07 (see "Ultimatum casus belli", "Variant-aware crises", "Target routing in `nazi_germany`" and "Ultimatum stakes and `Appeasement`" above).
-- **`Join lever` war entry and Honor conflict handling**: track peak joiners in `global.sandbox_joiners[]` (bilateral `scenario_ally`, access, NAP, still no pre-war faction) and call them into the war at `Ignition` via a call-to-arms event (`+10 Honor`, or standard betrayal penalty if attacking a friend, or `-15 Honor` for shirking).
-- **Human crisis statecraft (ADR-0010)**: `sandbox_statecraft` status readout and `Align with Revisionist Camp` / `Guarantee Crisis Target` decisions for human third parties (keeping ADR-0009's rule that humans are never picked as random aggressors). The diegetic `crises` and `peak` `news_event`s shipped with issue 07; the `Appeasement` broadcast follows the outcome in ticket 08.
+- **`Join lever` war entry and Honor conflict handling**: shipped with issue 09.
+  Peak joiners are tracked in `global.sandbox_joiners[]` (bilateral `scenario_ally`, mutual access, mutual pact, still no pre-war faction) and called into the war at `Ignition` through `sandbox_join.1` (`+10 Honor`, the `-50` / `-40` betrayal charge when the victim was a friend, or `-15 Honor` for shirking).
+- **Human crisis statecraft (ADR-0010)**: shipped with issue 09. `Align with Revisionist Camp` and `Guarantee Crisis Target` let a human third party take a side at phases 1-2, with a per-arc lock-out between them (keeping ADR-0009's rule that humans are never picked as random aggressors). The diegetic `crises` and `peak` `news_event`s shipped with issue 07; the `Appeasement` broadcast follows the outcome in ticket 08.
 - **World crisis header block (issue 04, both mods)**: `GetSandboxStatecraftCrisis` renders only while `global.sandbox_scenario > 0` and `1 <= global.sandbox_scenario_phase <= 2`, so a session that never picked an arc and the `smolder` phase both stay silent. It prints the aggressor, the threatened targets and the stage in diegetic wording - `tension is rising, no shot fired yet` at `crises`, `the ultimatum stands, war may follow` at `peak` - and never names an internal arc slug. The aggressor is not discovered by walking the world: `sandbox_seed_from_targets()` runs in the aggressor's own scope and writes `global.sandbox_aggressor = THIS` there, so every pick and repick refreshes the value the header reads.
 
 ## Out of scope for this iteration

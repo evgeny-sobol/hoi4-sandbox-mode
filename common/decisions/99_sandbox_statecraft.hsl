@@ -279,3 +279,65 @@ sandbox_statecraft:
     complete_effect:
       custom_effect_tooltip(LocKey_statecraft_withdraw_backing_tt)
       sandbox_cw_human_withdraw()
+
+
+  # -------------------------------------------------------------------------
+  # World Crisis intervention (spec .salient-mechanics section 1 and 5, issue
+  # 09; docs/gdd/Scenarios.md "Join lever").
+  #
+  # A human third party can take a side while the crisis is on the ladder: join
+  # the revisionist camp (and be called into the war at ignition like any other
+  # joiner), or guarantee a threatened country. Both lock each other out for the
+  # rest of the arc - the ledger is `sandbox_crisis_arc`, which stores the arc id
+  # the act belongs to (`sandbox_crisis_levers_free`).
+  #
+  # ADR-0009 is untouched: this is the human acting on a crisis the director
+  # started, never a human being rolled as its aggressor.
+  # -------------------------------------------------------------------------
+
+  # 50 PP to sign on with the driving power before the war starts. The terms are
+  # the AI invitation's terms (`$sandbox_joiner_enroll`): mutual access, a mutual
+  # pact and the bloc opinion, no faction - and the same call to arms at
+  # ignition, with the same Honor price if the victim turns out to be a friend.
+  sandbox_align_with_revisionist_camp:
+    icon(generic_political_rally)
+    cost(50)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+      is_scenario_third_party()
+    available:
+      is_ai(no)
+      sandbox_crisis_align_open()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_align_tt)
+      sandbox_statecraft_align()
+
+  # 25 PP to promise a threatened country our protection. The Honor comes from
+  # the guarantee itself, not from this decision: answering it in war pays the
+  # standard +15 through `apply_honor_on_declare_war`.
+  #
+  # `target_array = global.sandbox_targets` is the bounded list the crisis already
+  # maintains, so the menu is an array read and never a world scan. The target
+  # filter drops a threatened country we already guarantee or already fight, so
+  # the button only lists promises still worth making.
+  sandbox_guarantee_crisis_target:
+    icon(generic_break_treaty)
+    cost(25)
+    fire_only_once(no)
+    target_array(global.sandbox_targets)
+    target_trigger:
+      country_exists(FROM)
+      not has_war_with(FROM)
+      not has_guaranteed(FROM)
+    visible:
+      is_ai(no)
+      is_scenario_third_party()
+    available:
+      is_ai(no)
+      sandbox_crisis_no_guarantee_yet()
+      NOT:
+        THIS in global.sandbox_joiners[]
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_guarantee_target_tt)
+      sandbox_statecraft_guarantee()

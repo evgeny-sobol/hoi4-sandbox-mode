@@ -1022,10 +1022,11 @@ macro sandbox_submit_puppet(_agg_):
   _agg_:
     puppet(PREV)
 
-# The mutual non-aggression pact every arm signs, written from both sides: the
-# engine reads the relation either way round, and vanilla sets it both ways
-# when it means it (`events/AAT_Finland.txt:2511`).
-macro sandbox_submit_nap(_agg_):
+# A mutual non-aggression pact, written from both sides: the engine reads the
+# relation either way round, and vanilla sets it both ways when it means it
+# (`events/AAT_Finland.txt:2511`). Shared by the ultimatum `Submit` price and
+# the `Join lever` alignment - a pact is a pact whichever lever signed it.
+macro sandbox_mutual_nap(_agg_):
   diplomatic_relation:
     country(_agg_)
     relation(non_aggression_pact)
@@ -1035,6 +1036,31 @@ macro sandbox_submit_nap(_agg_):
       country(PREV)
       relation(non_aggression_pact)
       active(yes)
+
+macro sandbox_submit_nap(_agg_):
+  $sandbox_mutual_nap(_agg_)
+
+# `Join lever` pre-war alignment (spec .salient-mechanics section 5, issue 09).
+# THIS = the accepting joiner, _agg_ = the aggressor, passed literally by the
+# arc's own peak event. Everything is written from both sides: mutual military
+# access, a mutual non-aggression pact, the bloc opinion, and the ledger entry
+# the `Ignition` call to arms reads. No faction is formed - the aggressor's
+# `is_in_faction = no` war focuses depend on it (docs/gdd/Scenarios.md, "Join
+# lever").
+#
+# The dedup test lives here rather than in the event because both entry points
+# (the AI invitation and the human statecraft lever) share this macro, and a
+# country can only be called in once.
+macro sandbox_joiner_enroll(_agg_):
+  if THIS not in global.sandbox_joiners[]:
+    global.&sandbox_joiners[].add(THIS)
+  give_military_access(_agg_)
+  _agg_:
+    give_military_access(PREV)
+  $add_opinion_modifier(_agg_, scenario_ally)
+  _agg_:
+    $add_opinion_modifier(PREV, scenario_ally)
+  $sandbox_mutual_nap(_agg_)
 
 # Great-power arm, part two: tear up the guarantees the yielding country holds
 # on the aggressor's neighbours. Walking the aggressor's neighbours rather than

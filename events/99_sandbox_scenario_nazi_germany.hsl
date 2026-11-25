@@ -165,6 +165,10 @@ country_event:
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 # The exit from any old faction is Honor-free (one-shot skip flag, like a
 # released nation). No faction is created: see the note above.
 country_event:
@@ -183,10 +187,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(GER)
-    GER:
-      give_military_access(PREV)
-    $add_opinion_modifier(GER, scenario_ally)
+    $sandbox_joiner_enroll(GER)
     $sandbox_log_sc(sc_join, nazi_germany_joined)
   option:
     name(sandbox_nazi_germany_4_b)
