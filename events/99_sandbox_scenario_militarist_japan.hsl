@@ -49,7 +49,7 @@ country_event:
     else:
       $sandbox_submit_concessions(JAP)
       $sandbox_submit_drop_guarantees(JAP)
-    $sandbox_submit_nap(JAP)
+    $sandbox_mutual_nap(JAP)
     $sandbox_submit_record()
     JAP:
       add_war_support(0.05)
@@ -82,7 +82,7 @@ country_event:
     # not territorial.
     $sandbox_submit_concessions(JAP)
     $sandbox_submit_drop_guarantees(JAP)
-    $sandbox_submit_nap(JAP)
+    $sandbox_mutual_nap(JAP)
     $sandbox_submit_record()
     JAP:
       add_war_support(0.05)

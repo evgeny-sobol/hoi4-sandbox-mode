@@ -48,7 +48,7 @@ country_event:
     $sandbox_submit_state(GER, 972)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(GER)
-    $sandbox_submit_nap(GER)
+    $sandbox_mutual_nap(GER)
     $sandbox_submit_record()
     GER:
       add_war_support(0.05)
@@ -64,7 +64,7 @@ country_event:
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_defy)
 
-# Ultimatum 2b (FRA): Alsace and the old frontier.
+# Ultimatum 2b (FRA): Alsace-Lorraine (28) and Lorraine (17).
 country_event:
   id(sandbox_nazi_germany.6)
   title(sandbox_nazi_germany_6_t)
@@ -77,10 +77,11 @@ country_event:
     name(sandbox_nazi_germany_6_a)
     $sandbox_submit_ai_chance()
     sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 28)
     $sandbox_submit_state(GER, 17)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(GER)
-    $sandbox_submit_nap(GER)
+    $sandbox_mutual_nap(GER)
     $sandbox_submit_record()
     GER:
       add_war_support(0.05)
@@ -116,7 +117,7 @@ country_event:
     $sandbox_submit_state(GER, 86)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(GER)
-    $sandbox_submit_nap(GER)
+    $sandbox_mutual_nap(GER)
     $sandbox_submit_record()
     GER:
       add_war_support(0.05)
@@ -148,7 +149,7 @@ country_event:
     # spirit and the guarantees over Germany's neighbours.
     $sandbox_submit_concessions(GER)
     $sandbox_submit_drop_guarantees(GER)
-    $sandbox_submit_nap(GER)
+    $sandbox_mutual_nap(GER)
     $sandbox_submit_record()
     GER:
       add_war_support(0.05)

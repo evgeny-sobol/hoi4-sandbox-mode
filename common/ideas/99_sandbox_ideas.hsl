@@ -61,11 +61,10 @@ ideas:
     # picker and `removal_cost(-1)` keeps it out of the political-power check -
     # the same contract as `sandbox_feud_war_spirit`.
     #
-    # The industrial side of the concession is a factory transfer, not
-    # `cic_to_target_factor`: a targeted modifier needs a fixed `tag =` in the
-    # idea definition, and the aggressor is only known at runtime (ADR-0011
-    # bans a per-tag idea table for it). The transfer is done by the caller,
-    # which can name the aggressor; this idea carries the domestic price.
+    # The industrial side is a fifth of the target's civilian factories, moved
+    # by the caller. `cic_to_target_factor` needs a fixed `tag =` in the idea,
+    # and the aggressor is only known at runtime (ADR-0011 bans a per-tag
+    # table). This idea carries the domestic price.
     sandbox_appeasement_concessions:
       picture(generic_political_support)
       allowed:

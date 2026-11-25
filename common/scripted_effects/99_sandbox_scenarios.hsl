@@ -74,14 +74,8 @@ sandbox_pick_scenario():
   global.&sandbox_scenario_arc_months = 0
   global.&sandbox_scenario_hold_months = 0
   global.&sandbox_scenario_repick_pending = 0
-  # Issue 08: the submission ledger belongs to one arc, so a new pick starts it
-  # empty. Without this, a repick whose variant shares a target with the arc
-  # just ended would read the stale entry as "already yielded".
-  global.&sandbox_submitted_targets[].clear()
-  # Issue 09: so does the alignment ledger. A joiner of the arc that just ended
-  # must not answer a call from the next arc's war, and an emptied ledger is
-  # what makes `sandbox_join_call_send()` free on an arc nobody joined.
-  global.&sandbox_joiners[].clear()
+  # Issue 08 / 09: both ledgers belong to one arc.
+  sandbox_clear_arc_ledgers()
   gen_nazi_germany_scenario_roll_variant()
   gen_fascist_italy_scenario_roll_variant()
   gen_militarist_japan_scenario_roll_variant()
@@ -167,12 +161,8 @@ sandbox_scenario_maybe_repick():
       global.&sandbox_scenario_arc_months = 0
       global.&sandbox_scenario_hold_months = 0
       global.&sandbox_scenario_repick_pending = 0
-      # Issue 08: same reason as the initial pick - the ledger is per arc.
-      global.&sandbox_submitted_targets[].clear()
-      # Issue 09: alignment is per arc too (spec section 5, "cleared on startup
-      # and every repick"). An old joiner must never be pulled into a later
-      # arc's war.
-      global.&sandbox_joiners[].clear()
+      # Issue 08 / 09: both ledgers belong to one arc.
+      sandbox_clear_arc_ledgers()
       gen_nazi_germany_scenario_roll_variant()
       gen_fascist_italy_scenario_roll_variant()
       gen_militarist_japan_scenario_roll_variant()
@@ -743,79 +733,27 @@ sandbox_resolve_appeasement():
   if global.sandbox_scenario == 1:
     GER:
       if $sandbox_targets_all_submitted(GER):
-        sandbox_appease_nazi_germany()
+        $sandbox_appease_arc(nazi_germany_appeased, sandbox_news.13)
   elif global.sandbox_scenario == 2:
     ITA:
       if $sandbox_targets_all_submitted(ITA):
-        sandbox_appease_fascist_italy()
+        $sandbox_appease_arc(fascist_italy_appeased, sandbox_news.14)
   elif global.sandbox_scenario == 3:
     JAP:
       if $sandbox_targets_all_submitted(JAP):
-        sandbox_appease_militarist_japan()
+        $sandbox_appease_arc(militarist_japan_appeased, sandbox_news.15)
   elif global.sandbox_scenario == 4:
     SOV:
       if $sandbox_targets_all_submitted(SOV):
-        sandbox_appease_soviet_west()
+        $sandbox_appease_arc(soviet_west_appeased, sandbox_news.16)
   elif global.sandbox_scenario == 5:
     FRA:
       if $sandbox_targets_all_submitted(FRA):
-        sandbox_appease_napoleonic_france()
+        $sandbox_appease_arc(napoleonic_france_appeased, sandbox_news.17)
   elif global.sandbox_scenario == 6:
     ENG:
       if $sandbox_targets_all_submitted(ENG):
-        sandbox_appease_monarchical_great_britain()
-
-# One per arc, in the aggressor's scope: the log pair, the phase, the repick
-# flag and that arc's settlement broadcast. The split exists because the news
-# event id is per-arc content the shared engine cannot name, exactly like the
-# `sandbox_log_scenario_success()` table.
-sandbox_appease_nazi_germany():
-  global.&sandbox_scenario_phase = 3
-  global.&sandbox_scenario_repick_pending = 1
-  $sandbox_log_sc(sc_appeased, nazi_germany_appeased)
-  $sandbox_log_sc(sc_end, nazi_germany_appeased)
-  news_event:
-    id(sandbox_news.13)
-
-sandbox_appease_fascist_italy():
-  global.&sandbox_scenario_phase = 3
-  global.&sandbox_scenario_repick_pending = 1
-  $sandbox_log_sc(sc_appeased, fascist_italy_appeased)
-  $sandbox_log_sc(sc_end, fascist_italy_appeased)
-  news_event:
-    id(sandbox_news.14)
-
-sandbox_appease_militarist_japan():
-  global.&sandbox_scenario_phase = 3
-  global.&sandbox_scenario_repick_pending = 1
-  $sandbox_log_sc(sc_appeased, militarist_japan_appeased)
-  $sandbox_log_sc(sc_end, militarist_japan_appeased)
-  news_event:
-    id(sandbox_news.15)
-
-sandbox_appease_soviet_west():
-  global.&sandbox_scenario_phase = 3
-  global.&sandbox_scenario_repick_pending = 1
-  $sandbox_log_sc(sc_appeased, soviet_west_appeased)
-  $sandbox_log_sc(sc_end, soviet_west_appeased)
-  news_event:
-    id(sandbox_news.16)
-
-sandbox_appease_napoleonic_france():
-  global.&sandbox_scenario_phase = 3
-  global.&sandbox_scenario_repick_pending = 1
-  $sandbox_log_sc(sc_appeased, napoleonic_france_appeased)
-  $sandbox_log_sc(sc_end, napoleonic_france_appeased)
-  news_event:
-    id(sandbox_news.17)
-
-sandbox_appease_monarchical_great_britain():
-  global.&sandbox_scenario_phase = 3
-  global.&sandbox_scenario_repick_pending = 1
-  $sandbox_log_sc(sc_appeased, monarchical_great_britain_appeased)
-  $sandbox_log_sc(sc_end, monarchical_great_britain_appeased)
-  news_event:
-    id(sandbox_news.18)
+        $sandbox_appease_arc(monarchical_great_britain_appeased, sandbox_news.18)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from

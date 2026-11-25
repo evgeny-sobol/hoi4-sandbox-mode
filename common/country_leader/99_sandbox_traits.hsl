@@ -28,7 +28,7 @@ leader_traits:
   honorable_leader:
     random(no)
     opinion_gain_monthly_factor(0.05)
-    trade_opinion_factor(0.10)
+    trade_opinion_factor(0.15)
     license_purchase_cost(-0.15)
     guarantee_cost(-0.25)
     guarantee_tension(-0.10)

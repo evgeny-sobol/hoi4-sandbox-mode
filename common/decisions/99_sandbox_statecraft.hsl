@@ -143,9 +143,9 @@ sandbox_statecraft:
       custom_effect_tooltip(LocKey_statecraft_detente_tt)
 
   # 35 PP to heat one rivalry by 20, plus a war-support bump: a visible enemy is
-  # what a government rallies the country against. Blocked on a friend, because
-  # stoking a rivalry with an ally or a pact partner is an act the Honor system
-  # charges for elsewhere and this lever should not offer it for free.
+  # what a government rallies the country against. Blocked on a friend (an ally,
+  # a guarantor, or a pact partner): the Honor system charges that elsewhere,
+  # and this lever should not offer it for free.
   sandbox_stoke_rivalry:
     icon(generic_nationalism)
     cost(35)
@@ -153,14 +153,11 @@ sandbox_statecraft:
     fire_only_once(no)
     target_array(rivals)
     target_trigger:
-      # A friend is not a target for stoking: whipping up hostility against an
-      # ally, a guaranteed country or a pact partner is the betrayal the Honor
-      # system charges for elsewhere (docs/gdd/Honor System.md), and this lever
-      # should not hand it out for 35 political power. Written out rather than
-      # through $is_friend_of, because the negation of that macro's OR block has
-      # no one-line form in HSL.
+      # A friend is not a target for stoking. Same three tests as
+      # `$is_friend_of(FROM)`: an ally, a country that guarantees us, or a pact
+      # partner. Written out because HSL has no one-line negation of that OR.
       not is_ally_with(FROM)
-      not FROM->is_guaranteed_by(ROOT)
+      not is_guaranteed_by(FROM)
       not has_non_aggression_pact_with(FROM)
     visible:
       is_ai(no)
@@ -181,7 +178,6 @@ sandbox_statecraft:
   sandbox_declare_national_rival:
     icon(generic_political_rally)
     cost(75)
-    days_re_enable(180)
     fire_only_once(no)
     target_array(rival_candidates)
     target_trigger:
@@ -255,7 +251,7 @@ sandbox_statecraft:
       is_ai(no)
     available:
       is_ai(no)
-      sandbox_cw_human_sponsor()
+      sandbox_cw_human_backer_eligible()
     complete_effect:
       custom_effect_tooltip(LocKey_statecraft_back_kin_tt)
       sandbox_cw_human_back()

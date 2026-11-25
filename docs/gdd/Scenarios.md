@@ -281,15 +281,16 @@ Each arc's `Submit` pays one of four prices, assembled from the
 - **power**: great powers and overseas targets (`ENG`, `USA`, `SOV`, `JAP`,
   `AST`, `MON`) keep their land and pay in industry and prestige
   (`$sandbox_submit_concessions`): the 365-day `sandbox_appeasement_concessions`
-  spirit (`stability_factor -0.15`, `war_support_factor -0.20`), two civilian
-  factories moved off-map to the aggressor, and every active guarantee the
-  target holds on the aggressor's neighbours cancelled
+  spirit (`stability_factor -0.15`, `war_support_factor -0.20`), a fifth of
+  the target's civilian factories (rounded) moved off-map to the aggressor,
+  and every active guarantee the target holds on the aggressor's neighbours
+  cancelled
   (`$sandbox_submit_drop_guarantees`).
-- every arm ends with a mutual non-aggression pact (`$sandbox_submit_nap`) and
+- every arm ends with a mutual non-aggression pact (`$sandbox_mutual_nap`) and
   a `sc_submit` ledger entry (`$sandbox_submit_record`).
 
-The industrial concession is a factory transfer rather than
-`cic_to_target_factor`: a `targeted_modifier` needs a literal `tag =` in the
+The industrial concession moves a fifth of the target's civilian factories,
+rounded, rather than applying `cic_to_target_factor`: a `targeted_modifier` needs a literal `tag =` in the
 idea definition and the aggressor is only known at runtime, which is exactly the
 per-tag idea table ADR-0011 forbids.
 

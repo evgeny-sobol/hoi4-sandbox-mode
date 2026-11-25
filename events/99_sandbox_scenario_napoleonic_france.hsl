@@ -39,7 +39,7 @@ country_event:
     $sandbox_submit_state(FRA, 977)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(FRA)
-    $sandbox_submit_nap(FRA)
+    $sandbox_mutual_nap(FRA)
     $sandbox_submit_record()
     FRA:
       add_war_support(0.05)
@@ -71,7 +71,7 @@ country_event:
     $sandbox_submit_state(FRA, 7)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(FRA)
-    $sandbox_submit_nap(FRA)
+    $sandbox_mutual_nap(FRA)
     $sandbox_submit_record()
     FRA:
       add_war_support(0.05)
@@ -102,7 +102,7 @@ country_event:
     # Luxembourg's whole existence is the demand, so submission is annexation
     # in all but name: puppet rather than take a border province.
     $sandbox_submit_puppet(FRA)
-    $sandbox_submit_nap(FRA)
+    $sandbox_mutual_nap(FRA)
     $sandbox_submit_record()
     FRA:
       add_war_support(0.05)

@@ -48,7 +48,7 @@ country_event:
       $sandbox_submit_state(SOV, 91)
       if sandbox_submit_land == 0:
         $sandbox_submit_concessions(SOV)
-    $sandbox_submit_nap(SOV)
+    $sandbox_mutual_nap(SOV)
     $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
@@ -86,7 +86,7 @@ country_event:
       $sandbox_submit_state(SOV, 766)
       if sandbox_submit_land == 0:
         $sandbox_submit_concessions(SOV)
-    $sandbox_submit_nap(SOV)
+    $sandbox_mutual_nap(SOV)
     $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
@@ -115,7 +115,7 @@ country_event:
     name(sandbox_soviet_west_5_a)
     $sandbox_submit_ai_chance()
     $sandbox_submit_puppet(SOV)
-    $sandbox_submit_nap(SOV)
+    $sandbox_mutual_nap(SOV)
     $sandbox_submit_record()
     SOV:
       add_war_support(0.05)

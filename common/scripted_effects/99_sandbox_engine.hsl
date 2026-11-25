@@ -98,6 +98,13 @@ sandbox_scenario_check_appeasement():
   if global.sandbox_scenario > 0 and global.sandbox_scenario_phase == 2:
     sandbox_resolve_appeasement()
 
+# Submission and alignment ledgers belong to one arc. Both the initial pick
+# and a repick empty them, or a later arc reads a stale yield or calls a
+# joiner who signed up for the arc that just ended.
+sandbox_clear_arc_ledgers():
+  global.&sandbox_submitted_targets[].clear()
+  global.&sandbox_joiners[].clear()
+
 # Docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the "defiance is
 # hopeless" threshold every ultimatum's `Submit` weight reads. Runs in the
 # aggressor's scope right before its peak dispatcher stamps the target ledger

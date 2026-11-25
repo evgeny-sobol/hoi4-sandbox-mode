@@ -144,3 +144,10 @@ r56 reports `ERRORS: 256`, all pre-existing `Vanilla source not found` and
 Note: `sync_core.py` still overwrites each mod's `AGENTS.md` with core's copy
 (the `handoff-05` false drift). Both were reverted before committing; this
 ticket does not fix it.
+
+### Correction (review)
+
+`transfer_state` runs in the aggressor's scope (`$sandbox_submit_state` hops
+into `_agg_`). France yields state 28 (Alsace-Lorraine) and state 17
+(Lorraine). The industrial price is `round(civilian factories * 0.2)`, not a
+flat two. `$sandbox_submit_nap` is gone; callers use `$sandbox_mutual_nap`.

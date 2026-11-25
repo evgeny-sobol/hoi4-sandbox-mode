@@ -50,7 +50,7 @@ country_event:
       $sandbox_submit_state(ITA, 103)
       if sandbox_submit_land == 0:
         $sandbox_submit_concessions(ITA)
-    $sandbox_submit_nap(ITA)
+    $sandbox_mutual_nap(ITA)
     $sandbox_submit_record()
     ITA:
       add_war_support(0.05)
@@ -90,7 +90,7 @@ country_event:
       $sandbox_submit_state(ITA, 846)
       if sandbox_submit_land == 0:
         $sandbox_submit_concessions(ITA)
-    $sandbox_submit_nap(ITA)
+    $sandbox_mutual_nap(ITA)
     $sandbox_submit_record()
     ITA:
       add_war_support(0.05)

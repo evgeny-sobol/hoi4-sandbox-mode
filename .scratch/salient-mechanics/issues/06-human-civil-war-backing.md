@@ -76,7 +76,7 @@ Files (core):
   cleared in `initialize_country_for_sandbox_mode()` so the membership tests
   read a defined array.
 - `common/scripted_triggers/99_sandbox_scripted_triggers.hsl`:
-  `sandbox_cw_human_backer`, `sandbox_cw_human_sponsor`, `sandbox_cw_kin_candidate`.
+  `sandbox_cw_human_backer`, `sandbox_cw_human_backer_eligible`, `sandbox_cw_kin_candidate`.
 - `common/decisions/99_sandbox_statecraft.hsl`: `sandbox_back_kin_side` (25 PP,
   `target_array = cw_kin_candidates`) and `sandbox_withdraw_backing` (0 PP,
   `target_array = cw_back_kin`).
@@ -105,7 +105,7 @@ names, two descriptions, two tooltip keys), `docs/gdd/Civil Wars.md`.
 4. **`sandbox_cw_human_backer` is a maintenance predicate, not an eligibility
    one.** No `is_major` and no stability floor: a human who loses major status or
    enters a war still needs the ledger pruned and `Withdraw Backing` visible.
-   Eligibility lives in `sandbox_cw_human_sponsor`, read by `available`.
+   Eligibility lives in `sandbox_cw_human_backer_eligible`, read by `available`.
 5. **`remove_from_array` by index, not `erase(value)`.** The ledger is
    index-aligned with `cw_back_rival[]`, so the withdraw walks `cw_back_kin[]`
    for the index and removes both slots at it; erasing by value would desync the

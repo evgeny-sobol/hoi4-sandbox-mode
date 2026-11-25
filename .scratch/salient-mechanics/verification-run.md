@@ -58,7 +58,7 @@ added to `spain.txt` (`SPR_factory_and_plant_committees`,
 `SPR_to_do_that_which_is_right`) and predated the civil-war ignition log on
 `SPR_portuguese_anarchism` / `SPR_support_french_communists`. Result: two focuses
 ran with no sandbox `ai_will_do` gate, and two ignition focuses never logged, which
-silently blanks their `Civil Wars.md` rows. The compiler cannot see this — a
+silently blanks their `Civil Wars.md` rows. The compiler cannot see this - a
 missing row is an omission, not a bad splice. Regenerated that one file from
 `.scratch/scripts/generate_focus_includes.py`: a 16-line diff, nothing else.
 
@@ -105,31 +105,31 @@ cannot close any box below and must not be quoted as if it did.
 
 ### Boxes to close, and the grep each one needs
 
-1. `honor_justify_friend_start` — justify a wargoal on a friend as any country with
+1. `honor_justify_friend_start` - justify a wargoal on a friend as any country with
    the honor gate up; expect
    `<date> <TAG> honor_justify_friend_start <old>->[?new] d=-10.00 age=0`.
-2. `tyranny_law_rate` in census — one monthly `census` line per census tag must
+2. `tyranny_law_rate` in census - one monthly `census` line per census tag must
    carry `law=` with a non-zero value while a law change is in flight.
-3. `rivals_feud_spirit_on` / `_off` — push a rivalry across 75 and back below it;
+3. `rivals_feud_spirit_on` / `_off` - push a rivalry across 75 and back below it;
    both lines must appear for the same `(THIS, other)` pair.
-4. `sc_appeased` **or** `sc_ignite` + `sc_join_call_*` — one pinned arc per mod;
+4. `sc_appeased` **or** `sc_ignite` + `sc_join_call_*` - one pinned arc per mod;
    `sc_appeased` + `sc_end <arc>_appeased` when all targets submit, or `sc_ignite`
    followed by `sc_join_call_accept` / `sc_join_call_shirk` for a ledgered joiner.
-5. Zero raw localisation keys — no `sc_crisis.<n>.desc`-shaped text in the UI. The
+5. Zero raw localisation keys - no `sc_crisis.<n>.desc`-shaped text in the UI. The
    static half already proves every key an event names exists: 189 keys referenced,
    0 missing, in both mods (`check_peak_coverage.py` l10n pass), so a raw key in a
    run would mean a key is named somewhere the guard does not read.
 6. Zero mod-attributable `error.log` lines in both mods, including the Rt56 200
    opinion scale. In the last session `rg -c "99_sandbox" logs/error.log` returns
    nothing (exit 1) and no line names either mod directory; the lines that do
-   appear — `mal_independence_decisions.txt` overlord target, `SOV.txt`
+   appear - `mal_independence_decisions.txt` overlord target, `SOV.txt`
    `has_trait` scope, `germany.txt:6319 is_character`, `add_offsite_building`,
-   entity and equipment noise — all belong to vanilla or the Rt56 base, not to a
+   entity and equipment noise - all belong to vanilla or the Rt56 base, not to a
    sandbox file. That is the baseline a run must match.
 
 ## Commits
 
-- core `51b10d0` — `check_acceptance_static.py` plus its `sync_core.py` entry.
-- `_sandbox` `eacda08` — pin bump and the synced guard.
-- `_sandbox-r56` `27e8dc6` — pin bump, the synced guard, and the `spain.include`
+- core `51b10d0` - `check_acceptance_static.py` plus its `sync_core.py` entry.
+- `_sandbox` `eacda08` - pin bump and the synced guard.
+- `_sandbox-r56` `27e8dc6` - pin bump, the synced guard, and the `spain.include`
   regeneration above.

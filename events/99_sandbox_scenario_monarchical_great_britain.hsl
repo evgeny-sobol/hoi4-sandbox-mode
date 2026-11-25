@@ -38,7 +38,7 @@ country_event:
     # so it keeps its land and pays in industry, prestige and guarantees.
     $sandbox_submit_concessions(ENG)
     $sandbox_submit_drop_guarantees(ENG)
-    $sandbox_submit_nap(ENG)
+    $sandbox_mutual_nap(ENG)
     $sandbox_submit_record()
     ENG:
       add_war_support(0.05)
@@ -70,7 +70,7 @@ country_event:
     $sandbox_submit_state(ENG, 113)
     if sandbox_submit_land == 0:
       $sandbox_submit_concessions(ENG)
-    $sandbox_submit_nap(ENG)
+    $sandbox_mutual_nap(ENG)
     $sandbox_submit_record()
     ENG:
       add_war_support(0.05)

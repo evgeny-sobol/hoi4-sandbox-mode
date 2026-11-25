@@ -990,30 +990,34 @@ macro sandbox_submit_ai_chance():
 # inside its option is not the aggressor.
 
 # `sandbox_appeasement_concessions` for a year, plus the industrial drain the
-# spec prices it in: two civilian factories leave the target and reappear
-# off-map for the aggressor. The off-map pair is the engine's own mechanism for
-# moving industry between countries without touching ownership (vanilla uses it
-# exactly this way, `events/AAT_Denmark.txt:5955`,
-# `CZE_outsourced_weapons_production`), and the guard keeps a country already
-# bombed flat from being pushed negative.
+# spec prices at a fifth of the target's civilian factories. A targeted
+# `cic_to_target_factor` needs a literal tag in the idea, and ADR-0011 forbids
+# a per-tag table, so the factories move off-map instead (vanilla does the same
+# with a fixed level, `events/AAT_Denmark.txt:5955`). `level` is one factory
+# per pass: the effect takes a literal, and the count is only known here.
 macro sandbox_submit_concessions(_agg_):
   $add_timed_idea(sandbox_appeasement_concessions, 365)
-  if num_of_factories >= 2:
+  cic_cut = round(num_of_civilian_factories * 0.2)
+  while cic_cut > 0:
     add_offsite_building:
       type(industrial_complex)
-      level(-2)
+      level(-1)
     _agg_:
       add_offsite_building:
         type(industrial_complex)
-        level(2)
+        level(1)
+    cic_cut -= 1
 
-# One disputed state, moved only if the yielding country still owns it. A third
-# party that annexed it earlier leaves the guard false, the transfer is skipped
-# and `sandbox_submit_land` stays 0, which is what sends the option to the
-# concession fallback instead of at land it does not hold.
+# One disputed state, moved only if the yielding country still owns it.
+# `transfer_state` gives the state to the country in scope, and the option's
+# scope is the target, so the hop into `_agg_` is what makes the aggressor the
+# new owner. A third party that annexed it earlier leaves the guard false, the
+# transfer is skipped and `sandbox_submit_land` stays 0, which is what sends
+# the option to the concession fallback instead of at land it does not hold.
 macro sandbox_submit_state(_agg_, _state_):
   if owns_state(_state_):
-    transfer_state(_state_)
+    _agg_:
+      transfer_state(_state_)
     sandbox_submit_land = 1
 
 # Puppet the yielding target. Used for micro-states whose submission is
@@ -1037,8 +1041,15 @@ macro sandbox_mutual_nap(_agg_):
       relation(non_aggression_pact)
       active(yes)
 
-macro sandbox_submit_nap(_agg_):
-  $sandbox_mutual_nap(_agg_)
+# Appeasement close, in the aggressor's scope. The news id and the log label
+# are the only per-arc parts; phase, repick flag and the two log lines are not.
+macro sandbox_appease_arc(_label_, _news_):
+  global.&sandbox_scenario_phase = 3
+  global.&sandbox_scenario_repick_pending = 1
+  $sandbox_log_sc(sc_appeased, _label_)
+  $sandbox_log_sc(sc_end, _label_)
+  news_event:
+    id(_news_)
 
 # `Join lever` pre-war alignment (spec .salient-mechanics section 5, issue 09).
 # THIS = the accepting joiner, _agg_ = the aggressor, passed literally by the

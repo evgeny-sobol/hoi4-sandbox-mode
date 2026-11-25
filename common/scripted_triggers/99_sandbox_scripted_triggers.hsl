@@ -332,7 +332,7 @@ sandbox_cw_human_backer:
 # A human major that may be offered civil-war sides to back (issue 06): major,
 # human, not in a war of its own, and not near collapse - the same stability
 # floor the AI sweep uses, read here as a condition for enrolling at all.
-sandbox_cw_human_sponsor:
+sandbox_cw_human_backer_eligible:
   is_ai(no)
   is_major(yes)
   not has_civil_war()

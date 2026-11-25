@@ -1,6 +1,6 @@
 # Shared on_actions skeleton (docs/gdd/Scenarios.md "Hooks and telemetry").
 # Per-mod arc hooks (generated into common/scripted_effects/99_sandbox_arc_hooks.hsl,
-# with the hand-written parts in this mod's 99_sandbox_scenarios.hsl):
+# with the hand-written parts in each mod's 99_sandbox_scenarios.hsl):
 #   sandbox_arc_on_weekly()              - extra weekly fuse retries (e.g. AFG BoP)
 #   sandbox_arc_wargoal_expire_hook()    - sc_goal_end per-arc tag gates
 #   sandbox_arc_tick_hosts()             - extra monthly tick hosts past USA
@@ -78,7 +78,10 @@ on_actions:
           $sandbox_log_cw_snapshot(cw_pulse)
         # Human civil-war backing menu (issue 06): rebuilt weekly in the human's
         # own scope, so a war that started since the last rebuild is offerable.
-        if sandbox_cw_human_sponsor():
+        # The pool builder walks every country, so this is the expensive half;
+        # `sandbox_cw_kin_candidates` caps the result and the walk itself stops
+        # appending at the cap.
+        if sandbox_cw_human_backer_eligible():
           sandbox_refresh_cw_kin_candidates()
 
   on_monthly:
@@ -104,12 +107,13 @@ on_actions:
         # Economic posture (docs/gdd/Economic Posture.md): reads rivals[] after
         # the three calls above, so the bands are settled for this month.
         sandbox_economic_posture_monthly()
-        # Statecraft header (docs/adr/0010): reverse view of rivalry, humans
-        # only. Sits after the embargo sweep so a fresh embargo is in
-        # embargoes[] by the time the list is rebuilt.
+        # Statecraft header (docs/adr/0010): the reverse view of rivalry, built
+        # for humans only - no AI reads it and an AI country never opens the
+        # panel. Placed after the embargo sweep, so a fresh embargo is already
+        # in embargoes[] when the list is rebuilt.
         if is_ai(no):
           sandbox_refresh_incoming_threats()
-          # The Declare National Rival menu (issue 05), same human-only rule
+          # The `Declare National Rival` menu (issue 05), same human-only rule
           # and the same reason: it is a panel input, not a game state.
           sandbox_refresh_rival_candidates()
         sandbox_log_census()
@@ -161,7 +165,7 @@ on_actions:
         $sandbox_log_cw_war(cw_end)
         # Human backing menu (issue 06): the side that just made peace must stop
         # being offerable the same day, not at the next weekly rebuild.
-        if sandbox_cw_human_sponsor():
+        if sandbox_cw_human_backer_eligible():
           sandbox_refresh_cw_kin_candidates()
 
   on_new_term_election:
@@ -189,7 +193,7 @@ on_actions:
           # Human backing menu (issue 06): a fresh civil war is offerable the
           # same day. Vanilla has no `on_civil_war_start`, so this declare is
           # the hook - both sides already report `has_civil_war` here.
-          if sandbox_cw_human_sponsor():
+          if sandbox_cw_human_backer_eligible():
             sandbox_refresh_cw_kin_candidates()
 
   # ROOT = justifier, FROM = target. The pulse is DAILY in vanilla, so the

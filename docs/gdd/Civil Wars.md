@@ -106,7 +106,7 @@ exactly the same passes.
   already hold. The pool is rebuilt in the human's own scope on the weekly tick,
   on a civil-war `on_declare_war` and on `on_civil_war_end` (vanilla has no
   `on_civil_war_start`), and once at startup. `available` is
-  `sandbox_cw_human_sponsor` (`is_ai = no`, `is_major = yes`, not in a civil war,
+  `sandbox_cw_human_backer_eligible` (`is_ai = no`, `is_major = yes`, not in a civil war,
   `$has_stability(0.2)`); `target_trigger` re-runs `sandbox_cw_kin_candidate` per
   element, so a side that leaves the war drops out of the menu between rebuilds.
 - `Withdraw Backing` (0 PP) is a targeted decision over `cw_back_kin[]`, gated by

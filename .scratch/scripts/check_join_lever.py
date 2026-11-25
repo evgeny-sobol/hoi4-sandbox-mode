@@ -4,7 +4,9 @@
 Three things must hold in both mods, and each one compiles clean when broken:
 
 1. `global.sandbox_joiners[]` is cleared on the initial pick and on every
-   repick. Without it a joiner of an ended arc answers a later arc's call.
+   repick, via `sandbox_clear_arc_ledgers()`. Without it a joiner of an ended
+   arc answers a later arc's call. The effect itself, in the engine file,
+   is what empties the array.
 2. Both ignition paths broadcast the call to arms. `sandbox_scenario_ignite`
    (direct declaration) and every arm of `sandbox_ignite_if_at_war` (monthly
    sweep) must call `sandbox_join_call_broadcast()` before logging the arc's
@@ -25,6 +27,7 @@ from pathlib import Path
 MODS_ROOT = Path.home() / "Documents/Paradox Interactive/Hearts of Iron IV/mod"
 
 CLEAR = "global.&sandbox_joiners[].clear()"
+CLEAR_CALL = "sandbox_clear_arc_ledgers()"
 BROADCAST = "sandbox_join_call_broadcast()"
 ENROLL = "$sandbox_joiner_enroll("
 IGNITE_PATHS = ("99_sandbox_engine.hsl",)
@@ -39,16 +42,20 @@ def problems_for(mod: Path) -> list[str]:
     if not scenarios.is_file():
         return [f"{mod.name}: missing {scenarios.relative_to(mod)}"]
     text = scenarios.read_text(encoding="utf-8")
-    # Two clears: the initial pick and the repick branch.
-    clears = text.count(CLEAR)
+    # Two calls: the initial pick and the repick branch. The array clear
+    # lives in the shared effect, so counting it here would miss a call that
+    # forgot to invoke the effect.
+    clears = text.count(CLEAR_CALL)
     if clears < 2:
-        out.append(f"{mod.name}: {CLEAR} appears {clears} time(s), expected 2 "
+        out.append(f"{mod.name}: {CLEAR_CALL} appears {clears} time(s), expected 2 "
                    f"(initial pick and repick)")
 
     if not engine.is_file():
         out.append(f"{mod.name}: missing {engine.relative_to(mod)}")
     else:
         eng = engine.read_text(encoding="utf-8")
+        if CLEAR not in eng:
+            out.append(f"{mod.name}: {CLEAR_CALL} does not clear the joiner ledger")
         if BROADCAST not in eng:
             out.append(f"{mod.name}: no {BROADCAST} in 99_sandbox_engine.hsl")
         # Every arm that sets the phase to 3 from a war must broadcast: the
