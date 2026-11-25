@@ -250,14 +250,21 @@ sandbox_scenario_tick():
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
 # the shared engine (core/common/scripted_effects/99_sandbox_engine.hsl).
 
-# Crises phase for nazi_germany: provocation lands on the aggressor's desk.
+# Crises phase for nazi_germany: provocation lands on the aggressor's desk. The
+# variant picks the frontier (issue 07): A presses Prague, B presses Paris, so a
+# variant whose own lead target is gone raises no crisis instead of the other
+# variant's. The world broadcast rides the rung and fires once either way.
 sandbox_fire_nazi_germany_crises():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase == 1:
     GER:
-      if country_exists(CZE) and not GER->has_war_with(CZE):
-        GER:
-          country_event:
-            id(sandbox_nazi_germany.1)
+      if global.sandbox_target_variant == 0 and country_exists(CZE) and not GER->has_war_with(CZE):
+        country_event:
+          id(sandbox_nazi_germany.1)
+      elif global.sandbox_target_variant != 0 and country_exists(FRA) and not GER->has_war_with(FRA):
+        country_event:
+          id(sandbox_nazi_germany.1)
+      news_event:
+        id(sandbox_news.1)
 
 # Dead-target convention (issue 14): peak telemetry and the derail arm share one
 # test, country_exists(<declared tag>). A dead slot logs <tag>_gone from the
@@ -297,7 +304,7 @@ sandbox_fire_nazi_germany_peak():
       if country_exists(FRA) and not GER->has_war_with(FRA):
         FRA:
           country_event:
-            id(sandbox_nazi_germany.2)
+            id(sandbox_nazi_germany.6)
       if country_exists(ENG):
         ENG:
           $sandbox_log_target_status(GER)
@@ -307,18 +314,24 @@ sandbox_fire_nazi_germany_peak():
       if country_exists(ENG) and not GER->has_war_with(ENG):
         ENG:
           country_event:
-            id(sandbox_nazi_germany.3)
+            id(sandbox_nazi_germany.7)
     GER:
+      news_event:
+        id(sandbox_news.2)
       sandbox_select_nazi_germany_joiners()
 
 # Crises phase for fascist_italy: provocation lands on the aggressor's desk.
 sandbox_fire_fascist_italy_crises():
   if global.sandbox_scenario == 2 and global.sandbox_scenario_phase == 1:
     ITA:
-      if country_exists(ENG) and not ITA->has_war_with(ENG):
-        ITA:
-          country_event:
-            id(sandbox_fascist_italy.1)
+      if global.sandbox_target_variant == 0 and country_exists(ENG) and not ITA->has_war_with(ENG):
+        country_event:
+          id(sandbox_fascist_italy.1)
+      elif global.sandbox_target_variant != 0 and country_exists(YUG) and not ITA->has_war_with(YUG):
+        country_event:
+          id(sandbox_fascist_italy.1)
+      news_event:
+        id(sandbox_news.3)
 
 # Peak phase for fascist_italy: ultimatums to the chosen targets, then join offers.
 sandbox_fire_fascist_italy_peak():
@@ -366,16 +379,22 @@ sandbox_fire_fascist_italy_peak():
           country_event:
             id(sandbox_fascist_italy.3)
     ITA:
+      news_event:
+        id(sandbox_news.4)
       sandbox_select_fascist_italy_joiners()
 
 # Crises phase for militarist_japan: provocation lands on the aggressor's desk.
 sandbox_fire_militarist_japan_crises():
   if global.sandbox_scenario == 3 and global.sandbox_scenario_phase == 1:
     JAP:
-      if country_exists(CHI) and not JAP->has_war_with(CHI):
-        JAP:
-          country_event:
-            id(sandbox_militarist_japan.1)
+      if global.sandbox_target_variant == 0 and country_exists(CHI) and not JAP->has_war_with(CHI):
+        country_event:
+          id(sandbox_militarist_japan.1)
+      elif global.sandbox_target_variant != 0 and country_exists(SOV) and not JAP->has_war_with(SOV):
+        country_event:
+          id(sandbox_militarist_japan.1)
+      news_event:
+        id(sandbox_news.5)
 
 # Peak phase for militarist_japan: ultimatums to the chosen targets, then join offers.
 sandbox_fire_militarist_japan_peak():
@@ -423,16 +442,22 @@ sandbox_fire_militarist_japan_peak():
           country_event:
             id(sandbox_militarist_japan.3)
     JAP:
+      news_event:
+        id(sandbox_news.6)
       sandbox_select_militarist_japan_joiners()
 
 # Crises phase for soviet_west: provocation lands on the aggressor's desk.
 sandbox_fire_soviet_west_crises():
   if global.sandbox_scenario == 4 and global.sandbox_scenario_phase == 1:
     SOV:
-      if country_exists(EST) and not SOV->has_war_with(EST):
-        SOV:
-          country_event:
-            id(sandbox_soviet_west.1)
+      if global.sandbox_target_variant == 0 and country_exists(EST) and not SOV->has_war_with(EST):
+        country_event:
+          id(sandbox_soviet_west.1)
+      elif global.sandbox_target_variant != 0 and country_exists(POL) and not SOV->has_war_with(POL):
+        country_event:
+          id(sandbox_soviet_west.1)
+      news_event:
+        id(sandbox_news.7)
 
 # Peak phase for soviet_west: ultimatums to the chosen targets, then join offers.
 sandbox_fire_soviet_west_peak():
@@ -490,6 +515,8 @@ sandbox_fire_soviet_west_peak():
           country_event:
             id(sandbox_soviet_west.3)
     SOV:
+      news_event:
+        id(sandbox_news.8)
       sandbox_select_soviet_west_joiners()
 
 # Crises phase for napoleonic_france: provocation lands on the aggressor's desk.
@@ -497,9 +524,10 @@ sandbox_fire_napoleonic_france_crises():
   if global.sandbox_scenario == 5 and global.sandbox_scenario_phase == 1:
     FRA:
       if country_exists(BEL) and not FRA->has_war_with(BEL):
-        FRA:
-          country_event:
-            id(sandbox_napoleonic_france.1)
+        country_event:
+          id(sandbox_napoleonic_france.1)
+      news_event:
+        id(sandbox_news.9)
 
 # Peak phase for napoleonic_france: ultimatums to the chosen targets, then join offers.
 sandbox_fire_napoleonic_france_peak():
@@ -536,6 +564,8 @@ sandbox_fire_napoleonic_france_peak():
           country_event:
             id(sandbox_napoleonic_france.5)
     FRA:
+      news_event:
+        id(sandbox_news.10)
       sandbox_select_napoleonic_france_joiners()
 
 # Crises phase for monarchical_great_britain: provocation lands on the aggressor's desk.
@@ -543,9 +573,10 @@ sandbox_fire_monarchical_great_britain_crises():
   if global.sandbox_scenario == 6 and global.sandbox_scenario_phase == 1:
     ENG:
       if country_exists(IRE) and not ENG->has_war_with(IRE):
-        ENG:
-          country_event:
-            id(sandbox_monarchical_great_britain.1)
+        country_event:
+          id(sandbox_monarchical_great_britain.1)
+      news_event:
+        id(sandbox_news.11)
 
 # Peak phase for monarchical_great_britain: ultimatums to the chosen targets, then join offers.
 sandbox_fire_monarchical_great_britain_peak():
@@ -635,6 +666,8 @@ sandbox_fire_monarchical_great_britain_peak():
           country_event:
             id(sandbox_monarchical_great_britain.3)
     ENG:
+      news_event:
+        id(sandbox_news.12)
       sandbox_select_monarchical_great_britain_joiners()
 
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.

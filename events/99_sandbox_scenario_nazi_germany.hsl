@@ -1,7 +1,8 @@
 # docs/gdd/Scenarios Catalog.md: arc events for nazi_germany.
 add_namespace(sandbox_nazi_germany)
 
-# Crisis: provocation lands on the aggressor's desk.
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge follows
+# the live variant (issue 07): variant A heats CZE, variant B heats FRA.
 country_event:
   id(sandbox_nazi_germany.1)
   title(sandbox_nazi_germany_1_t)
@@ -15,14 +16,17 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, nazi_germany_crisis)
-    $sandbox_add_rivalry_vs(CZE, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(CZE, 10)
+    else:
+      $sandbox_add_rivalry_vs(FRA, 10)
     add_war_support(0.05)
   option:
     name(sandbox_nazi_germany_1_b)
     ai_chance:
       factor(15)
 
-# Ultimatum 2 (CZE | FRA).
+# Ultimatum 2a (CZE): the Sudetenland.
 country_event:
   id(sandbox_nazi_germany.2)
   title(sandbox_nazi_germany_2_t)
@@ -30,7 +34,7 @@ country_event:
   picture(GFX_news_event_005)
   is_triggered_only(yes)
   trigger:
-    tag(CZE | FRA)
+    tag(CZE)
   option:
     name(sandbox_nazi_germany_2_a)
     ai_chance:
@@ -47,9 +51,38 @@ country_event:
     GER:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_defy)
 
-# Ultimatum 3 (POL | ENG).
+# Ultimatum 2b (FRA): Alsace and the old frontier.
+country_event:
+  id(sandbox_nazi_germany.6)
+  title(sandbox_nazi_germany_6_t)
+  desc(sandbox_nazi_germany_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(FRA)
+  option:
+    name(sandbox_nazi_germany_6_a)
+    ai_chance:
+      factor(30)
+    add_war_support(-0.10)
+    GER:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_submit)
+  option:
+    name(sandbox_nazi_germany_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    GER:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_defy)
+
+# Ultimatum 3a (POL): the Corridor.
 country_event:
   id(sandbox_nazi_germany.3)
   title(sandbox_nazi_germany_3_t)
@@ -57,7 +90,7 @@ country_event:
   picture(GFX_news_event_005)
   is_triggered_only(yes)
   trigger:
-    tag(POL | ENG)
+    tag(POL)
   option:
     name(sandbox_nazi_germany_3_a)
     ai_chance:
@@ -74,6 +107,35 @@ country_event:
     GER:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_defy)
+
+# Ultimatum 3b (ENG): stand aside while the continent is remade.
+country_event:
+  id(sandbox_nazi_germany.7)
+  title(sandbox_nazi_germany_7_t)
+  desc(sandbox_nazi_germany_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(ENG)
+  option:
+    name(sandbox_nazi_germany_7_a)
+    ai_chance:
+      factor(30)
+    add_war_support(-0.10)
+    GER:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_submit)
+  option:
+    name(sandbox_nazi_germany_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    GER:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.

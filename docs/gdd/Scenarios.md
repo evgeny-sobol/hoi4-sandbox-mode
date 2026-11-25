@@ -250,12 +250,38 @@ No faction is formed.
 **Ultimatum casus belli**: a refused peak ultimatum must give the aggressor a
 wargoal (`$create_wargoal(PREV, topple_government)` from the `hsd` stdlib
 macro), or ignition waits on the AI's own war decision and can miss the
-`peak_timeout`. Shipped coverage: the defied option of every ultimatum in
-`napoleonic_france` (3), `soviet_west` (3) and `monarchical_great_britain` (2)
-carries it. The `nazi_germany`, `fascist_italy` and `militarist_japan` arcs do
-not: their defied options only add war support and rivalry, so those arcs still
-depend on the AI justifying on its own. That gap is what the acceptance runs
-below observed.
+`peak_timeout`. Coverage is now total: `napoleonic_france` (3 ultimatums),
+`soviet_west` (3), `monarchical_great_britain` (2), `nazi_germany` (4, one per
+target in both variants), `fascist_italy` (2) and `militarist_japan` (2) all
+carry it on the defied option. Before issue 07 the GER/ITA/JAP arcs only added
+war support and rivalry, which is the gap the acceptance runs below observed.
+
+**Variant-aware crises**: phase 1 is the rung that has to respect the rolled
+target pair, because it is the first place the two variants diverge. Each
+`crises` fire function tests its own variant's lead target (`GER` A `CZE` / B
+`FRA`; `ITA` A `ENG` / B `YUG`; `JAP` A `CHI` / B `SOV`; `SOV` A `EST` / B
+`POL`), and the matching crisis event's rivalry boost names that same tag. So a
+variant whose own lead target is already gone raises no crisis, instead of
+reading a dead variant-A tag or heating the wrong country. `napoleonic_france`
+(`BEL`) and `monarchical_great_britain` (`IRE`) have one lead tag in every
+variant and need no gate.
+
+**Target routing in `nazi_germany`**: `.2` and `.3` are no longer shared by two
+capitals. Each of the four targets has its own event and its own prose -
+`CZE` Prague and the Sudetenland, `POL` Warsaw and the Corridor, `FRA` Paris and
+Alsace, `ENG` London and a free hand on the continent - with ids `.2`/`.3` for
+variant A and `.6`/`.7` for variant B. The peak dispatcher picks the pair that
+matches the variant, so no target ever reads another capital's text.
+
+**World broadcasts**: each arc fires one world `news_event` (`major = yes`) at
+the `crises` rung and one at `peak`, from the same fire function that releases
+the rung - so a rung that fires at all broadcasts exactly once, and the two
+broadcasts sit before any resolution. The prose is diegetic: capitals, fleets
+and frontiers, never the director, the arc key or the target variant
+(`CONTEXT.md`: Crisis). Wording that differs by variant lives in the event's
+conditional `desc: text(...) trigger:` blocks, and single-variant arcs
+(`napoleonic_france`, `monarchical_great_britain`) use a plain `desc(...)`. The
+events live in `events/99_sandbox_scenario_news.hsl` (`sandbox_news.1`-`.12`).
 
 ## Lifecycle
 
@@ -376,6 +402,16 @@ Log-first. Observer sandbox. Tick only when the grep holds.
   declared enemies (direct or ongoing).
 - [ ] Derail: `sc_derail` + `sc_end` with a reason; random repicks.
 - [ ] No `error.log` lines attributable to scenario files.
+- [ ] Every defied peak ultimatum leaves the aggressor holding a wargoal
+  against the defying target (`sc_goal <aggressor>_on_<target>`).
+- [ ] A variant-B session in `nazi_germany` / `fascist_italy` raises its
+  `crises` event even with `CZE` / `ENG` gone, and the rivalry boost lands on
+  the live variant's lead target (`FRA` / `YUG`).
+- [ ] Every ultimatum names its own capital and frontier (Prague/Sudetenland,
+  Warsaw/Corridor, Paris/Alsace, London/free hand).
+- [ ] One world news broadcast at `crises` and one at `peak`, no third before
+  the arc resolves, and no internal term ("scenario", "arc", "variant") in the
+  broadcast text.
 
 Observer note (first vanilla session, `italian` / variant a / YUG+GRE): phases
 ran on schedule, the chosen variant was honoured, and the join lever fired
@@ -422,9 +458,9 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
 
 ## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
-- **Ultimatum stakes and `Appeasement` outcome**: add `Defy` wargoals to `nazi_germany`, `fascist_italy` and `militarist_japan` (and fix variant-blind `crises` plus swapped `nazi_germany` `.2`/`.3` texts); attach real state transfers or concession spirits to `Submit` (base AI weight 15) and close fully yielded arcs as `Appeasement` (`sc_appeased` + `sc_end`, phase 3, repick).
+- **Ultimatum stakes and `Appeasement` outcome**: add real state transfers or concession spirits to `Submit` (base AI weight 15) and close fully yielded arcs as `Appeasement` (`sc_appeased` + `sc_end`, phase 3, repick). The `Defy` wargoals, the variant-aware `crises` functions and the split `nazi_germany` ultimatum texts shipped with issue 07 (see "Ultimatum casus belli", "Variant-aware crises" and "Target routing in `nazi_germany`" above).
 - **`Join lever` war entry and Honor conflict handling**: track peak joiners in `global.sandbox_joiners[]` (bilateral `scenario_ally`, access, NAP, still no pre-war faction) and call them into the war at `Ignition` via a call-to-arms event (`+10 Honor`, or standard betrayal penalty if attacking a friend, or `-15 Honor` for shirking).
-- **World broadcasts and human crisis statecraft (ADR-0010)**: diegetic world `news_event`s at `crises`, `peak`, and `Appeasement`, plus `sandbox_statecraft` status readout and `Align with Revisionist Camp` / `Guarantee Crisis Target` decisions for human third parties (keeping ADR-0009's rule that humans are never picked as random aggressors).
+- **Human crisis statecraft (ADR-0010)**: `sandbox_statecraft` status readout and `Align with Revisionist Camp` / `Guarantee Crisis Target` decisions for human third parties (keeping ADR-0009's rule that humans are never picked as random aggressors). The diegetic `crises` and `peak` `news_event`s shipped with issue 07; the `Appeasement` broadcast follows the outcome in ticket 08.
 - **World crisis header block (issue 04, both mods)**: `GetSandboxStatecraftCrisis` renders only while `global.sandbox_scenario > 0` and `1 <= global.sandbox_scenario_phase <= 2`, so a session that never picked an arc and the `smolder` phase both stay silent. It prints the aggressor, the threatened targets and the stage in diegetic wording - `tension is rising, no shot fired yet` at `crises`, `the ultimatum stands, war may follow` at `peak` - and never names an internal arc slug. The aggressor is not discovered by walking the world: `sandbox_seed_from_targets()` runs in the aggressor's own scope and writes `global.sandbox_aggressor = THIS` there, so every pick and repick refreshes the value the header reads.
 
 ## Out of scope for this iteration

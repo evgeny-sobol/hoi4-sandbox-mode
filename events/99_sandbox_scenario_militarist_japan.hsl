@@ -15,7 +15,10 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, militarist_japan_crisis)
-    $sandbox_add_rivalry_vs(CHI, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(CHI, 10)
+    else:
+      $sandbox_add_rivalry_vs(SOV, 10)
     add_war_support(0.05)
   option:
     name(sandbox_militarist_japan_1_b)
@@ -47,6 +50,7 @@ country_event:
     JAP:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_2_defy)
 
 # Ultimatum 3 (AST | MON).
@@ -74,6 +78,7 @@ country_event:
     JAP:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.

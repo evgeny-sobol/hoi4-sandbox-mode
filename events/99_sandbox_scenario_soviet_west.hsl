@@ -15,7 +15,10 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, soviet_west_crisis)
-    $sandbox_add_rivalry_vs(EST, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(EST, 10)
+    else:
+      $sandbox_add_rivalry_vs(POL, 10)
     add_war_support(0.05)
   option:
     name(sandbox_soviet_west_1_b)
