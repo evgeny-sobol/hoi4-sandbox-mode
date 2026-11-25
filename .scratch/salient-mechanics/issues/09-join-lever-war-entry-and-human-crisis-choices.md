@@ -1,6 +1,6 @@
 # 09: Join lever war entry on Ignition, Honor conflict check, and human crisis choices
 
-Status: ready-for-agent
+Status: implemented (awaiting playtest verdict)
 Type: task
 Blocked by: 04, 07
 
@@ -75,3 +75,90 @@ either side of the crisis via `sandbox_statecraft`.
 
 - Allowing a human country to be rolled as a random scenario aggressor
   (prohibited by ADR-0009).
+
+## Comments
+
+### Implementation (2026-11-25)
+
+Commits: core `213da9c`, `_sandbox` and `_sandbox-r56` follow in this session.
+Both mods pin core at `213da9c`; nothing pushed.
+
+Files changed (the same set in both mods except the per-mod catalogs):
+
+- `sandbox-mod-core`: `common/macros.hml` (`$sandbox_mutual_nap`,
+  `$sandbox_joiner_enroll`), `common/scripted_effects/99_sandbox_join_calls.hsl`
+  (new - broadcast, send, accept, shirk, the two statecraft effects),
+  `common/scripted_effects/99_sandbox_engine.hsl` (broadcast on both ignition
+  paths), `common/scripted_effects/99_sandbox_scripted_effects.hsl` (the ledger
+  seeds), `common/scripted_triggers/99_sandbox_engine_triggers.hsl` (third-party
+  gate, lever gates, the `ai_chance` Honor rule),
+  `common/decisions/99_sandbox_statecraft.hsl` (the two crisis decisions),
+  `events/99_sandbox_join.hsl` (new - `sandbox_join.1`), `tools/sync_core.py`
+  and `.scratch/scripts/check_join_lever.py` (new guard).
+- `_sandbox` / `_sandbox-r56`: all six `events/99_sandbox_scenario_*.hsl` (the
+  `.4` accept option now calls `$sandbox_joiner_enroll`),
+  `common/scripted_effects/99_sandbox_scenarios.hsl` (the two `sandbox_joiners[]`
+  clears), `localisation/english/99_sandbox_l_english.yml`,
+  `docs/gdd/Scenarios.md`.
+
+Decisions worth keeping:
+
+1. **`global.` is not a country argument.** `tag = global.x` compiles and is
+   the one form vanilla uses, but it is a tag comparison; `has_war_with =
+   global.x`, `has_guaranteed = global.x` and friends need `var:global.x`
+   (`events/BBA_Ethiopia.txt:3497`). The trigger file states this, and every
+   runtime tag there now goes through `var:`.
+2. **The call to arms is fired from the aggressor's own scope.** Both ignition
+   paths run in different scopes (a declaration runs in the declarer, which may
+   be the target), so `sandbox_join_call_broadcast()` re-enters
+   `var:global.sandbox_aggressor` before sending. That also re-reads the ledger
+   instead of trusting a caller, and guards `country_exists` first.
+3. **`add_to_war` takes keywords, not runtime tags.** `enemy = var:x` has no
+   precedent in vanilla or Rt56. The join therefore hops into the victim
+   (`var:join_enemy:`) and calls `add_to_war` from there, where `PREV` is the
+   joiner and `FROM` is still the event's sender - both are scope keywords.
+4. **The Honor direction is easy to invert.** With the victim as `PREV` and the
+   joiner as `THIS`, the guarantee leg is `has_guaranteed(PREV)` ("we promised
+   them"). `is_guaranteed_by(PREV)` there would price the victim's promise to us,
+   and breaking that is no betrayal at all. Both spellings compile.
+5. **Alliance betrayal is priced at the pact tier (`-50`).** The ticket names
+   the NAP (`-50`) and the guarantee (`-40`) only; a faction ally is the
+   strictest promise of the three and shares the NAP constant
+   (`$break_non_aggression_pact_with`).
+6. **`honor_answered_call` is stamped before the join.** `on_join_allies` pays
+   `+10` for entering someone's war; without the stamp a clean join would earn
+   `+20` and a betrayal would be softened by it. The same ledger is what the
+   guarantee path already uses for "once per war".
+7. **The lock-out ledger stores an arc id, not a boolean.** `sandbox_crisis_arc`
+   never needs a per-arc reset sweep: an id from a repicked arc simply stops
+   matching `global.sandbox_scenario`. `sandbox_crisis_side` distinguishes the
+   two levers so a guarantee only blocks the alignment, and the other threatened
+   country of the same arc can still be guaranteed.
+8. **Both crisis decisions are `fire_only_once(no)`.** Aligning is a one-shot
+   act in practice (the ledger greys it out), and the guarantee menu is
+   per-target.
+9. **The enrolment macro owns the dedup.** Both entry points (the AI `.4`
+   accept option and the human alignment) call `$sandbox_joiner_enroll`, so a
+   country can never appear twice in the ledger.
+
+Unproven, needs a sandbox run:
+
+- That the call to arms reaches a joiner on both ignition paths, and that
+  `add_to_war` from inside the victim's scope actually pulls it into the whole
+  war rather than only that front.
+- That `is_honored_leader` + `sandbox_join_call_betrays_friend` produce
+  `factor(0)` on acceptance in the AI's own evaluation (the trigger reads ROOT,
+  the event's owner, which is the joiner).
+- That both crisis decisions appear at phases 1-2 and grey each other out as the
+  ledger intends, including the second guarantee of the same arc.
+- That the `var:global.sandbox_aggressor` hop in the trigger file behaves for
+  `has_enemy_ideology_with_PREV` and `any_guaranteed_country`.
+
+Guards: `check_join_lever` (new), `check_if_else`, `check_peak_coverage`,
+`check_pick_gate`, `check_repick_gate`, `check_peak_timeout_detail`,
+`check_economic_posture`, `check_focus_splices`, `check_derail_arms` - all clean.
+Both mods compile; r56 reports `ERRORS: 256`, all pre-existing `Vanilla source
+not found` / `Block path segment` noise. l10n kept its BOM and LF in both mods.
+
+Note: `sync_core.py` still overwrites each mod's `AGENTS.md` with core's copy
+(the `handoff-05` false drift). Both were reverted before committing.
