@@ -79,3 +79,31 @@ sandbox_ignite_if_at_war():
           global.&sandbox_scenario_phase = 3
           sandbox_log_scenario_success()
 
+
+# docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the bloodless
+# resolution. Called whenever a peak ultimatum is answered and once per monthly
+# tick as a safety net, before the derail dispatcher so a full yield is not
+# swallowed by `peak_timeout` on the same tick.
+#
+# Only the gate lives here: which arc is live, which tag is its aggressor and
+# which `news_event` announces the settlement are the per-mod content, so the
+# body is `sandbox_resolve_appeasement()`, defined in each mod beside
+# `sandbox_log_scenario_success()` (same contract, same reason).
+sandbox_scenario_check_appeasement():
+  if global.sandbox_scenario > 0 and global.sandbox_scenario_phase == 2:
+    sandbox_resolve_appeasement()
+
+# Docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the "defiance is
+# hopeless" threshold every ultimatum's `Submit` weight reads. Runs in the
+# aggressor's scope right before its peak dispatcher stamps the target ledger
+# and fires the notes, once per arc rather than once per target, because
+# `num_divisions` is expensive and the arc has one aggressor.
+#
+# A quarter of the aggressor's divisions is a fixed property of the peak, not a
+# running comparison: both armies have already been mobilized for a year when the
+# notes go out, and a threshold that moved with the target's army would make the
+# weight depend on which target answered first.
+sandbox_scenario_stamp_submit_threshold():
+  global.&sandbox_submit_cut = THIS.num_divisions * 0.25
+
+

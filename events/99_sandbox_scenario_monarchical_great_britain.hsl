@@ -33,9 +33,13 @@ country_event:
     tag(ITA | JAP | SOV | USA)
   option:
     name(sandbox_monarchical_great_britain_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # The rival power is a great power in every variant (ITA | JAP | SOV | USA),
+    # so it keeps its land and pays in industry, prestige and guarantees.
+    $sandbox_submit_concessions(ENG)
+    $sandbox_submit_drop_guarantees(ENG)
+    $sandbox_submit_nap(ENG)
+    $sandbox_submit_record()
     ENG:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, monarchical_great_britain_ult_2_submit)
@@ -61,9 +65,13 @@ country_event:
     tag(IRE)
   option:
     name(sandbox_monarchical_great_britain_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(ENG, 113)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(ENG)
+    $sandbox_submit_nap(ENG)
+    $sandbox_submit_record()
     ENG:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, monarchical_great_britain_ult_3_submit)

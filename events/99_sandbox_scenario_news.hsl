@@ -194,3 +194,106 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_12_a)
+
+# ---------------------------------------------------------------------------
+# Settlements (issue 08). One per arc, fired when every live target of the
+# variant yielded and the director closes the arc as `Appeasement`. The cadence
+# rule in the header applies: this is the arc's third and last broadcast, and it
+# only ever fires from that resolution, so an arc that ignites or derails stays
+# at two. Prose is diegetic throughout - capitals, frontiers, signed papers -
+# and never names the director, the arc or the variant.
+# ---------------------------------------------------------------------------
+
+# nazi_germany: A settles with Prague and Warsaw, B with Paris and London.
+news_event:
+  id(sandbox_news.13)
+  title(sandbox_news_13_t)
+  desc:
+    text(sandbox_news_13_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_13_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_13_a)
+
+# fascist_italy: A settles with London and Paris, B with Belgrade and Bern.
+news_event:
+  id(sandbox_news.14)
+  title(sandbox_news_14_t)
+  desc:
+    text(sandbox_news_14_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_14_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_14_a)
+
+# militarist_japan: A settles on the mainland, B in Siberia and the steppe.
+news_event:
+  id(sandbox_news.15)
+  title(sandbox_news_15_t)
+  desc:
+    text(sandbox_news_15_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_15_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_15_a)
+
+# soviet_west: A settles on the Baltic, B with Warsaw and Bucharest.
+news_event:
+  id(sandbox_news.16)
+  title(sandbox_news_16_t)
+  desc:
+    text(sandbox_news_16_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_16_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_16_a)
+
+# napoleonic_france: one variant, the Low Countries.
+news_event:
+  id(sandbox_news.17)
+  title(sandbox_news_17_t)
+  desc(sandbox_news_17_d)
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_17_a)
+
+# monarchical_great_britain: Ireland in every variant, plus the rival power.
+news_event:
+  id(sandbox_news.18)
+  title(sandbox_news_18_t)
+  desc(sandbox_news_18_d)
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_18_a)

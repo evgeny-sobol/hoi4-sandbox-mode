@@ -37,9 +37,19 @@ country_event:
     tag(CZE)
   option:
     name(sandbox_nazi_germany_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # The Sudetenland, in the order a German staff would take it: the two
+    # Sudeten states, then the Czech rump if it is still standing. Each
+    # transfer is guarded on ownership, so a Prague that lost the frontier to a
+    # third party pays the concession spirit instead of losing nothing.
+    sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 69)
+    $sandbox_submit_state(GER, 74)
+    $sandbox_submit_state(GER, 972)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(GER)
+    $sandbox_submit_nap(GER)
+    $sandbox_submit_record()
     GER:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_submit)
@@ -65,9 +75,13 @@ country_event:
     tag(FRA)
   option:
     name(sandbox_nazi_germany_6_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 17)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(GER)
+    $sandbox_submit_nap(GER)
+    $sandbox_submit_record()
     GER:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_submit)
@@ -93,9 +107,17 @@ country_event:
     tag(POL)
   option:
     name(sandbox_nazi_germany_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # The Corridor and Danzig. Poznan is the other province Berlin claimed in
+    # the same note; it moves only while Warsaw holds it.
+    sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 85)
+    $sandbox_submit_state(GER, 807)
+    $sandbox_submit_state(GER, 86)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(GER)
+    $sandbox_submit_nap(GER)
+    $sandbox_submit_record()
     GER:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_submit)
@@ -121,9 +143,13 @@ country_event:
     tag(ENG)
   option:
     name(sandbox_nazi_germany_7_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # London's demand is not land but a free hand: industry, the concession
+    # spirit and the guarantees over Germany's neighbours.
+    $sandbox_submit_concessions(GER)
+    $sandbox_submit_drop_guarantees(GER)
+    $sandbox_submit_nap(GER)
+    $sandbox_submit_record()
     GER:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_submit)

@@ -51,6 +51,12 @@
   anti_communist_sentiments:  "Public Sentiment"
   anti_fascist_sentiments:    "Public Sentiment"
   sandbox_feud_war_spirit:    "War Spirit Against a Feud Rival"
+  # Issue 08: the price a great-power or overseas target pays for yielding to a
+  # peak ultimatum (docs/gdd/Scenarios.md "Ultimatum stakes"). The tooltip names
+  # what the government gave away, since the spirit itself only carries the
+  # domestic effect.
+  sandbox_appeasement_concessions: "Concessions to the Aggressor"
+  sandbox_appeasement_concessions_desc: "Industry, guarantees and prestige surrendered to keep the peace. The public sees a government that paid rather than fought, and neither the army nor the factories have forgiven it."
 
   # Feud warning and embargo notice (docs/gdd/Rivals System.md, docs/gdd/Economic
   # Posture.md). This = the human player, FROM = the AI actor.
@@ -136,6 +142,32 @@
  sandbox_news_12_t: "London Issues Its Terms"
  sandbox_news_12_d: "British envoys have delivered the Crown's terms to the powers it means to humble, demanding that they stand down and respect London's primacy in the world's affairs. The Grand Fleet has been ordered to sea and the Empire has been placed on a war footing."
  sandbox_news_12_a: "The Empire speaks"
+ # Settlement broadcasts (issue 08): the third and last world broadcast of an
+ # arc, fired only when every live target yielded and the arc closed as
+ # Appeasement. Diegetic prose - capitals, treaties, signed papers - and no
+ # internal vocabulary.
+ sandbox_news_13_t: "A Settlement in Central Europe"
+ sandbox_news_13_d_a: "The notes from Berlin have been answered, not defied. Prague has ceded the Sudeten districts and Warsaw the Corridor, and German envoys have signed non-aggression pacts in both capitals before the ink on the frontier maps was dry. Europe has bought its peace with other people's provinces, and the chancelleries know exactly what that peace is worth."
+ sandbox_news_13_d_b: "The notes from Berlin have been answered, not defied. Paris has ceded Alsace, London has stood aside, and German envoys have signed non-aggression pacts in both capitals before the ink on the frontier maps was dry. Europe has bought its peace with other people's provinces, and the chancelleries know exactly what that peace is worth."
+ sandbox_news_13_a: "Peace at a price"
+ sandbox_news_14_t: "Rome Gets Its Due"
+ sandbox_news_14_d_a: "The powers Rome named have yielded. Concessions have been signed in London and Paris, Italian industry has taken a share of their factories, and the guarantees that hemmed Italy in have been torn up at the negotiating table. The Mediterranean is quieter, and Rome has not fired a shot."
+ sandbox_news_14_d_b: "The powers Rome named have yielded. Belgrade has ceded the Adriatic coast and Bern the Alpine passes, and Italian envoys have left both capitals with a treaty and a non-aggression pact. The Mediterranean is quieter, and Rome has not fired a shot."
+ sandbox_news_14_a: "Rome takes its due in paper"
+ sandbox_news_15_t: "Tokyo's Terms Accepted"
+ sandbox_news_15_d_a: "Nanking has yielded. The northern provinces have been handed over, Japanese envoys have left with a treaty and a non-aggression pact, and not a division has marched. The world reads it as proof that Tokyo only needs to ask."
+ sandbox_news_15_d_b: "Moscow and the steppe have yielded. Concessions have been signed in both capitals, Japanese industry has taken a share of their factories, and the guarantees around Tokyo's frontier have been cancelled at the table. The world reads it as proof that Tokyo only needs to ask."
+ sandbox_news_15_a: "Tokyo collects without a shot"
+ sandbox_news_16_t: "The East Answers Moscow"
+ sandbox_news_16_d_a: "The Baltic governments have submitted. Estonia, Latvia and Lithuania have accepted Soviet protection, Red Army garrisons have moved into their cities at the invitation of their own ministers, and the Baltic has become a Soviet sea without a war."
+ sandbox_news_16_d_b: "Warsaw and Bucharest have yielded. Bessarabia and the eastern frontier have changed hands, and Soviet envoys have signed non-aggression pacts in both capitals. Moscow has gained more by the note than an army could have taken in a season."
+ sandbox_news_16_a: "Moscow's quiet expansion"
+ sandbox_news_17_t: "The Low Countries Submit"
+ sandbox_news_17_d: "Brussels, The Hague and Luxembourg have accepted French terms. The frontier provinces have changed hands, the Grand Duchy has accepted French protection, and French envoys have left with treaties in every capital. The natural frontiers are French, and no cannon has fired to make them so."
+ sandbox_news_17_a: "Paris redraws the map in ink"
+ sandbox_news_18_t: "The Crown Settles Its Accounts"
+ sandbox_news_18_d: "Dublin has submitted and the island is unified under the Crown. The rival power London named has also yielded: concessions have been signed, industry transferred, and guarantees withdrawn at the table. The Empire has gained its primacy back by negotiation, which is the way Whitehall has always preferred to take things."
+ sandbox_news_18_a: "The Empire's paper victory"
  sandbox_nazi_germany_4_d: "A great power offers a place in its bloc. To accept means leaving any current alignment and joining theirs."
  sandbox_nazi_germany_4_a: "Join them"
  sandbox_nazi_germany_4_b: "Decline"

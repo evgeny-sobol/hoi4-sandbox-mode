@@ -36,9 +36,20 @@ country_event:
     tag(EST | POL)
   option:
     name(sandbox_soviet_west_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Estonia and Poland are border targets, but Estonia is a micro-state whose
+    # submission in this arc is annexation: puppet it outright. Poland keeps
+    # its rump and cedes the eastern frontier (Lwow, Tarnopol).
+    if tag(EST):
+      $sandbox_submit_puppet(SOV)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(SOV, 90)
+      $sandbox_submit_state(SOV, 91)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(SOV)
+    $sandbox_submit_nap(SOV)
+    $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, soviet_west_ult_2_submit)
@@ -64,9 +75,19 @@ country_event:
     tag(LAT | ROM)
   option:
     name(sandbox_soviet_west_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Latvia is the second Baltic micro-state and is puppeted; Romania cedes
+    # Bessarabia, the province the note actually names.
+    if tag(LAT):
+      $sandbox_submit_puppet(SOV)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(SOV, 78)
+      $sandbox_submit_state(SOV, 766)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(SOV)
+    $sandbox_submit_nap(SOV)
+    $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, soviet_west_ult_3_submit)
@@ -92,9 +113,10 @@ country_event:
     tag(LIT)
   option:
     name(sandbox_soviet_west_5_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(SOV)
+    $sandbox_submit_nap(SOV)
+    $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, soviet_west_ult_5_submit)

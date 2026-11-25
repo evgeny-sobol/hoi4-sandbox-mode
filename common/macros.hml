@@ -938,3 +938,152 @@ macro sandbox_log_sc_focus(_id_):
   if is_sandbox_mode_on() and has_global_flag(sandbox_log_scenarios):
     if is_scenario_actor():
       log("#sandbox [GetDateText] [THIS.GetTag] sc_focus _id_ sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]")
+
+
+# ---------------------------------------------------------------------------
+# Ultimatum stakes and Appeasement (spec .salient-mechanics section 5, issue 08;
+# docs/gdd/Scenarios.md, "Ultimatum stakes"). Runs inside a peak ultimatum's
+# yielding option in the TARGET's scope; `_agg_` is the aggressor's literal tag,
+# passed by the caller because PREV in an option is the event's sender and the
+# director, not the aggressor, is what fired it.
+# ---------------------------------------------------------------------------
+
+# Fewer than a quarter of the aggressor's divisions, no faction of its own, and
+# no major guarantor - the case where holding out is plainly hopeless.
+#
+# The threshold is precomputed into `global.sandbox_submit_cut` by the arc's
+# peak dispatcher, in the aggressor's own scope, and never divided here: an
+# `ai_chance` modifier body is triggers only, so a `set_temp_variable` in it
+# would be an effect in a trigger block - dropped by the engine and reported in
+# `error.log`. `check_variable` takes the dynamic variable on the left and a
+# global on the right, which is the one comparison form that needs no temp.
+#
+# `ROOT` is the yielding target throughout (an ultimatum option runs in the
+# target's scope), which is what lets the guarantor test survive the
+# `any_country` hop that replaces THIS.
+# `ROOT` is the yielding target throughout (an ultimatum option runs in the
+# target's scope), which is what lets the guarantor test survive the
+# `any_country` hop that replaces THIS. The threshold comes from the arc's own
+# stamp, so this predicate takes no arguments.
+macro sandbox_submit_hopeless():
+  raw check_variable: { THIS.num_divisions  <  global.sandbox_submit_cut }
+  not is_in_faction(yes)
+  NOT:
+    any_country:
+      is_major(yes)
+      has_guaranteed(ROOT)
+
+# The option's AI weight: base 15 instead of the placeholder 30, doubled only
+# when defiance is hopeless. Declared after the condition above because a macro
+# library resolves calls at definition time.
+macro sandbox_submit_ai_chance():
+  ai_chance:
+    base(15)
+    modifier:
+      factor(2)
+      $sandbox_submit_hopeless()
+
+
+# The full price of a `Submit`. Assembled from small macros so each piece reads
+# on its own; every caller runs in the target's scope with the aggressor passed
+# as a literal tag, because a peak ultimatum is fired by the director and PREV
+# inside its option is not the aggressor.
+
+# `sandbox_appeasement_concessions` for a year, plus the industrial drain the
+# spec prices it in: two civilian factories leave the target and reappear
+# off-map for the aggressor. The off-map pair is the engine's own mechanism for
+# moving industry between countries without touching ownership (vanilla uses it
+# exactly this way, `events/AAT_Denmark.txt:5955`,
+# `CZE_outsourced_weapons_production`), and the guard keeps a country already
+# bombed flat from being pushed negative.
+macro sandbox_submit_concessions(_agg_):
+  $add_timed_idea(sandbox_appeasement_concessions, 365)
+  if num_of_factories >= 2:
+    add_offsite_building:
+      type(industrial_complex)
+      level(-2)
+    _agg_:
+      add_offsite_building:
+        type(industrial_complex)
+        level(2)
+
+# One disputed state, moved only if the yielding country still owns it. A third
+# party that annexed it earlier leaves the guard false, the transfer is skipped
+# and `sandbox_submit_land` stays 0, which is what sends the option to the
+# concession fallback instead of at land it does not hold.
+macro sandbox_submit_state(_agg_, _state_):
+  if owns_state(_state_):
+    transfer_state(_state_)
+    sandbox_submit_land = 1
+
+# Puppet the yielding target. Used for micro-states whose submission is
+# annexation in all but name (`LUX`, the Baltic trio).
+macro sandbox_submit_puppet(_agg_):
+  _agg_:
+    puppet(PREV)
+
+# The mutual non-aggression pact every arm signs, written from both sides: the
+# engine reads the relation either way round, and vanilla sets it both ways
+# when it means it (`events/AAT_Finland.txt:2511`).
+macro sandbox_submit_nap(_agg_):
+  diplomatic_relation:
+    country(_agg_)
+    relation(non_aggression_pact)
+    active(yes)
+  _agg_:
+    diplomatic_relation:
+      country(PREV)
+      relation(non_aggression_pact)
+      active(yes)
+
+# Great-power arm, part two: tear up the guarantees the yielding country holds
+# on the aggressor's neighbours. Walking the aggressor's neighbours rather than
+# the whole world is both cheaper and exactly the set the spec names.
+#
+# The `if` wraps the whole body rather than sitting in a `limit`: inside
+# `ROOT = { }` under a neighbour loop, THIS is ROOT, so a `limit` on
+# `has_guaranteed = THIS` would ask whether the target guarantees itself and
+# cancel nothing. Written this way PREV is still the neighbour at both the test
+# and the cancel.
+macro sandbox_submit_drop_guarantees(_agg_):
+  _agg_:
+    every_neighbor_country:
+      ROOT:
+        if has_guaranteed(PREV):
+          diplomatic_relation:
+            country(PREV)
+            relation(guarantee)
+            active(no)
+
+# The ledger entry the director reads: the yielding target records itself so the
+# arc can tell a full yield from a partial one.
+#
+# The resolution check runs here, not only on the monthly tick, because the
+# ticket requires the arc to close in the same event that produced the last
+# submission: waiting for the tick would leave a fully yielded arc on the ladder
+# for up to a month and let `peak_timeout` race it. The check is idempotent
+# (phase 2 gate, then phase 3), so a mixed `Defy` / `Submit` arc simply finds a
+# hold-out and stays at peak.
+macro sandbox_submit_record():
+  if THIS not in global.sandbox_submitted_targets[]:
+    global.&sandbox_submitted_targets[].add(THIS)
+    $sandbox_log_sc(sc_submit, THIS.GetTag)
+  sandbox_scenario_check_appeasement()
+
+# Every live declared target has yielded: the `Appeasement` condition. A target
+# that no longer exists cannot hold out, and one already the aggressor's subject
+# has nothing left to concede; both count as satisfied, the same rule the derail
+# arm uses, so the two cannot disagree about a half-annexed arc. A target that
+# defied holds no ledger entry and is still in the world, so a mixed `Defy` /
+# `Submit` arc never takes this branch.
+macro sandbox_targets_all_submitted(_agg_):
+  global.sandbox_submitted_targets[].size() > 0
+  NOT:
+    any_other_country:
+      THIS in global.sandbox_targets[]
+      not THIS in global.sandbox_submitted_targets[]
+      not THIS->is_subject_of(_agg_)
+      not THIS->has_war_with(_agg_)
+
+
+

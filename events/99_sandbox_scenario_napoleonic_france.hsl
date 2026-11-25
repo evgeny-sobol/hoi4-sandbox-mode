@@ -33,9 +33,14 @@ country_event:
     tag(BEL)
   option:
     name(sandbox_napoleonic_france_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(FRA, 980)
+    $sandbox_submit_state(FRA, 977)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(FRA)
+    $sandbox_submit_nap(FRA)
+    $sandbox_submit_record()
     FRA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, napoleonic_france_ult_2_submit)
@@ -61,9 +66,13 @@ country_event:
     tag(HOL)
   option:
     name(sandbox_napoleonic_france_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(FRA, 7)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(FRA)
+    $sandbox_submit_nap(FRA)
+    $sandbox_submit_record()
     FRA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, napoleonic_france_ult_3_submit)
@@ -89,9 +98,12 @@ country_event:
     tag(LUX)
   option:
     name(sandbox_napoleonic_france_5_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Luxembourg's whole existence is the demand, so submission is annexation
+    # in all but name: puppet rather than take a border province.
+    $sandbox_submit_puppet(FRA)
+    $sandbox_submit_nap(FRA)
+    $sandbox_submit_record()
     FRA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, napoleonic_france_ult_5_submit)

@@ -36,9 +36,22 @@ country_event:
     tag(ENG | YUG)
   option:
     name(sandbox_fascist_italy_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Two different ultimatums share this event, so the price is read off the
+    # country answering it. London is a hegemony target: industry, the spirit
+    # and its guarantees. Belgrade is a border target: the Adriatic coast it
+    # actually owns.
+    if tag(ENG):
+      $sandbox_submit_concessions(ITA)
+      $sandbox_submit_drop_guarantees(ITA)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(ITA, 102)
+      $sandbox_submit_state(ITA, 103)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(ITA)
+    $sandbox_submit_nap(ITA)
+    $sandbox_submit_record()
     ITA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, fascist_italy_ult_2_submit)
@@ -64,9 +77,21 @@ country_event:
     tag(FRA | SWI)
   option:
     name(sandbox_fascist_italy_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Paris hands over Savoy and the Alpine frontier; Bern holds the Ticino,
+    # which is the only piece of Switzerland Rome ever named.
+    if tag(FRA):
+      sandbox_submit_land = 0
+      $sandbox_submit_state(ITA, 735)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(ITA)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(ITA, 846)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(ITA)
+    $sandbox_submit_nap(ITA)
+    $sandbox_submit_record()
     ITA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, fascist_italy_ult_3_submit)

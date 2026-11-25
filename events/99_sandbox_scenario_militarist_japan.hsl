@@ -36,9 +36,21 @@ country_event:
     tag(CHI | SOV)
   option:
     name(sandbox_militarist_japan_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # China cedes the northern border provinces; the Soviet Union is an
+    # overseas hegemony target and pays in industry and guarantees instead,
+    # because no Japanese army can walk into Siberia to collect land.
+    if tag(CHI):
+      sandbox_submit_land = 0
+      $sandbox_submit_state(JAP, 1039)
+      $sandbox_submit_state(JAP, 608)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(JAP)
+    else:
+      $sandbox_submit_concessions(JAP)
+      $sandbox_submit_drop_guarantees(JAP)
+    $sandbox_submit_nap(JAP)
+    $sandbox_submit_record()
     JAP:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_2_submit)
@@ -64,9 +76,14 @@ country_event:
     tag(AST | MON)
   option:
     name(sandbox_militarist_japan_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Australia and Mongolia are both overseas or landlocked targets that Tokyo
+    # could reach only by sea or through Siberia, so the price is industrial,
+    # not territorial.
+    $sandbox_submit_concessions(JAP)
+    $sandbox_submit_drop_guarantees(JAP)
+    $sandbox_submit_nap(JAP)
+    $sandbox_submit_record()
     JAP:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_3_submit)
