@@ -170,16 +170,17 @@ is_rival_of_ROOT:
 
 # Rival candidate rule for `Declare National Rival` (spec .salient-mechanics
 # section 1, issue 05; docs/gdd/Rivals System.md, "Statecraft levers").
-# THIS = the candidate, ROOT = the human considering it.
+# THIS = the candidate, PREV = the human considering it.
 #
-# Two callers, one body: `sandbox_refresh_rival_candidates()` filters its two
-# walks with it, and the decision's `target_trigger` re-tests it per element
-# through the scope hop `FROM->sandbox_is_rival_candidate()`. The body reads only
-# THIS and ROOT (no PREV), so the hop is all the decision form needs - a picked
-# target inside that hop is THIS again.
+# PREV, not ROOT. `on_startup` runs `for every_country()` from a scope whose
+# ROOT is none, and `ROOT = { }` inside the neighbour-walk limit then logs
+# `root: Invalid Scope, provided: None`. PREV is the builder in that walk.
+# A decision's `FROM->sandbox_is_rival_candidate()` hops THIS onto the
+# candidate and leaves PREV as the human, the same split
+# `sandbox_cw_kin_candidate` already uses.
 #
 # Deliberately NOT tested here: whether the candidate is already in
-# `ROOT.rival_candidates[]`. That is a property of the pool, not of the
+# `PREV.rival_candidates[]`. That is a property of the pool, not of the
 # candidate, and testing it here would be actively wrong for the decision caller:
 # a targeted decision draws FROM *from* that very array, so the test is always
 # true there and would empty the menu. The deduplication of the two walks lives
@@ -189,16 +190,16 @@ sandbox_is_rival_candidate:
   # Never ourselves: a neighbour walk can return the caller. Inside THIS (the
   # candidate), `tag` compares the CURRENT scope's tag to its argument, so this
   # reads "is this candidate the pool builder".
-  not tag(ROOT)
+  not tag(PREV)
   # One rival, one slot - the same invariant set_rival() enforces at the write.
-  THIS not in ROOT.rivals[]
+  THIS not in PREV.rivals[]
   # 24-month cooldown after a clear (docs/gdd/Rivals System.md, "Losing a rival").
-  THIS not in ROOT.former_rivals[]
+  THIS not in PREV.former_rivals[]
   # Faction allies and subject ties: review_rivals() clears such a slot on its
   # next monthly pass, so offering them would create a slot that deletes itself.
-  not is_in_faction_with(ROOT)
-  not is_subject_of(ROOT)
-  ROOT->NOT->is_subject_of(THIS)
+  not is_in_faction_with(PREV)
+  not is_subject_of(PREV)
+  PREV->NOT->is_subject_of(THIS)
 
 # The slot `Declare National Rival` would fill: a free national slot 1 or 2, or
 # - when both are held - the LOWER of them provided that one is at

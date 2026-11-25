@@ -48,8 +48,8 @@ sandbox_refresh_cw_kin_candidates():
   # `cand` names the loop only. Inside the filter and the body THIS is the
   # candidate and PREV is the builder, which is the pair sandbox_cw_kin_candidate
   # reads - so the walk works from any caller scope (on_startup's
-  # `for every_country()`, where ROOT is HAI, included). The rival pool below
-  # reads ROOT instead because its only caller is an on_action.
+  # `for every_country()`, where ROOT is unset, included). The rival pool
+  # below reads PREV for the same reason.
   #
   # Enrolment removes a side from the pool, so `Back Kin Side` loses that
   # target, and ending the backing puts it back on the next rebuild - which is
@@ -105,14 +105,14 @@ sandbox_cw_human_withdraw():
 sandbox_refresh_rival_candidates():
   &rival_candidates[].clear()
   # `cand` is bound only to name the scope loop; the body addresses the
-  # candidate as THIS and the pool builder as ROOT, which is what the shared
+  # candidate as THIS and the pool builder as PREV, which is what the shared
   # candidate trigger expects.
   for cand in every_neighbor_country().which(sandbox_is_rival_candidate()):
-    if ROOT.&rival_candidates[].size() < 10:
-      ROOT.&rival_candidates[].add(THIS)
+    if PREV.&rival_candidates[].size() < 10:
+      PREV.&rival_candidates[].add(THIS)
   # global.majors carries non-existing entries, so existence is tested first;
   # for_each_scope_loop moves the scope onto each element (THIS), which is what
-  # lets the shared candidate trigger read `THIS in ROOT.rivals[]` unchanged.
+  # lets the shared candidate trigger read `THIS in PREV.rivals[]` unchanged.
   #
   # The duplicate test lives here and not in the trigger: a neighbouring major is
   # already in the array from the walk above, and the trigger cannot say so
@@ -123,9 +123,9 @@ sandbox_refresh_rival_candidates():
     array(global.majors)
     if exists():
       if sandbox_is_rival_candidate():
-        if THIS not in ROOT.rival_candidates[]:
-          if ROOT.&rival_candidates[].size() < 10:
-            ROOT.&rival_candidates[].add(THIS)
+        if THIS not in PREV.rival_candidates[]:
+          if PREV.&rival_candidates[].size() < 10:
+            PREV.&rival_candidates[].add(THIS)
 
 
 # ---------------------------------------------------------------------------

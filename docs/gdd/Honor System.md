@@ -28,7 +28,7 @@ The country-level terms split the two ends of the scale:
 - **Pariah (Dishonorable, Treacherous)**: enemies justify wargoals against us faster (`enemy_justify_war_goal_time`), our subjects drift toward autonomy (`subjects_autonomy_gain`), our guarantees cost more political power (`guarantee_cost`) and other countries' opinion of us decays faster (`opinion_gain_monthly_factor`). A Treacherous pariah cannot buy trust back quickly: the same monthly opinion gain buys half as much.
 - **Coalition anchor (Honorable, Righteous)**: guarantees are cheaper and add less world tension (`guarantee_cost`, `guarantee_tension`), volunteers can be sent at a lower world-tension floor (`send_volunteers_tension`), subjects stay loyal (`subjects_autonomy_gain` negative) and a defensive war costs less stability (`defensive_war_stability_factor`).
 
-Initial value for a fresh sandbox leader: `randi(-100, 100)` (existing, `initialize_new_country_leader()`).
+Initial value for a fresh sandbox leader (`initialize_new_country_leader()`): `0` when the country is human (`is_ai = no`), otherwise `randi(-100, 100)`. A country the player takes over after that roll keeps the value it already has.
 
 ## Design goals
 
@@ -151,13 +151,9 @@ The tooltip `LocKey_honor_tt` shows `honor_gain_monthly_factor` (formatted `|.2=
 
 Honor belongs to the ruler, not the state. On `on_ruling_party_change` (`inherit_honor_on_ruling_party_change()`):
 
-```
-honor = clamp(0.5 * honor + randi(0, 100) - 50, -100, 100)
-```
+A human country keeps half the signed value (`honor = 0.5 * honor`): 60 becomes 30, -80 becomes -40. An AI country keeps that half and adds the new ruler's disposition, `clamp(0.5 * honor + randi(0, 100) - 50, -100, 100)`. `prev_honor` is reset to the `999` "no previous value" sentinel first, so the band logger reports the whole change as one step. Then `update_country_leader_traits()` runs and `reroll_leader_rival()` gives the new ruler a fresh personal rival (`docs/gdd/Rivals System.md`).
 
-Half is inherited as the state's diplomatic reputation, half is the new ruler's personal disposition. `prev_honor` is reset to the `999` "no previous value" sentinel first, so the band logger reports the whole change as one step. Then `update_country_leader_traits()` runs and `reroll_leader_rival()` gives the new ruler a fresh personal rival (`docs/gdd/Rivals System.md`).
-
-Civil war winner (`on_civil_war_end`, ROOT = winner, `reset_honor_for_new_ruler()`): the ruler gets a fresh `randi(-100, 100)`; nothing is inherited.
+Civil war winner (`on_civil_war_end`, ROOT = winner, `reset_honor_for_new_ruler()`): a human winner is set to 0; an AI winner gets a fresh `randi(-100, 100)`. Nothing is inherited.
 
 Rebel tags, coup regimes, and released nations are created after startup and never saw `on_startup`. They are initialised lazily: `on_weekly` runs `initialize_country_for_sandbox_mode()` for any country without the `sandbox_initialized` flag, which rolls Honor/Tyranny exactly like a startup country. `on_coup_succeeded` is deliberately not used: its ROOT is the country the coup was staged *against*, not the new regime.
 
@@ -168,7 +164,7 @@ A new character installed without a party change (a civil-war split, a `promote_
 No caller reads `&honor` directly. Everything goes through these entry points, all in `core/common/scripted_effects/99_sandbox_scripted_effects.hsl` unless noted:
 
 - `$add_honor(_var_, _event_)` (`common/macros.hml`): the only writer. Clamps, updates traits, and owns the logging rule.
-- `initialize_new_country_leader()`: rolls `honor`, sets `prev_honor = 999`, applies traits, picks the personal rival.
+- `initialize_new_country_leader()`: sets `honor` to 0 for a human country and rolls `randi(-100, 100)` for an AI country, sets `prev_honor = 999`, applies traits, picks the personal rival.
 - `update_country_leader_traits()` / `remove_honor_leader_traits()` / `remove_tyranny_leader_traits()`: band-trait maintenance. The remove helpers exist because civil-war copies can already carry the parent's traits.
 - `sandbox_log_honor_band_if_changed()` / `sandbox_log_tyranny_band_if_changed()`: emit `honor_band_*` / `tyranny_band_*` only on a band crossing, which is the only place the 0.25 monthly drift becomes visible (the `|d| >= 2` rule in `$add_honor` suppresses it).
 - `update_honor_gain_monthly_factor()` and `update_tyranny_gain_monthly_factor()`: recompute the monthly factors on `on_weekly`.
@@ -255,7 +251,9 @@ Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (
 - [x] Passive gain never exceeds +1.00 before drift, regardless of how many allies/guarantees exist.
 - [ ] A Treacherous leader (opinion -60 in vanilla) is refused an alliance by a country that would accept it at Inglorious, and an Honorable one (+20) is accepted where an Inglorious leader is not: the numbers move the engine's own acceptance math rather than a scripted gate.
 - [ ] A guarantor that ignores a guaranteed country's defensive war loses 5 per month starting from the second month, and stops losing the moment it declares on the aggressor, gaining +15 once.
-- [x] After a peaceful ruling-party change, Honor equals half the old value plus a random offset in [-50, 50], clamped.
+- [x] After a peaceful ruling-party change, an AI country's Honor equals half the old value plus a random offset in [-50, 50], clamped.
+- [ ] After a peaceful ruling-party change, a human country's Honor equals half the old signed value, with no random offset.
+- [ ] A human civil-war winner's Honor is 0. An AI winner rolls `randi(-100, 100)`.
 - [ ] A leader at Honor -30 can take a "break pact" and "attack guaranteed" focus but not a "leave faction to attack ally" focus; at -80 all three are available. Unblocked by code: `can_PREV_get_wargoal_on_THIS` is tiered (`is_honored_leader(no)` for a pact, `is_dishonorable_leader()` for a guarantee, `is_treacherous_leader()` for a faction ally). What is still missing is the run itself.
 - [x] The monthly factor shown in `LocKey_honor_tt` does not grow week over week when the diplomatic situation is unchanged (regression test for the array-clear bug).
 

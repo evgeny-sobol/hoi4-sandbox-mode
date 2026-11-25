@@ -1026,20 +1026,15 @@ macro sandbox_submit_puppet(_agg_):
   _agg_:
     puppet(PREV)
 
-# A mutual non-aggression pact, written from both sides: the engine reads the
-# relation either way round, and vanilla sets it both ways when it means it
-# (`events/AAT_Finland.txt:2511`). Shared by the ultimatum `Submit` price and
-# the `Join lever` alignment - a pact is a pact whichever lever signed it.
+# A mutual non-aggression pact. One write: the relation is symmetric, and the
+# second call (from the other country) logs "already exists" and changes
+# nothing. Shared by the ultimatum `Submit` price and the `Join lever`
+# alignment - a pact is a pact whichever lever signed it.
 macro sandbox_mutual_nap(_agg_):
   diplomatic_relation:
     country(_agg_)
     relation(non_aggression_pact)
     active(yes)
-  _agg_:
-    diplomatic_relation:
-      country(PREV)
-      relation(non_aggression_pact)
-      active(yes)
 
 # Appeasement close, in the aggressor's scope. The news id and the log label
 # are the only per-arc parts; phase, repick flag and the two log lines are not.

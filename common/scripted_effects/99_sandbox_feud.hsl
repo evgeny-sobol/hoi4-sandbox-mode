@@ -90,7 +90,11 @@ sandbox_feud_alert():
       feud_alert_cool = 1
       for feud_alert_i in range(3):
         if feud_alert_tag[feud_alert_i] == feud_alert_target:
-          if months_elapsed - feud_alert_month[feud_alert_i] < 12:
+          # Subtract into a temp first. `if months_elapsed - arr[i] < 12`
+          # compiles to `check_variable = { ('MATH', ...) < 12 }`, which the
+          # game rejects, so the cooldown never parses.
+          feud_alert_age = months_elapsed - feud_alert_month[feud_alert_i]
+          if feud_alert_age < 12:
             feud_alert_cool = 0
       if feud_alert_cool == 1:
         &feud_alert_tag[feud_alert_slot] = feud_alert_target

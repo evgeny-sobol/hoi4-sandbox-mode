@@ -355,8 +355,6 @@
   LocKey_statecraft_guarantee_target_tt:      "We guarantee §Y[?FROM.GetName]§!. If they are attacked, honouring that promise pays its own reward - and breaking it costs us dearly."
 
   sandbox_join_1_t: "The Bloc Calls"
-  sandbox_join_1_d: "The war [FROM.GetNameDef] has been preparing for has begun, and the alignment we accepted at the height of the crisis now has a price. Their envoy is at our door with a simple request: march with them against the country they have named their enemy.
-
-We promised them nothing more than friendship and a place at their table. We did not promise them our army - but this is the moment they will remember either way."
+  sandbox_join_1_d: "The war [FROM.GetNameDef] has been preparing for has begun, and the alignment we accepted at the height of the crisis now has a price. Their envoy is at our door with a simple request: march with them against the country they have named their enemy.\n\nWe promised them nothing more than friendship and a place at their table. We did not promise them our army - but this is the moment they will remember either way."
   sandbox_join_1_a: "We march with them"
   sandbox_join_1_b: "We stay out of it"

@@ -238,7 +238,8 @@ evidence that the AI is actually walking the path.
 ADR-0005) get a bloc invitation (`joiners.invite_event`). The scored pool is
 `global.countries`; the scorer's gates (score `factor(0)`) are self, human,
 civil war, at war with the aggressor, in the aggressor's own faction, subject
-ties either way, enemy ideology with the aggressor, and the two `require`
+ties either way, enemy ideology with the aggressor, a declared target of the
+live arc (`global.sandbox_targets[]`), and the two `require`
 filters. It scores divisions, industry (`scenario_join_industry`, snapshotted by
 `sandbox_snapshot_join_industry()` before the sort), and the candidate's opinion
 of the aggressor in three staircases, maxima 60/60/60. Accepting the invitation

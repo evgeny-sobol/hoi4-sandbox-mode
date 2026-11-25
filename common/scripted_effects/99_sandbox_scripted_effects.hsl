@@ -70,7 +70,13 @@ initialize_new_country_leader():
   &tyranny = randi(min_tyranny, max_tyranny)
   &tyranny = clamp(tyranny, -100, 100)
   &prev_tyranny = 999
-  &honor = randi(-100, 100)
+  # A human starts the campaign at 0 (Inglorious, no modifiers). The opening
+  # roll is the AI's disposition only; a tag the player takes over later keeps
+  # whatever it already rolled.
+  if is_ai(no):
+    &honor = 0
+  else:
+    &honor = randi(-100, 100)
   &prev_honor = 999
   sandbox_parent = 0
   for cty in every_other_country():
@@ -724,10 +730,15 @@ apply_honor_for_unmet_obligations():
 
 inherit_honor_on_ruling_party_change():
   old = honor
-  offset = randi(0, 100)
-  offset -= 50
   &prev_honor = 999
-  &honor = clamp(0.5 * old + offset, -100, 100)
+  # Human: signed half, no new-ruler roll. 60 -> 30, -80 -> -40.
+  # AI: that half plus a disposition in [-50, 50].
+  if is_ai(no):
+    &honor = 0.5 * old
+  else:
+    offset = randi(0, 100)
+    offset -= 50
+    &honor = clamp(0.5 * old + offset, -100, 100)
   sandbox_log_old = old
   sandbox_log_new = honor
   sandbox_log_delta = honor - old
@@ -760,7 +771,11 @@ inherit_tyranny_on_ruling_party_change():
 reset_honor_for_new_ruler():
   sandbox_log_old = honor
   &prev_honor = 999
-  &honor = randi(-100, 100)
+  # Human winner starts the new regime at 0. AI winner rolls a fresh ruler.
+  if is_ai(no):
+    &honor = 0
+  else:
+    &honor = randi(-100, 100)
   sandbox_log_new = honor
   sandbox_log_delta = honor - sandbox_log_old
   sandbox_log_slot = -1
