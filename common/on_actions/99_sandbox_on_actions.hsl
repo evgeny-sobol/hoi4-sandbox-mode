@@ -76,6 +76,10 @@ on_actions:
           sandbox_cw_backing_sweep()
           sandbox_cw_old = global.sandbox_civil_war_count
           $sandbox_log_cw_snapshot(cw_pulse)
+        # Human civil-war backing menu (issue 06): rebuilt weekly in the human's
+        # own scope, so a war that started since the last rebuild is offerable.
+        if sandbox_cw_human_sponsor():
+          sandbox_refresh_cw_kin_candidates()
 
   on_monthly:
     effect:
@@ -155,6 +159,10 @@ on_actions:
         sandbox_log_other = FROM
         update_sandbox_civil_war_count()
         $sandbox_log_cw_war(cw_end)
+        # Human backing menu (issue 06): the side that just made peace must stop
+        # being offerable the same day, not at the next weekly rebuild.
+        if sandbox_cw_human_sponsor():
+          sandbox_refresh_cw_kin_candidates()
 
   on_new_term_election:
     effect:
@@ -178,6 +186,11 @@ on_actions:
           sandbox_log_other = FROM
           update_sandbox_civil_war_count()
           $sandbox_log_cw_war(cw_declare)
+          # Human backing menu (issue 06): a fresh civil war is offerable the
+          # same day. Vanilla has no `on_civil_war_start`, so this declare is
+          # the hook - both sides already report `has_civil_war` here.
+          if sandbox_cw_human_sponsor():
+            sandbox_refresh_cw_kin_candidates()
 
   # ROOT = justifier, FROM = target. The pulse is DAILY in vanilla, so the
   # -5 of the GDD is charged once per 30 pulses against a friend, and the first

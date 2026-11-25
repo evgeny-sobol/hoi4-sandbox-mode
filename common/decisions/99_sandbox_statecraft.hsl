@@ -224,3 +224,58 @@ sandbox_statecraft:
       custom_effect_tooltip(LocKey_statecraft_casus_belli_tt)
     remove_effect:
       sandbox_rival_lever_press_casus()
+
+
+  # -------------------------------------------------------------------------
+  # Civil-war backing (spec .salient-mechanics section 1, issue 06;
+  # docs/gdd/Civil Wars.md, "Civil-war backing").
+  #
+  # The AI backs the kin side of every war automatically; a human major takes
+  # these two decisions instead, and once enrolled its backing behaves
+  # identically (monthly stockpile grant, weekly prune, strict drop on a
+  # government change). `cw_kin_candidates[]` is rebuilt by
+  # `sandbox_refresh_cw_kin_candidates()` on the civil-war hooks and weekly, so
+  # the menu is an array read, not a world scan.
+  # -------------------------------------------------------------------------
+
+  # 25 PP to join a civil war on the side that shares our government. The
+  # `target_trigger` re-tests the pool rule per element, so a side that makes
+  # peace with us or whose war ends leaves the menu before the next rebuild.
+  sandbox_back_kin_side:
+    icon(generic_civil_support)
+    cost(25)
+    fire_only_once(no)
+    target_array(cw_kin_candidates)
+    target_trigger:
+      # The trigger reads THIS = candidate / ROOT = human, which is the pair
+      # `target_trigger` gives us once we hop into FROM (vanilla does the same:
+      # `target_trigger = { FROM = { is_hosting_exile = ROOT } }`).
+      FROM->sandbox_cw_kin_candidate()
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      sandbox_cw_human_sponsor()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_back_kin_tt)
+      sandbox_cw_human_back()
+
+  # 0 PP to stop supporting a side. Free on purpose: an aid programme the
+  # player cannot afford to end is a trap, and the ledger (not the cost) is
+  # what keeps the monthly equipment flowing. `sandbox_cw_human_backer()` is
+  # the gate, so the lever only shows while a backing exists to drop.
+  sandbox_withdraw_backing:
+    icon(generic_political_discourse)
+    cost(0)
+    fire_only_once(no)
+    target_array(cw_back_kin)
+    target_trigger:
+      country_exists(FROM)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      sandbox_cw_human_backer()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_withdraw_backing_tt)
+      sandbox_cw_human_withdraw()

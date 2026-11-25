@@ -315,3 +315,41 @@ sandbox_cw_backer_eligible:
   is_ai(yes)
   not has_civil_war()
   $has_stability(0.2)
+
+# A human that holds a civil-war backing and therefore needs the lifecycle
+# passes that keep an AI ledger honest: the weekly prune, the monthly equipment
+# grant and the strict government-change drop (issue 06). Without this a human
+# backing would outlive its war, or silently stop being maintained.
+#
+# Deliberately loose: no major test and no stability floor. This is about
+# maintenance, not eligibility - a human who loses major status or enters a war
+# of their own must still have the ledger pruned, and `Withdraw Backing` must
+# still show up so they can end it by hand.
+sandbox_cw_human_backer:
+  is_ai(no)
+  cw_back_kin[] != null
+
+# A human major that may be offered civil-war sides to back (issue 06): major,
+# human, not in a war of its own, and not near collapse - the same stability
+# floor the AI sweep uses, read here as a condition for enrolling at all.
+sandbox_cw_human_sponsor:
+  is_ai(no)
+  is_major(yes)
+  not has_civil_war()
+  $has_stability(0.2)
+
+# One civil-war side a human major may back: in a civil war, ruling the same
+# government group, not at war with the human, and not already in the ledger.
+# THIS = the candidate, PREV = the human.
+#
+# THIS/PREV, not THIS/ROOT: the same body serves the pool walk (an
+# `every_country()` entered in the human's scope, where PREV is the human and
+# ROOT may be HAI) and a decision's `target_trigger`, reached as
+# `FROM->sandbox_cw_kin_candidate()` - there THIS becomes FROM and PREV stays
+# the human, so one body covers both call shapes.
+sandbox_cw_kin_candidate:
+  has_civil_war()
+  not tag(PREV)
+  has_same_ideology_as_PREV()
+  not has_war_with(PREV)
+  THIS not in PREV.cw_back_kin[]

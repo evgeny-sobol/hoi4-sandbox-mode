@@ -26,6 +26,12 @@ initialize_country_for_sandbox_mode():
   # Rivalry levers (issue 05): nothing to seed. `rival_candidates[]` is built by
   # `sandbox_refresh_rival_candidates()` at the end of this effect for a human and
   # rebuilt monthly after that, and a country that never runs it never reads it.
+  # Civil-war backing (issue 06): the two ledgers are persistent because they
+  # outlive the war they describe, and a human's membership test reads them, so
+  # they are defined here rather than created on first enrolment. The candidate
+  # pool is a temp array and is filled by the same refresh as the rival menu.
+  &cw_back_kin[].clear()
+  &cw_back_rival[].clear()
   # Block 1 of the Statecraft header prints both drift terms on their own; the
   # weekly factor passes only write them after the first tick.
   &honor_zero_drift = 0
@@ -41,6 +47,9 @@ initialize_country_for_sandbox_mode():
   # scorers above have filled the slots.
   if is_ai(no):
     sandbox_refresh_rival_candidates()
+    # Civil-war backing menu (issue 06), same human-only rule. Cheap at startup:
+    # the walk only appends a side that is already in a civil war.
+    sandbox_refresh_cw_kin_candidates()
 
 
 initialize_new_country_leader():
@@ -810,10 +819,18 @@ update_sandbox_civil_war_count():
 # THIS = HAI. Fan out to every eligible AI major; each runs its own pass in
 # its scope. The sweep is the frozen-choice prune: it only drops a backing
 # whose war ended (see sandbox_cw_backing_for_major).
+#
+# Human majors run the prune half only (issue 06): they enrol through the
+# `Back Kin Side` decision, so an auto-enrol here would hand them a backing
+# nobody asked for. The prune is what stops a human ledger from outliving its
+# war, so it must run for them even though the enrol must not.
 sandbox_cw_backing_sweep():
   for m in every_country().which(sandbox_cw_backer_eligible()):
     sandbox_cw_strict = 0
     sandbox_cw_backing_for_major()
+  for m in every_country().which(sandbox_cw_human_backer()):
+    sandbox_cw_strict = 0
+    sandbox_cw_backing_prune()
 
 
 # THIS = a major. Drop backings whose war ended (and their opinion), then back
@@ -822,7 +839,28 @@ sandbox_cw_backing_sweep():
 # is frozen: only a war end drops it. The government-change path sets
 # sandbox_cw_strict, which additionally drops a kin side the major no longer
 # matches and logs cw_withdraw.
+#
+# AI-only: the enrol half is what hands a country a backing nobody asked for,
+# so issue 06 routes human majors to sandbox_cw_backing_prune() instead and
+# leaves enrolment to the `Back Kin Side` decision.
 sandbox_cw_backing_for_major():
+  sandbox_cw_backing_prune()
+  # A civil-war side matching THIS major's government, not its own war, not
+  # already backed: back it. `sandbox_cw_back_enrol` holds the body, so the
+  # human decision and this loop cannot drift apart.
+  for s in every_country().which(has_civil_war()):
+    if has_same_ideology_as_PREV():
+      if not PREV->has_war_with(THIS):
+        if THIS not in PREV.&cw_back_kin[]:
+          sandbox_cw_back_enrol()
+
+
+# THIS = a major. Keep the backings that are still live, drop the rest with
+# their two opinion modifiers. `sandbox_cw_strict` additionally drops a kin side
+# the major no longer matches and logs cw_withdraw - the government-change rule.
+# Human backers run this half only (issue 06): the ledger must not outlive its
+# war, but nothing here enrols a new one.
+sandbox_cw_backing_prune():
   sandbox_cwb_keep[].clear()
   sandbox_cwb_keep_rival[].clear()
   for w, idx in &cw_back_kin[]:
@@ -859,42 +897,81 @@ sandbox_cw_backing_for_major():
   for v, _ in sandbox_cwb_keep_rival[]:
     &cw_back_rival[].add(v)
 
-  # A civil-war side matching THIS major's government, not its own war, not
-  # already backed: back it (positive opinion) from the major's scope. Ledger
-  # and values live on the major (PREV) so they survive the scope hops.
-  for s in every_country().which(has_civil_war()):
-    if has_same_ideology_as_PREV():
-      if not PREV->has_war_with(THIS):
-        if THIS not in PREV.&cw_back_kin[]:
-          PREV.&cw_back_kin[].add(THIS)
-          PREV.&sandbox_cw_kin = THIS
-          PREV.&sandbox_cw_rival = 0
-          for every_country_with_original_tag():
-            raw original_tag_to_check = THIS
-            if has_civil_war():
-              if not has_same_ideology_as_PREV():
-                PREV.PREV.&sandbox_cw_rival = THIS
+
+# THIS = the kin side, PREV = the backer. The one enrolment path: the AI sweep
+# and `Back Kin Side` both land here, so opinion, access, AI pressure, the
+# rival-side pairing and the cw_support line (ai=0 for a human) cannot diverge.
+# Callers test kin-ness, war and membership before entering; the membership
+# guard is the safety net for a double click on the decision.
+sandbox_cw_back_enrol():
+  if THIS in PREV.&cw_back_kin[]:
+    pass
+  else:
+    PREV.&cw_back_kin[].add(THIS)
+    PREV.&sandbox_cw_kin = THIS
+    PREV.&sandbox_cw_rival = 0
+    for every_country_with_original_tag():
+      raw original_tag_to_check = THIS
+      if has_civil_war():
+        if not has_same_ideology_as_PREV():
+          PREV.PREV.&sandbox_cw_rival = THIS
+    PREV:
+      $add_opinion_modifier(PREV, cw_back_kin)
+      give_military_access(PREV)
+      $add_ai_strategy(send_lend_lease_desire, PREV, 200)
+      if has_government(fascism) or has_government(communism):
+        $add_ai_strategy(send_volunteers_desire, PREV, 200)
+      if country_exists(sandbox_cw_rival):
+        &cw_back_rival[].add(sandbox_cw_rival)
+        var:sandbox_cw_rival:
           PREV:
-            $add_opinion_modifier(PREV, cw_back_kin)
-            give_military_access(PREV)
-            $add_ai_strategy(send_lend_lease_desire, PREV, 200)
-            if has_government(fascism) or has_government(communism):
-              $add_ai_strategy(send_volunteers_desire, PREV, 200)
-            if country_exists(sandbox_cw_rival):
-              &cw_back_rival[].add(sandbox_cw_rival)
-              var:sandbox_cw_rival:
-                PREV:
-                  $add_opinion_modifier(PREV, cw_back_rival)
-            else:
-              &cw_back_rival[].add(0)
-            $sandbox_log_cw_support()
+            $add_opinion_modifier(PREV, cw_back_rival)
+      else:
+        &cw_back_rival[].add(0)
+      $sandbox_log_cw_support()
+
+
+# THIS = the backer, FROM = the kin side to drop. The exact inverse of
+# sandbox_cw_back_enrol(): both ledger slots, both opinion modifiers and the
+# cw_withdraw line, found by walking the paired arrays at the same index.
+#
+# Calling convention differs from the enrol on purpose: this one runs in the
+# scope the decision's `complete_effect` already gives us (THIS = backer,
+# FROM = the picked side), while enrolment has to sit in the side's scope to
+# resolve the rival pair. The strict government-change drop in
+# sandbox_cw_backing_prune() keeps its own inline copy because it already holds
+# the index; keep the two in step.
+sandbox_cw_back_withdraw():
+  sandbox_cw_pair_idx = -1
+  sandbox_cw_pair_rival = 0
+  for w, idx in &cw_back_kin[]:
+    if sandbox_cw_pair_idx < 0:
+      if w == FROM:
+        sandbox_cw_pair_idx = idx
+        sandbox_cw_pair_rival = cw_back_rival[idx]
+  if sandbox_cw_pair_idx >= 0:
+    &cw_back_kin[].remove_at(sandbox_cw_pair_idx)
+    &cw_back_rival[].remove_at(sandbox_cw_pair_idx)
+    &sandbox_cw_kin = FROM
+    $sandbox_log_cw_withdraw()
+    $remove_opinion_modifier(FROM, cw_back_kin)
+    if country_exists(sandbox_cw_pair_rival):
+      # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
+      # and PREV is the backer, so the modifier is removed from the backer
+      # against the rival.
+      var:sandbox_cw_pair_rival:
+        PREV:
+          $remove_opinion_modifier(PREV, cw_back_rival)
 
 
 # THIS = HAI (on_monthly host). Fan out to eligible AI majors; each supplies
 # its active backings. Monthly so the grant repeats while the war runs and
-# stops once the prune drops the ended war.
+# stops once the prune drops the ended war. Human majors with a ledger get the
+# same grant (issue 06) - a human backer's stockpile feeds the war it chose.
 sandbox_cw_backing_monthly():
   for m in every_country().which(sandbox_cw_backer_eligible()):
+    sandbox_cw_backing_monthly_for_major()
+  for m in every_country().which(sandbox_cw_human_backer()):
     sandbox_cw_backing_monthly_for_major()
 
 
@@ -919,11 +996,15 @@ sandbox_cw_backing_monthly_for_major():
 # THIS = a country whose government changed (on_government_change). A major
 # re-evaluates at once: the strict prune drops backings that no longer match
 # its new government (logging cw_withdraw), and the same pass picks up the
-# newly matching side without waiting for the weekly sweep.
+# newly matching side without waiting for the weekly sweep - for an AI only.
+# A human's ledger is pruned strictly but never auto-enrolled (issue 06).
 sandbox_cw_backing_on_gov_change():
   if sandbox_cw_backer_eligible():
     sandbox_cw_strict = 1
     sandbox_cw_backing_for_major()
+  elif sandbox_cw_human_backer():
+    sandbox_cw_strict = 1
+    sandbox_cw_backing_prune()
 
 
 # Called on every country each week. fire_only_once missions cannot be
@@ -1914,9 +1995,62 @@ sandbox_refresh_incoming_threats():
 
 
 # ---------------------------------------------------------------------------
-# Rival candidates (spec .scratch/salient-mechanics section 1, issue 05;
-# docs/gdd/Rivals System.md, "Statecraft levers").
+# Civil-war backing for humans (spec .salient-mechanics section 1, issue 06;
+# docs/gdd/Civil Wars.md, "Civil-war backing").
 # ---------------------------------------------------------------------------
+
+
+# THIS = a human major. Rebuilds cw_kin_candidates[] for `Back Kin Side`: every
+# civil-war side whose ruling government matches ours, that we are not at war
+# with and that the ledger does not already hold. Bounded by the walk (the
+# civil-war cap keeps this to one war, so at most two sides) and capped at ten
+# so a chain of overlapping wars cannot grow the menu.
+#
+# The engine has no "who is in a civil war" query outside a full country walk,
+# so this is one. That is why it runs on the lifecycle hooks (civil-war
+# start/end) and weekly rather than per frame: the panel reads the array.
+sandbox_refresh_cw_kin_candidates():
+  &cw_kin_candidates[].clear()
+  # `cand` names the loop only. Inside the filter and the body THIS is the
+  # candidate and PREV is the builder, which is the pair sandbox_cw_kin_candidate
+  # reads - so the walk works from any caller scope (on_startup's
+  # `for every_country()`, where ROOT is HAI, included). The rival pool below
+  # reads ROOT instead because its only caller is an on_action.
+  #
+  # Enrolment removes a side from the pool, so `Back Kin Side` loses that
+  # target, and ending the backing puts it back on the next rebuild - which is
+  # why the walk, not the decision's `target_trigger`, owns the membership test
+  # (a trigger testing the array it draws FROM empties the menu; here it would
+  # also make a withdrawn side impossible to re-offer).
+  for cand in every_country().which(sandbox_cw_kin_candidate()):
+    if PREV.&cw_kin_candidates[].size() < 10:
+      PREV.&cw_kin_candidates[].add(THIS)
+
+
+# THIS = the human major, FROM = the picked kin side. `Back Kin Side`
+# completion: the same enrolment the AI sweep runs, so opinion, access, the
+# rival pair and the cw_support line (ai=0) are byte-identical to an AI
+# backing. The membership guard inside the enrol makes a double click harmless.
+sandbox_cw_human_back():
+  FROM:
+    sandbox_cw_back_enrol()
+  # The pool must lose the side we just enrolled on, or `Back Kin Side` would
+  # keep offering it for a week and the click would be a silent no-op (the
+  # membership guard in the enrol). Rebuilt here rather than waiting for the
+  # weekly tick, so the menu is correct the moment the panel closes.
+  sandbox_refresh_cw_kin_candidates()
+  $sandbox_log_statecraft(statecraft_back_kin, 25)
+
+
+# THIS = the human major, FROM = the backed side. `Withdraw Backing` completion:
+# the ledger entry, both opinion modifiers and the cw_withdraw line, via the
+# same helper the strict government-change drop uses. The pool is rebuilt here
+# too: enrolment took the side out of cw_kin_candidates[], so without this the
+# player could not re-offer it to themselves until the next weekly tick.
+sandbox_cw_human_withdraw():
+  sandbox_cw_back_withdraw()
+  sandbox_refresh_cw_kin_candidates()
+  $sandbox_log_statecraft(statecraft_withdraw_backing, 0)
 
 
 # THIS = a country. Rebuilds rival_candidates[] for `Declare National Rival`:
