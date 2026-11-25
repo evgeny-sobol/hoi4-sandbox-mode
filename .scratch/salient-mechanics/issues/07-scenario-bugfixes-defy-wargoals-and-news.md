@@ -1,6 +1,6 @@
 # 07: Scenario arc bugfixes, Defy wargoal parity, and world news broadcasts
 
-Status: ready-for-agent
+Status: implemented (awaiting playtest verdict)
 Type: task
 Blocked by: None (can start immediately)
 
@@ -54,3 +54,80 @@ in both `_sandbox` and `_sandbox-r56`.
 
 - Changing `Submit` payouts or adding the `Appeasement` arc outcome (ticket 08).
 - `Join lever` war entry and Statecraft crisis decisions (ticket 09).
+
+## Comments
+
+### Implementation (2026-11-25)
+
+Commits: core `fd60e2c`, `_sandbox` `0553aca`, `_sandbox-r56` `f581939`. Both
+mods pin core at `fd60e2c`; nothing pushed.
+
+Files, identical in both mods except the catalog's mod-specific top half:
+
+- `common/scripted_effects/99_sandbox_scenarios.hsl` - the six `*_crises`
+  functions and the six `*_peak` functions.
+- `events/99_sandbox_scenario_nazi_germany.hsl` - split ultimatums + variant
+  gate on `.1`.
+- `events/99_sandbox_scenario_fascist_italy.hsl`,
+  `events/99_sandbox_scenario_militarist_japan.hsl`,
+  `events/99_sandbox_scenario_soviet_west.hsl` - variant gate on `.1`, two
+  `Defy` wargoals each (ITA, JAP).
+- `events/99_sandbox_scenario_news.hsl` (new) - `sandbox_news.1`-`.12`.
+- `localisation/english/99_sandbox_l_english.yml` - split `.2`/`.3` keys,
+  new `.6`/`.7`, twelve news triples. BOM preserved, LF restored.
+- `docs/gdd/Scenarios.md` - three new behaviour paragraphs, two backlog
+  bullets rewritten, four acceptance boxes.
+- `.scratch/scripts/check_peak_coverage.py` - core change, synced.
+
+### Decisions worth knowing
+
+1. **News broadcast rides the rung, not the event.** The `news_event` call sits
+   in the aggressor's scope in the fire function, not inside a country event
+   option. A rung that fires broadcasts once even when its crisis event is
+   suppressed (dead lead target), and a variant-B session cannot lose its
+   broadcast to the variant gate. `major = yes` reaches every human.
+2. **Event ids were split rather than made conditional.** `nazi_germany.2/.3`
+   were shared by two capitals each, so conditional `title:`/`desc:` blocks
+   would have doubled every block and still left the rival `tag(A | B)` trigger.
+   `.6`/`.7` carry FRA/ENG with their own prose and a single-tag trigger, which
+   is what `check_peak_coverage`'s call-site pairing can verify.
+3. **Only GER, ITA, JAP and SOV crises needed the variant gate.** FRA's lead
+   target is `BEL` and ENG's is `IRE` in every variant, so gating them would add
+   a branch that can never differ. The ticket's "audit the remaining four" is
+   satisfied by that, not skipped.
+4. **The rivalry boost moved into the gate too, not just the country check.**
+   The ticket asks for `+10` against the live variant's target; gating only the
+   `country_exists` test would still have heated `CZE` in a B session.
+5. **Two of the four "swapped" targets were not swapped, they were shared.**
+   `CZE`/`FRA` both ran `.2` and `POL`/`ENG` both ran `.3`; the prose was
+   Warsaw/Corridor for all of them. Hence four events, not a remap of two.
+6. **News prose is variant-conditional.** A plain `desc` would have named Paris
+   in a variant-A broadcast. The `desc: text(...) trigger:` pair keeps one
+   broadcast per rung while letting the wording follow the target pair. Single
+   variant arcs (FRA, ENG) use plain `desc(...)`.
+7. **`check_peak_coverage.py` was wrong, not the new events.** It demanded
+   `_t/_d/_a/_b` for every scenario event. `sandbox_rivals.2` has one option and
+   no `_b` (false positive that predates this ticket), and a variant-aware
+   news event has no plain `_d`. The guard now reads the keys each event
+   actually references. Committed in core first, then synced.
+
+### Not proven
+
+No sandbox run yet. Open for the playtest:
+
+- Every `Defy` leaves `sc_goal <aggressor>_on_<target>` (all six arcs).
+- A variant-B `nazi_germany` / `fascist_italy` session with `CZE` / `ENG` gone
+  still raises `crises`, and the `rivals_terms` line shows the boost on `FRA` /
+  `YUG`.
+- One broadcast at `crises`, one at `peak`, none after.
+- `error.log` clean (the r56 compile reports 214 pre-existing "Vanilla source
+  not found" lines for Rt56-only paths; those are the known noise, not this
+  change).
+
+### Notes for the next session
+
+- `extract_arc_hooks.py` silently drops the `fascist_america` draft arc (it has
+  no `number`), removing arc 7 from the generated `sc_goal_end` gate. That is a
+  pre-existing generator gap, unrelated to this ticket, so its output was
+  reverted rather than committed. Worth its own ticket.
+- `build_scenario_catalog.py . --check` reports "7 spec(s), artifacts in sync".
