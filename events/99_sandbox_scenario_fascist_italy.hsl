@@ -15,7 +15,10 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, fascist_italy_crisis)
-    $sandbox_add_rivalry_vs(ENG, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(ENG, 10)
+    else:
+      $sandbox_add_rivalry_vs(YUG, 10)
     add_war_support(0.05)
   option:
     name(sandbox_fascist_italy_1_b)
@@ -33,9 +36,22 @@ country_event:
     tag(ENG | YUG)
   option:
     name(sandbox_fascist_italy_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Two different ultimatums share this event, so the price is read off the
+    # country answering it. London is a hegemony target: industry, the spirit
+    # and its guarantees. Belgrade is a border target: the Adriatic coast it
+    # actually owns.
+    if tag(ENG):
+      $sandbox_submit_concessions(ITA)
+      $sandbox_submit_drop_guarantees(ITA)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(ITA, 102)
+      $sandbox_submit_state(ITA, 103)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(ITA)
+    $sandbox_mutual_nap(ITA)
+    $sandbox_submit_record()
     ITA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, fascist_italy_ult_2_submit)
@@ -47,6 +63,7 @@ country_event:
     ITA:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, fascist_italy_ult_2_defy)
 
 # Ultimatum 3 (FRA | SWI).
@@ -60,9 +77,21 @@ country_event:
     tag(FRA | SWI)
   option:
     name(sandbox_fascist_italy_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Paris hands over Savoy and the Alpine frontier; Bern holds the Ticino,
+    # which is the only piece of Switzerland Rome ever named.
+    if tag(FRA):
+      sandbox_submit_land = 0
+      $sandbox_submit_state(ITA, 735)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(ITA)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(ITA, 846)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(ITA)
+    $sandbox_mutual_nap(ITA)
+    $sandbox_submit_record()
     ITA:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, fascist_italy_ult_3_submit)
@@ -74,9 +103,14 @@ country_event:
     ITA:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, fascist_italy_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 country_event:
   id(sandbox_fascist_italy.4)
   title(sandbox_fascist_italy_4_t)
@@ -93,10 +127,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(ITA)
-    ITA:
-      give_military_access(PREV)
-    $add_opinion_modifier(ITA, scenario_ally)
+    $sandbox_joiner_enroll(ITA)
     $sandbox_log_sc(sc_join, fascist_italy_joined)
   option:
     name(sandbox_fascist_italy_4_b)

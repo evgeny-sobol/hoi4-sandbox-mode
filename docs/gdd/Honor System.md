@@ -14,13 +14,21 @@ Sandbox-only: every rule below runs under `is_sandbox_mode_on()`.
 `honor` is a country variable in `[-100.0, 100.0]`, clamped by `$add_honor()` in `common/macros.hml`.
 
 Bands (existing, `update_country_leader_traits()` in `common/scripted_effects/99_sandbox_scripted_effects.hsl` and `common/country_leader/99_sandbox_traits.hsl`):
-- `< -75` Treacherous (`treacherous_leader`: opinion -20 in vanilla / -40 in Rt56, `opinion_gain_monthly_factor -0.15`, `trade_opinion_factor -0.30`, `license_purchase_cost +0.35`)
-- `< -25` Dishonorable (`dishonorable_leader`: opinion -10 in vanilla / -20 in Rt56, `opinion_gain_monthly_factor -0.05`, `trade_opinion_factor -0.10`, `license_purchase_cost +0.15`)
+- `< -75` Treacherous (`treacherous_leader`: opinion -60 in vanilla / -120 in Rt56, `opinion_gain_monthly_factor -0.25`, `trade_opinion_factor -0.30`, `license_purchase_cost +0.35`, `enemy_justify_war_goal_time -0.30`, `subjects_autonomy_gain +0.30`, `guarantee_cost +0.50`)
+- `< -25` Dishonorable (`dishonorable_leader`: opinion -30 in vanilla / -60 in Rt56, `opinion_gain_monthly_factor -0.10`, `trade_opinion_factor -0.10`, `license_purchase_cost +0.15`, `enemy_justify_war_goal_time -0.15`, `subjects_autonomy_gain +0.15`, `guarantee_cost +0.25`)
 - `< 25` Inglorious (`inglorious_leader`, no modifiers)
-- `< 75` Honorable (`honorable_leader`: opinion +10 in vanilla / +20 in Rt56, `opinion_gain_monthly_factor +0.05`, `trade_opinion_factor +0.10`, `license_purchase_cost -0.15`)
-- `>= 75` Righteous (`righteous_leader`: opinion +20 in vanilla / +40 in Rt56, `opinion_gain_monthly_factor +0.15`, `trade_opinion_factor +0.30`, `license_purchase_cost -0.35`)
+- `< 75` Honorable (`honorable_leader`: opinion +20 in vanilla / +40 in Rt56, `opinion_gain_monthly_factor +0.05`, `trade_opinion_factor +0.15`, `license_purchase_cost -0.15`, `guarantee_cost -0.25`, `guarantee_tension -0.10`, `send_volunteers_tension -0.15`, `subjects_autonomy_gain -0.15`, `defensive_war_stability_factor +0.10`)
+- `>= 75` Righteous (`righteous_leader`: opinion +40 in vanilla / +80 in Rt56, `opinion_gain_monthly_factor +0.15`, `trade_opinion_factor +0.30`, `license_purchase_cost -0.35`, `guarantee_cost -0.50`, `guarantee_tension -0.25`, `send_volunteers_tension -0.30`, `subjects_autonomy_gain -0.30`, `defensive_war_stability_factor +0.20`)
 
-Initial value for a fresh sandbox leader: `randi(-100, 100)` (existing, `initialize_new_country_leader()`).
+The Opinion magnitudes live in each mod's `common/opinion_modifiers/99_sandbox_opinion_modifiers.hsl` (vanilla 100-point scale / Rt56 200-point scale); the trait modifier lines are shared from
+`sandbox-mod-core` and identical in both mods. Opinion is where the band bites hardest: the engine's own acceptance math for alliances, guarantees, faction invitations and access reads it, so no per-tag `ai_strategy` plan is generated for Honor (ADR-0011).
+
+The country-level terms split the two ends of the scale:
+
+- **Pariah (Dishonorable, Treacherous)**: enemies justify wargoals against us faster (`enemy_justify_war_goal_time`), our subjects drift toward autonomy (`subjects_autonomy_gain`), our guarantees cost more political power (`guarantee_cost`) and other countries' opinion of us decays faster (`opinion_gain_monthly_factor`). A Treacherous pariah cannot buy trust back quickly: the same monthly opinion gain buys half as much.
+- **Coalition anchor (Honorable, Righteous)**: guarantees are cheaper and add less world tension (`guarantee_cost`, `guarantee_tension`), volunteers can be sent at a lower world-tension floor (`send_volunteers_tension`), subjects stay loyal (`subjects_autonomy_gain` negative) and a defensive war costs less stability (`defensive_war_stability_factor`).
+
+Initial value for a fresh sandbox leader (`initialize_new_country_leader()`): `0` when the country is human (`is_ai = no`), otherwise `randi(-100, 100)`. A country the player takes over after that roll keeps the value it already has.
 
 ## Design goals
 
@@ -73,9 +81,13 @@ Detected in the weekly update by diffing `guaranting[]` against last week's snap
 
 Cancelling a non-aggression pact carries **no immediate penalty**: either side may have cancelled it and the game does not report who. The drop is still recorded in the 6-month window, so a war that follows is charged the full -50. Known limitation: a pact partner who cancels and attacks *us* is charged by their own `on_declare_war`; we are not charged anything.
 
-### Justifying a wargoal on a friend: -2 per 30 pulses
+### Justifying a wargoal on a friend: -10 to start, then -5 per 30 pulses
 
-`on_justifying_wargoal_pulse` (ROOT = justifier, FROM = target) fires **daily** in vanilla. Count pulses against a friend in `honor_justify_pulses` and charge -2 every 30 of them (event `honor_justify_friend`, ~ -2 per month of justification); the counter resets to 0 on each charge. This telegraphs the coming betrayal: neighbours see the leader slide toward Dishonorable before war starts, without wiping out the whole band during a single justification. Declared scenario enemies are exempt (`FROM not in &scenario_enemies[]`).
+`on_justifying_wargoal_pulse` (ROOT = justifier, FROM = target) fires **daily** in vanilla, so the penalty is expressed in pulses, not in days. The first pulse against a friend costs **-10** on its own (event `honor_justify_friend_start`) and appends the target to `justify_shocked_friends[]`; that list is what stops "start the justification, cancel it, start it again" from being free intimidation. While the same justification runs, `honor_justify_pulses` counts the pulses and charges **-5** every 30 of them (event `honor_justify_friend`, ~ -5 per month); the counter resets to 0 on each charge.
+
+`expire_justify_shocked_friends()` (monthly) rebuilds the list from `every_other_country()`, keeping only targets we still justify against (`is_justifying_wargoal_against(var:v)`), so ending the justification frees the target and a later justification cycle pays the -10 again. When the list empties the justification cycle is over, and `honor_justify_pulses` resets to 0 with it, so a new cycle also starts with a fresh 30-pulse count. The counter is a single value per country, not one per target: justifying against two friends at once shares it.
+
+Both charges telegraph the coming betrayal: neighbours see the leader slide toward Dishonorable before war starts. Declared scenario enemies are exempt from the shock and the drip (`FROM not in &scenario_enemies[]`).
 
 ### Ignoring obligations (monthly): -5 / -3 per case
 
@@ -139,13 +151,9 @@ The tooltip `LocKey_honor_tt` shows `honor_gain_monthly_factor` (formatted `|.2=
 
 Honor belongs to the ruler, not the state. On `on_ruling_party_change` (`inherit_honor_on_ruling_party_change()`):
 
-```
-honor = clamp(0.5 * honor + randi(0, 100) - 50, -100, 100)
-```
+A human country keeps half the signed value (`honor = 0.5 * honor`): 60 becomes 30, -80 becomes -40. An AI country keeps that half and adds the new ruler's disposition, `clamp(0.5 * honor + randi(0, 100) - 50, -100, 100)`. `prev_honor` is reset to the `999` "no previous value" sentinel first, so the band logger reports the whole change as one step. Then `update_country_leader_traits()` runs and `reroll_leader_rival()` gives the new ruler a fresh personal rival (`docs/gdd/Rivals System.md`).
 
-Half is inherited as the state's diplomatic reputation, half is the new ruler's personal disposition. `prev_honor` is reset to the `999` "no previous value" sentinel first, so the band logger reports the whole change as one step. Then `update_country_leader_traits()` runs and `reroll_leader_rival()` gives the new ruler a fresh personal rival (`docs/gdd/Rivals System.md`).
-
-Civil war winner (`on_civil_war_end`, ROOT = winner, `reset_honor_for_new_ruler()`): the ruler gets a fresh `randi(-100, 100)`; nothing is inherited.
+Civil war winner (`on_civil_war_end`, ROOT = winner, `reset_honor_for_new_ruler()`): a human winner is set to 0; an AI winner gets a fresh `randi(-100, 100)`. Nothing is inherited.
 
 Rebel tags, coup regimes, and released nations are created after startup and never saw `on_startup`. They are initialised lazily: `on_weekly` runs `initialize_country_for_sandbox_mode()` for any country without the `sandbox_initialized` flag, which rolls Honor/Tyranny exactly like a startup country. `on_coup_succeeded` is deliberately not used: its ROOT is the country the coup was staged *against*, not the new regime.
 
@@ -156,14 +164,14 @@ A new character installed without a party change (a civil-war split, a `promote_
 No caller reads `&honor` directly. Everything goes through these entry points, all in `core/common/scripted_effects/99_sandbox_scripted_effects.hsl` unless noted:
 
 - `$add_honor(_var_, _event_)` (`common/macros.hml`): the only writer. Clamps, updates traits, and owns the logging rule.
-- `initialize_new_country_leader()`: rolls `honor`, sets `prev_honor = 999`, applies traits, picks the personal rival.
+- `initialize_new_country_leader()`: sets `honor` to 0 for a human country and rolls `randi(-100, 100)` for an AI country, sets `prev_honor = 999`, applies traits, picks the personal rival.
 - `update_country_leader_traits()` / `remove_honor_leader_traits()` / `remove_tyranny_leader_traits()`: band-trait maintenance. The remove helpers exist because civil-war copies can already carry the parent's traits.
 - `sandbox_log_honor_band_if_changed()` / `sandbox_log_tyranny_band_if_changed()`: emit `honor_band_*` / `tyranny_band_*` only on a band crossing, which is the only place the 0.25 monthly drift becomes visible (the `|d| >= 2` rule in `$add_honor` suppresses it).
 - `update_honor_gain_monthly_factor()` and `update_tyranny_gain_monthly_factor()`: recompute the monthly factors on `on_weekly`.
 - `apply_honor_on_declare_war()`, `apply_honor_for_dropped_obligations()`, `apply_honor_for_unmet_obligations()`, `expire_dropped_obligations()`, `forget_dropped_pact_with_FROM()`, `forget_dropped_guarantee_of_FROM()`: the on_action and monthly bodies.
 - `inherit_honor_on_ruling_party_change()`, `reset_honor_for_new_ruler()`: the leader-change rules.
 
-The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
+The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
 
 ## Tooltips
 
@@ -197,7 +205,7 @@ Every betrayal focus gets a betrayal factor next to the existing antagonism modi
 
 A Treacherous AI (honor -100) betrays at full weight; an Inglorious AI at 24 almost never does. Combined with the tiered gate this keeps betrayals rare but not impossible for middling leaders. Declared scenario enemies are exempt: `$ai_betrayal_modifier_vs($TAG)` fails when the target is a scenario enemy, so an arc's war focuses are never damped by Honor.
 
-Other countries' AI already reacts through the opinion modifiers of the leader traits (-20/-10/+10/+20 in vanilla, -40/-20/+20/+40 in Rt56); no additional AI strategy is required for this iteration.
+Other countries' AI already reacts through the opinion modifiers of the leader traits (-60/-30/+20/+40 in vanilla, -120/-60/+40/+80 in Rt56); no additional AI strategy is required for this iteration.
 
 ## Implementation notes
 
@@ -212,7 +220,7 @@ Hooks and scopes (from vanilla `common/on_actions/00_on_actions.txt`; verify sco
 
 Diplomatic actions without hooks (cancel guarantee, cancel pact, decline call to arms) are detected by snapshots:
 - Weekly (`update_honor_gain_monthly_factor()`): clear `guaranting[]` / `na_pacts[]`, rebuild them from `every_other_country()`, then copy them into `prev_guaranting[]` / `prev_na_pacts[]` and call `apply_honor_for_dropped_obligations()`, which diffs the two pairs. Drops go into `dropped_guarantees[]` / `dropped_pacts[]` with `months_elapsed` stamps.
-- Monthly: `months_elapsed += 1`, `expire_dropped_obligations()` purges drops older than 6 months, `apply_honor_for_unmet_obligations()` keeps last month's list of unmet obligations for the grace period, and `honor_answered_call[]` is cleared whenever the country is at peace.
+- Monthly: `months_elapsed += 1`, `expire_dropped_obligations()` purges drops older than 6 months, `expire_justify_shocked_friends()` prunes the friend-justification ledger of targets no longer justified against, `apply_honor_for_unmet_obligations()` keeps last month's list of unmet obligations for the grace period, and `honor_answered_call[]` is cleared whenever the country is at peace.
 
 `update_honor_gain_monthly_factor()` computes `honor_obligation_gain = clamp(0.20*len(guaranting) + 0.05*len(na_pacts) + 0.05*allies, 0, 1.0)`, then adds the drift and stores the sum in `honor_gain_monthly_factor`. The drift reads `honor > 0.25` / `< -0.25`, so the dead band is `|honor| <= 0.25`. The obligation arrays are cleared **before** repopulating, which is the fix for the historical inflation defect; `prev_honor_gain_monthly_factor` holds the previous week's factor so the census logs `honor_factor_change` only when the number actually moves.
 
@@ -230,27 +238,38 @@ All Honor changes go through `$add_honor()` so that the trait, the opinion modif
 
 Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (raise the `sandbox_log_honor` gate first) or the census line proves it. An unticked box may still have its code shipped - see the section that describes it.
 
-- [ ] A leader at Honor 20 with a pact partner completes a betrayal focus against it: Honor becomes -30, trait becomes Dishonorable, all other countries get the -10 opinion modifier, and the focus tooltip showed "Honor -50".
+- [ ] A leader at Honor 20 with a pact partner completes a betrayal focus against it: Honor becomes -30, trait becomes Dishonorable, all other countries get the -30 opinion modifier, and the focus tooltip showed "Honor -50".
 - [ ] The same leader betrays a second pact: Honor -80, Treacherous.
 - [ ] A vanilla focus removes a pact; the AI justifies for 3 months and then declares war: no penalty at removal, -50 at the declaration (window), nothing more afterwards. If it declares after 7 months instead, nothing is charged.
 - [ ] A guarantee is withdrawn: -10 the same week; war on that country 2 months later adds -30 (total -40). Two guarantees withdrawn in one week: -20.
-- [ ] Justifying a wargoal on a pact partner for 90 days costs -6 (three batches of 30 daily pulses), not -180.
+- [ ] Justifying a wargoal on a pact partner for 90 days costs -20 (-10 on the first pulse, then -5 at pulse 30 and pulse 60, so two charges); cancelling after a day and restarting the next day costs the -10 again only once the monthly expiry pruned the target, and nothing more while the same justification keeps running.
 - [x] A rebel tag spawned by a civil war has Honor/Tyranny traits by the end of its first week; the coup victim's values are untouched.
 - [x] A subject whose overlord fights a war the subject has not joined loses nothing for "ignoring" it.
 - [ ] A country at Honor 0 with no obligations and no events stays at 0 indefinitely.
 - [ ] A country at Honor 60 with no obligations declines to 30 after 10 years (0.25 x 120 months).
 - [ ] A country at Honor 0 guaranteeing two minors and in a pact with one more gains `0.20*2 + 0.05 - 0.25 = +0.20` per month and reaches Honorable (25) after ~10.5 years; with four guarantees it reaches it in ~3.5 years.
 - [x] Passive gain never exceeds +1.00 before drift, regardless of how many allies/guarantees exist.
+- [ ] A Treacherous leader (opinion -60 in vanilla) is refused an alliance by a country that would accept it at Inglorious, and an Honorable one (+20) is accepted where an Inglorious leader is not: the numbers move the engine's own acceptance math rather than a scripted gate.
 - [ ] A guarantor that ignores a guaranteed country's defensive war loses 5 per month starting from the second month, and stops losing the moment it declares on the aggressor, gaining +15 once.
-- [x] After a peaceful ruling-party change, Honor equals half the old value plus a random offset in [-50, 50], clamped.
+- [x] After a peaceful ruling-party change, an AI country's Honor equals half the old value plus a random offset in [-50, 50], clamped.
+- [ ] After a peaceful ruling-party change, a human country's Honor equals half the old signed value, with no random offset.
+- [ ] A human civil-war winner's Honor is 0. An AI winner rolls `randi(-100, 100)`.
 - [ ] A leader at Honor -30 can take a "break pact" and "attack guaranteed" focus but not a "leave faction to attack ally" focus; at -80 all three are available. Unblocked by code: `can_PREV_get_wargoal_on_THIS` is tiered (`is_honored_leader(no)` for a pact, `is_dishonorable_leader()` for a guarantee, `is_treacherous_leader()` for a faction ally). What is still missing is the run itself.
 - [x] The monthly factor shown in `LocKey_honor_tt` does not grow week over week when the diplomatic situation is unchanged (regression test for the array-clear bug).
 
 ## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
-- **Scaled Opinion and systemic band modifiers (ADR-0011)**: raise Honor trait opinion to `-30/-60` and `+20/+40` (`-60/-120` and `+40/+80` in Rt56) without adding per-tag `ai_strategy` plans; add pariah penalties (`enemy_justify_war_goal_time`, `subjects_autonomy_gain`, `guarantee_cost`) and coalition-anchor bonuses (`guarantee_cost`, `guarantee_tension`, `send_volunteers_tension`, `subjects_autonomy_gain`, `defensive_war_stability_factor`).
-- **Day-1 friend justification shock**: charge `-10 Honor` immediately when manual wargoal justification starts against a friend, and raise the 30-pulse drip from `-2` to `-5`.
-- **Statecraft lever (ADR-0010)**: `Reaffirm Commitments` (`+10 Honor`, 730-day cooldown) in `sandbox_statecraft` when carrying active guarantees or allies with zero friend-justification pulses.
+Shipped (issue 01, both mods):
+
+- **Scaled Opinion and systemic band modifiers (ADR-0011)**: Honor trait opinion is `-30/-60` and `+20/+40` in vanilla, `-60/-120` and `+40/+80` in Rt56, without adding per-tag `ai_strategy` plans (the plan count stays at 825). Pariah penalties (`enemy_justify_war_goal_time`, `subjects_autonomy_gain`, `guarantee_cost`) and coalition-anchor bonuses (`guarantee_cost`, `guarantee_tension`, `send_volunteers_tension`, `subjects_autonomy_gain`, `defensive_war_stability_factor`) ship on the four band traits.
+- **Day-1 friend justification shock**: `-10 Honor` on the first pulse of a justification cycle against a friend, and the 30-pulse drip raised from `-2` to `-5`.
+
+Shipped (issue 04, both mods):
+
+- **Statecraft lever (ADR-0010)**: `Reaffirm Commitments` in `sandbox_statecraft`. A country decision, `is_ai = no`, `cost = 100`, `days_re_enable = 730`. The gate is "a commitment is still worth restating": at least one country in `guaranting[]` or faction membership, and `honor_justify_pulses = 0` (an open justification against a friend is the Honor System's own abstention signal). The effect is `$add_honor(10, honor_decision_reaffirm)`, so the change logs through the normal Honor channel with `honor_decision_reaffirm` as its event tag.
+- **Statecraft header, Honor half**: the category description prints `honor`, `GetSandboxHonorBand` (the band trait's own name, so the text cannot drift from the trait the leader carries), `honor_gain_monthly_factor`, and the two terms separately - `honor_obligation_gain` and a new `honor_zero_drift`. `update_honor_gain_monthly_factor()` now stores the clamp result in `honor_zero_drift` instead of keeping it in a local, because a loc string cannot recompute `clamp(±0.25)`. Both new variables are seeded to 0 in `initialize_country_for_sandbox_mode()`.
+
+The four levers and the header blocks together are the whole `sandbox_statecraft` surface; the targeted Rivalry decisions and `Press Casus Belli` belong to ticket 05.
 
 ## Out of scope for this iteration
 

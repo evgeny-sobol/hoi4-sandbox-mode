@@ -1,7 +1,8 @@
 # docs/gdd/Scenarios Catalog.md: arc events for nazi_germany.
 add_namespace(sandbox_nazi_germany)
 
-# Crisis: provocation lands on the aggressor's desk.
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge follows
+# the live variant (issue 07): variant A heats CZE, variant B heats FRA.
 country_event:
   id(sandbox_nazi_germany.1)
   title(sandbox_nazi_germany_1_t)
@@ -15,14 +16,17 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, nazi_germany_crisis)
-    $sandbox_add_rivalry_vs(CZE, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(CZE, 10)
+    else:
+      $sandbox_add_rivalry_vs(FRA, 10)
     add_war_support(0.05)
   option:
     name(sandbox_nazi_germany_1_b)
     ai_chance:
       factor(15)
 
-# Ultimatum 2 (CZE | FRA).
+# Ultimatum 2a (CZE): the Sudetenland.
 country_event:
   id(sandbox_nazi_germany.2)
   title(sandbox_nazi_germany_2_t)
@@ -30,12 +34,22 @@ country_event:
   picture(GFX_news_event_005)
   is_triggered_only(yes)
   trigger:
-    tag(CZE | FRA)
+    tag(CZE)
   option:
     name(sandbox_nazi_germany_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # The Sudetenland, in the order a German staff would take it: the two
+    # Sudeten states, then the Czech rump if it is still standing. Each
+    # transfer is guarded on ownership, so a Prague that lost the frontier to a
+    # third party pays the concession spirit instead of losing nothing.
+    sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 69)
+    $sandbox_submit_state(GER, 74)
+    $sandbox_submit_state(GER, 972)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(GER)
+    $sandbox_mutual_nap(GER)
+    $sandbox_submit_record()
     GER:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_submit)
@@ -47,9 +61,43 @@ country_event:
     GER:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_defy)
 
-# Ultimatum 3 (POL | ENG).
+# Ultimatum 2b (FRA): Alsace-Lorraine (28) and Lorraine (17).
+country_event:
+  id(sandbox_nazi_germany.6)
+  title(sandbox_nazi_germany_6_t)
+  desc(sandbox_nazi_germany_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(FRA)
+  option:
+    name(sandbox_nazi_germany_6_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 28)
+    $sandbox_submit_state(GER, 17)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(GER)
+    $sandbox_mutual_nap(GER)
+    $sandbox_submit_record()
+    GER:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_submit)
+  option:
+    name(sandbox_nazi_germany_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    GER:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_2_defy)
+
+# Ultimatum 3a (POL): the Corridor.
 country_event:
   id(sandbox_nazi_germany.3)
   title(sandbox_nazi_germany_3_t)
@@ -57,12 +105,20 @@ country_event:
   picture(GFX_news_event_005)
   is_triggered_only(yes)
   trigger:
-    tag(POL | ENG)
+    tag(POL)
   option:
     name(sandbox_nazi_germany_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # The Corridor and Danzig. Poznan is the other province Berlin claimed in
+    # the same note; it moves only while Warsaw holds it.
+    sandbox_submit_land = 0
+    $sandbox_submit_state(GER, 85)
+    $sandbox_submit_state(GER, 807)
+    $sandbox_submit_state(GER, 86)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(GER)
+    $sandbox_mutual_nap(GER)
+    $sandbox_submit_record()
     GER:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_submit)
@@ -74,9 +130,46 @@ country_event:
     GER:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_defy)
+
+# Ultimatum 3b (ENG): stand aside while the continent is remade.
+country_event:
+  id(sandbox_nazi_germany.7)
+  title(sandbox_nazi_germany_7_t)
+  desc(sandbox_nazi_germany_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(ENG)
+  option:
+    name(sandbox_nazi_germany_7_a)
+    $sandbox_submit_ai_chance()
+    # London's demand is not land but a free hand: industry, the concession
+    # spirit and the guarantees over Germany's neighbours.
+    $sandbox_submit_concessions(GER)
+    $sandbox_submit_drop_guarantees(GER)
+    $sandbox_mutual_nap(GER)
+    $sandbox_submit_record()
+    GER:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_submit)
+  option:
+    name(sandbox_nazi_germany_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    GER:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, nazi_germany_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 # The exit from any old faction is Honor-free (one-shot skip flag, like a
 # released nation). No faction is created: see the note above.
 country_event:
@@ -95,10 +188,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(GER)
-    GER:
-      give_military_access(PREV)
-    $add_opinion_modifier(GER, scenario_ally)
+    $sandbox_joiner_enroll(GER)
     $sandbox_log_sc(sc_join, nazi_germany_joined)
   option:
     name(sandbox_nazi_germany_4_b)

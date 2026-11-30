@@ -35,3 +35,43 @@ ideas:
       modifier:
         fascism_drift(-0.01)
         fascism_acceptance(-10)
+
+    # docs/gdd/Rivals System.md "Feud war spirit" (ADR-0011): one country-level
+    # spirit instead of a 275-tag targeted_modifier idea table. Granted and
+    # revoked by sandbox_feud_war_spirit_check(), never by a focus or decision,
+    # so it is not selectable: allowed(always(no)) keeps it out of the spirit
+    # picker and removal_cost(-1) keeps it out of the political-power check.
+    sandbox_feud_war_spirit:
+      picture(generic_war_preparation)
+      allowed:
+        always(no)
+      allowed_civil_war:
+        always(yes)
+      removal_cost(-1)
+      modifier:
+        army_core_defence_factor(0.10)
+        army_attack_factor(0.05)
+        surrender_limit(0.05)
+        war_support_weekly(0.002)
+
+    # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the price a
+    # great-power or overseas target pays for yielding to a peak ultimatum.
+    # Granted by `$sandbox_submit_concessions` for 365 days and never by a
+    # focus or decision, so `allowed(always(no))` keeps it out of the spirit
+    # picker and `removal_cost(-1)` keeps it out of the political-power check -
+    # the same contract as `sandbox_feud_war_spirit`.
+    #
+    # The industrial side is a fifth of the target's civilian factories, moved
+    # by the caller. `cic_to_target_factor` needs a fixed `tag =` in the idea,
+    # and the aggressor is only known at runtime (ADR-0011 bans a per-tag
+    # table). This idea carries the domestic price.
+    sandbox_appeasement_concessions:
+      picture(generic_political_support)
+      allowed:
+        always(no)
+      allowed_civil_war:
+        always(yes)
+      removal_cost(-1)
+      modifier:
+        stability_factor(-0.15)
+        war_support_factor(-0.20)

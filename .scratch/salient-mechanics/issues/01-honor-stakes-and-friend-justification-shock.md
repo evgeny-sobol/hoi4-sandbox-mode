@@ -39,9 +39,9 @@ per-tag `ai_strategy` plans (ADR-0011).
 
 ## Acceptance criteria
 
-- [ ] No new `ai_strategy` plans are generated; the per-tag plan count remains
+- [x] No new `ai_strategy` plans are generated; the per-tag plan count remains
       at 825 (ADR-0007, ADR-0011).
-- [ ] `Dishonorable`, `Treacherous`, `Honorable`, and `Righteous` apply the
+- [x] `Dishonorable`, `Treacherous`, `Honorable`, and `Righteous` apply the
       specified Opinion values (`-30/-60/+20/+40` in vanilla;
       `-60/-120/+40/+80` in Rt56) and country-level trait modifiers.
 - [ ] Starting manual wargoal justification on a non-scenario-enemy friend
@@ -58,3 +58,26 @@ per-tag `ai_strategy` plans (ADR-0011).
 
 - The `Reaffirm Commitments` player lever (belongs to ticket 04).
 - Scenario `Join lever` double-obligation Honor checks (belongs to ticket 09).
+
+## Comments
+
+Code shipped in both mods (core: traits, friend-justification ledger, pulse
+hook; per-mod: opinion magnitudes, GDD chapter). Ticked boxes are the ones
+static evidence proves; the rest need a sandbox run.
+
+Evidence per box:
+
+- Plan count 825: `python .scratch/scripts/check_economic_posture.py` reports
+  `problems: 0` against `check_economic_posture_baseline` for both mods.
+- Trait values: read back from the compiled `99_sandbox_traits.txt` and
+  `99_sandbox_opinion_modifiers.txt` in both mods (trait lines identical, only
+  the opinion magnitudes differ per mod).
+- Not proven yet: the day-1 shock, its reset, and the scenario-enemy exemption
+  are code paths in `on_justifying_wargoal_pulse`; `error.log` cleanliness needs
+  a run. The reset depends on the monthly
+  `expire_justify_shocked_friends()`, so a 1st-of-month boundary is the first
+  thing to inspect in the run: cancel a justification before the month ticks and
+  the target stays shocked (no second -10) until the next monthly prune.
+- Core sync `--check` reports `drifted=0` for every core-owned HSL file; the one
+  remaining `DIFF AGENTS.md` in both mods predates this change (core carries the
+  lore attribution stub, each mod its own lore block) and is not touched here.

@@ -144,7 +144,8 @@ minor_rivals_scorer:
 # tag list). FROM is the aggressor (offer sender), THIS is the candidate.
 # Gates score zero (skipped): self, human, civil war, at war with FROM, in
 # FROM's own faction, subject ties with FROM, enemy ideology with FROM
-# (same group or non-aligned on either side passes). Membership in a THIRD
+# (same group or non-aligned on either side passes), and a declared target
+# of the live arc (global.sandbox_targets[]). Membership in a THIRD
 # party faction is not a bar: the accept option leaves it first
 # (leave-then-join). Strength plus goodwill stack in three staircases
 # (divisions / industry / opinion, maxima 60/60/60, tunable in the GDD).
@@ -232,6 +233,10 @@ scenario_join_scorer:
       modifier:
         factor(0)
         has_enemy_ideology_with_FROM()
+      # Declared targets already hold the ultimatum; they are not joiners.
+      modifier:
+        factor(0)
+        THIS in global.sandbox_targets[]
       # Join filters (docs/adr/0005): per-call global flags set by the joiners
       # selection function. Off (0) means no filter; on, the gate drops
       # candidates that fail the condition.

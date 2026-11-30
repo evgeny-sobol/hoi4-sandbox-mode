@@ -1,0 +1,13 @@
+# docs/adr/0010: the player-facing sandbox surface is a decision category, not
+# scripted_gui. The category body itself lives in
+# common/decisions/99_sandbox_statecraft.hsl (the engine reads categories from
+# common/decisions/categories/ and decision blocks from common/decisions/).
+#
+# Visible to a human in a sandbox session only: the AI keeps running its own
+# calibrated loops and never opens this panel.
+sandbox_statecraft:
+  icon(generic_political_actions)
+  priority(3)
+  visible:
+    is_sandbox_mode_on()
+    is_ai(no)

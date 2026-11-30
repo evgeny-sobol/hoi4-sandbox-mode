@@ -3,8 +3,11 @@
 and every scenario event must have its localisation keys.
 
 Coverage: union of trigger tags over the events the arc's peak can fire.
-L10n: each scenario event id needs <id>_t, <id>_d, <id>_a, <id>_b in the
-mod's English localisation; a missing key falls back to a raw key in game.
+L10n: every localisation key a scenario event points at (title/desc/name/text,
+including the conditional per-variant `desc: text(...)` blocks a news event
+uses) must exist in the mod's English localisation; a missing key falls back to
+a raw key in game. The suffix set is read off the event, never assumed: a
+one-option event has no `_b`, and a two-variant news event has no plain `_d`.
 """
 from __future__ import annotations
 
@@ -37,6 +40,13 @@ def split_funcs(lines):
 
 
 LETTERS = ("a", "b", "c", "d")
+
+# Every key a scenario event points the engine at. `title(x)`/`desc(x)`/`name(x)`
+# as well as the block forms (`desc: text(x) trigger:`) a variant-aware news
+# event needs. Read from the event, never assumed: a one-option event has no
+# `_b`, and a two-variant news event has no plain `_d`.
+KEYREF = re.compile(r"\b(?:title|desc|name|text)\(([A-Za-z0-9_.]+)\)")
+BLOCK = re.compile(r"(?:^|\n)(?:country_event|news_event):")
 
 
 def declared(body):
@@ -132,18 +142,29 @@ def arc_callsites(funcs_, ev):
     return problems
 
 
-def scenario_events(mod) -> set[str]:
-    out: set[str] = set()
-    for path in (mod / EVENTS).glob("*.hsl"):
-        out |= set(re.findall(r"id\((sandbox_[\w.]+)\)", path.read_text(encoding="utf-8", errors="replace")))
-    return out
-
-
 def l10n_keys(mod) -> set[str]:
     path = mod / L10N
     if not path.is_file():
         return set()
     return set(re.findall(r"^\s+([A-Za-z0-9_.]+):", path.read_text(encoding="utf-8", errors="replace"), re.M))
+
+
+def scenario_event_keys(mod) -> set[str]:
+    """Every key a scenario event points the engine at.
+
+    title/desc/name/text, including the conditional `desc: text(x) trigger:`
+    blocks a variant-aware news event uses, and a news event's single option.
+    """
+    out: set[str] = set()
+    for path in (mod / EVENTS).glob("*.hsl"):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        starts = [m.start() for m in BLOCK.finditer(text)] + [len(text)]
+        for i in range(len(starts) - 1):
+            body = text[starts[i]:starts[i + 1]]
+            if not re.search(r"id\(sandbox_", body):
+                continue
+            out |= set(KEYREF.findall(body))
+    return out
 
 
 def main() -> int:
@@ -162,13 +183,10 @@ def main() -> int:
                           f"covered={sorted(covered)} MISSING={miss}")
 
         keys = l10n_keys(mod)
-        for eid in sorted(scenario_events(mod)):
-            # localisation keys use underscores: sandbox_usa_warplan.2 -> sandbox_usa_warplan_2
-            stem = eid.replace(".", "_")
-            for suffix in ("_t", "_d", "_a", "_b"):
-                if f"{stem}{suffix}" not in keys:
-                    problems += 1
-                    print(f"{mod.name}: {stem}{suffix} has no localisation key")
+        for key in sorted(scenario_event_keys(mod)):
+            if key not in keys:
+                problems += 1
+                print(f"{mod.name}: {key} has no localisation key")
 
         for msg in arc_callsites(f, event_tags(mod)):
             problems += 1

@@ -168,6 +168,83 @@ GER_sandbox_three_inner_circle_chosen:
 is_rival_of_ROOT:
   $is_rival_of(ROOT)
 
+# Rival candidate rule for `Declare National Rival` (spec .salient-mechanics
+# section 1, issue 05; docs/gdd/Rivals System.md, "Statecraft levers").
+# THIS = the candidate, PREV = the human considering it.
+#
+# PREV, not ROOT. `on_startup` runs `for every_country()` from a scope whose
+# ROOT is none, and `ROOT = { }` inside the neighbour-walk limit then logs
+# `root: Invalid Scope, provided: None`. PREV is the builder in that walk.
+# A decision's `FROM->sandbox_is_rival_candidate()` hops THIS onto the
+# candidate and leaves PREV as the human, the same split
+# `sandbox_cw_kin_candidate` already uses.
+#
+# Deliberately NOT tested here: whether the candidate is already in
+# `PREV.rival_candidates[]`. That is a property of the pool, not of the
+# candidate, and testing it here would be actively wrong for the decision caller:
+# a targeted decision draws FROM *from* that very array, so the test is always
+# true there and would empty the menu. The deduplication of the two walks lives
+# in `sandbox_refresh_rival_candidates()`, in the walk that can actually see a
+# duplicate.
+sandbox_is_rival_candidate:
+  # Never ourselves: a neighbour walk can return the caller. Inside THIS (the
+  # candidate), `tag` compares the CURRENT scope's tag to its argument, so this
+  # reads "is this candidate the pool builder".
+  not tag(PREV)
+  # One rival, one slot - the same invariant set_rival() enforces at the write.
+  THIS not in PREV.rivals[]
+  # 24-month cooldown after a clear (docs/gdd/Rivals System.md, "Losing a rival").
+  THIS not in PREV.former_rivals[]
+  # Faction allies and subject ties: review_rivals() clears such a slot on its
+  # next monthly pass, so offering them would create a slot that deletes itself.
+  not is_in_faction_with(PREV)
+  not is_subject_of(PREV)
+  PREV->NOT->is_subject_of(THIS)
+
+# The slot `Declare National Rival` would fill: a free national slot 1 or 2, or
+# - when both are held - the LOWER of them provided that one is at
+# `rivalry <= 50` and its holder is neither a declared scenario enemy nor a
+# country we are fighting. Only the slot that would actually be displaced has to
+# clear those tests; the other one is untouched and may sit at any intensity.
+# Slot 0 (the ruler's personal rival) is never a candidate: it is re-rolled with
+# the ruler, so displacing it from a decision would fight the lifecycle rule.
+#
+# The completion effect relies on this gate: when both slots are held it
+# displaces the lower one without re-testing. `rivalry[1] <= rivalry[2]` therefore
+# picks the same slot here and there.
+#
+# The holder tests run inside the holder's own scope (`var:rivals[n]:`), where
+# THIS is the holder, ROOT is still us, and PREV is still us - so
+# `is_scenario_enemy_of_PREV` reads "is this holder in our scenario_enemies[]",
+# and `has_war_with(ROOT)` reads "are we at war with it". An array element is
+# never handed straight to `has_war_with` or `country_exists`: a rejected
+# argument there fails at runtime, silently, rather than at compile time.
+#
+# Existence is tested before the hop, through a temp, exactly as
+# `sandbox_feud_alert()` does it: stepping into a dead scope is what logs
+# `Invalid Scope`, and this trigger runs daily for every candidate in the menu.
+sandbox_national_rival_slot_free:
+  OR:
+    rivals[1] == 0
+    rivals[2] == 0
+    AND:
+      OR:
+        AND:
+          rivalry[1] <= rivalry[2]
+          rivalry[1] <= 50
+          var:rivals[1]:
+            exists()
+            NOT->is_scenario_enemy_of_PREV()
+            NOT->has_war_with(ROOT)
+        AND:
+          rivalry[2] < rivalry[1]
+          rivalry[2] <= 50
+          var:rivals[2]:
+            exists()
+            NOT->is_scenario_enemy_of_PREV()
+            NOT->has_war_with(ROOT)
+
+
 # Distinct original_tags currently in a civil war. Cap is 1 (docs/gdd/Civil Wars.md).
 sandbox_civil_war_cap_reached:
   is_sandbox_mode_on()
@@ -239,3 +316,41 @@ sandbox_cw_backer_eligible:
   is_ai(yes)
   not has_civil_war()
   $has_stability(0.2)
+
+# A human that holds a civil-war backing and therefore needs the lifecycle
+# passes that keep an AI ledger honest: the weekly prune, the monthly equipment
+# grant and the strict government-change drop (issue 06). Without this a human
+# backing would outlive its war, or silently stop being maintained.
+#
+# Deliberately loose: no major test and no stability floor. This is about
+# maintenance, not eligibility - a human who loses major status or enters a war
+# of their own must still have the ledger pruned, and `Withdraw Backing` must
+# still show up so they can end it by hand.
+sandbox_cw_human_backer:
+  is_ai(no)
+  cw_back_kin[] != null
+
+# A human major that may be offered civil-war sides to back (issue 06): major,
+# human, not in a war of its own, and not near collapse - the same stability
+# floor the AI sweep uses, read here as a condition for enrolling at all.
+sandbox_cw_human_backer_eligible:
+  is_ai(no)
+  is_major(yes)
+  not has_civil_war()
+  $has_stability(0.2)
+
+# One civil-war side a human major may back: in a civil war, ruling the same
+# government group, not at war with the human, and not already in the ledger.
+# THIS = the candidate, PREV = the human.
+#
+# THIS/PREV, not THIS/ROOT: the same body serves the pool walk (an
+# `every_country()` entered in the human's scope, where PREV is the human and
+# ROOT may be HAI) and a decision's `target_trigger`, reached as
+# `FROM->sandbox_cw_kin_candidate()` - there THIS becomes FROM and PREV stays
+# the human, so one body covers both call shapes.
+sandbox_cw_kin_candidate:
+  has_civil_war()
+  not tag(PREV)
+  has_same_ideology_as_PREV()
+  not has_war_with(PREV)
+  THIS not in PREV.cw_back_kin[]

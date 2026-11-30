@@ -205,8 +205,9 @@ Hooks (`core/common/on_actions/99_sandbox_core_on_actions.hsl`, copied into each
 - `on_monthly`: `expire_former_rivals()`, `review_rivals()`, `update_rivalry_monthly()`, `fill_rival_vacancies()` after `months_elapsed += 1`; `sandbox_economic_posture_monthly()` runs after them so the bands are settled.
 - `on_ruling_party_change`: through `inherit_honor_on_ruling_party_change()` -> `reroll_leader_rival()`.
 - `on_civil_war_end` (ROOT winner): through `reset_honor_for_new_ruler()` -> `reroll_leader_rival()`.
-- `on_declare_war` (ROOT attacker, FROM target): `apply_rivalry_on_declare_war()` - attacker side war-support bonus at `rivalry >= 50`; target side `+25` plus `become_event_rival()` plus `+0.10` war support; every other country `+15` if it is a friend of FROM and ROOT is in its `rivals[]`.
-- `on_capitulation` (ROOT capitulating, FROM winner): `apply_rivalry_on_capitulation()` - FROM `-50` toward ROOT; ROOT `+25` (or `become_event_rival()` if FROM was not already a rival).
+- `on_declare_war` (ROOT attacker, FROM target): `apply_rivalry_on_declare_war()` - attacker side war-support bonus at `rivalry >= 50`; target side `+25` plus `become_event_rival()` plus `+0.10` war support; every other country `+15` if it is a friend of FROM and ROOT is in its `rivals[]`. Both parties then run `sandbox_feud_war_spirit()`.
+- `on_capitulation` (ROOT capitulating, FROM winner): `apply_rivalry_on_capitulation()` - FROM `-50` toward ROOT; ROOT `+25` (or `become_event_rival()` if FROM was not already a rival). Then `sandbox_feud_war_spirit()`.
+- `on_peaceconference_ended` (ROOT just went to peace): `sandbox_feud_war_spirit()`, so a negotiated peace drops the spirit the same day a capitulation does.
 - `on_annex` (ROOT annexer, FROM annexed): `clear_annexed_from_rivals()`.
 - `on_join_allies`, `on_join_faction`, `on_puppet`: run `review_rivals()` for both parties.
 
@@ -235,6 +236,14 @@ Still to verify (not yet settled by an acceptance run):
 ## Telemetry
 
 The `#sandbox` gate is `sandbox_log_rivals`, off by default. `$add_rivalry` logs `rivals_intensity` for any discrete change of 10 or more, and for monthly moves it logs only band crossings: `rivals_feud` (crossing up to 75), `rivals_cold` (dropping below 25), `rivals_rival_band` (crossing up to 25). `set_rival()` logs `rivals_set`; `clear_rival()` logs one of `rivals_clear_reroll` / `rivals_clear_gone` / `rivals_clear_faction` / `rivals_clear_subject` / `rivals_clear_detente` / `rivals_clear_annex` / `rivals_clear_replace` / `rivals_clear`; `expire_former_rivals()` logs `rivals_cooldown_expire`; `apply_rivalry_on_declare_war()` logs `rivals_war_support_declare` / `rivals_war_support_attacked`. The monthly `sandbox_log_census()` line prints all three slots as `r0=<tag>:<intensity>` beside the Honor/Tyranny numbers.
+
+### Feud stakes and threat alerts
+
+`sandbox_feud_war_spirit()` (monthly, `on_declare_war` for both parties, `on_capitulation`, `on_peaceconference_ended`) logs `rivals_feud_spirit_on` / `rivals_feud_spirit_off` as a flag-like act: `0 -> 1 d=1` and `1 -> 0 d=-1`, `slot=-1`. The spirit itself carries no tag, so the line names no `other`.
+
+`sandbox_feud_alert()` (called from `$add_rivalry` when a slot crosses up to `rivalry >= 75`) logs `rivals_alert_feud` as an act (`0 -> 1 d=1`) with `other=<human>` and `slot=<slot>` set to the slot that crossed; the crossing itself is already reported by `rivals_feud`, so the alert adds no second band line. The 12-month cooldown lives in `feud_alert_tag[]` / `feud_alert_month[]`, one entry per rival slot, initialised in `initialize_country_for_sandbox_mode()`.
+
+`sandbox_embargo_alert()` (called at the end of `sandbox_economic_embargo_send()`) logs `ec_alert_embargo` under the economic gate as an act (`0 -> 1 d=1`) with `other=<embargoed human>`, `slot=-1`.
 
 ### Per-term probe
 
@@ -284,13 +293,24 @@ Log-first: raise `sandbox_log_rivals` and read the `#sandbox rivals_*` lines plu
 - [ ] With a rival at Feud, the antagonism focus against it weighs three times its non-rival weight; a focus against several countries of which one is at Feud weighs the same.
 - [ ] `USA_hemisphere_defense` stays available and keeps a non-zero AI weight while Mexico is a US national rival; `USA_liberty_for_the_philippines` is unavailable while the Philippines are.
 - [ ] A rival at war with one, two, or five of our friends gains exactly +1 per month from that term.
+- [ ] War against a `Feud` rival applies `sandbox_feud_war_spirit` (`rivals_feud_spirit_on`); peace, capitulation or a drop below 75 removes it on the next hook or monthly pass (`rivals_feud_spirit_off`).
+- [ ] An AI major, a neighbour of the player or an already-listed rival crossing up into `Feud` fires `sandbox_rivals.1` on the player once, and a second crossing within 12 months fires nothing.
+- [ ] `Answer in kind` on that warning raises the player's `rivalry` toward the actor by 15 when already slotted, and seeds a slot through `become_event_rival()` when none is free above 25.
 - [x] No `Invalid Scope` lines in `error.log` from rival effects when a rival slot holds a country that has ceased to exist mid-month.
 
 ## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
-- **Statecraft levers (ADR-0010)**: player-only `Seek Detente` (`-20 rivalry`), `Stoke Rivalry` (`+20 rivalry`), `Declare National Rival` (over `neighbors U global.majors`, displacing a national slot at `rivalry <= 50` outside `scenario_enemies[]` and active wars), and `Press Casus Belli` (at `Feud >= 75`, Honor-gated).
-- **Feud war spirit instead of per-tag ideas (ADR-0011)**: a single `sandbox_feud_war_spirit` active while at war with any current `Feud` rival replaces the rejected 275-tag `targeted_modifier` idea table.
-- **Incoming `Feud` alerts**: diplomatic warning `country_event` for the player when a major, neighbor, or listed rival crosses into `Feud` against them (12-month cooldown per pair), plus live incoming-threat readout in the `sandbox_statecraft` header.
+- **Statecraft levers (ADR-0010)**: four player-only targeted decisions inside `sandbox_statecraft`, each bound to a bounded `target_array` so the panel never runs an `every_country` / `any_country` scan. Shipped as issue 05:
+  - `Seek Detente` (`target_array = rivals`, 50 PP, 180-day per-target cooldown): `-20` rivalry through `$add_rivalry`, so reaching 0 takes the standard detente path - the slot clears, the opinion modifier goes, `former_rivals[]` starts its 24-month cooldown, and the 1-2 partner cooperation focuses gated by `$not_rival_of_PREV` unlock. Hidden against a country we are fighting and against a declared scenario enemy.
+  - `Stoke Rivalry` (`target_array = rivals`, 35 PP, 180-day): `+20` rivalry plus `+0.02` war support. Hidden against a friend - an ally, a country guaranteeing us, or a pact partner.
+  - `Declare National Rival` (`target_array = rival_candidates`, 75 PP): sets the picked country into national slot 1 or 2 at `rivalry = 50`. A free national slot wins; otherwise the lower of the two is displaced, provided it sits at `rivalry <= 50` and its holder is neither a scenario enemy nor a country we are fighting. The displaced tag gets the standard 24-month cooldown through `clear_rival()`. Slot 0 is never touched.
+  - `Press Casus Belli` (`target_array = rivals`, 75 PP, 60-day timer): requires the slot holding the target to be at Feud (`rivalry >= 75`) and `FROM->can_PREV_get_wargoal_on_THIS()` - the same Honor tiers every betrayal focus uses, with the scenario-enemy exemption. On completion it grants `take_claimed_state` when we hold a claim or core on their land, else `topple_government`.
+  - The `rival_candidates[]` pool is `(neighbors U global.majors) \ (self U allies U subjects/overlord U rivals[] U former_rivals[])`, rebuilt monthly for humans only by `sandbox_refresh_rival_candidates()` and capped at ten entries. The exclusion rules live in the `sandbox_is_rival_candidate` trigger (THIS = candidate, PREV = the human), which the decision's `target_trigger` re-tests per element through `FROM->sandbox_is_rival_candidate()` (FROM = candidate), so a candidate that stops qualifying drops out of the menu between two rebuilds.
+  - Per-target cooldown is the engine's own `days_re_enable`, which a targeted decision tracks per (decision, target) - the same mechanism vanilla relies on in `BUL_balkan_federation_propaganda` (`common/decisions/BUL.txt:8621`). No cooldown ledger of our own.
+  - All four log `statecraft_<decision_id>` under the `sandbox_log_statecraft` gate, with the political power cost and the target; the value change itself stays on the axis line `$add_rivalry` writes.
+- **Feud war spirit instead of per-tag ideas (ADR-0011)**: a single `sandbox_feud_war_spirit` active while at war with any current `Feud` rival replaces the rejected 275-tag `targeted_modifier` idea table. Modifiers are `army_core_defence_factor +0.10`, `army_attack_factor +0.05`, `surrender_limit +0.05`, `war_support_weekly +0.002`. The idea is not selectable (`allowed = { always = no }`, `removal_cost = -1`) and is granted and revoked only by `sandbox_feud_war_spirit()`, which walks our own three slots and asks `has_war_with` on each one at `rivalry >= 75`. Removing it needs no dispatcher: `add_ideas` / `remove_ideas` take a literal idea id, which is exactly why a per-tag idea was rejected.
+- **Incoming `Feud` alerts**: `country_event sandbox_rivals.1` (`events/99_sandbox_alerts.hsl`, fired from `sandbox_feud_alert()`) tells a human when an AI country's slot holding them crosses up into `Feud`. The filter is applied before the event is sent: the actor must be AI, and must be a major power, a neighbour of the human, or already listed in the human's own `rivals[]` - a distant unrelated minor stays silent. A 12-month cooldown per `(actor, human)` pair makes a `74 <-> 75` oscillation unable to re-fire it. Options: `We will be ready` (acknowledge, no rivalry change) and `Answer in kind` (`sandbox_feud_alert_reciprocate()` - `+15` toward the actor when already slotted, otherwise `become_event_rival()`, which refuses to displace a slot holder at `rivalry >= 25`). The live incoming-threat readout in the `sandbox_statecraft` header shipped as issue 04: `incoming_threats[]` is rebuilt monthly for human countries only by `sandbox_refresh_incoming_threats()` - any country holding the human in one of its own three rival slots at `Rival` or above, or embargoing the human right now - and the header prints up to three entries with flag and name.
+- **Incoming `Embargo` notice**: `country_event sandbox_rivals.2`, fired by `sandbox_embargo_alert()` at the end of `sandbox_economic_embargo_send()` when the target is human. Unconditional by design: an AI caps itself at two embargoes per actor, so the sender already bounds the volume.
 
 ## Out of scope for this iteration
 

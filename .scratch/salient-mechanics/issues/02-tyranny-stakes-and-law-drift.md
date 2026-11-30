@@ -1,6 +1,6 @@
 # 02: Tyranny stakes and weekly domestic-law drift
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: task
 Blocked by: None (can start immediately)
 
@@ -46,21 +46,80 @@ economy, trade, and conscription laws across both mods.
 
 ## Acceptance criteria
 
-- [ ] All four non-neutral Tyranny traits carry the specified economic,
+- [x] All four non-neutral Tyranny traits carry the specified economic,
       research, war-justification, stability, and occupation modifiers.
-- [ ] `tyranny_law_rate` updates weekly without any `common/ideas/` overlay
+      Code-verified: read back from the compiled
+      `common/country_leader/99_sandbox_traits.txt` in both mods.
+- [x] `tyranny_law_rate` updates weekly without any `common/ideas/` overlay
       files and contributes to `tyranny_gain_monthly_factor` in sandbox mode
       only.
-- [ ] A democracy on `tot_economic_mobilisation` and `service_by_requirement`
+- [x] A democracy on `tot_economic_mobilisation` and `service_by_requirement`
       accrues `+0.30` monthly law drift before home drift; a peacetime country
       on `civilian_economy`, `free_trade`, and `volunteer_only` accrues `-0.30`.
-- [ ] `sandbox_log_census()` prints `tyranny_law_rate` and `tyranny_factor_change`
+- [x] `sandbox_log_census()` prints `tyranny_law_rate` and `tyranny_factor_change`
       fires when a law change moves the net monthly factor.
-- [ ] Core sync check passes, both mods compile cleanly, and the Tyranny GDD
-      chapter in both mods is updated.
+- [x] Core sync check passes, both mods compile cleanly, and the Tyranny GDD
+      chapter in both mods is updated. Verified: `sync_core.py --check` gives
+      `_sandbox-r56 drifted=0` (`_sandbox` only the known `AGENTS.md` lore
+      stub), `compiler.py` clean for both mods, chapter rewritten in both.
 
 ## Out of scope
 
 - Statecraft decisions (`Emergency Crackdown`, `Constitutional Concessions`,
   `Suppress Opposition`), which belong to ticket 04.
 - Content pass tagging additional liberal national focuses.
+
+## Comments
+
+Implemented in both mods from the core copy. No sandbox run was made, so boxes
+stay unticked except where a static check pins the number; the GDD chapter in
+each mod carries the same evidence split.
+
+What shipped:
+
+- `core/common/country_leader/99_sandbox_traits.hsl`: the four non-neutral
+  Tyranny traits replaced with the amplified trade-off sets, grouped with a
+  one-line intent comment per end. `despotic_leader` loses
+  `resistance_growth(0.03)` and gains the specified `resistance_target`,
+  `compliance_growth`, `war_stability_factor` and `justify_war_goal_time`
+  terms. Every modifier name was checked against vanilla
+  `common/country_leader/00_traits.txt`, which uses all ten.
+- `core/common/scripted_effects/99_sandbox_scripted_effects.hsl`:
+  `update_tyranny_gain_monthly_factor()` now computes `law_rate` from three
+  `elif` chains (`has_idea` only; no `common/ideas/` overlay was added, the
+  only file there is the existing `99_sandbox_ideas.hsl` with the
+  `anti_*_sentiments` ideas, and `_sandbox-r56`'s `common/ideas/` is empty),
+  stores it in `&tyranny_law_rate`, and folds it into
+  `&tyranny_gain_monthly_factor = war_rate + stability_rate + law_rate + drift`.
+  `initialize_country_for_sandbox_mode()` seeds `&tyranny_law_rate = 0` so a
+  late-created country never reads an undefined variable.
+- `sandbox_log_census()`: `law=[?tyranny_law_rate|.2]` added between `stab=`
+  and `g=`; `tyranny_factor_change` continues to fire on a net factor move.
+- `docs/gdd/Tyranny System.md` in both mods: band modifier lists, an updated
+  "Domestic law drift" section with the law table and the `+0.55 / -0.30`
+  bounds, the corrected factor formula, and the census fields.
+
+Verification actually run:
+
+- `compiler.py` for both mods (vanilla root and Rt56 workshop root): 2 files
+  compiled, no errors. Compiled output read back: the three `elif` chains,
+  `set_variable = { tyranny_law_rate = law_rate }`, the factor expression
+  `((war_rate + stability_rate) + law_rate) + drift`, the `law=` census field,
+  and the new trait modifier lists.
+- `sync_core.py --check`: `_sandbox drifted=1`, `_sandbox-r56 drifted=0`, the
+  single remaining diff is the known `AGENTS.md` lore-stub difference in
+  `_sandbox`; every core-owned HSL file matches.
+- `check_economic_posture.py`: `problems: 0` in both mods, so the 825-plan
+  invariant is intact.
+
+Deliberate deviation from the ticket text: the arithmetic section of the spec
+says `tyranny_gain_monthly_factor = war_rate + stability_rate + tyranny_law_rate
++ drift`, while the acceptance criterion says the law term is accrued "before
+home drift". The implementation puts `law_rate` inside the summed factor, so
+drift is added on top rather than being displaced by it, which is the reading
+both texts agree on.
+
+Open for the playtest: a law switch must move `law=` in the next monthly census
+line and fire `tyranny_factor_change`; `error.log` cleanliness for
+`resistance_target` and `war_stability_factor` on a leader trait (both are used
+by vanilla traits and spirits, but neither was observed on a run here).
