@@ -89,3 +89,220 @@ defined_text:
     localization_key(LocKey_national_rivals_2_tt)
   text:
     localization_key(LocKey_empty)
+
+
+# ---------------------------------------------------------------------------
+# Statecraft header (docs/adr/0010, spec .scratch/salient-mechanics section 1).
+# One defined_text per block; sandbox_statecraft_desc concatenates them, so the
+# whole dashboard is one interface-less loc string. THIS = the human.
+# ---------------------------------------------------------------------------
+
+
+# Honor band as its own trait name, so the header cannot drift from the band
+# the trait actually carries. The keys are the leader-trait names.
+defined_text:
+  name(GetSandboxHonorBand)
+  text:
+    trigger:
+      honor < -75
+    localization_key(treacherous_leader)
+  text:
+    trigger:
+      honor < -25
+    localization_key(dishonorable_leader)
+  text:
+    trigger:
+      honor < 25
+    localization_key(inglorious_leader)
+  text:
+    trigger:
+      honor < 75
+    localization_key(honorable_leader)
+  text:
+    localization_key(righteous_leader)
+
+defined_text:
+  name(GetSandboxTyrannyBand)
+  text:
+    trigger:
+      tyranny < -75
+    localization_key(libertarian_leader)
+  text:
+    trigger:
+      tyranny < -25
+    localization_key(liberal_leader)
+  text:
+    trigger:
+      tyranny < 25
+    localization_key(moderate_leader)
+  text:
+    trigger:
+      tyranny < 75
+    localization_key(authoritarian_leader)
+  text:
+    localization_key(despotic_leader)
+
+
+# Block 1: Honor and Tyranny with their terms. Obligation gain and zero-drift
+# for Honor; war, stability, law and home-drift for Tyranny - the four addends
+# update_tyranny_gain_monthly_factor() sums, stored rather than recomputed.
+defined_text:
+  name(GetSandboxStatecraftStats)
+  text:
+    localization_key(LocKey_statecraft_stats)
+
+# Block 2: our three rival slots, personal (0) then national (1, 2).
+# Order matters: a triggerless arm is unconditional, so the triggered one comes
+# first and the fallback last (the same shape as GetSandboxRivalBand0 above).
+defined_text:
+  name(GetSandboxStatecraftRivals)
+  text:
+    trigger:
+      OR:
+        rivals[0] != 0
+        rivals[1] != 0
+        rivals[2] != 0
+    localization_key(LocKey_statecraft_rivals)
+  text:
+    localization_key(LocKey_statecraft_rivals_none)
+
+# Per-slot rival lines. One defined_text per slot so an empty slot renders
+# nothing instead of the current scope's own tag (a bare `rivals^1` read with
+# no rival substitutes the scope).
+defined_text:
+  name(GetSandboxRivalEntry0)
+  text:
+    trigger:
+      rivals[0] != 0
+    localization_key(LocKey_statecraft_rival_0)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxRivalEntry1)
+  text:
+    trigger:
+      rivals[1] != 0
+    localization_key(LocKey_statecraft_rival_1)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxRivalEntry2)
+  text:
+    trigger:
+      rivals[2] != 0
+    localization_key(LocKey_statecraft_rival_2)
+  text:
+    localization_key(LocKey_empty)
+
+# Block 3: incoming_threats[], rebuilt monthly by
+# sandbox_refresh_incoming_threats(). One entry per defined_text so an empty
+# slot renders nothing instead of the current scope's own tag. The header line
+# itself only appears when at least one slot is filled.
+defined_text:
+  name(GetSandboxStatecraftThreats)
+  text:
+    trigger:
+      incoming_threats[0] != 0
+    localization_key(LocKey_statecraft_threats)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxThreat0)
+  text:
+    trigger:
+      incoming_threats[0] != 0
+    localization_key(LocKey_statecraft_threat_entry_0)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxThreat1)
+  text:
+    trigger:
+      incoming_threats[1] != 0
+    localization_key(LocKey_statecraft_threat_entry_1)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxThreat2)
+  text:
+    trigger:
+      incoming_threats[2] != 0
+    localization_key(LocKey_statecraft_threat_entry_2)
+  text:
+    localization_key(LocKey_empty)
+
+# Block 4: World Crisis. Hidden at phase 0 (smolder) and at phase 3 (ended):
+# the player only sees it while the ladder is escalating. Diegetic wording only -
+# internal arc slugs never reach the player.
+defined_text:
+  name(GetSandboxStatecraftCrisis)
+  text:
+    trigger:
+      global.sandbox_scenario > 0
+      global.sandbox_scenario_phase >= 1
+      global.sandbox_scenario_phase <= 2
+    localization_key(LocKey_statecraft_crisis)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxCrisisStage)
+  text:
+    trigger:
+      global.sandbox_scenario_phase == 1
+    localization_key(LocKey_statecraft_stage_crises)
+  text:
+    localization_key(LocKey_statecraft_stage_peak)
+
+# Threatened targets: at most three, same per-slot trick as the threats block.
+defined_text:
+  name(GetSandboxCrisisTargets)
+  text:
+    trigger:
+      global.sandbox_targets[0] != 0
+    localization_key(LocKey_statecraft_crisis_targets)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxCrisisTarget0)
+  text:
+    trigger:
+      global.sandbox_targets[0] != 0
+    localization_key(LocKey_statecraft_crisis_target_0)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxCrisisTarget1)
+  text:
+    trigger:
+      global.sandbox_targets[1] != 0
+    localization_key(LocKey_statecraft_crisis_target_1)
+  text:
+    localization_key(LocKey_empty)
+
+defined_text:
+  name(GetSandboxCrisisTarget2)
+  text:
+    trigger:
+      global.sandbox_targets[2] != 0
+    localization_key(LocKey_statecraft_crisis_target_2)
+  text:
+    localization_key(LocKey_empty)
+
+# The aggressor tag is captured at seed time (sandbox_seed_from_targets runs in
+# the aggressor's own scope); the header never walks the world for it.
+defined_text:
+  name(GetSandboxCrisisAggressor)
+  text:
+    trigger:
+      global.sandbox_aggressor != 0
+    localization_key(LocKey_statecraft_crisis_aggressor)
+  text:
+    localization_key(LocKey_empty)

@@ -94,6 +94,48 @@ Per backed war, from the major's scope:
 
 Gaps to know about: an ally-of-the-war check exists only in the sense above (backer vs the kin side); and a backer that is at war with the *rival* side is unaffected, since the shield reads the kin side.
 
+#### Human backing (Statecraft, issue 06)
+
+The auto-enrol above is **AI only**. A human major takes two decisions in the
+`sandbox_statecraft` panel instead; once enrolled, its backing is maintained by
+exactly the same passes.
+
+- `Back Kin Side` (25 PP) is a targeted decision over `cw_kin_candidates[]`:
+  every country with `has_civil_war()` whose ruling government group matches the
+  human's, that the human is not at war with and that the ledger does not
+  already hold. The pool is rebuilt in the human's own scope on the weekly tick,
+  on a civil-war `on_declare_war` and on `on_civil_war_end` (vanilla has no
+  `on_civil_war_start`), and once at startup. `available` is
+  `sandbox_cw_human_backer_eligible` (`is_ai = no`, `is_major = yes`, not in a civil war,
+  `$has_stability(0.2)`); `target_trigger` re-runs `sandbox_cw_kin_candidate` per
+  element, so a side that leaves the war drops out of the menu between rebuilds.
+- `Withdraw Backing` (0 PP) is a targeted decision over `cw_back_kin[]`, gated by
+  `sandbox_cw_human_backer` (`is_ai = no`, `cw_back_kin[] != null`). Free on
+  purpose: aid the player cannot afford to stop is a trap, not a lever.
+
+Both completions call the same helpers the AI path uses - `sandbox_cw_back_enrol()`
+(side scope, PREV = backer) and `sandbox_cw_back_withdraw()` (backer scope,
+FROM = side) - so opinion, military access, AI pressure, the rival-side pairing
+and the `cw_support` / `cw_withdraw` lines are identical, with `ai=0` on a human
+backer. There is no second copy of that logic to drift.
+
+Maintenance, unchanged from the AI rules except that nothing enrols for a human:
+
+- **Monthly equipment**: `sandbox_cw_backing_monthly()` grants to
+  `sandbox_cw_human_backer` as well as to `sandbox_cw_backer_eligible`, so a
+  human's stockpile feeds the war it chose at the same rate.
+- **Weekly prune**: `sandbox_cw_backing_sweep()` runs `sandbox_cw_backing_prune()`
+  (not the enrol half) for every human backer, so an ended war and its two
+  opinion modifiers are dropped the same week.
+- **Government change**: `sandbox_cw_backing_on_gov_change()` prunes strictly for
+  a human backer - a kin side that no longer matches the new government is
+  dropped with `cw_withdraw` - and enrols nothing. The human re-picks from the
+  panel if they want the new kin side.
+
+`sandbox_cw_human_backer` is deliberately loose: no major test and no stability
+floor. It is a maintenance predicate, not an eligibility one - a human who loses
+major status still needs the ledger pruned and the withdraw lever visible.
+
 ### Civil-war focus (definition)
 
 A focus is a **civil-war ignition** focus if its `completion_reward` (or a scripted effect / event it always calls) can `start_civil_war` for ROOT.
@@ -265,7 +307,7 @@ Rivals: `on_civil_war_end` already re-rolls the winner's personal rival. No extr
 
 ## How to read `game.log`
 
-First line is the version (`#sandbox Mode Overhaul v0.4.4`, matching `descriptor.mod`). Next is `sandbox_start historical=0` or `historical=1`.
+First line is the version (`#sandbox Mode Overhaul v0.5.0`, matching `descriptor.mod`). Next is `sandbox_start historical=0` or `historical=1`.
 
 | Token | When | What to read |
 | --- | --- | --- |
@@ -276,8 +318,10 @@ First line is the version (`#sandbox Mode Overhaul v0.4.4`, matching `descriptor
 | `cw_ignition` / `cw_root` | focus `completion_reward` | `ai=0` is the player. Neither root nor ignition is capped; a focus ignition is exempt. |
 | `cw_defer` | Pattern C skip this week | Tag + fuse id (`spain`, mission id, `BBA_italy_civil_war.1`, `on_daily_AST`). Proves the AI is waiting, not that vanilla has not rolled yet. |
 | `cw_event` | fuse actually fired | `spain.1` / `spain.10`, `election.11.b` / `12.b`, ITA retry. `ai=` is THIS (the country running the event), not a rebel. |
-| `cw_support` | weekly backing sweep | A major backs a civil-war kin side (feature: civil-war backing). `kin=` / `rival=` name the two sides; `ai=1` always (backing is AI-only). Emitted once per (backer, war). |
-| `cw_withdraw` | `on_government_change` | A backer drops a kin side it no longer matches after its own government changed (issue 04). `kin=` names the dropped side. |
+| `cw_support` | weekly sweep, or `Back Kin Side` | A major backs a civil-war kin side (feature: civil-war backing). `kin=` / `rival=` name the two sides; `ai=1` for an AI backer, `ai=0` for a human who took `Back Kin Side`. Emitted once per (backer, war). |
+| `cw_withdraw` | `on_government_change`, or `Withdraw Backing` | A backer drops a kin side: on a government change it no longer matches (issue 04), or because the player took `Withdraw Backing` (issue 06). `kin=` names the dropped side; `ai=0` for a human. |
+| `statecraft_back_kin` | `Back Kin Side` | Human major enrolled in a civil war: `cost=25`, `other=` is the kin side. Paired with the `cw_support` line the same click writes. |
+| `statecraft_withdraw_backing` | `Withdraw Backing` | Human major ended a backing: `cost=0`. Paired with `cw_withdraw`. |
 
 **Fail the cap** if an event/mission ignition starts while `cap=1` or `cool>0`, or if `cw=` rises without a focus ignition behind it. `cool=` is months left in the cooldown (0 = inactive). A player (`ai=0`) is unrestricted.
 
@@ -303,6 +347,10 @@ Log-first. Observer sandbox unless the item says human or aiview. Tick only when
 - [ ] Human USA ignition or human Mexico Cedillo timeout at `cap=1`: `cw_ignition` / `cw_declare` with `ai=0`; no `cw_defer` from that player tag.
 - [ ] Historical: `sandbox_start historical=1`, then no `cw_` lines. Vanilla Spain 1936 still happens in-game.
 - [ ] aiview (in-game, not the log) on an ignition focus: sandbox 40 x 0.25 = 10, times party/Tyranny, at any cap (a focus ignition is not capped).
+- [ ] Human `Civil-war backing`: as a human major while an AI civil war runs, `Back Kin Side` lists the kin side and nothing else; clicking it writes `statecraft_back_kin cost=25 other=<kin>` plus `cw_support ... ai=0`, and the next monthly tick sends `infantry_equipment` from the player's stockpile.
+- [ ] `Withdraw Backing` writes `statecraft_withdraw_backing` plus `cw_withdraw kin=<side> ai=0`, the two opinion modifiers are gone and no equipment moves the following month.
+- [ ] Ending that civil war, or a `Back Kin Side` pick whose government group then changes under the player, drops the ledger entry with `cw_withdraw` and stops the grant without a click - and auto-enrols nothing for the human.
+- [ ] A human major with no backing shows `Withdraw Backing` nowhere (`sandbox_cw_human_backer` is false on an empty ledger), and an AI major never writes `statecraft_back_kin`.
 
 ## Out of scope for this iteration
 
@@ -315,6 +363,7 @@ Log-first. Observer sandbox unless the item says human or aiview. Tick only when
 
 ## Second iteration (not blocking)
 
+- **Human `Civil-war backing` via Statecraft** (ADR-0010) is shipped, see "Human backing" above: `Back Kin Side` / `Withdraw Backing` in `sandbox_statecraft`, sharing the AI enrolment helper, the monthly grant and the weekly prune while auto-enrolment stays AI-only.
 - If the 1936 cluster is still too hot because many AIs *finish* the branch the week Spain starts: lower root 0.25, or delay ignition with `days = 30` only when the cap is reached (hidden event) - that second option is a content change, not a weight change, and needs a separate pass.
 - Reserve a slot for Spain so 1936 always fires even if another war went first - only if testers want Spain guaranteed.
 - Count "player's civil war" toward the cap or not (currently it does, which is what we want: the player's Spanish playthrough still occupies a slot for the AI).

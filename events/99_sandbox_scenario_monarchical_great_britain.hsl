@@ -33,9 +33,13 @@ country_event:
     tag(ITA | JAP | SOV | USA)
   option:
     name(sandbox_monarchical_great_britain_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # The rival power is a great power in every variant (ITA | JAP | SOV | USA),
+    # so it keeps its land and pays in industry, prestige and guarantees.
+    $sandbox_submit_concessions(ENG)
+    $sandbox_submit_drop_guarantees(ENG)
+    $sandbox_mutual_nap(ENG)
+    $sandbox_submit_record()
     ENG:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, monarchical_great_britain_ult_2_submit)
@@ -61,9 +65,13 @@ country_event:
     tag(IRE)
   option:
     name(sandbox_monarchical_great_britain_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(ENG, 113)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(ENG)
+    $sandbox_mutual_nap(ENG)
+    $sandbox_submit_record()
     ENG:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, monarchical_great_britain_ult_3_submit)
@@ -79,6 +87,10 @@ country_event:
     $sandbox_log_sc(sc_crisis, monarchical_great_britain_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 country_event:
   id(sandbox_monarchical_great_britain.4)
   title(sandbox_monarchical_great_britain_4_t)
@@ -95,10 +107,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(ENG)
-    ENG:
-      give_military_access(PREV)
-    $add_opinion_modifier(ENG, scenario_ally)
+    $sandbox_joiner_enroll(ENG)
     $sandbox_log_sc(sc_join, monarchical_great_britain_joined)
   option:
     name(sandbox_monarchical_great_britain_4_b)

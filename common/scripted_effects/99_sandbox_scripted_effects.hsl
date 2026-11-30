@@ -11,10 +11,51 @@ initialize_country_for_sandbox_mode():
   &embargo_cooldown[].resize(3)
   &embargo_cooldown_month[].resize(3)
   &last_license_month = 0
+  # Friend-justification shock ledger (docs/gdd/Honor System.md): created here so
+  # the monthly prune reads a defined array instead of logging an undefined one.
+  &justify_shocked_friends[].clear()
+  # Feud alert ledger (spec .salient-mechanics section 4): the 12-month
+  # per-(actor, human) cooldown, one entry per rival slot so a tag moving
+  # between slots cannot dodge it.
+  &feud_alert_tag[].resize(3)
+  &feud_alert_month[].resize(3)
+  # Statecraft header (spec .salient-mechanics section 1, docs/adr/0010): the
+  # reverse view of rivalry, bounded to three entries. Rebuilt monthly for
+  # humans only; the engine has no reverse query on rivals[].
+  &incoming_threats[].resize(3)
+  # Rivalry levers (issue 05): nothing to seed. `rival_candidates[]` is built by
+  # `sandbox_refresh_rival_candidates()` at the end of this effect for a human and
+  # rebuilt monthly after that, and a country that never runs it never reads it.
+  # Civil-war backing (issue 06): the two ledgers are persistent because they
+  # outlive the war they describe, and a human's membership test reads them, so
+  # they are defined here rather than created on first enrolment. The candidate
+  # pool is a temp array and is filled by the same refresh as the rival menu.
+  &cw_back_kin[].clear()
+  &cw_back_rival[].clear()
+  # Block 1 of the Statecraft header prints both drift terms on their own; the
+  # weekly factor passes only write them after the first tick.
+  &honor_zero_drift = 0
+  &tyranny_home_drift = 0
+  # World-crisis lever lock-out ledger (issue 09): the arc id the human last
+  # acted in and which side it took (1 = align, 2 = guarantee). Seeded to 0 -
+  # "no arc" - so the gates can compare against `global.sandbox_scenario`
+  # without reading an undefined name.
+  &sandbox_crisis_arc = 0
+  &sandbox_crisis_side = 0
+  # Law drift is read weekly; seed it so the first census line has a number.
+  &tyranny_law_rate = 0
   initialize_new_country_leader()
   shuffle_political_party_popularities()
   for i in range(2):
     select_minor_rival()
+  # The `Declare National Rival` menu, built here as well as monthly so a human
+  # has targets on day one. Both walks read rivals[], so this runs after the
+  # scorers above have filled the slots.
+  if is_ai(no):
+    sandbox_refresh_rival_candidates()
+    # Civil-war backing menu (issue 06), same human-only rule. Cheap at startup:
+    # the walk only appends a side that is already in a civil war.
+    sandbox_refresh_cw_kin_candidates()
 
 
 initialize_new_country_leader():
@@ -29,7 +70,13 @@ initialize_new_country_leader():
   &tyranny = randi(min_tyranny, max_tyranny)
   &tyranny = clamp(tyranny, -100, 100)
   &prev_tyranny = 999
-  &honor = randi(-100, 100)
+  # A human starts the campaign at 0 (Inglorious, no modifiers). The opening
+  # roll is the AI's disposition only; a tag the player takes over later keeps
+  # whatever it already rolled.
+  if is_ai(no):
+    &honor = 0
+  else:
+    &honor = randi(-100, 100)
   &prev_honor = 999
   sandbox_parent = 0
   for cty in every_other_country():
@@ -492,6 +539,29 @@ forget_dropped_guarantee_of_FROM():
       break
 
 
+# Friend-justification shock ledger (docs/gdd/Honor System.md, "Justifying a
+# wargoal on a friend"): a target stays listed while we keep justifying against
+# it, so the -10 day-1 charge is paid once per justification cycle and a fresh
+# cycle pays it again. Runs monthly from on_monthly.
+expire_justify_shocked_friends():
+  keep[].clear()
+  shocked = &justify_shocked_friends[].size()
+  if shocked != 0:
+    for other in every_other_country():
+      if other in &justify_shocked_friends[]:
+        # `t` is a temp country variable: `var:` takes a variable, not a loop scope.
+        t = other
+        if is_justifying_wargoal_against(var:t):
+          keep[].add(other)
+    &justify_shocked_friends[].clear()
+    for v, _ in keep[]:
+      &justify_shocked_friends[].add(v)
+  # No friend justification left means the cycle is over: the next one starts
+  # again at the -10 shock with a fresh pulse count.
+  if &justify_shocked_friends[].size() == 0:
+    &honor_justify_pulses = 0
+
+
 update_honor_gain_monthly_factor():
   &guaranting[].clear()
   &na_pacts[].clear()
@@ -522,6 +592,8 @@ update_honor_gain_monthly_factor():
     drift = 0.25
   else:
     drift = 0
+  # See the tyranny factor: the Statecraft header prints the drift on its own.
+  &honor_zero_drift = drift
   &honor_gain_monthly_factor = obligation + drift
   if is_sandbox_census_country():
     if honor_gain_monthly_factor != prev_honor_gain_monthly_factor:
@@ -658,10 +730,15 @@ apply_honor_for_unmet_obligations():
 
 inherit_honor_on_ruling_party_change():
   old = honor
-  offset = randi(0, 100)
-  offset -= 50
   &prev_honor = 999
-  &honor = clamp(0.5 * old + offset, -100, 100)
+  # Human: signed half, no new-ruler roll. 60 -> 30, -80 -> -40.
+  # AI: that half plus a disposition in [-50, 50].
+  if is_ai(no):
+    &honor = 0.5 * old
+  else:
+    offset = randi(0, 100)
+    offset -= 50
+    &honor = clamp(0.5 * old + offset, -100, 100)
   sandbox_log_old = old
   sandbox_log_new = honor
   sandbox_log_delta = honor - old
@@ -694,7 +771,11 @@ inherit_tyranny_on_ruling_party_change():
 reset_honor_for_new_ruler():
   sandbox_log_old = honor
   &prev_honor = 999
-  &honor = randi(-100, 100)
+  # Human winner starts the new regime at 0. AI winner rolls a fresh ruler.
+  if is_ai(no):
+    &honor = 0
+  else:
+    &honor = randi(-100, 100)
   sandbox_log_new = honor
   sandbox_log_delta = honor - sandbox_log_old
   sandbox_log_slot = -1
@@ -759,10 +840,18 @@ update_sandbox_civil_war_count():
 # THIS = HAI. Fan out to every eligible AI major; each runs its own pass in
 # its scope. The sweep is the frozen-choice prune: it only drops a backing
 # whose war ended (see sandbox_cw_backing_for_major).
+#
+# Human majors run the prune half only (issue 06): they enrol through the
+# `Back Kin Side` decision, so an auto-enrol here would hand them a backing
+# nobody asked for. The prune is what stops a human ledger from outliving its
+# war, so it must run for them even though the enrol must not.
 sandbox_cw_backing_sweep():
   for m in every_country().which(sandbox_cw_backer_eligible()):
     sandbox_cw_strict = 0
     sandbox_cw_backing_for_major()
+  for m in every_country().which(sandbox_cw_human_backer()):
+    sandbox_cw_strict = 0
+    sandbox_cw_backing_prune()
 
 
 # THIS = a major. Drop backings whose war ended (and their opinion), then back
@@ -771,7 +860,28 @@ sandbox_cw_backing_sweep():
 # is frozen: only a war end drops it. The government-change path sets
 # sandbox_cw_strict, which additionally drops a kin side the major no longer
 # matches and logs cw_withdraw.
+#
+# AI-only: the enrol half is what hands a country a backing nobody asked for,
+# so issue 06 routes human majors to sandbox_cw_backing_prune() instead and
+# leaves enrolment to the `Back Kin Side` decision.
 sandbox_cw_backing_for_major():
+  sandbox_cw_backing_prune()
+  # A civil-war side matching THIS major's government, not its own war, not
+  # already backed: back it. `sandbox_cw_back_enrol` holds the body, so the
+  # human decision and this loop cannot drift apart.
+  for s in every_country().which(has_civil_war()):
+    if has_same_ideology_as_PREV():
+      if not PREV->has_war_with(THIS):
+        if THIS not in PREV.&cw_back_kin[]:
+          sandbox_cw_back_enrol()
+
+
+# THIS = a major. Keep the backings that are still live, drop the rest with
+# their two opinion modifiers. `sandbox_cw_strict` additionally drops a kin side
+# the major no longer matches and logs cw_withdraw - the government-change rule.
+# Human backers run this half only (issue 06): the ledger must not outlive its
+# war, but nothing here enrols a new one.
+sandbox_cw_backing_prune():
   sandbox_cwb_keep[].clear()
   sandbox_cwb_keep_rival[].clear()
   for w, idx in &cw_back_kin[]:
@@ -808,42 +918,81 @@ sandbox_cw_backing_for_major():
   for v, _ in sandbox_cwb_keep_rival[]:
     &cw_back_rival[].add(v)
 
-  # A civil-war side matching THIS major's government, not its own war, not
-  # already backed: back it (positive opinion) from the major's scope. Ledger
-  # and values live on the major (PREV) so they survive the scope hops.
-  for s in every_country().which(has_civil_war()):
-    if has_same_ideology_as_PREV():
-      if not PREV->has_war_with(THIS):
-        if THIS not in PREV.&cw_back_kin[]:
-          PREV.&cw_back_kin[].add(THIS)
-          PREV.&sandbox_cw_kin = THIS
-          PREV.&sandbox_cw_rival = 0
-          for every_country_with_original_tag():
-            raw original_tag_to_check = THIS
-            if has_civil_war():
-              if not has_same_ideology_as_PREV():
-                PREV.PREV.&sandbox_cw_rival = THIS
+
+# THIS = the kin side, PREV = the backer. The one enrolment path: the AI sweep
+# and `Back Kin Side` both land here, so opinion, access, AI pressure, the
+# rival-side pairing and the cw_support line (ai=0 for a human) cannot diverge.
+# Callers test kin-ness, war and membership before entering; the membership
+# guard is the safety net for a double click on the decision.
+sandbox_cw_back_enrol():
+  if THIS in PREV.&cw_back_kin[]:
+    pass
+  else:
+    PREV.&cw_back_kin[].add(THIS)
+    PREV.&sandbox_cw_kin = THIS
+    PREV.&sandbox_cw_rival = 0
+    for every_country_with_original_tag():
+      raw original_tag_to_check = THIS
+      if has_civil_war():
+        if not has_same_ideology_as_PREV():
+          PREV.PREV.&sandbox_cw_rival = THIS
+    PREV:
+      $add_opinion_modifier(PREV, cw_back_kin)
+      give_military_access(PREV)
+      $add_ai_strategy(send_lend_lease_desire, PREV, 200)
+      if has_government(fascism) or has_government(communism):
+        $add_ai_strategy(send_volunteers_desire, PREV, 200)
+      if country_exists(sandbox_cw_rival):
+        &cw_back_rival[].add(sandbox_cw_rival)
+        var:sandbox_cw_rival:
           PREV:
-            $add_opinion_modifier(PREV, cw_back_kin)
-            give_military_access(PREV)
-            $add_ai_strategy(send_lend_lease_desire, PREV, 200)
-            if has_government(fascism) or has_government(communism):
-              $add_ai_strategy(send_volunteers_desire, PREV, 200)
-            if country_exists(sandbox_cw_rival):
-              &cw_back_rival[].add(sandbox_cw_rival)
-              var:sandbox_cw_rival:
-                PREV:
-                  $add_opinion_modifier(PREV, cw_back_rival)
-            else:
-              &cw_back_rival[].add(0)
-            $sandbox_log_cw_support()
+            $add_opinion_modifier(PREV, cw_back_rival)
+      else:
+        &cw_back_rival[].add(0)
+      $sandbox_log_cw_support()
+
+
+# THIS = the backer, FROM = the kin side to drop. The exact inverse of
+# sandbox_cw_back_enrol(): both ledger slots, both opinion modifiers and the
+# cw_withdraw line, found by walking the paired arrays at the same index.
+#
+# Calling convention differs from the enrol on purpose: this one runs in the
+# scope the decision's `complete_effect` already gives us (THIS = backer,
+# FROM = the picked side), while enrolment has to sit in the side's scope to
+# resolve the rival pair. The strict government-change drop in
+# sandbox_cw_backing_prune() keeps its own inline copy because it already holds
+# the index; keep the two in step.
+sandbox_cw_back_withdraw():
+  sandbox_cw_pair_idx = -1
+  sandbox_cw_pair_rival = 0
+  for w, idx in &cw_back_kin[]:
+    if sandbox_cw_pair_idx < 0:
+      if w == FROM:
+        sandbox_cw_pair_idx = idx
+        sandbox_cw_pair_rival = cw_back_rival[idx]
+  if sandbox_cw_pair_idx >= 0:
+    &cw_back_kin[].remove_at(sandbox_cw_pair_idx)
+    &cw_back_rival[].remove_at(sandbox_cw_pair_idx)
+    &sandbox_cw_kin = FROM
+    $sandbox_log_cw_withdraw()
+    $remove_opinion_modifier(FROM, cw_back_kin)
+    if country_exists(sandbox_cw_pair_rival):
+      # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
+      # and PREV is the backer, so the modifier is removed from the backer
+      # against the rival.
+      var:sandbox_cw_pair_rival:
+        PREV:
+          $remove_opinion_modifier(PREV, cw_back_rival)
 
 
 # THIS = HAI (on_monthly host). Fan out to eligible AI majors; each supplies
 # its active backings. Monthly so the grant repeats while the war runs and
-# stops once the prune drops the ended war.
+# stops once the prune drops the ended war. Human majors with a ledger get the
+# same grant (issue 06) - a human backer's stockpile feeds the war it chose.
 sandbox_cw_backing_monthly():
   for m in every_country().which(sandbox_cw_backer_eligible()):
+    sandbox_cw_backing_monthly_for_major()
+  for m in every_country().which(sandbox_cw_human_backer()):
     sandbox_cw_backing_monthly_for_major()
 
 
@@ -868,11 +1017,15 @@ sandbox_cw_backing_monthly_for_major():
 # THIS = a country whose government changed (on_government_change). A major
 # re-evaluates at once: the strict prune drops backings that no longer match
 # its new government (logging cw_withdraw), and the same pass picks up the
-# newly matching side without waiting for the weekly sweep.
+# newly matching side without waiting for the weekly sweep - for an AI only.
+# A human's ledger is pruned strictly but never auto-enrolled (issue 06).
 sandbox_cw_backing_on_gov_change():
   if sandbox_cw_backer_eligible():
     sandbox_cw_strict = 1
     sandbox_cw_backing_for_major()
+  elif sandbox_cw_human_backer():
+    sandbox_cw_strict = 1
+    sandbox_cw_backing_prune()
 
 
 # Called on every country each week. fire_only_once missions cannot be
@@ -1032,10 +1185,39 @@ update_tyranny_gain_monthly_factor():
   stability_rate = 0
   if $compare(has_stability, "<", 0.25):
     stability_rate = 0.25
+  # Domestic law drift: the laws a country runs on say how much coercion the
+  # regime already carries, so a mobilized command economy and mass
+  # conscription push Tyranny up, a civilian free-trade volunteer state pulls
+  # it down. Law ids are identical in vanilla and Rt56, so no common/ideas
+  # overlay is needed. Only one law of each category is active, so the
+  # elif chains cannot double-count.
+  law_rate = 0
+  if has_idea(tot_economic_mobilisation) or has_idea(totaler_krieg_economy):
+    law_rate += 0.20
+  elif has_idea(war_economy):
+    law_rate += 0.05
+  elif has_idea(civilian_economy):
+    law_rate += -0.10
+  if has_idea(closed_economy) or has_idea(autarkic_economy) or has_idea(autarkic_economy_improved):
+    law_rate += 0.10
+  elif has_idea(free_trade) or has_idea(uncontrolled_exports):
+    law_rate += -0.10
+  if has_idea(scraping_the_barrel):
+    law_rate += 0.25
+  elif has_idea(all_adults_serve):
+    law_rate += 0.15
+  elif has_idea(service_by_requirement):
+    law_rate += 0.10
+  elif has_idea(disarmed_nation) or has_idea(volunteer_only):
+    law_rate += -0.10
   drift = clamp(tyranny_home - tyranny, -0.25, 0.25)
   &tyranny_war_rate = war_rate
   &tyranny_stability_rate = stability_rate
-  &tyranny_gain_monthly_factor = war_rate + stability_rate + drift
+  &tyranny_law_rate = law_rate
+  # Stored, not just used: the Statecraft header prints each term separately
+  # (docs/adr/0010), and a loc string cannot recompute the clamp.
+  &tyranny_home_drift = drift
+  &tyranny_gain_monthly_factor = war_rate + stability_rate + law_rate + drift
   if is_sandbox_census_country():
     if tyranny_gain_monthly_factor != prev_tyranny_gain_monthly_factor:
       sandbox_log_old = prev_tyranny_gain_monthly_factor
@@ -1406,7 +1588,7 @@ sandbox_log_census():
         # the temporary's VALUE, not the text it holds, so `[?r0_text]` printed a
         # float and broke all 524 census rows in the 1941 session. Keep the
         # conditional inline.
-        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
         if original_tag(GER):
           GER_sandbox_count_inner_circle_foci()
           # A reading of the count, not a change: the census has no before-value
@@ -1540,6 +1722,10 @@ sandbox_economic_embargo_send():
                     sandbox_log_delta = 1
                     sandbox_log_slot = i
                     $sandbox_log_economic(ec_embargo_sent)
+                    # Incoming-threat notice for a human target (spec
+                    # .salient-mechanics section 4). Reads the same temp `t`,
+                    # so it has to run before the ledger loop below reuses it.
+                    sandbox_embargo_alert()
                     for k in range(3):
                       if embargoes[k] == 0:
                         &embargoes[k] = t
@@ -1641,4 +1827,3 @@ sandbox_economic_license_grant():
                           $sandbox_log_economic(ec_license_granted_infantry_equipment_1)
                     &last_license_month = months_elapsed
                     sandbox_ec_granted = 1
-

@@ -1,0 +1,44 @@
+# docs/gdd/Scenarios.md "Join lever" (spec .scratch/salient-mechanics section 5,
+# issue 09): the call to arms every aligned state receives when the scenario war
+# ignites. Fired from `sandbox_join_call_broadcast()` in the shared engine, from
+# the joiner's own scope, so the delivered event reads the aggressor as FROM.
+#
+# This is the one shared scenario event in core: it names no arc, no target and
+# no focus, so all six arcs use it unchanged.
+add_namespace(sandbox_join)
+
+
+# THIS = the aligned joiner, FROM = the scenario aggressor.
+country_event:
+  id(sandbox_join.1)
+  title(sandbox_join_1_t)
+  desc(sandbox_join_1_d)
+  picture(GFX_report_event_generic_sign_treaty2)
+  is_triggered_only(yes)
+  # March with the bloc. `sandbox_joiner_accept()` does the Honor accounting and
+  # the `add_to_war`, so the tooltip and the effect cannot disagree.
+  #
+  # The AI weight is the Honor rule from the spec: an Honorable or Righteous
+  # leader answers the call, but not by betraying a country it promised to
+  # protect, so the option is weighted at zero when the victim is a friend. A
+  # dishonorable leader takes the same call whatever it promised - which is
+  # exactly what its -50 / -40 charge buys.
+  option:
+    name(sandbox_join_1_a)
+    ai_chance:
+      base(90)
+      modifier:
+        factor(0)
+        is_honored_leader()
+        sandbox_join_call_betrays_friend()
+    sandbox_joiner_accept()
+  # Stand aside. The alignment is dropped and the -15 is charged in the effect.
+  option:
+    name(sandbox_join_1_b)
+    ai_chance:
+      base(10)
+      modifier:
+        factor(4)
+        is_honored_leader()
+        sandbox_join_call_betrays_friend()
+    sandbox_joiner_shirk()

@@ -1,0 +1,339 @@
+# docs/adr/0010: the player-facing sandbox levers are country decisions, all
+# `is_ai = no`: the AI keeps running its calibrated monthly loops and never
+# spends political power on player levers. The category shell (icon, priority,
+# visibility) lives in common/decisions/categories/99_sandbox_statecraft.hsl;
+# this file is the container the engine expects around the decision blocks,
+# vanilla MEX.txt:1290 defines MEX_category_church_power the same way. The
+# header text is in common/scripted_localisation/99_sandbox_scripted_localisation.hsl.
+sandbox_statecraft:
+
+
+  # Not Libertarian (tyranny >= -75). Coercion always works; the bill arrives
+  # as lost stability, and the political power comes back as a one-off grant.
+  sandbox_emergency_crackdown:
+    icon(generic_civil_support)
+    cost(0)
+    days_re_enable(365)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      tyranny >= -75
+    complete_effect:
+      add_stability(-0.05)
+      add_political_power(50)
+      # $add_tyranny is a macro whose first argument becomes a variable NAME, so
+      # a literal compiles to `var=15` - a number, not a variable. The delta
+      # travels in a temp, the same way every other $add_honor / $add_tyranny
+      # caller passes it.
+      crackdown_delta = 15
+      $add_tyranny(crackdown_delta, tyranny_decision_crackdown)
+
+
+  # Not Despotic (tyranny < 75). The mirror lever: political power buys back
+  # stability and cools the regime.
+  sandbox_constitutional_concessions:
+    icon(generic_political_discourse)
+    cost(75)
+    days_re_enable(365)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      tyranny < 75
+    complete_effect:
+      add_stability(0.05)
+      concessions_delta = -15
+      $add_tyranny(concessions_delta, tyranny_decision_concessions)
+
+
+  # The deferred Authoritarian coup advantage (spec .scratch/salient-mechanics
+  # section 3): instead of rewriting vanilla focus `available` blocks, the
+  # player buys ruling-party popularity on demand at tyranny >= 25
+  # (is_authoritarian_leader is the Authoritarian-or-Despotic trait pair).
+  sandbox_suppress_opposition:
+    icon(generic_nationalism)
+    cost(75)
+    days_re_enable(365)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      is_authoritarian_leader()
+    complete_effect:
+      add_stability(-0.05)
+      $add_popularity(ROOT, 0.10)
+      suppress_delta = 10
+      $add_tyranny(suppress_delta, tyranny_decision_suppress)
+
+
+  # Honor is only worth reaffirming while a commitment is left to keep: at
+  # least one guarantee or faction ally, and no open friend justification (the
+  # Honor System's own abstention signal).
+  sandbox_reaffirm_commitments:
+    icon(generic_political_discourse)
+    cost(100)
+    days_re_enable(730)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      OR:
+        &guaranting[].size() > 0
+        is_in_faction(yes)
+      honor_justify_pulses == 0
+    complete_effect:
+      reaffirm_delta = 10
+      $add_honor(reaffirm_delta, honor_decision_reaffirm)
+
+
+  # -------------------------------------------------------------------------
+  # Rivalry levers (spec .salient-mechanics section 1, issue 05;
+  # docs/gdd/Rivals System.md, "Statecraft levers").
+  #
+  # All four bind to `target_array`, so the panel draws its target list from a
+  # bounded array and never runs an `every_country` / `any_country` scan:
+  # `rivals` holds at most three entries and `rival_candidates` at most ten.
+  # In every trigger below ROOT is the human and FROM is the candidate target,
+  # which is the scope pair a targeted decision passes to `target_trigger`,
+  # `available` and the completion effects.
+  #
+  # Per-target cooldown is the engine's own `days_re_enable`, tracked per
+  # (decision, target): vanilla relies on exactly that for a multi-target
+  # decision (BUL_balkan_federation_propaganda, common/decisions/BUL.txt:8621),
+  # so no cooldown ledger of our own is needed.
+  #
+  # The gate that belongs to the target rather than to us lives in
+  # `target_trigger` (FROM as the subject) and not in `available` (ROOT as the
+  # subject): a failing `target_trigger` drops that country from the list
+  # instead of greying the whole lever out, which is what the player needs to
+  # read. Conditions that are about ROOT - not human, rivalry band, free slot -
+  # sit in `available`.
+  # -------------------------------------------------------------------------
+
+  # 50 PP to cool one rivalry by 20. At 0 the standard detente path takes over:
+  # the slot clears, the opinion modifier goes, former_rivals[] starts its
+  # 24-month cooldown, and the 1-2 partner cooperation focuses gated by
+  # `$not_rival_of_PREV` become available again.
+  #
+  # Unavailable at war: a detente with a country we are fighting is a peace
+  # deal, not a lever, and against a declared scenario enemy it is off the table
+  # by design.
+  sandbox_seek_detente:
+    icon(generic_political_discourse)
+    cost(50)
+    days_re_enable(180)
+    fire_only_once(no)
+    target_array(rivals)
+    target_trigger:
+      not has_war_with(FROM)
+      FROM not in scenario_enemies[]
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      FROM->NOT->tag(ROOT)
+      $is_rivalry_at_least(FROM, 1)
+    complete_effect:
+      sandbox_rival_lever_detente()
+      custom_effect_tooltip(LocKey_statecraft_detente_tt)
+
+  # 35 PP to heat one rivalry by 20, plus a war-support bump: a visible enemy is
+  # what a government rallies the country against. Blocked on a friend (an ally,
+  # a guarantor, or a pact partner): the Honor system charges that elsewhere,
+  # and this lever should not offer it for free.
+  sandbox_stoke_rivalry:
+    icon(generic_nationalism)
+    cost(35)
+    days_re_enable(180)
+    fire_only_once(no)
+    target_array(rivals)
+    target_trigger:
+      # A friend is not a target for stoking. Same three tests as
+      # `$is_friend_of(FROM)`: an ally, a country that guarantees us, or a pact
+      # partner. Written out because HSL has no one-line negation of that OR.
+      not is_ally_with(FROM)
+      not is_guaranteed_by(FROM)
+      not has_non_aggression_pact_with(FROM)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      FROM->NOT->tag(ROOT)
+      $is_rivalry_below(FROM, 100)
+    complete_effect:
+      sandbox_rival_lever_stoke()
+      custom_effect_tooltip(LocKey_statecraft_stoke_tt)
+      add_war_support(0.02)
+
+  # 75 PP to name a national rival outright. The pool is rebuilt monthly for
+  # humans by `sandbox_refresh_rival_candidates()`; `target_trigger` re-tests the
+  # same rule per element, so a candidate that joins our faction, becomes our
+  # subject or enters the 24-month cooldown drops out of the menu between two
+  # rebuilds.
+  sandbox_declare_national_rival:
+    icon(generic_political_rally)
+    cost(75)
+    fire_only_once(no)
+    target_array(rival_candidates)
+    target_trigger:
+      FROM->sandbox_is_rival_candidate()
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      sandbox_national_rival_slot_free()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_declare_tt)
+      sandbox_rival_lever_declare()
+
+  # 75 PP and 60 days to turn a Feud into a casus belli. The Honor gate is
+  # `can_PREV_get_wargoal_on_THIS`, the same tiered test every betrayal focus
+  # uses: a NAP partner needs Inglorious or worse, a guaranteed country
+  # Dishonorable or worse, a faction ally Treacherous, and a declared scenario
+  # enemy passes unconditionally (the documented exemption).
+  #
+  # The wargoal lands in `remove_effect`, not on the click: the 60 days are the
+  # ultimatum, and cancelling the timer means no wargoal. No `days_re_enable`
+  # here - the spec gives this lever a 60-day timer, not a re-enable cooldown, so
+  # the button returns as soon as the timer resolves.
+  sandbox_press_casus_belli:
+    icon(generic_break_treaty)
+    cost(75)
+    days_remove(60)
+    fire_only_once(no)
+    target_array(rivals)
+    target_trigger:
+      not has_war_with(FROM)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      FROM->NOT->tag(ROOT)
+      $is_feud(FROM)
+      FROM->can_PREV_get_wargoal_on_THIS()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_casus_belli_tt)
+    remove_effect:
+      sandbox_rival_lever_press_casus()
+
+
+  # -------------------------------------------------------------------------
+  # Civil-war backing (spec .salient-mechanics section 1, issue 06;
+  # docs/gdd/Civil Wars.md, "Civil-war backing").
+  #
+  # The AI backs the kin side of every war automatically; a human major takes
+  # these two decisions instead, and once enrolled its backing behaves
+  # identically (monthly stockpile grant, weekly prune, strict drop on a
+  # government change). `cw_kin_candidates[]` is rebuilt by
+  # `sandbox_refresh_cw_kin_candidates()` on the civil-war hooks and weekly, so
+  # the menu is an array read, not a world scan.
+  # -------------------------------------------------------------------------
+
+  # 25 PP to join a civil war on the side that shares our government. The
+  # `target_trigger` re-tests the pool rule per element, so a side that makes
+  # peace with us or whose war ends leaves the menu before the next rebuild.
+  sandbox_back_kin_side:
+    icon(generic_civil_support)
+    cost(25)
+    fire_only_once(no)
+    target_array(cw_kin_candidates)
+    target_trigger:
+      # The trigger reads THIS = candidate / ROOT = human, which is the pair
+      # `target_trigger` gives us once we hop into FROM (vanilla does the same:
+      # `target_trigger = { FROM = { is_hosting_exile = ROOT } }`).
+      FROM->sandbox_cw_kin_candidate()
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      sandbox_cw_human_backer_eligible()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_back_kin_tt)
+      sandbox_cw_human_back()
+
+  # 0 PP to stop supporting a side. Free on purpose: an aid programme the
+  # player cannot afford to end is a trap, and the ledger (not the cost) is
+  # what keeps the monthly equipment flowing. `sandbox_cw_human_backer()` is
+  # the gate, so the lever only shows while a backing exists to drop.
+  sandbox_withdraw_backing:
+    icon(generic_political_discourse)
+    cost(0)
+    fire_only_once(no)
+    target_array(cw_back_kin)
+    target_trigger:
+      country_exists(FROM)
+    visible:
+      is_ai(no)
+    available:
+      is_ai(no)
+      sandbox_cw_human_backer()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_withdraw_backing_tt)
+      sandbox_cw_human_withdraw()
+
+
+  # -------------------------------------------------------------------------
+  # World Crisis intervention (spec .salient-mechanics section 1 and 5, issue
+  # 09; docs/gdd/Scenarios.md "Join lever").
+  #
+  # A human third party can take a side while the crisis is on the ladder: join
+  # the revisionist camp (and be called into the war at ignition like any other
+  # joiner), or guarantee a threatened country. Both lock each other out for the
+  # rest of the arc - the ledger is `sandbox_crisis_arc`, which stores the arc id
+  # the act belongs to (`sandbox_crisis_levers_free`).
+  #
+  # ADR-0009 is untouched: this is the human acting on a crisis the director
+  # started, never a human being rolled as its aggressor.
+  # -------------------------------------------------------------------------
+
+  # 50 PP to sign on with the driving power before the war starts. The terms are
+  # the AI invitation's terms (`$sandbox_joiner_enroll`): mutual access, a mutual
+  # pact and the bloc opinion, no faction - and the same call to arms at
+  # ignition, with the same Honor price if the victim turns out to be a friend.
+  sandbox_align_with_revisionist_camp:
+    icon(generic_political_rally)
+    cost(50)
+    fire_only_once(no)
+    visible:
+      is_ai(no)
+      is_scenario_third_party()
+    available:
+      is_ai(no)
+      sandbox_crisis_align_open()
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_align_tt)
+      sandbox_statecraft_align()
+
+  # 25 PP to promise a threatened country our protection. The Honor comes from
+  # the guarantee itself, not from this decision: answering it in war pays the
+  # standard +15 through `apply_honor_on_declare_war`.
+  #
+  # `target_array = global.sandbox_targets` is the bounded list the crisis already
+  # maintains, so the menu is an array read and never a world scan. The target
+  # filter drops a threatened country we already guarantee or already fight, so
+  # the button only lists promises still worth making.
+  sandbox_guarantee_crisis_target:
+    icon(generic_break_treaty)
+    cost(25)
+    fire_only_once(no)
+    target_array(global.sandbox_targets)
+    target_trigger:
+      country_exists(FROM)
+      not has_war_with(FROM)
+      not has_guaranteed(FROM)
+    visible:
+      is_ai(no)
+      is_scenario_third_party()
+    available:
+      is_ai(no)
+      sandbox_crisis_no_guarantee_yet()
+      NOT:
+        THIS in global.sandbox_joiners[]
+    complete_effect:
+      custom_effect_tooltip(LocKey_statecraft_guarantee_target_tt)
+      sandbox_statecraft_guarantee()

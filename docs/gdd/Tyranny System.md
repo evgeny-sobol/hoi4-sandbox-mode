@@ -67,20 +67,22 @@ Same discipline as Honor: `$add_tyranny()` in `common/macros.hml` is the only wr
 - `initialize_new_country_leader()`: rolls `tyranny = clamp(randi(min, max), -100, 100)`, sets `prev_tyranny = 999`, logs `tyranny_init`.
 - `inherit_tyranny_on_ruling_party_change()`: `span = max_tyranny - min_tyranny`, `roll = randi(0, span)`, `roll += min_tyranny`, then `tyranny = clamp(0.5*old + 0.5*roll, -100, 100)`. The span and the half-sums go through temps because the engine rejects a bare arithmetic expression as a `randi` argument and inside `clamp(...)` with variables.
 - `reset_tyranny_for_new_ruler()`: re-runs the range, then a full `randi(min, max)`; logs `tyranny_civil_war`.
-- `update_tyranny_gain_monthly_factor()`: writes `tyranny_war_rate`, `tyranny_stability_rate` and the summed `tyranny_gain_monthly_factor`, and logs `tyranny_factor_change` when the previous week's factor differs (`prev_tyranny_gain_monthly_factor`).
+- `update_tyranny_gain_monthly_factor()`: writes `tyranny_war_rate`, `tyranny_stability_rate`, `tyranny_law_rate` and the summed `tyranny_gain_monthly_factor`, and logs `tyranny_factor_change` when the previous week's factor differs (`prev_tyranny_gain_monthly_factor`).
 - `remove_tyranny_leader_traits()` / `remove_honor_leader_traits()`: used by `initialize_new_country_leader()`, because civil-war copies can already carry the parent's traits.
 
 ## Band effects (leader traits)
 
 One trait per band, swapped by `update_country_leader_traits()` exactly like the Honor traits. Modifiers:
 
-- **Libertarian**: `research_speed_factor +0.05`, `trade_opinion_factor +0.10`, `drift_defence_factor -0.25`, `political_power_factor -0.10`, `foreign_subversive_activites +0.15` (vanilla spelling).
-- **Liberal**: `research_speed_factor +0.02`, `trade_opinion_factor +0.05`, `drift_defence_factor -0.10`.
+- **Libertarian**: `research_speed_factor +0.10`, `consumer_goods_factor -0.10`, `compliance_growth +0.04`, `trade_opinion_factor +0.15`, `justify_war_goal_time +0.30`, `drift_defence_factor -0.30`, `political_power_factor -0.15`, `foreign_subversive_activites +0.15` (vanilla spelling).
+- **Liberal**: `research_speed_factor +0.05`, `consumer_goods_factor -0.05`, `compliance_growth +0.02`, `trade_opinion_factor +0.05`, `justify_war_goal_time +0.15`, `drift_defence_factor -0.15`, `political_power_factor -0.05`.
 - **Moderate**: none.
-- **Authoritarian**: `drift_defence_factor +0.10`, `political_power_factor +0.05`, `research_speed_factor -0.02`, `trade_opinion_factor -0.05`.
-- **Despotic**: `drift_defence_factor +0.25`, `political_power_factor +0.10`, `research_speed_factor -0.05`, `trade_opinion_factor -0.10`, `resistance_growth +0.03`.
+- **Authoritarian**: `political_power_factor +0.10`, `justify_war_goal_time -0.10`, `war_stability_factor +0.10`, `drift_defence_factor +0.15`, `research_speed_factor -0.05`, `consumer_goods_factor +0.05`, `resistance_target +0.05`, `compliance_growth -0.02`, `trade_opinion_factor -0.05`.
+- **Despotic**: `political_power_factor +0.20`, `justify_war_goal_time -0.25`, `war_stability_factor +0.20`, `drift_defence_factor +0.35`, `research_speed_factor -0.10`, `consumer_goods_factor +0.10`, `resistance_target +0.10`, `compliance_growth -0.05`, `trade_opinion_factor -0.10`.
 
-Intent: a despot keeps the ruling party in power by force and pushes decisions through faster, but pays in science, trade, and resistance in occupied territory. A libertarian is open and productive, but the party system is easy to shake from abroad.
+Intent: Tyranny is now a spirit-scale domestic trade-off between civic initiative and coercive mobilization, not a one-way penalty list. At the low end the country researches faster, needs fewer consumer goods, wins over occupied industry, and trades openly, but cannot justify a war quickly, loses political power, barely holds its own politics against foreign subversion (`drift_defence_factor` is negative, so a foreign-boosted party drift lands harder), and invites subversive activity. At the high end the ruling party gains political power and can justify war on demand, and war no longer shakes its stability; it pays in research, consumer goods, and quiet occupation (`resistance_target` rises, so occupation resistance is harder to cap, and `compliance_growth` falls). `compliance_growth` is a weekly compliance rate, so the occupation term reads in weeks rather than months; it is the only modifier that makes the two ends differ in occupied territory.
+
+Spelling note: `foreign_subversive_activites` keeps the engine's vanilla misspelling, and `war_stability_factor` is the engine's war-time stability term (used by vanilla `common/bop/` spirits), not a new name.
 
 ## Changes from national focuses (main source)
 
@@ -107,11 +109,33 @@ Focuses that already change the ruling party (e.g. a fascist coup path) do not n
 
 Any war (`has_war()`) adds `+0.25` per month (emergency powers). If at least one **owned core state is not controlled by us** the rate is `+0.50` instead (siege mentality). Offensive and defensive wars are treated the same.
 
-This **replaced** the older `update_tyranny_gain_monthly_factor()` (offensive -0.25 / defensive +0.25), whose sign contradicted the model: an aggressive war must not liberalise the aggressor. The shipped body writes the two components into `tyranny_war_rate` and `tyranny_stability_rate` and stores the sum in `tyranny_gain_monthly_factor`, so the census can report the three numbers separately.
+This **replaced** the older `update_tyranny_gain_monthly_factor()` (offensive -0.25 / defensive +0.25), whose sign contradicted the model: an aggressive war must not liberalise the aggressor. The shipped body writes the two components into `tyranny_war_rate` and `tyranny_stability_rate` and stores the sum in `tyranny_gain_monthly_factor`, so the census can report the war, stability, law and drift terms separately.
 
 ### Low stability: +0.25 per month
 
 While stability is below `0.25` (`$compare(has_stability, "<", 0.25)`), the regime clamps down. `$compare` / `$has_stability` are the `hsd` stdlib macros over engine infix triggers (`hsl/macros/stdlib.hml`): HSL's own `a < b` always compiles to `check_variable`, which is wrong for `has_stability`, so the macro emits the raw infix form. Stacks with the war rate. The check reads the current value each week, so the term disappears the week stability recovers to 25% or more.
+
+### Domestic law drift: -0.30 .. +0.55 per month
+
+Recomputed weekly inside `update_tyranny_gain_monthly_factor()` from `has_idea` checks on the laws the country is already running, so it needs no `common/ideas/` overlay and no `on_idea_added` hook. Only one economic, one trade and one conscription law can be active at a time, so the `elif` chains sum at most three terms:
+
+| Category     | Law                                                               | `tyranny_law_rate` |
+| ------------ | ----------------------------------------------------------------- | ------------------ |
+| Economy      | `tot_economic_mobilisation`, `totaler_krieg_economy`              | `+0.20`            |
+| Economy      | `war_economy`                                                     | `+0.05`            |
+| Economy      | `civilian_economy`                                                | `-0.10`            |
+| Trade        | `closed_economy`, `autarkic_economy`, `autarkic_economy_improved` | `+0.10`            |
+| Trade        | `free_trade`, `uncontrolled_exports`                              | `-0.10`            |
+| Conscription | `scraping_the_barrel`                                             | `+0.25`            |
+| Conscription | `all_adults_serve`                                                | `+0.15`            |
+| Conscription | `service_by_requirement`                                          | `+0.10`            |
+| Conscription | `disarmed_nation`, `volunteer_only`                               | `-0.10`            |
+
+Bounds: `+0.20 + 0.10 + 0.25 = +0.55` (total mobilization, closed trade, scraping the barrel) down to `-0.10 - 0.10 - 0.10 = -0.30` (civilian economy, free trade, volunteer only). The law ids are identical in vanilla and Rt56, which is why the check needs no per-mod scaling.
+
+Intent: the laws a country chooses are a standing statement about how much coercion it already accepts. A democracy that mobilizes totally and conscripts everyone drifts toward its own repression even with no war and a liberal government; a peacetime liberal on `volunteer_only` drifts back toward civic initiative faster than `tyranny_home` alone would pull it.
+
+The rate is exposed as `tyranny_law_rate` and printed by the monthly census line (`law=`), so a law change that moves the net factor is visible in `game.log` both as a `law=` step and as a `tyranny_factor_change` line.
 
 ### Elections: -5
 
@@ -127,7 +151,7 @@ Every month Tyranny moves **0.25 toward `tyranny_home`**, in addition to the sys
 
 ```
 drift = clamp(tyranny_home - tyranny, -0.25, 0.25)
-tyranny_gain_monthly_factor = war_rate + stability_rate + drift
+tyranny_gain_monthly_factor = war_rate + stability_rate + law_rate + drift
 ```
 
 The sum is applied by `$add_tyranny(tyranny_gain_monthly_factor)` in `on_monthly`; the factor itself is recomputed weekly, so a war that ends mid-month stops contributing on the next week's number.
@@ -182,13 +206,13 @@ Hooks (from vanilla `common/on_actions/00_on_actions.txt`):
 - `on_ruling_party_change`: `inherit_honor_on_ruling_party_change()`, which calls `inherit_tyranny_on_ruling_party_change()` after the Honor roll.
 - `on_civil_war_end` (ROOT winner, FROM loser): `reset_honor_for_new_ruler()`, which calls `reset_tyranny_for_new_ruler()`.
 - `on_weekly`: `update_tyranny_gain_monthly_factor()` recomputes the factor; `update_country_leader_traits()` re-applies band traits; the `sandbox_initialized` guard lazily initialises late-created countries.
-- `on_monthly`: `$add_tyranny(tyranny_gain_monthly_factor)` applies the factor.
+- `on_monthly`: `$add_tyranny(tyranny_gain_monthly_factor)` applies the factor; the census line reports `tyr=`, `tfac=`, `war=`, `stab=` and `law=` so the four terms are separable in `game.log`.
 - `on_government_change`: `update_country_leader_traits()` only (a government change that is not a ruling-party change does not reroll Tyranny).
 - Not used: `on_coup_succeeded` (ROOT is the coup victim; the new regime is a new tag caught by the weekly initialisation guard).
 
 Shipped changes to the shared effects file (`core/common/scripted_effects/99_sandbox_scripted_effects.hsl`):
 - `update_country_leader_traits()` handles both systems in one body: an `if honor != prev_honor` branch and a parallel `if tyranny != prev_tyranny` branch guarded the same way, each swapping the five traits of its system and calling its own band logger.
-- `update_tyranny_gain_monthly_factor()` is the war rate + stability rate + drift sum described above.
+- `update_tyranny_gain_monthly_factor()` is the war rate + stability rate + law rate + drift sum described above.
 - `initialize_new_country_leader()` calls `set_tyranny_range_from_government()` (which also stores `tyranny_home`) and rerolls the leader's personal rival.
 - `LocKey_honor_tt` formats both axes with `|.2=+`, so a positive Tyranny reads as "more repressive" and a positive Honor as "more honorable".
 
@@ -211,17 +235,25 @@ Log-first (the `sandbox_log_tyranny` gate), plus the monthly census line. A box 
 - [ ] A leader at -30 cannot take a purge focus; at -20 the focus is available.
 - [ ] In the `SIA_an_absolute_monarchy` / `SIA_a_constitutional_monarchy` fork a Despotic AI weighs the options 1.5 : 0.5, a Libertarian AI 0.5 : 1.5, a Moderate AI 0.5 : 0.5; no `$crossroad_modifier` is applied on top.
 - [x] With the aligned breakpoints, `high_tyranny_factor` is 0 at 25, 0.5 at 50, 1 at 75; `low_tyranny_factor` mirrors it; `medium_tyranny_factor` is 1 at 0, 0.5 at +/-50, 0 at +/-75. Code-verified: those are the exact `clamp(...)` bodies in `common/mtth/99_sandbox_factors_mtth.hsl`.
+- [x] All four non-neutral band traits carry the amplified trade-off set. Code-verified: the compiled `common/country_leader/99_sandbox_traits.txt` holds exactly the modifier lists above, and every name resolves (`grep -c` against vanilla `common/country_leader/00_traits.txt`).
+- [x] `tyranny_law_rate` is computed weekly with `has_idea` only, inside `update_tyranny_gain_monthly_factor()`, and no `common/ideas/` overlay was added: the only file there is `_sandbox`'s existing `99_sandbox_ideas.hsl` (`anti_*_sentiments` country ideas, no law overrides), and `_sandbox-r56`'s `common/ideas/` is empty. Code-verified: compiled `common/scripted_effects/99_sandbox_scripted_effects.txt` emits the three `elif` chains and `set_variable = { tyranny_law_rate = law_rate }`; the factor expression adds `law_rate` before `drift`.
+- [x] A democracy on `tot_economic_mobilisation` and `service_by_requirement` accrues `+0.30` law drift (`+0.20 + 0.10`), a peacetime country on `civilian_economy`, `free_trade` and `volunteer_only` accrues `-0.30` (`-0.10 - 0.10 - 0.10`). Code-verified arithmetically against the compiled chains; drift and war terms are separate addends, so the two cases read `+0.30` and `-0.30` before any drift.
+- [x] `sandbox_log_census()` prints `tyranny_law_rate` as `law=`, and `tyranny_factor_change` fires on a net factor move. Code-verified: the `law=` field sits between `stab=` and `g=` in the compiled census `log` line, and `prev_tyranny_gain_monthly_factor` still gates the change log.
+- [ ] Observed in a run: switching the economy or conscription law moves `law=` in the next monthly census line and fires `tyranny_factor_change`. Needs a playtest; no sandbox run was made this session.
 
-## Second iteration (not blocking)
+## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
 
-- **Liberal focus coverage.** The tagging pass is skewed toward repression: the `+20` and `+10` classes dominate the tree, `-10` is the only well-used liberal class, `-20` appears a handful of times, and the `+5` class is unused. Democracies can therefore move down only through drift and elections. A content pass over the vanilla trees for elections, constitutions, civil rights, press freedom, amnesties, and autonomy focuses is needed to tag the liberal side, and the `+5` / `-5` classes should be used for the softer items in the classification table.
-- **Authoritarian gate** once the include system can replace a vanilla condition (see "Gating focuses by band").
-- Opinion by band distance between two countries: same band +5, one band apart 0, two apart -5, three apart -10, opposite extremes -20. Gives democracies and despotisms a natural mutual dislike independent of ideology.
-- Linking Tyranny to laws (total mobilisation, universal conscription) through `on_idea_added`, if that hook is confirmed to exist.
+- **Amplified band trade-offs**: shipped - widen leader-trait modifiers to spirit-scale trade-offs (`research_speed_factor`, `consumer_goods_factor`, `compliance_growth` vs `political_power_factor`, `justify_war_goal_time`, `war_stability_factor`, `resistance_target`).
+- **Domestic law drift (`tyranny_law_rate`)**: shipped - economy, trade, and conscription laws are evaluated weekly inside `update_tyranny_gain_monthly_factor()` via `has_idea` checks (no `on_idea_added` hook or `common/ideas/` includes needed).
+- **Statecraft levers and Authoritarian party grip (ADR-0010)**: shipped as issue 04, all three country decisions `is_ai = no` in `sandbox_statecraft`, all three routing their Tyranny write through `$add_tyranny`, and all three on a 365-day `days_re_enable`.
+  - `Emergency Crackdown` - gated on `tyranny >= -75` (anything but `Libertarian`), `cost = 0`; costs `-0.05` stability and grants `+50` political power plus `+15 Tyranny` (event tag `tyranny_decision_crackdown`).
+  - `Constitutional Concessions` - gated on `tyranny < 75` (anything but `Despotic`), `cost = 75`; grants `+0.05` stability and `-15 Tyranny` (`tyranny_decision_concessions`).
+  - `Suppress Opposition` - gated on `is_authoritarian_leader()` (`Authoritarian` or `Despotic`, i.e. `tyranny >= 25`), `cost = 75`; costs `-0.05` stability, adds `+0.10` popularity to the ruling party through `$add_popularity(ROOT, 0.10)` and `+10 Tyranny` (`tyranny_decision_suppress`). This replaces brittle `-available:` focus overrides for the Authoritarian coup advantage.
+- **Statecraft header, Tyranny half**: the category description prints `tyranny`, `GetSandboxTyrannyBand` (the band trait's own name), `tyranny_gain_monthly_factor`, and all four terms separately - `tyranny_war_rate`, `tyranny_stability_rate`, `tyranny_law_rate` and a new `tyranny_home_drift`. `update_tyranny_gain_monthly_factor()` now stores the clamp result in `tyranny_home_drift` instead of keeping it in a local, because a loc string cannot recompute `clamp(tyranny_home - tyranny, -0.25, 0.25)`. The variable is seeded to 0 in `initialize_country_for_sandbox_mode()`, next to the existing `tyranny_law_rate` seed.
+- **Liberal focus coverage**: content pass over vanilla focus trees to balance `-20/-10/-5/+5` classes against `+10/+20`.
+- Opinion by band distance between two countries: same band +5, one band apart 0, two apart -5, three apart -10, opposite extremes -20.
 
 ## Out of scope for this iteration
 
-- Opinion, trade, or intel effects beyond the trait modifiers listed above.
 - Tyranny effects on subjects or overlords.
-- Player-facing decisions to raise or lower Tyranny outside focus trees.
 - Historical-mode behaviour: everything here is sandbox-only.

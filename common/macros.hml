@@ -38,6 +38,19 @@ macro sandbox_log_economic(_event_):
   if has_global_flag(sandbox_log_economic):
     $sandbox_log(_event_)
 
+# Statecraft levers (spec .salient-mechanics section 8). One gate for the whole
+# panel: `statecraft_<decision>` under a `sandbox_log_statecraft` flag, which is
+# what lets a playtest read "which lever did the player pull, at what cost" apart
+# from the axis line the lever also writes (`rivals_intensity` through
+# $add_rivalry). The axis lines stay the source of truth for the value change;
+# this line is the act itself, with the target and the political power it cost.
+#
+# Both arguments are inlined literally: macro parameters are textual, so passing
+# a temp name here would print that name instead of the value.
+macro sandbox_log_statecraft(_event_, _cost_):
+  if is_sandbox_mode_on() and has_global_flag(sandbox_log_statecraft):
+    log("#sandbox [GetDateText] [THIS.GetTag] _event_ cost=_cost_ other=[?FROM.GetTag] t=[?months_elapsed] home=[?tyranny_home|.1]")
+
 # GER inner-circle: slot = completed count among the 7 foci. The triplet is
 # filled by the caller, which knows the count before and after its focus; the
 # state-only variant below passes the same count on both sides and a zero delta,
@@ -271,6 +284,30 @@ macro is_rivalry_at_least(_tag_, _value_):
 # whatever the opinion (rule 1 of the model).
 macro is_rival_or_above(_tag_):
   $is_rivalry_at_least(_tag_, 25)
+
+# Mirror of $is_rivalry_at_least: at least one slot holding _tag_ is below
+# _value_. The mirror of a "some slot" predicate is another "some slot"
+# predicate, which is all `Stoke Rivalry`'s `rivalry < 100` ceiling needs -
+# `set_rival()` enforces one rival, one slot (issue 06), so "some slot" and
+# "the peak slot" are the same slot in every state the system can produce.
+macro is_rivalry_below(_tag_, _value_):
+  OR:
+    AND:
+      rivals[0] == _tag_
+      rivalry[0] < _value_
+    AND:
+      rivals[1] == _tag_
+      rivalry[1] < _value_
+    AND:
+      rivals[2] == _tag_
+      rivalry[2] < _value_
+
+# The PEAK form is deliberately absent. The levers gate on the plain "some slot"
+# predicates above, and `sandbox_rival_lever_add()` charges through
+# `$sandbox_add_rivalry_vs`, the shipped single-charge helper: both mean "the one
+# slot holding this tag", and `set_rival()` enforces that there is only one
+# (issue 06). A peak form would be a second definition of the same slot for a
+# state the system cannot produce.
 
 macro is_feud(_tag_):
   $is_rivalry_at_least(_tag_, 75)
@@ -638,6 +675,14 @@ macro add_rivalry(_slot_, _var_):
       sandbox_log_slot = _slot_
       sandbox_log_other = rivals[_slot_]
       $sandbox_log_rivals(rivals_intensity)
+    # Crossing into Feud against a human player: warn them, subject to the
+    # 12-month per-pair cooldown (spec .salient-mechanics section 4). Deliberately
+    # outside both branches above: a monthly +1 and a discrete +15/+25 jump (a
+    # war declaration, an event rival) both have to be able to fire it, and only
+    # the monthly case used to reach the band-crossing block.
+    if cur_rivalry < 75 and new_rivalry >= 75:
+      feud_alert_slot = _slot_
+      sandbox_feud_alert()
     if rivalry[_slot_] == 0:
       rival_slot = _slot_
       sandbox_clear_kind = 4
@@ -893,3 +938,184 @@ macro sandbox_log_sc_focus(_id_):
   if is_sandbox_mode_on() and has_global_flag(sandbox_log_scenarios):
     if is_scenario_actor():
       log("#sandbox [GetDateText] [THIS.GetTag] sc_focus _id_ sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]")
+
+
+# ---------------------------------------------------------------------------
+# Ultimatum stakes and Appeasement (spec .salient-mechanics section 5, issue 08;
+# docs/gdd/Scenarios.md, "Ultimatum stakes"). Runs inside a peak ultimatum's
+# yielding option in the TARGET's scope; `_agg_` is the aggressor's literal tag,
+# passed by the caller because PREV in an option is the event's sender and the
+# director, not the aggressor, is what fired it.
+# ---------------------------------------------------------------------------
+
+# Fewer than a quarter of the aggressor's divisions, no faction of its own, and
+# no major guarantor - the case where holding out is plainly hopeless.
+#
+# The threshold is precomputed into `global.sandbox_submit_cut` by the arc's
+# peak dispatcher, in the aggressor's own scope, and never divided here: an
+# `ai_chance` modifier body is triggers only, so a `set_temp_variable` in it
+# would be an effect in a trigger block - dropped by the engine and reported in
+# `error.log`. `check_variable` takes the dynamic variable on the left and a
+# global on the right, which is the one comparison form that needs no temp.
+#
+# `ROOT` is the yielding target throughout (an ultimatum option runs in the
+# target's scope), which is what lets the guarantor test survive the
+# `any_country` hop that replaces THIS.
+# `ROOT` is the yielding target throughout (an ultimatum option runs in the
+# target's scope), which is what lets the guarantor test survive the
+# `any_country` hop that replaces THIS. The threshold comes from the arc's own
+# stamp, so this predicate takes no arguments.
+macro sandbox_submit_hopeless():
+  raw check_variable: { THIS.num_divisions  <  global.sandbox_submit_cut }
+  not is_in_faction(yes)
+  NOT:
+    any_country:
+      is_major(yes)
+      has_guaranteed(ROOT)
+
+# The option's AI weight: base 15 instead of the placeholder 30, doubled only
+# when defiance is hopeless. Declared after the condition above because a macro
+# library resolves calls at definition time.
+macro sandbox_submit_ai_chance():
+  ai_chance:
+    base(15)
+    modifier:
+      factor(2)
+      $sandbox_submit_hopeless()
+
+
+# The full price of a `Submit`. Assembled from small macros so each piece reads
+# on its own; every caller runs in the target's scope with the aggressor passed
+# as a literal tag, because a peak ultimatum is fired by the director and PREV
+# inside its option is not the aggressor.
+
+# `sandbox_appeasement_concessions` for a year, plus the industrial drain the
+# spec prices at a fifth of the target's civilian factories. A targeted
+# `cic_to_target_factor` needs a literal tag in the idea, and ADR-0011 forbids
+# a per-tag table, so the factories move off-map instead (vanilla does the same
+# with a fixed level, `events/AAT_Denmark.txt:5955`). `level` is one factory
+# per pass: the effect takes a literal, and the count is only known here.
+macro sandbox_submit_concessions(_agg_):
+  $add_timed_idea(sandbox_appeasement_concessions, 365)
+  cic_cut = round(num_of_civilian_factories * 0.2)
+  while cic_cut > 0:
+    add_offsite_building:
+      type(industrial_complex)
+      level(-1)
+    _agg_:
+      add_offsite_building:
+        type(industrial_complex)
+        level(1)
+    cic_cut -= 1
+
+# One disputed state, moved only if the yielding country still owns it.
+# `transfer_state` gives the state to the country in scope, and the option's
+# scope is the target, so the hop into `_agg_` is what makes the aggressor the
+# new owner. A third party that annexed it earlier leaves the guard false, the
+# transfer is skipped and `sandbox_submit_land` stays 0, which is what sends
+# the option to the concession fallback instead of at land it does not hold.
+macro sandbox_submit_state(_agg_, _state_):
+  if owns_state(_state_):
+    _agg_:
+      transfer_state(_state_)
+    sandbox_submit_land = 1
+
+# Puppet the yielding target. Used for micro-states whose submission is
+# annexation in all but name (`LUX`, the Baltic trio).
+macro sandbox_submit_puppet(_agg_):
+  _agg_:
+    puppet(PREV)
+
+# A mutual non-aggression pact. One write: the relation is symmetric, and the
+# second call (from the other country) logs "already exists" and changes
+# nothing. Shared by the ultimatum `Submit` price and the `Join lever`
+# alignment - a pact is a pact whichever lever signed it.
+macro sandbox_mutual_nap(_agg_):
+  diplomatic_relation:
+    country(_agg_)
+    relation(non_aggression_pact)
+    active(yes)
+
+# Appeasement close, in the aggressor's scope. The news id and the log label
+# are the only per-arc parts; phase, repick flag and the two log lines are not.
+macro sandbox_appease_arc(_label_, _news_):
+  global.&sandbox_scenario_phase = 3
+  global.&sandbox_scenario_repick_pending = 1
+  $sandbox_log_sc(sc_appeased, _label_)
+  $sandbox_log_sc(sc_end, _label_)
+  news_event:
+    id(_news_)
+
+# `Join lever` pre-war alignment (spec .salient-mechanics section 5, issue 09).
+# THIS = the accepting joiner, _agg_ = the aggressor, passed literally by the
+# arc's own peak event. Everything is written from both sides: mutual military
+# access, a mutual non-aggression pact, the bloc opinion, and the ledger entry
+# the `Ignition` call to arms reads. No faction is formed - the aggressor's
+# `is_in_faction = no` war focuses depend on it (docs/gdd/Scenarios.md, "Join
+# lever").
+#
+# The dedup test lives here rather than in the event because both entry points
+# (the AI invitation and the human statecraft lever) share this macro, and a
+# country can only be called in once.
+macro sandbox_joiner_enroll(_agg_):
+  if THIS not in global.sandbox_joiners[]:
+    global.&sandbox_joiners[].add(THIS)
+  give_military_access(_agg_)
+  _agg_:
+    give_military_access(PREV)
+  $add_opinion_modifier(_agg_, scenario_ally)
+  _agg_:
+    $add_opinion_modifier(PREV, scenario_ally)
+  $sandbox_mutual_nap(_agg_)
+
+# Great-power arm, part two: tear up the guarantees the yielding country holds
+# on the aggressor's neighbours. Walking the aggressor's neighbours rather than
+# the whole world is both cheaper and exactly the set the spec names.
+#
+# The `if` wraps the whole body rather than sitting in a `limit`: inside
+# `ROOT = { }` under a neighbour loop, THIS is ROOT, so a `limit` on
+# `has_guaranteed = THIS` would ask whether the target guarantees itself and
+# cancel nothing. Written this way PREV is still the neighbour at both the test
+# and the cancel.
+macro sandbox_submit_drop_guarantees(_agg_):
+  _agg_:
+    every_neighbor_country:
+      ROOT:
+        if has_guaranteed(PREV):
+          diplomatic_relation:
+            country(PREV)
+            relation(guarantee)
+            active(no)
+
+# The ledger entry the director reads: the yielding target records itself so the
+# arc can tell a full yield from a partial one.
+#
+# The resolution check runs here, not only on the monthly tick, because the
+# ticket requires the arc to close in the same event that produced the last
+# submission: waiting for the tick would leave a fully yielded arc on the ladder
+# for up to a month and let `peak_timeout` race it. The check is idempotent
+# (phase 2 gate, then phase 3), so a mixed `Defy` / `Submit` arc simply finds a
+# hold-out and stays at peak.
+macro sandbox_submit_record():
+  if THIS not in global.sandbox_submitted_targets[]:
+    global.&sandbox_submitted_targets[].add(THIS)
+    $sandbox_log_sc(sc_submit, THIS.GetTag)
+  sandbox_scenario_check_appeasement()
+
+# Every live declared target has yielded: the `Appeasement` condition. A target
+# that no longer exists cannot hold out, and one already the aggressor's subject
+# has nothing left to concede; both count as satisfied, the same rule the derail
+# arm uses, so the two cannot disagree about a half-annexed arc. A target that
+# defied holds no ledger entry and is still in the world, so a mixed `Defy` /
+# `Submit` arc never takes this branch.
+macro sandbox_targets_all_submitted(_agg_):
+  global.sandbox_submitted_targets[].size() > 0
+  NOT:
+    any_other_country:
+      THIS in global.sandbox_targets[]
+      not THIS in global.sandbox_submitted_targets[]
+      not THIS->is_subject_of(_agg_)
+      not THIS->has_war_with(_agg_)
+
+
+

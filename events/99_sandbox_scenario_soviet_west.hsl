@@ -15,7 +15,10 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, soviet_west_crisis)
-    $sandbox_add_rivalry_vs(EST, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(EST, 10)
+    else:
+      $sandbox_add_rivalry_vs(POL, 10)
     add_war_support(0.05)
   option:
     name(sandbox_soviet_west_1_b)
@@ -33,9 +36,20 @@ country_event:
     tag(EST | POL)
   option:
     name(sandbox_soviet_west_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Estonia and Poland are border targets, but Estonia is a micro-state whose
+    # submission in this arc is annexation: puppet it outright. Poland keeps
+    # its rump and cedes the eastern frontier (Lwow, Tarnopol).
+    if tag(EST):
+      $sandbox_submit_puppet(SOV)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(SOV, 90)
+      $sandbox_submit_state(SOV, 91)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, soviet_west_ult_2_submit)
@@ -61,9 +75,19 @@ country_event:
     tag(LAT | ROM)
   option:
     name(sandbox_soviet_west_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Latvia is the second Baltic micro-state and is puppeted; Romania cedes
+    # Bessarabia, the province the note actually names.
+    if tag(LAT):
+      $sandbox_submit_puppet(SOV)
+    else:
+      sandbox_submit_land = 0
+      $sandbox_submit_state(SOV, 78)
+      $sandbox_submit_state(SOV, 766)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, soviet_west_ult_3_submit)
@@ -89,9 +113,10 @@ country_event:
     tag(LIT)
   option:
     name(sandbox_soviet_west_5_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
     SOV:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, soviet_west_ult_5_submit)
@@ -107,6 +132,10 @@ country_event:
     $sandbox_log_sc(sc_crisis, soviet_west_ult_5_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 country_event:
   id(sandbox_soviet_west.4)
   title(sandbox_soviet_west_4_t)
@@ -123,10 +152,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(SOV)
-    SOV:
-      give_military_access(PREV)
-    $add_opinion_modifier(SOV, scenario_ally)
+    $sandbox_joiner_enroll(SOV)
     $sandbox_log_sc(sc_join, soviet_west_joined)
   option:
     name(sandbox_soviet_west_4_b)

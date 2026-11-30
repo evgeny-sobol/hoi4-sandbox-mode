@@ -1,0 +1,299 @@
+# docs/gdd/Scenarios.md "World broadcasts": one diegetic world news_event when an
+# arc escalates at the crises rung and one when its ultimatums go out at peak.
+# Two events per arc, at most two broadcasts before the arc resolves (ignition,
+# derail or appeasement). Prose is strictly diegetic - capitals, rulers and
+# frontiers only; it never names the director, the arc or a target variant
+# (CONTEXT.md: Crisis). Variant-dependent wording lives in a conditional `desc`,
+# so a rung still produces exactly one broadcast.
+add_namespace(sandbox_news)
+
+# nazi_germany: crises rung. A presses Prague, B presses Paris.
+news_event:
+  id(sandbox_news.1)
+  title(sandbox_news_1_t)
+  desc:
+    text(sandbox_news_1_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_1_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_1_a)
+
+# nazi_germany: peak rung. A sends notes to Prague and Warsaw, B to Paris and London.
+news_event:
+  id(sandbox_news.2)
+  title(sandbox_news_2_t)
+  desc:
+    text(sandbox_news_2_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_2_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_2_a)
+
+# fascist_italy: crises rung. A looks west, B looks to the Adriatic and the Alps.
+news_event:
+  id(sandbox_news.3)
+  title(sandbox_news_3_t)
+  desc:
+    text(sandbox_news_3_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_3_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_3_a)
+
+# fascist_italy: peak rung.
+news_event:
+  id(sandbox_news.4)
+  title(sandbox_news_4_t)
+  desc:
+    text(sandbox_news_4_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_4_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_4_a)
+
+# militarist_japan: crises rung. A on the mainland, B toward Siberia.
+news_event:
+  id(sandbox_news.5)
+  title(sandbox_news_5_t)
+  desc:
+    text(sandbox_news_5_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_5_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_5_a)
+
+# militarist_japan: peak rung.
+news_event:
+  id(sandbox_news.6)
+  title(sandbox_news_6_t)
+  desc:
+    text(sandbox_news_6_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_6_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_6_a)
+
+# soviet_west: crises rung. A toward the Baltic, B toward Poland.
+news_event:
+  id(sandbox_news.7)
+  title(sandbox_news_7_t)
+  desc:
+    text(sandbox_news_7_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_7_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_7_a)
+
+# soviet_west: peak rung.
+news_event:
+  id(sandbox_news.8)
+  title(sandbox_news_8_t)
+  desc:
+    text(sandbox_news_8_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_8_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_8_a)
+
+# napoleonic_france: crises rung (one variant, the Low Countries).
+news_event:
+  id(sandbox_news.9)
+  title(sandbox_news_9_t)
+  desc(sandbox_news_9_d)
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_9_a)
+
+# napoleonic_france: peak rung.
+news_event:
+  id(sandbox_news.10)
+  title(sandbox_news_10_t)
+  desc(sandbox_news_10_d)
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_10_a)
+
+# monarchical_great_britain: crises rung (Ireland in every variant).
+news_event:
+  id(sandbox_news.11)
+  title(sandbox_news_11_t)
+  desc(sandbox_news_11_d)
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_11_a)
+
+# monarchical_great_britain: peak rung.
+news_event:
+  id(sandbox_news.12)
+  title(sandbox_news_12_t)
+  desc(sandbox_news_12_d)
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_12_a)
+
+# ---------------------------------------------------------------------------
+# Settlements (issue 08). One per arc, fired when every live target of the
+# variant yielded and the director closes the arc as `Appeasement`. The cadence
+# rule in the header applies: this is the arc's third and last broadcast, and it
+# only ever fires from that resolution, so an arc that ignites or derails stays
+# at two. Prose is diegetic throughout - capitals, frontiers, signed papers -
+# and never names the director, the arc or the variant.
+# ---------------------------------------------------------------------------
+
+# nazi_germany: A settles with Prague and Warsaw, B with Paris and London.
+news_event:
+  id(sandbox_news.13)
+  title(sandbox_news_13_t)
+  desc:
+    text(sandbox_news_13_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_13_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_13_a)
+
+# fascist_italy: A settles with London and Paris, B with Belgrade and Bern.
+news_event:
+  id(sandbox_news.14)
+  title(sandbox_news_14_t)
+  desc:
+    text(sandbox_news_14_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_14_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_14_a)
+
+# militarist_japan: A settles on the mainland, B in Siberia and the steppe.
+news_event:
+  id(sandbox_news.15)
+  title(sandbox_news_15_t)
+  desc:
+    text(sandbox_news_15_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_15_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_15_a)
+
+# soviet_west: A settles on the Baltic, B with Warsaw and Bucharest.
+news_event:
+  id(sandbox_news.16)
+  title(sandbox_news_16_t)
+  desc:
+    text(sandbox_news_16_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_16_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_16_a)
+
+# napoleonic_france: one variant, the Low Countries.
+news_event:
+  id(sandbox_news.17)
+  title(sandbox_news_17_t)
+  desc(sandbox_news_17_d)
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_17_a)
+
+# monarchical_great_britain: Ireland in every variant, plus the rival power.
+news_event:
+  id(sandbox_news.18)
+  title(sandbox_news_18_t)
+  desc(sandbox_news_18_d)
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_18_a)

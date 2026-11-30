@@ -23,3 +23,87 @@ is_scenario_actor:
   OR:
     is_live_scenario_aggressor()
     THIS in global.sandbox_targets[]
+
+
+# docs/gdd/Scenarios.md "Join lever", human crisis levers (issue 09, ADR-0010).
+# A human third party may intervene while a crisis is on the ladder: phase 1-2
+# of a live arc, and THIS is neither the driving power nor one of its declared
+# targets. ADR-0009 keeps a human out of the aggressor's seat, so "third party"
+# is the only role these levers have to recognise.
+#
+# Every country reference here is `var:global.<name>`, the form vanilla uses for
+# a runtime tag (`events/BBA_Ethiopia.txt:3497`). A bare `global.<name>` is a
+# number or a tag token depending on the argument, not a country scope.
+is_scenario_third_party:
+  is_sandbox_mode_on()
+  is_ai(no)
+  global.sandbox_scenario > 0
+  global.sandbox_scenario_phase >= 1
+  global.sandbox_scenario_phase <= 2
+  global.sandbox_aggressor != 0
+  NOT:
+    THIS in global.sandbox_targets[]
+  NOT:
+    tag(var:global.sandbox_aggressor)
+
+# Nothing has been played on this crisis yet. The ledger stores the arc id
+# rather than a boolean, so an act from an arc that has since been repicked
+# reads as "nothing done" with no reset sweep over the world at pick time. The
+# variable is seeded to 0 at country init, so the comparison never reads an
+# undefined name.
+sandbox_crisis_levers_free:
+  sandbox_crisis_arc != global.sandbox_scenario
+
+# `Guarantee Crisis Target` gate: the arc carries no alignment yet, and no
+# earlier guarantee of this same arc has blocked it. `sandbox_crisis_side` is
+# what tells the two apart - 1 means the camp was joined this arc, 2 or the
+# untouched 0 means it was not - so a second threatened country of the arc can
+# still be promised protection while the alignment stays locked.
+sandbox_crisis_no_guarantee_yet:
+  OR:
+    sandbox_crisis_arc != global.sandbox_scenario
+    sandbox_crisis_side == 0
+    sandbox_crisis_side == 2
+
+# `Align with Revisionist Camp` gate, exactly the ticket's list: the ledger is
+# free, the human is not enrolled already, it is not fighting the driving power,
+# its ideology is not the aggressor's enemy, and it guarantees no threatened
+# country (a promise to a victim and a place in the attacking camp cannot both
+# be held). The enemy-ideology test hops into the aggressor because that scripted
+# trigger reads THIS against PREV, and PREV of that hop is the human.
+#
+# The guarantee test walks our own guarantees (`any_guaranteed_country`, bounded
+# by how many countries we promised to defend) and checks each against the
+# declared list, rather than walking the world and testing a guarantee on every
+# country. `var:` takes a bare name, never an indexed element, so this avoids
+# `has_guaranteed(var:global.sandbox_targets^n)` entirely.
+sandbox_crisis_align_open:
+  sandbox_crisis_levers_free()
+  NOT:
+    THIS in global.sandbox_joiners[]
+  country_exists(var:global.sandbox_aggressor)
+  not has_war_with(var:global.sandbox_aggressor)
+  var:global.sandbox_aggressor:
+    NOT:
+      has_enemy_ideology_with_PREV()
+  NOT:
+    any_guaranteed_country:
+      THIS in global.sandbox_targets[]
+# The call-to-arms AI weight (issue 09): an Honorable or Righteous joiner refuses
+# a call that would have it attack a country it promised to protect or not to
+# attack. THIS runs in the joiner's own scope and iterates the declared targets,
+# so the friendship legs read in the one direction that matters: `has_guaranteed`
+# is the promise the joiner gave, not the one it received (which `$is_friend_of`
+# would also accept, and which is no betrayal to break).
+#
+# Only a target the aggressor is actually fighting counts: `add_to_war` joins the
+# whole war, so a friend of a target that has not been attacked is not the person
+# this call asks us to shoot at.
+sandbox_join_call_betrays_friend:
+  any_country:
+    THIS in global.sandbox_targets[]
+    has_war_with(FROM)
+    OR:
+      is_ally_with(ROOT)
+      is_guaranteed_by(ROOT)
+      has_non_aggression_pact_with(ROOT)

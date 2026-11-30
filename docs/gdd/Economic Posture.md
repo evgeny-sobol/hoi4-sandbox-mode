@@ -211,6 +211,11 @@ duration, but no free text, so what has no field travels in the event name:
   `age` is the months since the previous grant.
 - `ec_channel_unavailable` - reserved for the wave 3 seller channel (see "Not
   yet verified"); nothing emits it yet.
+- `ec_alert_embargo` - the incoming-embargo notice of the second iteration.
+  Actor is the line's tag (the embargoing country), `other` is the embargoed
+  human, `old`/`new`/`delta` are `0`/`1`/`1` because the notice is an act rather
+  than a value change, `slot` is `-1`. Emitted by `sandbox_embargo_alert()` from
+  `sandbox_economic_embargo_send()` right after the `ec_embargo_sent` line.
 
 ## Not yet verified
 
@@ -262,16 +267,19 @@ first cut of the sweep, is `.scratch/economic-posture/verification-run.md`.
 - [x] Historical session: nothing happens, no `ec_` lines. Configuration 4 of
       the 2026-10-19 run: `sandbox_start historical=1`, then the log carries only
       the two startup `#sandbox` lines for three years.
+- [ ] An AI embargo against a human player fires `sandbox_rivals.2` once per send (`ec_alert_embargo`), and an embargo against an AI fires nothing.
 - [x] `check_economic_posture.py` passes on both mods' generated files
       (`problems: 0`, 825 plans, 275 tags each; the checker's negative case
       fails on a deliberately edited value and on a fourth plan).
+
+## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)
+
+- **Incoming `Embargo` notice**: `country_event sandbox_rivals.2` (`events/99_sandbox_alerts.hsl`, core-owned) is fired on a human target by `sandbox_embargo_alert()` whenever an AI embargoes them. It is unconditional - an AI already caps itself at two embargoes per actor - and it is the first half of the item; the `sandbox_statecraft` header list of active embargoes is still ticket 04.
 
 ## Out of scope
 
 - Player decisions ("embargo this country", "seek a trade agreement"): the
   vanilla actions stay as they are.
-- News events and notifications: a player who learns of an AI embargo reads the
-  diplomacy screen, as today.
 - Lend-lease bias, volunteers and loans: the same attitude link, but each needs
   its own acceptance story.
 - Tuning: the shipped numbers are starter values, calibrated from the telemetry

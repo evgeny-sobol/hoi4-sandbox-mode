@@ -15,7 +15,10 @@ country_event:
     ai_chance:
       factor(85)
     $sandbox_log_sc(sc_crisis, militarist_japan_crisis)
-    $sandbox_add_rivalry_vs(CHI, 10)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(CHI, 10)
+    else:
+      $sandbox_add_rivalry_vs(SOV, 10)
     add_war_support(0.05)
   option:
     name(sandbox_militarist_japan_1_b)
@@ -33,9 +36,21 @@ country_event:
     tag(CHI | SOV)
   option:
     name(sandbox_militarist_japan_2_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # China cedes the northern border provinces; the Soviet Union is an
+    # overseas hegemony target and pays in industry and guarantees instead,
+    # because no Japanese army can walk into Siberia to collect land.
+    if tag(CHI):
+      sandbox_submit_land = 0
+      $sandbox_submit_state(JAP, 1039)
+      $sandbox_submit_state(JAP, 608)
+      if sandbox_submit_land == 0:
+        $sandbox_submit_concessions(JAP)
+    else:
+      $sandbox_submit_concessions(JAP)
+      $sandbox_submit_drop_guarantees(JAP)
+    $sandbox_mutual_nap(JAP)
+    $sandbox_submit_record()
     JAP:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_2_submit)
@@ -47,6 +62,7 @@ country_event:
     JAP:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_2_defy)
 
 # Ultimatum 3 (AST | MON).
@@ -60,9 +76,14 @@ country_event:
     tag(AST | MON)
   option:
     name(sandbox_militarist_japan_3_a)
-    ai_chance:
-      factor(30)
-    add_war_support(-0.10)
+    $sandbox_submit_ai_chance()
+    # Australia and Mongolia are both overseas or landlocked targets that Tokyo
+    # could reach only by sea or through Siberia, so the price is industrial,
+    # not territorial.
+    $sandbox_submit_concessions(JAP)
+    $sandbox_submit_drop_guarantees(JAP)
+    $sandbox_mutual_nap(JAP)
+    $sandbox_submit_record()
     JAP:
       add_war_support(0.05)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_3_submit)
@@ -74,9 +95,14 @@ country_event:
     JAP:
       add_war_support(0.05)
       $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, militarist_japan_ult_3_defy)
 
 # Peak phase: a top-2 open-pool candidate is offered a place in the bloc.
+# Accepting enrolls the joiner in `global.sandbox_joiners[]` with mutual
+# access, a mutual pact and the bloc opinion (issue 09); the `Ignition`
+# call to arms reads that ledger and sends `sandbox_join.1`. No faction is
+# formed, so the aggressor's `is_in_faction = no` war focuses stay open.
 country_event:
   id(sandbox_militarist_japan.4)
   title(sandbox_militarist_japan_4_t)
@@ -93,10 +119,7 @@ country_event:
     if is_in_faction(yes):
       set_country_flag(sandbox_honor_skip_leave_faction)
       leave_faction(yes)
-    give_military_access(JAP)
-    JAP:
-      give_military_access(PREV)
-    $add_opinion_modifier(JAP, scenario_ally)
+    $sandbox_joiner_enroll(JAP)
     $sandbox_log_sc(sc_join, militarist_japan_joined)
   option:
     name(sandbox_militarist_japan_4_b)
