@@ -28,7 +28,14 @@ sandbox_statecraft:
       # travels in a temp, the same way every other $add_honor / $add_tyranny
       # caller passes it.
       crackdown_delta = 15
-      $add_tyranny(crackdown_delta, tyranny_decision_crackdown)
+      # The macro's tooltip would print the temp's NAME (crackdown_delta), not its
+      # value: custom_effect_tooltip passes VALUE as a raw token. Hide it and
+      # show the literal instead; keep this number equal to the temp above.
+      hidden_effect:
+        $add_tyranny(crackdown_delta, tyranny_decision_crackdown)
+      custom_effect_tooltip:
+        localization_key(LocKey_tyranny_change_tt)
+        VALUE(15)
 
 
   # Not Despotic (tyranny < 75). The mirror lever: political power buys back
@@ -46,7 +53,14 @@ sandbox_statecraft:
     complete_effect:
       add_stability(0.05)
       concessions_delta = -15
-      $add_tyranny(concessions_delta, tyranny_decision_concessions)
+      # The macro's tooltip would print the temp's NAME (concessions_delta), not its
+      # value: custom_effect_tooltip passes VALUE as a raw token. Hide it and
+      # show the literal instead; keep this number equal to the temp above.
+      hidden_effect:
+        $add_tyranny(concessions_delta, tyranny_decision_concessions)
+      custom_effect_tooltip:
+        localization_key(LocKey_tyranny_change_tt)
+        VALUE(-15)
 
 
   # The deferred Authoritarian coup advantage (spec .scratch/salient-mechanics
@@ -67,7 +81,14 @@ sandbox_statecraft:
       add_stability(-0.05)
       $add_popularity(ROOT, 0.10)
       suppress_delta = 10
-      $add_tyranny(suppress_delta, tyranny_decision_suppress)
+      # The macro's tooltip would print the temp's NAME (suppress_delta), not its
+      # value: custom_effect_tooltip passes VALUE as a raw token. Hide it and
+      # show the literal instead; keep this number equal to the temp above.
+      hidden_effect:
+        $add_tyranny(suppress_delta, tyranny_decision_suppress)
+      custom_effect_tooltip:
+        localization_key(LocKey_tyranny_change_tt)
+        VALUE(10)
 
 
   # Honor is only worth reaffirming while a commitment is left to keep: at
@@ -88,7 +109,14 @@ sandbox_statecraft:
       honor_justify_pulses == 0
     complete_effect:
       reaffirm_delta = 10
-      $add_honor(reaffirm_delta, honor_decision_reaffirm)
+      # The macro's tooltip would print the temp's NAME (reaffirm_delta), not its
+      # value: custom_effect_tooltip passes VALUE as a raw token. Hide it and
+      # show the literal instead; keep this number equal to the temp above.
+      hidden_effect:
+        $add_honor(reaffirm_delta, honor_decision_reaffirm)
+      custom_effect_tooltip:
+        localization_key(LocKey_honor_change_tt)
+        VALUE(10)
 
 
   # -------------------------------------------------------------------------
