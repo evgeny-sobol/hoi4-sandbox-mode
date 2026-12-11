@@ -1,4 +1,6 @@
-# LaR SCW is lar_spain.2 (not spain.1). Log when the plot mission actually fires.
+# LaR SCW is lar_spain.2 (not spain.1). Log only: the war is exempt from the
+# cap and cooldown (docs/adr/0012), whichever route queues it (the plot
+# missions, SPR_disband_the_army_mission or the SPR_disband_the_army focus).
 country_event[id = lar_spain.2]:
   immediate:
     $sandbox_log_cw_event(lar_spain.2)
