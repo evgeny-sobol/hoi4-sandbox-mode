@@ -1034,10 +1034,10 @@ sandbox_cw_backing_on_gov_change():
 # sandbox_delay_capped_cw_missions_mod(), defined in each mod's per-mod
 # catalog (common/scripted_effects/99_sandbox_scenarios.hsl), because the
 # mission ids there are not portable across mods (docs/gdd/Scenarios.md:42).
+# The Spanish Civil War is exempt from the cap and cooldown (ADR-0012), so the
+# LaR military-plot missions are deliberately absent from this list.
 sandbox_delay_capped_cw_missions():
   if sandbox_civil_war_ai_blocked():
-    $sandbox_delay_mission_if_capped(SPA_military_plot_nationalists)
-    $sandbox_delay_mission_if_capped(SPR_military_plot_republicans)
     $sandbox_delay_mission_if_capped(AST_veterans_revolt)
     $sandbox_delay_mission_if_capped(POL_peasants_strike)
     $sandbox_delay_mission_if_capped(PER_civil_war_imminent)
@@ -1153,11 +1153,10 @@ sandbox_retry_est_civil_war_fuse():
 
 # Pattern A / on_daily skips have no vanilla effect to hook. Log the wait
 # so a capped observer game is distinguishable from "MTTH has not rolled".
+# Spain never waits (ADR-0012), so it has no line here.
 sandbox_log_waiting_cw_fuses():
   if is_sandbox_mode_on() and has_global_flag(sandbox_log_civil_wars):
     if sandbox_civil_war_ai_blocked():
-      if original_tag($SPR) and not has_civil_war() and not has_global_flag(spanish_civil_war) and not has_global_flag(scw_over):
-        $sandbox_log_cw_defer(spain)
       if original_tag($AST) and sandbox_ast_veterans_fuse_ready():
         $sandbox_log_cw_defer(on_daily_AST)
       if sandbox_jap_sfl_fuse_ready():

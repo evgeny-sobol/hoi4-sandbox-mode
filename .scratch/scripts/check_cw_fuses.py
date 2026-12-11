@@ -1,6 +1,9 @@
 """Guard against new civil-war fuses.
 
-A civil-war fuse is any `start_civil_war` outside `common/national_focus`.
+A civil-war fuse is any `start_civil_war` or `add_civil_war_target` outside
+`common/national_focus`. Both start a civil war that the cap counts:
+`add_civil_war_target` turns a war declared on a released tag into one (the
+Rt56 MPL collapse, for example), with no `start_civil_war` in the block.
 The mod gates a fuse at its caller (an event trigger, a decision ai_will_do, a
 mission delay), so a fuse cannot be proven "gated" from the site alone. This
 guard instead fails when a NEW fuse appears - a game update adding one - so the
@@ -28,8 +31,17 @@ import sys
 from pathlib import Path
 
 SCAN_DIRS = ["common/decisions", "common/scripted_effects", "common/on_actions",
-             "common/balance_of_power", "common/operations", "events"]
+             "common/bop", "common/operations", "events"]
+# A substring match on purpose: a call to a wrapper effect such as
+# `SOV_start_civil_war = yes` is a fuse site too.
+FUSE = re.compile(r"start_civil_war|add_civil_war_target")
 EVENT_ID = re.compile(r"^\s*id\s*=\s*([A-Za-z0-9_.]+)")
+# A BoP fuse is named after its range (or side) id: the BoP id alone would let
+# a new fuse in another range of the same BoP hide behind an old site.
+BOP_ID = re.compile(r"^\s*id\s*=\s*([A-Za-z0-9_.]+)")
+BOP_ID_PARENTS = {"range", "side"}
+BLOCK_TOKEN = re.compile(r"([A-Za-z0-9_.]+)\s*=\s*\{|\{|\}")
+TOOLTIP_KEYS = {"effect_tooltip", "custom_effect_tooltip"}
 DEC_ID = re.compile(r"^\t{1,2}([A-Za-z0-9_]+)\s*=\s*\{")
 SE_NAME = re.compile(r"^([A-Za-z0-9_]+)\s*[:=]\s*\{?\s*$")
 OP_ID = re.compile(r"^([A-Za-z0-9_]+)\s*=\s*\{")
@@ -77,6 +89,16 @@ def scanned_files(roots: list[Path]) -> list[tuple[str, Path]]:
     return sorted(winner.values(), key=lambda item: item[0])
 
 
+def track_blocks(code: str, stack: list[str]) -> None:
+    """Push the key of every block opened on the line, pop every close."""
+    for tok in BLOCK_TOKEN.finditer(code):
+        if tok.group(0) == "}":
+            if stack:
+                stack.pop()
+        else:
+            stack.append(tok.group(1) or "")
+
+
 def current(roots: list[Path]) -> set[str]:
     out: set[str] = set()
     for rel, p in scanned_files(roots):
@@ -84,26 +106,39 @@ def current(roots: list[Path]) -> set[str]:
             continue
         rx = id_matcher(rel)
         is_event = rel.startswith("events/")
+        is_bop = rel.startswith("common/bop/")
         cur = "?"
         depth = 0
+        stack: list[str] = []
         for ln in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-            # A real fuse is a `start_civil_war = {` effect. Skip comments
-            # and display-only tooltips, which contain the same substring.
+            # A real fuse is a `start_civil_war = {` or `add_civil_war_target`
+            # effect. Skip comments and display-only tooltips, which contain
+            # the same substring.
             code = ln.split("#", 1)[0]
             line_depth = depth
+            parent = stack[-1] if stack else ""
+            in_tooltip = any(k in TOOLTIP_KEYS for k in stack)
             depth += code.count("{") - code.count("}")
-            if "custom_effect_tooltip" in code or "effect_tooltip" in code:
+            track_blocks(code, stack)
+            if in_tooltip or "custom_effect_tooltip" in code or "effect_tooltip" in code:
                 continue
             m = rx.match(ln)
+            # In a BoP file the top-level block names the BoP; inside it only a
+            # range or side id renames the site.
+            if is_bop and line_depth > 0:
+                m = BOP_ID.match(ln) if parent in BOP_ID_PARENTS else None
             # An event's own id sits at depth 1. Nested `id =` lines belong to
             # queued events (`country_event = { id = x }`); the compiled HSL
             # output splits those one-liners, so without the depth test the
             # site would be named after the queued event.
             if is_event and line_depth != 1:
                 m = None
-            if m and "start_civil_war" not in ln and m.group(1) not in GENERIC_KEYS:
+            # A block whose own name holds the token (`SOV_start_civil_war = {`)
+            # defines a wrapper: it names the sites in its body and is not one.
+            is_def = bool(m) and bool(FUSE.search(m.group(1)))
+            if m and (is_def or not FUSE.search(ln)) and m.group(1) not in GENERIC_KEYS:
                 cur = m.group(1)
-            if "start_civil_war" in code:
+            if FUSE.search(code) and not is_def:
                 out.add(f"{rel}:{cur}")
     return out
 
