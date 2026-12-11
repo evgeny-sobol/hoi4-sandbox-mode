@@ -7,10 +7,19 @@ guard instead fails when a NEW fuse appears - a game update adding one - so the
 maintainer reviews it and either gates it or allowlists it.
 
 Usage:
-  check_cw_fuses.py <vanilla_root> [--update]
+  check_cw_fuses.py <root> [<root> ...] [--update]
 
-Without --update it compares the current sites with the baseline beside this
-script and exits 1 if a site is new. With --update it rewrites the baseline.
+Roots are read in override order: a later root's file at the same relative
+path replaces an earlier one, the way the game loads a mod over the base game.
+Typical per-mod run (vanilla, then the Rt56 workshop, then the mod itself):
+  check_cw_fuses.py <vanilla> <workshop> <mod>
+
+With one root the result is the same as before the multi-root support.
+
+The baseline is a file beside this script. Each mod keeps its own copy
+(`check_cw_fuses_baseline`); the sync no longer copies it. Without --update
+the run compares the current sites with the baseline and exits 1 if a site
+is new. With --update it rewrites the baseline from the roots given.
 """
 from __future__ import annotations
 
@@ -50,39 +59,56 @@ def id_matcher(rel: str):
     return OP_ID
 
 
-def current(root: Path) -> set[str]:
-    out: set[str] = set()
-    for d in SCAN_DIRS:
-        base = root / d
-        if not base.is_dir():
-            continue
-        for p in sorted(base.rglob("*.txt")):
-            rel = p.relative_to(root).as_posix()
-            if "national_focus" in rel:
+def scanned_files(roots: list[Path]) -> list[tuple[str, Path]]:
+    """Return (relative path, file) for every scanned file, later roots winning.
+
+    Keys are compared case-insensitively, because the game (on Windows) treats
+    `Events/x.txt` and `events/x.txt` as one file.
+    """
+    winner: dict[str, tuple[str, Path]] = {}
+    for root in roots:
+        for d in SCAN_DIRS:
+            base = root / d
+            if not base.is_dir():
                 continue
-            rx = id_matcher(rel)
-            cur = "?"
-            for ln in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-                # A real fuse is a `start_civil_war = {` effect. Skip comments
-                # and display-only tooltips, which contain the same substring.
-                code = ln.split("#", 1)[0]
-                if "custom_effect_tooltip" in code or "effect_tooltip" in code:
-                    continue
-                m = rx.match(ln)
-                if m and "start_civil_war" not in ln and m.group(1) not in GENERIC_KEYS:
-                    cur = m.group(1)
-                if "start_civil_war" in code:
-                    out.add(f"{rel}:{cur}")
+            for p in base.rglob("*.txt"):
+                rel = p.relative_to(root).as_posix()
+                winner[rel.lower()] = (rel, p)
+    return sorted(winner.values(), key=lambda item: item[0])
+
+
+def current(roots: list[Path]) -> set[str]:
+    out: set[str] = set()
+    for rel, p in scanned_files(roots):
+        if "national_focus" in rel:
+            continue
+        rx = id_matcher(rel)
+        cur = "?"
+        for ln in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            # A real fuse is a `start_civil_war = {` effect. Skip comments
+            # and display-only tooltips, which contain the same substring.
+            code = ln.split("#", 1)[0]
+            if "custom_effect_tooltip" in code or "effect_tooltip" in code:
+                continue
+            m = rx.match(ln)
+            if m and "start_civil_war" not in ln and m.group(1) not in GENERIC_KEYS:
+                cur = m.group(1)
+            if "start_civil_war" in code:
+                out.add(f"{rel}:{cur}")
     return out
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print("usage: check_cw_fuses.py <vanilla_root> [--update]", file=sys.stderr)
+    args = sys.argv[1:]
+    update = "--update" in args
+    roots = [Path(a) for a in args if a != "--update"]
+    if not roots:
+        print("usage: check_cw_fuses.py <root> [<root> ...] [--update]", file=sys.stderr)
         return 2
-    root = Path(sys.argv[1])
-    now = current(root)
-    if "--update" in sys.argv:
+    now = current(roots)
+    if len(roots) > 1:
+        print("roots (override order): " + " < ".join(str(r) for r in roots))
+    if update:
         BASELINE.write_text("\n".join(sorted(now)) + "\n", encoding="utf-8")
         print(f"baseline written: {len(now)} sites")
         return 0

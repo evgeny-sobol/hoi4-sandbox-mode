@@ -1,3 +1,7 @@
+v0.5.2:
+* feat: the mod now runs on Hearts of Iron IV 1.20.2
+* fix: game update 1.20.2 gave Romania two new To The Bitter End AI plans, an alternative communist and an alternative democratic path, that kept running in sandbox mode; both are switched off there now, like the rest of Romania's plans
+
 v0.5.1:
 * feat: the mod text is now shipped in all ten game languages - Brazilian Portuguese, English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese and Spanish - instead of falling back to raw keys outside English
 * fix: the Statecraft levers Emergency Crackdown, Constitutional Concessions, Suppress Opposition and Reaffirm Commitments show their Tyranny and Honor change in the tooltip again instead of an internal variable name
