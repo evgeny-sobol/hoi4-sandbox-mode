@@ -83,14 +83,24 @@ def current(roots: list[Path]) -> set[str]:
         if "national_focus" in rel:
             continue
         rx = id_matcher(rel)
+        is_event = rel.startswith("events/")
         cur = "?"
+        depth = 0
         for ln in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
             # A real fuse is a `start_civil_war = {` effect. Skip comments
             # and display-only tooltips, which contain the same substring.
             code = ln.split("#", 1)[0]
+            line_depth = depth
+            depth += code.count("{") - code.count("}")
             if "custom_effect_tooltip" in code or "effect_tooltip" in code:
                 continue
             m = rx.match(ln)
+            # An event's own id sits at depth 1. Nested `id =` lines belong to
+            # queued events (`country_event = { id = x }`); the compiled HSL
+            # output splits those one-liners, so without the depth test the
+            # site would be named after the queued event.
+            if is_event and line_depth != 1:
+                m = None
             if m and "start_civil_war" not in ln and m.group(1) not in GENERIC_KEYS:
                 cur = m.group(1)
             if "start_civil_war" in code:
@@ -109,7 +119,7 @@ def main() -> int:
     if len(roots) > 1:
         print("roots (override order): " + " < ".join(str(r) for r in roots))
     if update:
-        BASELINE.write_text("\n".join(sorted(now)) + "\n", encoding="utf-8")
+        BASELINE.write_text("\n".join(sorted(now)) + "\n", encoding="utf-8", newline="\n")
         print(f"baseline written: {len(now)} sites")
         return 0
     if not BASELINE.is_file():

@@ -1048,6 +1048,8 @@ sandbox_delay_capped_cw_missions():
     $sandbox_delay_mission_if_capped(GRE_civil_war_imminent_4)
     $sandbox_delay_mission_if_capped(EST_vaps_uprising)
     $sandbox_delay_mission_if_capped(EST_stomp_the_vaps)
+    # Non-historical AI with Vaps at idea 3/4 starts the war on timeout.
+    $sandbox_delay_mission_if_capped(EST_vaps_crackdown)
     $sandbox_delay_mission_if_capped(LAT_perkonkrust_uprising)
     $sandbox_delay_mission_if_capped(MEX_mission_cedillos_rebellion)
     $sandbox_delay_mission_if_capped(MEX_mission_second_cristiada)
