@@ -65,8 +65,13 @@ sandbox_pick_scenario():
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
-      eligible_max = eligible[].size() - 1
-      roll = randi(0, eligible_max)
+      # No inline math on the array size: `{ value = eligible^num subtract = 1 }`
+      # failed to parse in the engine ("Errors occurred while reading math
+      # expression defaulting to 0"), so the roll bounds fell back to 0. Copy
+      # the size into a plain temp variable first (vanilla form), then roll.
+      eligible_last = eligible[].size()
+      eligible_last -= 1
+      roll = randi(0, eligible_last)
       global.&sandbox_scenario = eligible[roll]
   global.&sandbox_scenario_phase = 0
   global.&sandbox_scenario_civil_war_months = 0
@@ -152,8 +157,9 @@ sandbox_scenario_maybe_repick():
     else:
       # Roll like the initial pick (docs/gdd/Scenarios.md "Selection": random
       # repicks). Taking eligible[0] walked the arcs in ascending id order.
-      repick_max = eligible[].size() - 1
-      repick_roll = randi(0, repick_max)
+      repick_last = eligible[].size()
+      repick_last -= 1
+      repick_roll = randi(0, repick_last)
       global.&sandbox_scenario = eligible[repick_roll]
       global.&sandbox_scenario_phase = 0
       global.&sandbox_scenario_civil_war_months = 0
