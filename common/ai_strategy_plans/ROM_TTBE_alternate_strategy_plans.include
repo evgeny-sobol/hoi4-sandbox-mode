@@ -10,7 +10,22 @@ ROM_communist_ttbe:
           not has_government(communism)
       is_sandbox_mode_on(yes)
 
+ROM_communist_ttbe_alt:
+  enable:
+    is_sandbox_mode_on(no)
+  -abort:
+  +abort:
+    OR:
+      is_subject(yes)
+      is_sandbox_mode_on(yes)
+
 ROM_democratic_ttbe:
+  enable:
+    is_sandbox_mode_on(no)
+  +abort:
+    is_sandbox_mode_on(yes)
+
+ROM_democratic_ttbe_alt:
   enable:
     is_sandbox_mode_on(no)
   +abort:
