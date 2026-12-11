@@ -1,3 +1,7 @@
+v0.5.3:
+* fix: the scenario was not actually random - a script error pinned the draw to the first arc that qualified, so every session (and every repick) got the same one; arcs are drawn evenly again
+* fix: Estonia's Vaps crackdown no longer breaks out into a civil war while the civil-war limit is full; it waits for a free slot
+
 v0.5.2:
 * feat: the mod now runs on Hearts of Iron IV 1.20.2
 * fix: game update 1.20.2 gave Romania two new To The Bitter End AI plans, an alternative communist and an alternative democratic path, that kept running in sandbox mode; both are switched off there now, like the rest of Romania's plans
