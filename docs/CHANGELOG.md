@@ -1,6 +1,7 @@
 v0.5.3:
 * fix: the scenario was not actually random - a script error pinned the draw to the first arc that qualified, so every session (and every repick) got the same one; arcs are drawn evenly again
 * fix: Estonia's Vaps crackdown no longer breaks out into a civil war while the civil-war limit is full; it waits for a free slot
+* fix: the Spanish Civil War is no longer held back by the civil-war limit or the cool-down between civil wars - they could push it from 1936 into 1937, and then it broke out over the limit anyway through the plot missions. Spain's war of 1936 now breaks out on its own schedule, and it still takes a slot once it starts
 
 v0.5.2:
 * feat: the mod now runs on Hearts of Iron IV 1.20.2
