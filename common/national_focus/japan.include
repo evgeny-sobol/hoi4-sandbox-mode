@@ -457,6 +457,11 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         antagonism = 1 - ($opinion_factor($FOR) + $opinion_factor($PLU) +
           $opinion_factor($KOR)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($FOR)
+        $force_assessment_target_into($PLU)
+        $force_assessment_target_into($KOR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -507,6 +512,21 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($NXM) +
           $opinion_factor($KHM) +
           $opinion_factor($HBC)) / 13
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($HBC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -624,6 +644,14 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($SNG) +
           $opinion_factor($INS) +
           $opinion_factor($HOL)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($PHI)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($MAL)
+        $force_assessment_target_into($SNG)
+        $force_assessment_target_into($INS)
+        $force_assessment_target_into($HOL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -658,6 +686,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AST) + $opinion_factor($NZL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AST)
+        $force_assessment_target_into($NZL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -715,6 +747,18 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($LAO) +
           $opinion_factor($CHM) +
           $opinion_factor($SIA)) / 10
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($MAL)
+        $force_assessment_target_into($SNG)
+        $force_assessment_target_into($BRM)
+        $force_assessment_target_into($VIN)
+        $force_assessment_target_into($CAM)
+        $force_assessment_target_into($LAO)
+        $force_assessment_target_into($CHM)
+        $force_assessment_target_into($SIA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -797,6 +841,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($FOR) + $opinion_factor($PLU)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($FOR)
+        $force_assessment_target_into($PLU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -874,6 +922,21 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($NXM) +
           $opinion_factor($KHM) +
           $opinion_factor($HBC)) / 13
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($HBC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -928,6 +991,13 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($TAN) +
           $opinion_factor($KUM) +
           $opinion_factor($BYA)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($MEN)
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($TAN)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($BYA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -992,6 +1062,26 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($SAR) +
           $opinion_factor($SAB) +
           $opinion_factor($BRN)) / 18
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($MAL)
+        $force_assessment_target_into($SNG)
+        $force_assessment_target_into($BRM)
+        $force_assessment_target_into($VIN)
+        $force_assessment_target_into($CAM)
+        $force_assessment_target_into($LAO)
+        $force_assessment_target_into($CHM)
+        $force_assessment_target_into($SIA)
+        $force_assessment_target_into($PHI)
+        $force_assessment_target_into($INS)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($AST)
+        $force_assessment_target_into($NZL)
+        $force_assessment_target_into($SAR)
+        $force_assessment_target_into($SAB)
+        $force_assessment_target_into($BRN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1065,6 +1155,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($USA) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($USA)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1584,6 +1678,12 @@ focus_tree[id = japan_wtt_focus]:
         antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($PRC) +
           $opinion_factor($MON) +
           $opinion_factor($TAN)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($TAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1726,6 +1826,11 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($MON) +
           $opinion_factor($TAN)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($TAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1758,6 +1863,11 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($MON) +
           $opinion_factor($TAN)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($TAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1801,6 +1911,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($VIN)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($VIN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1897,6 +2011,20 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($BRN) +
           $opinion_factor($BRM) +
           $opinion_factor($WPG)) / 12
+        $force_assessment_init()
+        $force_assessment_target_into($PHI)
+        $force_assessment_target_into($MAL)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($SNG)
+        $force_assessment_target_into($INS)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($SAR)
+        $force_assessment_target_into($SAB)
+        $force_assessment_target_into($BRN)
+        $force_assessment_target_into($BRM)
+        $force_assessment_target_into($WPG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1943,6 +2071,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($TML)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($TML)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1981,6 +2113,11 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         antagonism = 1 - ($opinion_factor($AST) + $opinion_factor($NZL) +
           $opinion_factor($PNG)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($AST)
+        $force_assessment_target_into($NZL)
+        $force_assessment_target_into($PNG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2009,6 +2146,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AST) + $opinion_factor($NZL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AST)
+        $force_assessment_target_into($NZL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2112,6 +2253,13 @@ focus_tree[id = japan_wtt_focus]:
           $opinion_factor($HBC) +
           $opinion_factor($SND) +
           $opinion_factor($XIC)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($HBC)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($XIC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -3492,6 +3640,10 @@ focus_tree[id = japan_wtt_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MAN) + $opinion_factor($SOV)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($MAN)
+        $force_assessment_target_into($SOV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

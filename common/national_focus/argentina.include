@@ -481,6 +481,10 @@ focus_tree[id = argentine_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($ARG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($ARG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -505,6 +509,10 @@ focus_tree[id = argentine_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($USA) + $opinion_factor($ARG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($USA)
+        $force_assessment_target_into($ARG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

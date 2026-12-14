@@ -20,6 +20,10 @@ focus_tree[id = yugoslavian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -121,6 +125,10 @@ focus_tree[id = yugoslavian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($HRZ) + $opinion_factor($BOS)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($HRZ)
+        $force_assessment_target_into($BOS)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -143,6 +151,11 @@ focus_tree[id = yugoslavian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MAC) + $opinion_factor($KOS) + $opinion_factor($MNT)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($MAC)
+        $force_assessment_target_into($KOS)
+        $force_assessment_target_into($MNT)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

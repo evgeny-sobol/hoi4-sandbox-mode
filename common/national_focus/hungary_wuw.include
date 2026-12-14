@@ -258,6 +258,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ROM) + $opinion_factor($TRA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($TRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -301,6 +305,11 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($POL) + $opinion_factor($SIL)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($POL)
+        $force_assessment_target_into($SIL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -621,6 +630,28 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ROM) + $opinion_factor($YUG) + $opinion_factor($AUS) + $opinion_factor($SLO) + $opinion_factor($CZE) + $opinion_factor($POL) + $opinion_factor($SOV) + $opinion_factor($UKR) + $opinion_factor($MOL) + $opinion_factor($CRO) + $opinion_factor($SER) + $opinion_factor($ISR) + $opinion_factor($PAL) + $opinion_factor($EGY) + $opinion_factor($ENG) + $opinion_factor($TUR) + $opinion_factor($FRA) + $opinion_factor($GRE) + $opinion_factor($JOR) + $opinion_factor($SUD)) / 20
+        $force_assessment_init()
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($AUS)
+        $force_assessment_target_into($SLO)
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($POL)
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($UKR)
+        $force_assessment_target_into($MOL)
+        $force_assessment_target_into($CRO)
+        $force_assessment_target_into($SER)
+        $force_assessment_target_into($ISR)
+        $force_assessment_target_into($PAL)
+        $force_assessment_target_into($EGY)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($TUR)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($GRE)
+        $force_assessment_target_into($JOR)
+        $force_assessment_target_into($SUD)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -699,6 +730,12 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($ROM) + $opinion_factor($YUG) + $opinion_factor($HUN)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($HUN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -931,6 +968,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($YUG) + $opinion_factor($CRO)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($CRO)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -952,6 +993,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($SLO)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($SLO)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -974,6 +1019,11 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($SLO) + $opinion_factor($UKR)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($SLO)
+        $force_assessment_target_into($UKR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1002,6 +1052,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ROM) + $opinion_factor($TRA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($TRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1074,6 +1128,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SLO) + $opinion_factor($CZE)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SLO)
+        $force_assessment_target_into($CZE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1114,6 +1172,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($ITA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AUS)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1540,6 +1602,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($SOU)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($SOU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1587,6 +1653,10 @@ focus_tree[id = wuw_hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($CZE)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AUS)
+        $force_assessment_target_into($CZE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -530,6 +530,12 @@ focus_tree[id = congo_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($POR) + $opinion_factor($FRA) + $opinion_factor($SPR)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($SPR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

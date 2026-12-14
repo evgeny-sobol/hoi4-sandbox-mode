@@ -357,6 +357,10 @@ focus_tree[id = sweden_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($SOV)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($SOV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -463,6 +467,13 @@ focus_tree[id = sweden_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($NOR) + $opinion_factor($SWE) + $opinion_factor($DEN) + $opinion_factor($FIN) + $opinion_factor($ICE)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($SWE)
+        $force_assessment_target_into($DEN)
+        $force_assessment_target_into($FIN)
+        $force_assessment_target_into($ICE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -891,6 +902,11 @@ focus_tree[id = sweden_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($LAT) + $opinion_factor($LIT) + $opinion_factor($EST)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($LAT)
+        $force_assessment_target_into($LIT)
+        $force_assessment_target_into($EST)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

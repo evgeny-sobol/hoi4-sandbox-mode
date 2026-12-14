@@ -33,6 +33,11 @@ focus_tree[id = portuguese_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ANG) + $opinion_factor($MZB) + $opinion_factor($POR)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($ANG)
+        $force_assessment_target_into($MZB)
+        $force_assessment_target_into($POR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -406,6 +411,10 @@ focus_tree[id = portuguese_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPD)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SPD)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -551,6 +560,10 @@ focus_tree[id = portuguese_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SPA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -708,6 +721,10 @@ focus_tree[id = portuguese_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -762,6 +779,10 @@ focus_tree[id = portuguese_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($POR) + $opinion_factor($SPB)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($POR)
+        $force_assessment_target_into($SPB)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -852,6 +873,11 @@ focus_tree[id = portuguese_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($PAR) + $opinion_factor($URG) + $opinion_factor($ARG)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($URG)
+        $force_assessment_target_into($ARG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

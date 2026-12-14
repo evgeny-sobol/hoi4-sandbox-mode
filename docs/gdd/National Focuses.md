@@ -176,6 +176,13 @@ The Honor penalty itself is never written in the focus block. Vanilla focuses re
 ```
 Use `+available:` if the vanilla focus has no `available` block.
 
+`$ai_antagonism_modifier($TAG)` also embeds the **Force assessment** multiplier
+(ADR-0013): for AI countries (`is_ai(yes)`) when `country_exists($TAG)`, it
+computes `ratio = offensive_power / max($TAG.defensive_power, 1)` and scales
+`antagonism` by a smooth curve (`0.0` at `ratio <= 0.5`, linear `0.0..1.0` to
+parity, linear `1.0..1.25` to `ratio >= 1.5`). Human players and non-existent
+targets/aliases are unaffected.
+
 `$ai_rivalry_modifier($TAG)` (`docs/gdd/Rivals System.md`, "National focuses") is `factor(1 + rivalry_vs / 50)`, where `rivalry_vs` is the highest `rivalry` among our slots holding `TAG` (0 for a non-rival): x1 for a stranger, x2 for a rival at 50, x3 at Feud. It sits beside, not instead of, `$ai_antagonism_modifier`: the rival opinion modifiers already raise antagonism, the rivalry factor adds the intensity that opinion cannot express.
 
 **Antagonism** with *multiple* countries:
@@ -188,6 +195,10 @@ Use `+available:` if the vanilla focus has no `available` block.
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($TAG1) + $opinion_factor($TAG2)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($TAG1)
+        $force_assessment_target_into($TAG2)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -198,7 +209,7 @@ Use `+available:` if the vanilla focus has no `available` block.
           $TAG1->is_friend_of_PREV()
           $TAG2->is_friend_of_PREV()
 ```
-Use `+available:` if the vanilla focus has no `available` block. `$ai_rivalry_modifier_max` takes the highest `rivalry` over both targets, so a focus against one rival and one stranger weighs like a focus against the rival alone.
+Use `+available:` if the vanilla focus has no `available` block. `$ai_rivalry_modifier_max` takes the highest `rivalry` over both targets, so a focus against one rival and one stranger weighs like a focus against the rival alone. The `$force_assessment_init()` / `$force_assessment_target_into($TAG)` / `$force_assessment_scale(antagonism)` accumulator computes `effective_def = max(Ti.defensive_power) + sum(other Ti.own_power)` in `O(1)` so shared allies or guarantors are not double-counted across targets while extra targets still contribute their own `own_power`.
 
 **Antagonism** with *three or more* countries: the macros are fixed-arity, so spell the same modifier out with one `$rivalry_vs_into($TAG)` line per target (the macro only raises `rivalry_vs`, so the lines compose):
 ```

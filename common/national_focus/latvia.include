@@ -214,6 +214,10 @@ focus_tree[id = latvia_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($LIT) + $opinion_factor($EST)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($LIT)
+        $force_assessment_target_into($EST)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -244,6 +248,10 @@ focus_tree[id = latvia_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LIT)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($LIT)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -303,6 +311,12 @@ focus_tree[id = latvia_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($SWE) + $opinion_factor($DEN) + $opinion_factor($FIN)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($SWE)
+        $force_assessment_target_into($DEN)
+        $force_assessment_target_into($FIN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

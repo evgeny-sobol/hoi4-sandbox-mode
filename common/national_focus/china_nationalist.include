@@ -121,6 +121,10 @@ focus_tree[id = china_nationalist_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MAN) + $opinion_factor($JAP)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($MAN)
+        $force_assessment_target_into($JAP)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -147,6 +151,15 @@ focus_tree[id = china_nationalist_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($TIB) + $opinion_factor($PRC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($GXC) + $opinion_factor($XSM)) / 7
+        $force_assessment_init()
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($TIB)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($YUN)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($XSM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

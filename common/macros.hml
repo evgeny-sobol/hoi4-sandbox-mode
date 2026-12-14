@@ -607,6 +607,33 @@ macro ai_antagonism_modifier(_tag_):
   factor(antagonism)
   is_sandbox_mode_on()
 
+# Multi-target force-assessment accumulator (O(1) per listed target).
+# Computes effective_def = max(Ti.defensive_power) + sum(other Ti.own_power)
+# via sum(Ti.own_power) + max(Ti.defensive_power - Ti.own_power).
+macro force_assessment_init():
+  fa_sum_own = 0
+  fa_max_excess = 0
+  fa_any = 0
+
+macro force_assessment_target_into(_tag_):
+  if country_exists(_tag_):
+    fa_any = 1
+    fa_own = _tag_.own_power
+    fa_def = _tag_.defensive_power
+    fa_sum_own += fa_own
+    fa_excess = fa_def - fa_own
+    if fa_excess > fa_max_excess:
+      fa_max_excess = fa_excess
+
+macro force_assessment_scale(var_):
+  if is_ai(yes) and fa_any == 1:
+    fa_eff_def = fa_sum_own + fa_max_excess
+    if fa_eff_def < 1:
+      fa_eff_def = 1
+    fa_ratio = offensive_power / fa_eff_def
+    $force_assessment_curve(fa_ratio, fa_mult)
+    var_ = var_ * fa_mult
+
 # MIC means Military-Industrial Complex
 macro ai_mic_modifier():
   mic = 1 + mtth:world_tension_factor
