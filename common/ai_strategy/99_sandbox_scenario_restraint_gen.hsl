@@ -1,0 +1,416 @@
+# Generated from docs/scenarios/*.toml by core/tools/build_scenario_catalog.py -
+# do not edit by hand. Per-target war-declaration restraint (spec .scratch/force-assessment).
+
+sandbox_restraint_AST:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(AST)
+    AST in global.sandbox_targets[]
+    AST->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(AST)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(AST)
+    value(-200)
+
+sandbox_restraint_BEL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(BEL)
+    BEL in global.sandbox_targets[]
+    BEL->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(BEL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(BEL)
+    value(-200)
+
+sandbox_restraint_CAN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(CAN)
+    CAN in global.sandbox_targets[]
+    CAN->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(CAN)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(CAN)
+    value(-200)
+
+sandbox_restraint_CHI:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(CHI)
+    CHI in global.sandbox_targets[]
+    CHI->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(CHI)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(CHI)
+    value(-200)
+
+sandbox_restraint_CZE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(CZE)
+    CZE in global.sandbox_targets[]
+    CZE->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(CZE)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(CZE)
+    value(-200)
+
+sandbox_restraint_ENG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(ENG)
+    ENG in global.sandbox_targets[]
+    ENG->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ENG)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ENG)
+    value(-200)
+
+sandbox_restraint_EST:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(EST)
+    EST in global.sandbox_targets[]
+    EST->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(EST)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(EST)
+    value(-200)
+
+sandbox_restraint_FRA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(FRA)
+    FRA in global.sandbox_targets[]
+    FRA->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(FRA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(FRA)
+    value(-200)
+
+sandbox_restraint_HOL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(HOL)
+    HOL in global.sandbox_targets[]
+    HOL->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(HOL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(HOL)
+    value(-200)
+
+sandbox_restraint_IRE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(IRE)
+    IRE in global.sandbox_targets[]
+    IRE->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(IRE)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(IRE)
+    value(-200)
+
+sandbox_restraint_ITA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(ITA)
+    ITA in global.sandbox_targets[]
+    ITA->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ITA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ITA)
+    value(-200)
+
+sandbox_restraint_JAP:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(JAP)
+    JAP in global.sandbox_targets[]
+    JAP->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(JAP)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(JAP)
+    value(-200)
+
+sandbox_restraint_LAT:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(LAT)
+    LAT in global.sandbox_targets[]
+    LAT->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(LAT)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(LAT)
+    value(-200)
+
+sandbox_restraint_LIT:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(LIT)
+    LIT in global.sandbox_targets[]
+    LIT->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(LIT)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(LIT)
+    value(-200)
+
+sandbox_restraint_LUX:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(LUX)
+    LUX in global.sandbox_targets[]
+    LUX->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(LUX)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(LUX)
+    value(-200)
+
+sandbox_restraint_MEX:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(MEX)
+    MEX in global.sandbox_targets[]
+    MEX->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(MEX)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(MEX)
+    value(-200)
+
+sandbox_restraint_MON:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(MON)
+    MON in global.sandbox_targets[]
+    MON->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(MON)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(MON)
+    value(-200)
+
+sandbox_restraint_POL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(POL)
+    POL in global.sandbox_targets[]
+    POL->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(POL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(POL)
+    value(-200)
+
+sandbox_restraint_ROM:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(ROM)
+    ROM in global.sandbox_targets[]
+    ROM->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(ROM)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(ROM)
+    value(-200)
+
+sandbox_restraint_SOV:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(SOV)
+    SOV in global.sandbox_targets[]
+    SOV->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(SOV)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(SOV)
+    value(-200)
+
+sandbox_restraint_SWI:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(SWI)
+    SWI in global.sandbox_targets[]
+    SWI->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(SWI)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(SWI)
+    value(-200)
+
+sandbox_restraint_USA:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(USA)
+    USA in global.sandbox_targets[]
+    USA->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(USA)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(USA)
+    value(-200)
+
+sandbox_restraint_YUG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_aggressor()
+    country_exists(YUG)
+    YUG in global.sandbox_targets[]
+    YUG->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(YUG)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(YUG)
+    value(-200)
