@@ -104,6 +104,10 @@ sandbox_scenario_check_appeasement():
 sandbox_clear_arc_ledgers():
   global.&sandbox_submitted_targets[].clear()
   global.&sandbox_joiners[].clear()
+  global.&sandbox_scenario_buildup = 0
+  global.&sandbox_scenario_all_restrained = 0
+  for cty in every_country():
+    clr_country_flag(sandbox_scenario_hold)
 
 # Docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the "defiance is
 # hopeless" threshold every ultimatum's `Submit` weight reads. Runs in the
@@ -148,5 +152,87 @@ sandbox_update_force_assessment():
         PREV.&offensive_power += own_power
       if is_in_faction_with(PREV) or is_subject_of(PREV) or PREV->is_subject_of(THIS) or PREV->is_guaranteed_by(THIS):
         PREV.&defensive_power += own_power
+  sandbox_update_aggressor_force_assessment()
+
+# Pairwise Force assessment for the live scenario Aggressor against each live
+# declared target in global.sandbox_targets[]. Resolves overlapping allies or
+# Join lever members that also guarantee/ally/subject the target by Honor:
+# Honorable -> Defensive coalition; non-Honorable -> Offensive coalition.
+# Updates global.sandbox_scenario_buildup, global.sandbox_scenario_all_restrained,
+# per-target sandbox_scenario_hold flags, and monthly sc_balance telemetry.
+sandbox_update_aggressor_force_assessment():
+  global.&sandbox_scenario_buildup = 0
+  global.&sandbox_scenario_all_restrained = 0
+  for cty in every_country():
+    clr_country_flag(sandbox_scenario_hold)
+  if global.sandbox_scenario > 0 and global.sandbox_scenario_phase < 3 and global.sandbox_aggressor != 0:
+    if country_exists(var:global.sandbox_aggressor):
+      # Active restraint threshold: 1.0 in smolder/crises/peak start, decaying
+      # linearly to 0.75 over the 12-month peak window.
+      fa_thr = 1.0
+      if global.sandbox_scenario_phase == 2:
+        fa_thr = clamp(1.0 - 0.25 * (global.sandbox_scenario_peak_months / 12), 0.75, 1.0)
+      fa_live_count = 0
+      fa_hold_count = 0
+      var:global.sandbox_aggressor:
+        for i in range(4):
+          t = global.sandbox_targets[i]
+          if t != 0:
+            if country_exists(var:t):
+              fa_live_count += 1
+              pair_off = own_power
+              var:t:
+                pair_def = own_power
+              for other in every_other_country():
+                if not tag(var:t):
+                  in_off = 0
+                  if is_in_faction_with(PREV) or is_subject_of(PREV) or THIS in global.sandbox_joiners[]:
+                    in_off = 1
+                  in_def = 0
+                  var:t:
+                    if is_in_faction_with(PREV) or is_subject_of(PREV) or PREV->is_subject_of(THIS) or is_guaranteed_by(PREV):
+                      in_def = 1
+                  if in_off == 1 and in_def == 1:
+                    if is_honored_leader():
+                      pair_def += own_power
+                    else:
+                      pair_off += own_power
+                  elif in_off == 1:
+                    pair_off += own_power
+                  elif in_def == 1:
+                    pair_def += own_power
+              pair_def_safe = pair_def
+              if pair_def_safe < 1:
+                pair_def_safe = 1
+              pair_ratio = pair_off / pair_def_safe
+              pair_hold = 0
+              if pair_ratio < fa_thr:
+                pair_hold = 1
+                fa_hold_count += 1
+              buildup_cut = 1.2 * pair_def
+              if pair_off < buildup_cut:
+                global.&sandbox_scenario_buildup = 1
+              var:t:
+                &sandbox_aggressor_off_power = pair_off
+                &sandbox_aggressor_def_power = pair_def
+                &sandbox_aggressor_ratio = pair_ratio
+                if pair_hold == 1:
+                  set_country_flag(sandbox_scenario_hold)
+        if fa_log_balance == 1 and is_sandbox_mode_on() and has_global_flag(sandbox_log_scenarios):
+          for i in range(4):
+            t = global.sandbox_targets[i]
+            if t != 0:
+              if country_exists(var:t):
+                sandbox_bal_target = t
+                var:t:
+                  sandbox_bal_off = sandbox_aggressor_off_power
+                  sandbox_bal_def = sandbox_aggressor_def_power
+                  sandbox_bal_ratio = sandbox_aggressor_ratio
+                  sandbox_bal_hold = 0
+                  if has_country_flag(sandbox_scenario_hold):
+                    sandbox_bal_hold = 1
+                log("#sandbox [GetDateText] [THIS.GetTag] sc_balance target=[?sandbox_bal_target.GetTag] off=[?sandbox_bal_off|.1] def=[?sandbox_bal_def|.1] ratio=[?sandbox_bal_ratio|.2] thr=[?fa_thr|.2] buildup=[?global.sandbox_scenario_buildup|.0] hold=[?sandbox_bal_hold|.0] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed]")
+      if fa_live_count > 0 and fa_hold_count == fa_live_count:
+        global.&sandbox_scenario_all_restrained = 1
 
 

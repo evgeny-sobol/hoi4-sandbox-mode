@@ -44,6 +44,7 @@ on_actions:
         HAI:
           sandbox_pick_scenario()
         HAI:
+          fa_log_balance = 0
           sandbox_update_force_assessment()
       else:
         # Fires without is_sandbox_mode_on: historical game.log must still
@@ -125,24 +126,31 @@ on_actions:
         if tag(HAI):
           sandbox_civil_war_cooldown_tick()
           sandbox_cw_backing_monthly()
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and tag(GER):
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and tag(SOV):
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and tag(JAP):
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and tag(ITA):
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and tag(ENG):
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and not country_exists(ENG) and tag(USA):
+          fa_log_balance = 1
           sandbox_update_force_assessment()
           sandbox_scenario_tick()
         else:
