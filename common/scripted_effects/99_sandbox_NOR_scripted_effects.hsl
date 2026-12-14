@@ -17,6 +17,7 @@ update_NOR_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &NOR_swedish_claims_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(NOR_swedish_claims_antagonism)
       else:
         &NOR_swedish_claims_antagonism = 1
 
@@ -36,6 +37,7 @@ update_NOR_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &NOR_bjarmeland_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(NOR_bjarmeland_antagonism)
       else:
         &NOR_bjarmeland_antagonism = 1
 
@@ -55,6 +57,7 @@ update_NOR_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &NOR_claims_on_scotland_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(NOR_claims_on_scotland_antagonism)
       else:
         &NOR_claims_on_scotland_antagonism = 1
 
@@ -74,5 +77,6 @@ update_NOR_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &NOR_old_vinland_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(NOR_old_vinland_antagonism)
       else:
         &NOR_old_vinland_antagonism = 1

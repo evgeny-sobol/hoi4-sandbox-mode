@@ -25,5 +25,6 @@ update_ENG_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &ENG_consolidate_the_british_isles_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(ENG_consolidate_the_british_isles_antagonism)
       else:
         &ENG_consolidate_the_british_isles_antagonism = 1

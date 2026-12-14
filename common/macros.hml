@@ -634,6 +634,33 @@ macro force_assessment_scale(var_):
     $force_assessment_curve(fa_ratio, fa_mult)
     var_ = var_ * fa_mult
 
+# Dynamic state-owner focus force assessment (spec .scratch/force-assessment).
+# Computes the deduplicated Defensive coalition union across all unique
+# non-self target owners in temp array unique_owners[], then folds the
+# 0.0 -> 1.0 -> 1.25 curve into &antag_var_ for AI countries.
+macro sandbox_fold_dynamic_force_assessment(antag_var_):
+  if is_ai(yes):
+    fa_union_def = 0
+    for cand in every_country():
+      if not tag(PREV):
+        fa_in_union = 0
+        if THIS in unique_owners[]:
+          fa_in_union = 1
+        else:
+          for tgt_owner, _ in unique_owners[]:
+            if tgt_owner != PREV and tgt_owner != 0:
+              if country_exists(var:tgt_owner):
+                var:tgt_owner:
+                  if is_in_faction_with(PREV) or is_subject_of(PREV) or PREV->is_subject_of(THIS) or is_guaranteed_by(PREV):
+                    fa_in_union = 1
+        if fa_in_union == 1:
+          fa_union_def += own_power
+    if fa_union_def < 1:
+      fa_union_def = 1
+    fa_ratio = offensive_power / fa_union_def
+    $force_assessment_curve(fa_ratio, fa_mult)
+    &antag_var_ = antag_var_ * fa_mult
+
 # MIC means Military-Industrial Complex
 macro ai_mic_modifier():
   mic = 1 + mtth:world_tension_factor

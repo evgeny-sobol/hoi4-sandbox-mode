@@ -24,6 +24,7 @@ update_CHI_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &CHI_overlordship_over_indochina_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(CHI_overlordship_over_indochina_antagonism)
       else:
         &CHI_overlordship_over_indochina_antagonism = 1
 
@@ -50,6 +51,7 @@ update_CHI_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &CHI_sea_guidance_and_support_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(CHI_sea_guidance_and_support_antagonism)
       else:
         &CHI_sea_guidance_and_support_antagonism = 1
 
@@ -76,5 +78,6 @@ update_CHI_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &CHI_sea_overlordship_over_indochina_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(CHI_sea_overlordship_over_indochina_antagonism)
       else:
         &CHI_sea_overlordship_over_indochina_antagonism = 1

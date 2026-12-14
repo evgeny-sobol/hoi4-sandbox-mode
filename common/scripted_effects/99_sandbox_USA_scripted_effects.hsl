@@ -17,6 +17,7 @@ update_USA_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &USA_seize_cuba_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(USA_seize_cuba_antagonism)
       else:
         &USA_seize_cuba_antagonism = 1
 
@@ -39,5 +40,6 @@ update_USA_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &USA_pacific_decolonisation_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(USA_pacific_decolonisation_antagonism)
       else:
         &USA_pacific_decolonisation_antagonism = 1

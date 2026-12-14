@@ -20,5 +20,6 @@ update_SOV_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &rightful_heir_to_empire_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(rightful_heir_to_empire_antagonism)
       else:
         &rightful_heir_to_empire_antagonism = 1

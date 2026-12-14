@@ -19,6 +19,7 @@ update_COG_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &COG_uniao_dos_povos_do_norte_de_angola_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(COG_uniao_dos_povos_do_norte_de_angola_antagonism)
       else:
         &COG_uniao_dos_povos_do_norte_de_angola_antagonism = 1
 
@@ -55,5 +56,6 @@ update_COG_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &CONGO_great_war_of_africa_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(CONGO_great_war_of_africa_antagonism)
       else:
         &CONGO_great_war_of_africa_antagonism = 1
