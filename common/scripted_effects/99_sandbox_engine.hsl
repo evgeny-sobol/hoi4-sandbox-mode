@@ -118,4 +118,35 @@ sandbox_clear_arc_ledgers():
 sandbox_scenario_stamp_submit_threshold():
   global.&sandbox_submit_cut = THIS.num_divisions * 0.25
 
+# Force assessment (docs/gdd/Scenarios.md, docs/gdd/National Focuses.md,
+# ADR-0013):
+# Recomputes every existing country's own_power, offensive_power, and
+# defensive_power. Runs once at on_startup (after country init and scenario
+# pick) and monthly on the HAI host chain before sandbox_scenario_tick().
+sandbox_update_force_assessment():
+  # Pass 1: scalar own_power for every existing country.
+  for cty in every_country():
+    &own_power = num_battalions / 10 + $force_assessment_factory_weight() * num_of_military_factories
+  # Pass 2: deduplicated coalition sums per country.
+  # Iterating every_other_country() once per country visits each other country
+  # at most once, so overlapping relationships (e.g. faction ally + subject,
+  # or faction ally + guarantor) are never double-counted on one side.
+  for cty in every_country():
+    &offensive_power = own_power
+    &defensive_power = own_power
+    fa_is_live_agg = 0
+    if global.sandbox_scenario > 0 and global.sandbox_scenario_phase < 3 and global.sandbox_aggressor != 0:
+      if tag(var:global.sandbox_aggressor):
+        fa_is_live_agg = 1
+    for other in every_other_country():
+      fa_in_off = 0
+      if is_in_faction_with(PREV) or is_subject_of(PREV):
+        fa_in_off = 1
+      if fa_is_live_agg == 1 and THIS in global.sandbox_joiners[]:
+        fa_in_off = 1
+      if fa_in_off == 1:
+        PREV.&offensive_power += own_power
+      if is_in_faction_with(PREV) or is_subject_of(PREV) or PREV->is_subject_of(THIS) or PREV->is_guaranteed_by(THIS):
+        PREV.&defensive_power += own_power
+
 

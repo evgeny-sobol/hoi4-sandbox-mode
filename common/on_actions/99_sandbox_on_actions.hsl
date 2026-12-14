@@ -43,6 +43,8 @@ on_actions:
         # read by the sc_pick log line (docs/gdd/Scenarios.md "Selection").
         HAI:
           sandbox_pick_scenario()
+        HAI:
+          sandbox_update_force_assessment()
       else:
         # Fires without is_sandbox_mode_on: historical game.log must still
         # show the mode, and must not contain cw_* lines afterwards.
@@ -123,18 +125,25 @@ on_actions:
         if tag(HAI):
           sandbox_civil_war_cooldown_tick()
           sandbox_cw_backing_monthly()
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and tag(GER):
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and tag(SOV):
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and tag(JAP):
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and tag(ITA):
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and tag(ENG):
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and not country_exists(ENG) and tag(USA):
+          sandbox_update_force_assessment()
           sandbox_scenario_tick()
         else:
           sandbox_arc_tick_hosts()
