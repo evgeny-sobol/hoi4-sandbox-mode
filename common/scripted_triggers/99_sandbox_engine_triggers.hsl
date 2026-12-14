@@ -13,6 +13,16 @@ is_live_scenario_aggressor:
   any_other_country:
     THIS in ROOT.scenario_enemies[]
 
+# ROOT is the live scenario Aggressor itself (exact tag match, unlike
+# is_live_scenario_aggressor which also matches declared targets because
+# scenario_enemies[] is populated symmetrically). Used by buildup and restraint.
+is_live_scenario_driving_aggressor:
+  is_sandbox_mode_on()
+  global.sandbox_scenario > 0
+  global.sandbox_scenario_phase < 3
+  global.sandbox_aggressor != 0
+  tag(var:global.sandbox_aggressor)
+
 # ROOT is a live actor of the current arc: the aggressor, or one of the
 # declared targets. Gates per-actor telemetry (focus completions) so unrelated
 # countries do not pollute an arc's log.

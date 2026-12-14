@@ -44,6 +44,12 @@ initialize_country_for_sandbox_mode():
   &sandbox_crisis_side = 0
   # Law drift is read weekly; seed it so the first census line has a number.
   &tyranny_law_rate = 0
+  # Force assessment (spec .scratch/force-assessment): seed power scalars so
+  # post-startup countries (rebels, released nations) have defined values before
+  # their first monthly coalition refresh.
+  $compute_own_power()
+  &offensive_power = own_power
+  &defensive_power = own_power
   initialize_new_country_leader()
   shuffle_political_party_popularities()
   for i in range(2):

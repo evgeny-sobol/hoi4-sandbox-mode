@@ -66,6 +66,10 @@ focus_tree[id = austria_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SPD) + $opinion_factor($SPR)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SPD)
+        $force_assessment_target_into($SPR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -301,6 +305,11 @@ focus_tree[id = austria_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($USA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -688,6 +697,11 @@ focus_tree[id = austria_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($USA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -863,6 +877,11 @@ focus_tree[id = austria_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG) + $opinion_factor($USA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

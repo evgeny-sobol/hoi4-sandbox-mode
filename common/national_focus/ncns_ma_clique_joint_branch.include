@@ -13,6 +13,12 @@
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($XSM) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($KHM)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($KHM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

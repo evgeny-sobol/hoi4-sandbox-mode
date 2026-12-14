@@ -328,6 +328,10 @@ focus_tree[id = paraguay_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($CHL) + $opinion_factor($PRU)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($CHL)
+        $force_assessment_target_into($PRU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

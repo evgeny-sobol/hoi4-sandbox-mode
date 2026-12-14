@@ -215,6 +215,11 @@
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($VIN) + $opinion_factor($CAM) + $opinion_factor($LAO)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($VIN)
+        $force_assessment_target_into($CAM)
+        $force_assessment_target_into($LAO)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

@@ -19,5 +19,6 @@ update_EST_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &EST_unite_karelia_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(EST_unite_karelia_antagonism)
       else:
         &EST_unite_karelia_antagonism = 1

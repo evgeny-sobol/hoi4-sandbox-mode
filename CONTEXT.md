@@ -216,3 +216,35 @@ _Avoid_: trigger, source, spark
 The mod's gate on a civil-war fuse: a `sandbox_civil_war_ai_allowed()` check
 added to the fuse, so a capped AI defers it instead of losing it.
 _Avoid_: block, filter, patch
+
+**Force assessment**:
+The periodic balance-of-power comparison between an evaluating country's
+offensive coalition and a target's defensive coalition. It scales war-focus
+weights for all AI countries and governs war restraint and buildup for the live
+aggressor.
+_Avoid_: power check, strength score, threat rating
+
+**Offensive coalition**:
+The deduplicated set of countries counted on the attacker's side in a force
+assessment: the country itself, its faction allies, its subjects, and (for a
+live aggressor) countries enrolled through the join lever.
+_Avoid_: attacker side, our bloc
+
+**Defensive coalition**:
+The deduplicated set of countries counted on the defender's side in a force
+assessment: the target, its faction allies, its subjects or overlord, and its
+guarantors. For a live aggressor, an overlapping ally or joiner that guarantees
+the target is assigned to either side according to its Honor.
+_Avoid_: defender side, enemy bloc, guarantee web
+
+**Scenario buildup**:
+The live aggressor's accelerated military preparation, active from smolder
+whenever its offensive coalition falls short of the desired margin over its
+strongest live target's defensive coalition.
+_Avoid_: rearmament, mobilization, army push
+
+**Deterred**:
+The derail outcome when a live aggressor reaches the end of its peak window
+still below the minimum force-assessment threshold against every live target;
+recorded separately from a generic peak timeout.
+_Avoid_: stalled, backed down, appeased

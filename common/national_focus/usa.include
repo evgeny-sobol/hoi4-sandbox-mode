@@ -410,6 +410,13 @@ focus_tree[id = usa_focus]:
           $opinion_factor($HUN) +
           $opinion_factor($JAP) +
           $opinion_factor($MAN)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($JAP)
+        $force_assessment_target_into($MAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

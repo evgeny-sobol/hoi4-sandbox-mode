@@ -179,6 +179,10 @@ focus_tree[id = greek_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($TUR) + $opinion_factor($GRE)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($TUR)
+        $force_assessment_target_into($GRE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -242,6 +246,13 @@ focus_tree[id = greek_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ITA) + $opinion_factor($GER) + $opinion_factor($HUN) + $opinion_factor($YUG) + $opinion_factor($ROM)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($ITA)
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($ROM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

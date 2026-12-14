@@ -1,5 +1,5 @@
 name="Sandbox Mode Overhaul"
-version="0.5.3"
+version="0.6.0"
 supported_version="1.20.*"
 tags={
 	"Alternative History"

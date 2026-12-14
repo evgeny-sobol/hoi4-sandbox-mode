@@ -23,6 +23,11 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($ENG) + $opinion_factor($SOV)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($SOV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -155,6 +160,11 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($ENG) + $opinion_factor($SOV)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($SOV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -200,6 +210,12 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($ENG) + $opinion_factor($SOV) + $opinion_factor($ITA)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -263,6 +279,11 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($SOV) + $opinion_factor($ITA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -656,6 +677,10 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($BUL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($BUL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -822,6 +847,10 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -936,6 +965,10 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($GER) + $opinion_factor($BUL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($BUL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -956,6 +989,10 @@ focus_tree[id = bulgarian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($ITA) + $opinion_factor($BUL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ITA)
+        $force_assessment_target_into($BUL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

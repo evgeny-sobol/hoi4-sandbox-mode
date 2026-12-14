@@ -176,6 +176,10 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($KHM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($KHM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -233,6 +237,11 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($TIB) + $opinion_factor($BHU) + $opinion_factor($NEP)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($TIB)
+        $force_assessment_target_into($BHU)
+        $force_assessment_target_into($NEP)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -306,6 +315,10 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MON) + $opinion_factor($KUM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($KUM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -478,6 +491,12 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BHU) + $opinion_factor($NEP) + $opinion_factor($PER) + $opinion_factor($TIB)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($BHU)
+        $force_assessment_target_into($NEP)
+        $force_assessment_target_into($PER)
+        $force_assessment_target_into($TIB)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -578,6 +597,10 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($INS) + $opinion_factor($SIA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($INS)
+        $force_assessment_target_into($SIA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -608,6 +631,14 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($AST) + $opinion_factor($BRM) + $opinion_factor($SAF) + $opinion_factor($NZL) + $opinion_factor($CAN)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($AST)
+        $force_assessment_target_into($BRM)
+        $force_assessment_target_into($SAF)
+        $force_assessment_target_into($NZL)
+        $force_assessment_target_into($CAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -889,6 +920,10 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($RAJ) + $opinion_factor($PAK)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($RAJ)
+        $force_assessment_target_into($PAK)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2426,6 +2461,10 @@ focus_tree[id = indian_focus_goe]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAK) + $opinion_factor($BRM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAK)
+        $force_assessment_target_into($BRM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

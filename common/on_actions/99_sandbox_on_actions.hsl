@@ -9,7 +9,7 @@ on_actions:
   on_startup:
     effect:
       HAI:
-        log("#sandbox Mode Overhaul v0.5.3")
+        log("#sandbox Mode Overhaul v0.6.0")
       if is_historical_focus_on(no):
         $HAI->set_global_flag(sandbox_mode_enabled)
         # Logging gates (docs/gdd/* "Hooks and telemetry"): each system logs only
@@ -43,6 +43,9 @@ on_actions:
         # read by the sc_pick log line (docs/gdd/Scenarios.md "Selection").
         HAI:
           sandbox_pick_scenario()
+        HAI:
+          fa_log_balance = 0
+          sandbox_update_force_assessment()
       else:
         # Fires without is_sandbox_mode_on: historical game.log must still
         # show the mode, and must not contain cw_* lines afterwards.
@@ -123,19 +126,19 @@ on_actions:
         if tag(HAI):
           sandbox_civil_war_cooldown_tick()
           sandbox_cw_backing_monthly()
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         elif not country_exists(HAI) and tag(GER):
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         elif not country_exists(HAI) and not country_exists(GER) and tag(SOV):
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and tag(JAP):
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and tag(ITA):
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and tag(ENG):
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and not country_exists(ENG) and tag(USA):
-          sandbox_scenario_tick()
+          sandbox_monthly_host_tick()
         else:
           sandbox_arc_tick_hosts()
 

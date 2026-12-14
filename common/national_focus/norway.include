@@ -155,6 +155,12 @@ focus_tree[id = norwegian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($SWE) + $opinion_factor($FIN) + $opinion_factor($DEN) + $opinion_factor($ICE)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($SWE)
+        $force_assessment_target_into($FIN)
+        $force_assessment_target_into($DEN)
+        $force_assessment_target_into($ICE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -190,6 +196,10 @@ focus_tree[id = norwegian_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($SOB)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($SOB)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

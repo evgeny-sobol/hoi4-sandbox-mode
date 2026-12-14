@@ -164,6 +164,10 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($USA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -185,6 +189,10 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($USA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -211,6 +219,10 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($USA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -232,6 +244,10 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SOV) + $opinion_factor($USA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -472,6 +488,11 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SHX) + $opinion_factor($NXM) + $opinion_factor($XIC)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($XIC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -605,6 +626,24 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PRC) + $opinion_factor($GXC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($XSM) + $opinion_factor($SIK) + $opinion_factor($GDC) + $opinion_factor($SND) + $opinion_factor($SIC) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($XIC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($RNG) + $opinion_factor($HBC)) / 16
+        $force_assessment_init()
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($YUN)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($RNG)
+        $force_assessment_target_into($HBC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -773,6 +812,25 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CHI) + $opinion_factor($PRC) + $opinion_factor($GXC) + $opinion_factor($YUN) + $opinion_factor($SHX) + $opinion_factor($XSM) + $opinion_factor($SIK) + $opinion_factor($GDC) + $opinion_factor($SND) + $opinion_factor($SIC) + $opinion_factor($NXM) + $opinion_factor($GSM) + $opinion_factor($XIC) + $opinion_factor($KHM) + $opinion_factor($KUM) + $opinion_factor($RNG) + $opinion_factor($HBC)) / 17
+        $force_assessment_init()
+        $force_assessment_target_into($CHI)
+        $force_assessment_target_into($PRC)
+        $force_assessment_target_into($GXC)
+        $force_assessment_target_into($YUN)
+        $force_assessment_target_into($SHX)
+        $force_assessment_target_into($XSM)
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($GDC)
+        $force_assessment_target_into($SND)
+        $force_assessment_target_into($SIC)
+        $force_assessment_target_into($NXM)
+        $force_assessment_target_into($GSM)
+        $force_assessment_target_into($XIC)
+        $force_assessment_target_into($KHM)
+        $force_assessment_target_into($KUM)
+        $force_assessment_target_into($RNG)
+        $force_assessment_target_into($HBC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -873,6 +931,11 @@ focus_tree[id = china_communist_focus_sea]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($MON) + $opinion_factor($TAN) + $opinion_factor($SOV)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($MON)
+        $force_assessment_target_into($TAN)
+        $force_assessment_target_into($SOV)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

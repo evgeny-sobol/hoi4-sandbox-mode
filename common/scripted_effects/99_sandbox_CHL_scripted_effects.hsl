@@ -19,6 +19,7 @@ update_CHL_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &CHL_taking_back_patagonia_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(CHL_taking_back_patagonia_antagonism)
       else:
         &CHL_taking_back_patagonia_antagonism = 1
 
@@ -40,5 +41,6 @@ update_CHL_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &CHL_enter_patagonia_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(CHL_enter_patagonia_antagonism)
       else:
         &CHL_enter_patagonia_antagonism = 1

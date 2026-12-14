@@ -510,6 +510,10 @@ focus_tree[id = afghanistan_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($RAJ) + $opinion_factor($KLT)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($RAJ)
+        $force_assessment_target_into($KLT)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -607,6 +611,27 @@ focus_tree[id = afghanistan_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAK) + $opinion_factor($RAJ) + $opinion_factor($BAN) + $opinion_factor($KAS) + $opinion_factor($BLC) + $opinion_factor($SIN) + $opinion_factor($KLT) + $opinion_factor($RJP) + $opinion_factor($KHL) + $opinion_factor($CIP) + $opinion_factor($WIS) + $opinion_factor($SKK) + $opinion_factor($MPU) + $opinion_factor($BRM) + $opinion_factor($HYD) + $opinion_factor($KOL) + $opinion_factor($MYS) + $opinion_factor($RAS) + $opinion_factor($NWF)) / 19
+        $force_assessment_init()
+        $force_assessment_target_into($PAK)
+        $force_assessment_target_into($RAJ)
+        $force_assessment_target_into($BAN)
+        $force_assessment_target_into($KAS)
+        $force_assessment_target_into($BLC)
+        $force_assessment_target_into($SIN)
+        $force_assessment_target_into($KLT)
+        $force_assessment_target_into($RJP)
+        $force_assessment_target_into($KHL)
+        $force_assessment_target_into($CIP)
+        $force_assessment_target_into($WIS)
+        $force_assessment_target_into($SKK)
+        $force_assessment_target_into($MPU)
+        $force_assessment_target_into($BRM)
+        $force_assessment_target_into($HYD)
+        $force_assessment_target_into($KOL)
+        $force_assessment_target_into($MYS)
+        $force_assessment_target_into($RAS)
+        $force_assessment_target_into($NWF)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -667,6 +692,10 @@ focus_tree[id = afghanistan_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SIK) + $opinion_factor($KHM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SIK)
+        $force_assessment_target_into($KHM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

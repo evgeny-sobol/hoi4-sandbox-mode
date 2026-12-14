@@ -357,6 +357,10 @@ focus_tree[id = mu_czech_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($HUN) + $opinion_factor($CRO)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($HUN)
+        $force_assessment_target_into($CRO)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -659,6 +663,10 @@ focus_tree[id = mu_czech_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -680,6 +688,10 @@ focus_tree[id = mu_czech_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($FRA) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -938,6 +950,10 @@ focus_tree[id = mu_czech_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($RUT) + $opinion_factor($SLO)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($RUT)
+        $force_assessment_target_into($SLO)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -1026,6 +1042,13 @@ focus_tree[id = mu_czech_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($SPR) + $opinion_factor($SPD) + $opinion_factor($SPA) + $opinion_factor($SPB) + $opinion_factor($SPC)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($SPR)
+        $force_assessment_target_into($SPD)
+        $force_assessment_target_into($SPA)
+        $force_assessment_target_into($SPB)
+        $force_assessment_target_into($SPC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
