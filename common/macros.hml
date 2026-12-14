@@ -578,6 +578,10 @@ macro ai_cooperation_modifier(_tag_):
 macro force_assessment_factory_weight():
   1.0
 
+# Scalar country power used by Force assessment (spec .scratch/force-assessment).
+macro compute_own_power():
+  &own_power = num_battalions / 10 + $force_assessment_factory_weight() * num_of_military_factories
+
 # Smooth 0.0 -> 1.0 -> 1.25 force-assessment curve from offensive/defensive ratio:
 #   <= 0.5   : 0.0
 #   0.5..1.0 : linear 0.0..1.0
@@ -608,8 +612,8 @@ macro ai_antagonism_modifier(_tag_):
   is_sandbox_mode_on()
 
 # Multi-target force-assessment accumulator (O(1) per listed target).
-# Computes effective_def = max(Ti.defensive_power) + sum(other Ti.own_power)
-# via sum(Ti.own_power) + max(Ti.defensive_power - Ti.own_power).
+# Computes effective_def = sum(all Ti.own_power) + max_i(Ti.defensive_power - Ti.own_power)
+# (equals max_i(Ti.defensive_power) + sum_{j != i*}(Tj.own_power)).
 macro force_assessment_init():
   fa_sum_own = 0
   fa_max_excess = 0
@@ -650,8 +654,10 @@ macro sandbox_fold_dynamic_force_assessment(antag_var_):
           for tgt_owner, _ in unique_owners[]:
             if tgt_owner != PREV and tgt_owner != 0:
               if country_exists(var:tgt_owner):
+                if is_in_faction_with(var:tgt_owner) or is_subject_of(var:tgt_owner) or has_guaranteed(var:tgt_owner):
+                  fa_in_union = 1
                 var:tgt_owner:
-                  if is_in_faction_with(PREV) or is_subject_of(PREV) or PREV->is_subject_of(THIS) or is_guaranteed_by(PREV):
+                  if is_subject_of(PREV):
                     fa_in_union = 1
         if fa_in_union == 1:
           fa_union_def += own_power

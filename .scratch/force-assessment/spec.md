@@ -84,9 +84,9 @@ Let `ratio = offensive_power / defensive_power`.
   inside `$ai_antagonism_modifier($TAG)` (ADR-0013).
 - **Static multi-target war focuses** (~241 vanilla, ~305 Rt56): dedicated
   multi-target macro helper using
-  `effective_def = max(Ti.defensive_power) + sum(other Ti.own_power)` so shared
-  guarantors/allies are counted once while extra targets still add their own
-  mass.
+  `effective_def = sum(all Ti.own_power) + max_i(Ti.defensive_power - Ti.own_power)`
+  so shared guarantors/allies are counted once (from the target with the
+  largest external backing) while every listed target adds its own mass.
 - **Dynamic state-owner war focuses** (40 focuses): exact deduplicated union of
   unique target owners' defensive coalitions computed in the weekly
   `update_<TAG>_national_focuses()` updaters.

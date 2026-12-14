@@ -47,7 +47,7 @@ initialize_country_for_sandbox_mode():
   # Force assessment (spec .scratch/force-assessment): seed power scalars so
   # post-startup countries (rebels, released nations) have defined values before
   # their first monthly coalition refresh.
-  &own_power = num_battalions / 10 + $force_assessment_factory_weight() * num_of_military_factories
+  $compute_own_power()
   &offensive_power = own_power
   &defensive_power = own_power
   initialize_new_country_leader()

@@ -209,7 +209,7 @@ targets/aliases are unaffected.
           $TAG1->is_friend_of_PREV()
           $TAG2->is_friend_of_PREV()
 ```
-Use `+available:` if the vanilla focus has no `available` block. `$ai_rivalry_modifier_max` takes the highest `rivalry` over both targets, so a focus against one rival and one stranger weighs like a focus against the rival alone. The `$force_assessment_init()` / `$force_assessment_target_into($TAG)` / `$force_assessment_scale(antagonism)` accumulator computes `effective_def = max(Ti.defensive_power) + sum(other Ti.own_power)` in `O(1)` so shared allies or guarantors are not double-counted across targets while extra targets still contribute their own `own_power`.
+Use `+available:` if the vanilla focus has no `available` block. `$ai_rivalry_modifier_max` takes the highest `rivalry` over both targets, so a focus against one rival and one stranger weighs like a focus against the rival alone. The `$force_assessment_init()` / `$force_assessment_target_into($TAG)` / `$force_assessment_scale(antagonism)` accumulator computes `effective_def = sum(all Ti.own_power) + max_i(Ti.defensive_power - Ti.own_power)` (equals `max(Ti.defensive_power) + sum(other Ti.own_power)`) in `O(1)` so shared allies or guarantors are not double-counted across targets while extra targets still contribute their own `own_power`.
 
 **Antagonism** with *three or more* countries: the macros are fixed-arity, so spell the same modifier out with one `$rivalry_vs_into($TAG)` line per target (the macro only raises `rivalry_vs`, so the lines compose):
 ```

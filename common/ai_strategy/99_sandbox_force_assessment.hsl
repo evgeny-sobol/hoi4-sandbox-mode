@@ -6,7 +6,7 @@ sandbox_scenario_buildup:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     global.sandbox_scenario_buildup == 1
   abort_when_not_enabled()
   ai_strategy:

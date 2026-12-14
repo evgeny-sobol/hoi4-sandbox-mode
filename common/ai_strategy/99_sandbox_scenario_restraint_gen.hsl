@@ -5,7 +5,7 @@ sandbox_restraint_AST:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(AST)
     AST in global.sandbox_targets[]
     AST->has_country_flag(sandbox_scenario_hold)
@@ -23,7 +23,7 @@ sandbox_restraint_BEL:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(BEL)
     BEL in global.sandbox_targets[]
     BEL->has_country_flag(sandbox_scenario_hold)
@@ -41,7 +41,7 @@ sandbox_restraint_CAN:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(CAN)
     CAN in global.sandbox_targets[]
     CAN->has_country_flag(sandbox_scenario_hold)
@@ -59,7 +59,7 @@ sandbox_restraint_CHI:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(CHI)
     CHI in global.sandbox_targets[]
     CHI->has_country_flag(sandbox_scenario_hold)
@@ -77,7 +77,7 @@ sandbox_restraint_CZE:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(CZE)
     CZE in global.sandbox_targets[]
     CZE->has_country_flag(sandbox_scenario_hold)
@@ -95,7 +95,7 @@ sandbox_restraint_ENG:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(ENG)
     ENG in global.sandbox_targets[]
     ENG->has_country_flag(sandbox_scenario_hold)
@@ -113,7 +113,7 @@ sandbox_restraint_EST:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(EST)
     EST in global.sandbox_targets[]
     EST->has_country_flag(sandbox_scenario_hold)
@@ -131,7 +131,7 @@ sandbox_restraint_FRA:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(FRA)
     FRA in global.sandbox_targets[]
     FRA->has_country_flag(sandbox_scenario_hold)
@@ -149,7 +149,7 @@ sandbox_restraint_HOL:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(HOL)
     HOL in global.sandbox_targets[]
     HOL->has_country_flag(sandbox_scenario_hold)
@@ -167,7 +167,7 @@ sandbox_restraint_IRE:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(IRE)
     IRE in global.sandbox_targets[]
     IRE->has_country_flag(sandbox_scenario_hold)
@@ -185,7 +185,7 @@ sandbox_restraint_ITA:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(ITA)
     ITA in global.sandbox_targets[]
     ITA->has_country_flag(sandbox_scenario_hold)
@@ -203,7 +203,7 @@ sandbox_restraint_JAP:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(JAP)
     JAP in global.sandbox_targets[]
     JAP->has_country_flag(sandbox_scenario_hold)
@@ -221,7 +221,7 @@ sandbox_restraint_LAT:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(LAT)
     LAT in global.sandbox_targets[]
     LAT->has_country_flag(sandbox_scenario_hold)
@@ -239,7 +239,7 @@ sandbox_restraint_LIT:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(LIT)
     LIT in global.sandbox_targets[]
     LIT->has_country_flag(sandbox_scenario_hold)
@@ -257,7 +257,7 @@ sandbox_restraint_LUX:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(LUX)
     LUX in global.sandbox_targets[]
     LUX->has_country_flag(sandbox_scenario_hold)
@@ -275,7 +275,7 @@ sandbox_restraint_MEX:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(MEX)
     MEX in global.sandbox_targets[]
     MEX->has_country_flag(sandbox_scenario_hold)
@@ -293,7 +293,7 @@ sandbox_restraint_MON:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(MON)
     MON in global.sandbox_targets[]
     MON->has_country_flag(sandbox_scenario_hold)
@@ -311,7 +311,7 @@ sandbox_restraint_POL:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(POL)
     POL in global.sandbox_targets[]
     POL->has_country_flag(sandbox_scenario_hold)
@@ -329,7 +329,7 @@ sandbox_restraint_ROM:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(ROM)
     ROM in global.sandbox_targets[]
     ROM->has_country_flag(sandbox_scenario_hold)
@@ -347,7 +347,7 @@ sandbox_restraint_SOV:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(SOV)
     SOV in global.sandbox_targets[]
     SOV->has_country_flag(sandbox_scenario_hold)
@@ -365,7 +365,7 @@ sandbox_restraint_SWI:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(SWI)
     SWI in global.sandbox_targets[]
     SWI->has_country_flag(sandbox_scenario_hold)
@@ -383,7 +383,7 @@ sandbox_restraint_USA:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(USA)
     USA in global.sandbox_targets[]
     USA->has_country_flag(sandbox_scenario_hold)
@@ -401,7 +401,7 @@ sandbox_restraint_YUG:
   allowed:
     always()
   enable:
-    is_live_scenario_aggressor()
+    is_live_scenario_driving_aggressor()
     country_exists(YUG)
     YUG in global.sandbox_targets[]
     YUG->has_country_flag(sandbox_scenario_hold)
