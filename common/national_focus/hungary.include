@@ -117,6 +117,12 @@ focus_tree[id = hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($ROM) + $opinion_factor($YUG) + $opinion_factor($HUN)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($ROM)
+        $force_assessment_target_into($YUG)
+        $force_assessment_target_into($HUN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -202,6 +208,10 @@ focus_tree[id = hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($ITA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AUS)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -287,6 +297,11 @@ focus_tree[id = hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CZE) + $opinion_factor($SLO) + $opinion_factor($POL)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($CZE)
+        $force_assessment_target_into($SLO)
+        $force_assessment_target_into($POL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -398,6 +413,10 @@ focus_tree[id = hungarian_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AUS) + $opinion_factor($CZE)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AUS)
+        $force_assessment_target_into($CZE)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

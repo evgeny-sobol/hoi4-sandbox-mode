@@ -840,6 +840,12 @@ focus_tree[id = danish_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LAT) + $opinion_factor($LIT) + $opinion_factor($POL)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($LAT)
+        $force_assessment_target_into($LIT)
+        $force_assessment_target_into($POL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:

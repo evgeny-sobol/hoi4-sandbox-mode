@@ -11,6 +11,10 @@
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BRA) + $opinion_factor($ARG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($BRA)
+        $force_assessment_target_into($ARG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

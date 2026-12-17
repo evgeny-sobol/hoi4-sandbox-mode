@@ -888,8 +888,12 @@ sandbox_log_peak_timeout_actor():
         sc_alive += 1
         if has_wargoal_against(var:t) or is_justifying_wargoal_against(var:t):
           sc_wgo += 1
-  log("#sandbox [GetDateText] [THIS.GetTag] sc_derail peak_timeout ai=[?sc_ai] alive=[?sc_alive] wgo=[?sc_wgo] t0=[?global.sandbox_targets^0.GetTag] t1=[?global.sandbox_targets^1.GetTag] t2=[?global.sandbox_targets^2.GetTag] t3=[?global.sandbox_targets^3.GetTag] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
-  log("#sandbox [GetDateText] [THIS.GetTag] sc_end peak_timeout ai=[?sc_ai] alive=[?sc_alive] wgo=[?sc_wgo] t0=[?global.sandbox_targets^0.GetTag] t1=[?global.sandbox_targets^1.GetTag] t2=[?global.sandbox_targets^2.GetTag] t3=[?global.sandbox_targets^3.GetTag] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+  if global.sandbox_scenario_all_restrained == 1:
+    log("#sandbox [GetDateText] [THIS.GetTag] sc_derail deterred ai=[?sc_ai] alive=[?sc_alive] wgo=[?sc_wgo] t0=[?global.sandbox_targets^0.GetTag] t1=[?global.sandbox_targets^1.GetTag] t2=[?global.sandbox_targets^2.GetTag] t3=[?global.sandbox_targets^3.GetTag] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+    log("#sandbox [GetDateText] [THIS.GetTag] sc_end deterred ai=[?sc_ai] alive=[?sc_alive] wgo=[?sc_wgo] t0=[?global.sandbox_targets^0.GetTag] t1=[?global.sandbox_targets^1.GetTag] t2=[?global.sandbox_targets^2.GetTag] t3=[?global.sandbox_targets^3.GetTag] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+  else:
+    log("#sandbox [GetDateText] [THIS.GetTag] sc_derail peak_timeout ai=[?sc_ai] alive=[?sc_alive] wgo=[?sc_wgo] t0=[?global.sandbox_targets^0.GetTag] t1=[?global.sandbox_targets^1.GetTag] t2=[?global.sandbox_targets^2.GetTag] t3=[?global.sandbox_targets^3.GetTag] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+    log("#sandbox [GetDateText] [THIS.GetTag] sc_end peak_timeout ai=[?sc_ai] alive=[?sc_alive] wgo=[?sc_wgo] t0=[?global.sandbox_targets^0.GetTag] t1=[?global.sandbox_targets^1.GetTag] t2=[?global.sandbox_targets^2.GetTag] t3=[?global.sandbox_targets^3.GetTag] sc=[?global.sandbox_scenario|.0] phase=[?global.sandbox_scenario_phase|.0] pin=[?global.sandbox_scenario_pin|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
 
 
 sandbox_scenario_check_derail():

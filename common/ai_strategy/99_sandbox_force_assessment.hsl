@@ -1,0 +1,20 @@
+# Generic (non-per-tag, ADR-0011) Scenario buildup strategy (spec .scratch/force-assessment).
+# Active from smolder through peak whenever the live Aggressor's exact
+# offensive coalition is below 1.2x of its strongest live target's defensive
+# coalition (global.sandbox_scenario_buildup == 1).
+sandbox_scenario_buildup:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    global.sandbox_scenario_buildup == 1
+  abort_when_not_enabled()
+  ai_strategy:
+    type(force_build_armies)
+    value(100)
+  ai_strategy:
+    type(ai_wanted_divisions_factor)
+    value(50)
+  ai_strategy:
+    type(added_military_to_civilian_factory_ratio)
+    value(50)

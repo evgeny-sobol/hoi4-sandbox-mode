@@ -64,6 +64,10 @@ focus_tree[id = philippines_focus]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($JAP) + $opinion_factor($PHI)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($JAP)
+        $force_assessment_target_into($PHI)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -704,6 +708,10 @@ focus_tree[id = philippines_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($FOR) + $opinion_factor($JAP)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($FOR)
+        $force_assessment_target_into($JAP)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

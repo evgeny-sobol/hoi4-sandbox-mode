@@ -362,7 +362,8 @@ by the tick's own phase snapshot, and a declaration raises
 runs `sandbox_scenario_check_civil_war_derail()` (12 consecutive months of
 `sandbox_scenario_civil_war_months`, reason `aggressor_civil_war`), then
 `$sandbox_check_peak_timeout()` (12 consecutive months at phase 2, reason
-`peak_timeout`), then the per-arc generated derail arm. The generated arms cover
+`deterred` when `global.sandbox_scenario_all_restrained == 1` across every live
+declared target, otherwise `peak_timeout`), then the per-arc generated derail arm. The generated arms cover
 the aggressor no longer existing (`<agg>_gone`), the aggressor having capitulated
 (`<agg>_capitulated`), and two target arms per variant:
 `targets_gone` when no declared target exists, and `targets_neutralized` when
@@ -390,6 +391,35 @@ logs `sc_repick none_eligible` plus a `sc_repick_detail` line naming the
 `country_exists` flags. Pinned sessions (`sandbox_scenario_pin == 1`) go quiet:
 the phase stays 3 and nothing is repicked.
 
+### Force assessment, buildup, and restraint
+
+While an arc is active (`smolder` through `peak`), `sandbox_update_force_assessment()`
+runs at `on_startup` and monthly on the host chain before `sandbox_scenario_tick()`.
+For the live Aggressor, `sandbox_update_aggressor_force_assessment()` computes an
+exact pairwise Offensive vs. Defensive coalition ratio against each live declared
+target in `global.sandbox_targets[]`, resolving overlapping allies or
+`global.sandbox_joiners[]` members that also guarantee or ally/subject the target
+by `is_honored_leader()` (Honorable -> Defensive coalition; non-Honorable ->
+Offensive coalition):
+
+- **Scenario buildup**: generic (non-per-tag, ADR-0011) `ai_strategy`
+  `sandbox_scenario_buildup` activates whenever `global.sandbox_scenario_buildup == 1`
+  (`pair_off < 1.2 * pair_def` against any live target), applying
+  `force_build_armies = 100`, `ai_wanted_divisions_factor = 50`, and
+  `added_military_to_civilian_factory_ratio = 50`.
+- **War-declaration restraint**: `core/tools/build_scenario_catalog.py` emits
+  per-target `ai_strategy` blocks (`sandbox_restraint_<TAG>`) into
+  `common/ai_strategy/99_sandbox_scenario_restraint_gen.hsl` for every target tag
+  declared in `docs/scenarios/*.toml`. When `pair_ratio < thr` (where `thr` is
+  `1.0` in `smolder`, `crises`, and `peak` month 0, decaying linearly to `0.75`
+  by `peak` month 12), the target carries `sandbox_scenario_hold` and the
+  strategy applies `declare_war = -2000` and `conquer = -200` (cancelling Rivals
+  Feud `conquer = 100`) while leaving `prepare_for_war = 100` intact.
+- **Deterred derail**: if the arc reaches `peak_timeout` while every live
+  declared target is restrained (`global.sandbox_scenario_all_restrained == 1`),
+  `sandbox_log_peak_timeout_actor()` logs `sc_derail deterred` and `sc_end deterred`
+  instead of `peak_timeout`, and random sessions repick normally.
+
 ## Hooks and telemetry
 
 All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_actions.hsl`, copied into each mod as the generated `common/on_actions/99_sandbox_on_actions.hsl`; per-arc tail hooks are generated into `common/scripted_effects/99_sandbox_arc_hooks.hsl` by `tools/extract_arc_hooks.py`.
@@ -408,12 +438,13 @@ The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup
 A recurring state is sampled on a schedule; a transition is logged when it
 happens. The s7 diagnostic package follows this rule:
 
-| Line | Cadence |
-| --- | --- |
-| `sc_power` | monthly per live actor |
-| `sc_goal` | monthly per declared pair with a held wargoal or an active justification |
-| `sc_justify` | monthly per declared pair with an active justification |
-| `sc_goal_end` | on wargoal expiry (transition) |
+| Line          | Cadence                                                                  |
+| ------------- | ------------------------------------------------------------------------ |
+| `sc_power`    | monthly per live actor                                                   |
+| `sc_balance`  | monthly per live declared target (off, def, ratio, thr, buildup, hold)   |
+| `sc_goal`     | monthly per declared pair with a held wargoal or an active justification |
+| `sc_justify`  | monthly per declared pair with an active justification                   |
+| `sc_goal_end` | on wargoal expiry (transition)                                           |
 
 `sc_justify` used to ride the daily justification pulse (one line per day per
 justification); since issue 15 it is a monthly sample like the rest of s7, so

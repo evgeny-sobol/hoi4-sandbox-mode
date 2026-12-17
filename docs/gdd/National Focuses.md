@@ -176,6 +176,13 @@ The Honor penalty itself is never written in the focus block. Vanilla focuses re
 ```
 Use `+available:` if the vanilla focus has no `available` block.
 
+`$ai_antagonism_modifier($TAG)` also embeds the **Force assessment** multiplier
+(ADR-0013): for AI countries (`is_ai(yes)`) when `country_exists($TAG)`, it
+computes `ratio = offensive_power / max($TAG.defensive_power, 1)` and scales
+`antagonism` by a smooth curve (`0.0` at `ratio <= 0.5`, linear `0.0..1.0` to
+parity, linear `1.0..1.25` to `ratio >= 1.5`). Human players and non-existent
+targets/aliases are unaffected.
+
 `$ai_rivalry_modifier($TAG)` (`docs/gdd/Rivals System.md`, "National focuses") is `factor(1 + rivalry_vs / 50)`, where `rivalry_vs` is the highest `rivalry` among our slots holding `TAG` (0 for a non-rival): x1 for a stranger, x2 for a rival at 50, x3 at Feud. It sits beside, not instead of, `$ai_antagonism_modifier`: the rival opinion modifiers already raise antagonism, the rivalry factor adds the intensity that opinion cannot express.
 
 **Antagonism** with *multiple* countries:
@@ -188,6 +195,10 @@ Use `+available:` if the vanilla focus has no `available` block.
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($TAG1) + $opinion_factor($TAG2)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($TAG1)
+        $force_assessment_target_into($TAG2)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -198,7 +209,7 @@ Use `+available:` if the vanilla focus has no `available` block.
           $TAG1->is_friend_of_PREV()
           $TAG2->is_friend_of_PREV()
 ```
-Use `+available:` if the vanilla focus has no `available` block. `$ai_rivalry_modifier_max` takes the highest `rivalry` over both targets, so a focus against one rival and one stranger weighs like a focus against the rival alone.
+Use `+available:` if the vanilla focus has no `available` block. `$ai_rivalry_modifier_max` takes the highest `rivalry` over both targets, so a focus against one rival and one stranger weighs like a focus against the rival alone. The `$force_assessment_init()` / `$force_assessment_target_into($TAG)` / `$force_assessment_scale(antagonism)` accumulator computes `effective_def = sum(all Ti.own_power) + max_i(Ti.defensive_power - Ti.own_power)` (equals `max(Ti.defensive_power) + sum(other Ti.own_power)`) in `O(1)` so shared allies or guarantors are not double-counted across targets while extra targets still contribute their own `own_power`.
 
 **Antagonism** with *three or more* countries: the macros are fixed-arity, so spell the same modifier out with one `$rivalry_vs_into($TAG)` line per target (the macro only raises `rivalry_vs`, so the lines compose):
 ```
@@ -234,7 +245,7 @@ Every `$ai_antagonism_modifier` and every multi-target `antagonism = ...` block 
 
 If there is only one possible owner, a single `var:focus_targets[0]->can_PREV_get_wargoal_on_THIS()` is enough. Use `+available:` if the vanilla focus has no `available` block. State-owner focuses take rivalry into account through opinion only; a rivalry factor over dynamic targets is a follow-up (`docs/gdd/Rivals System.md`, "Out of scope").
 
-The owner lists are built weekly, not per focus evaluation. Each `update_<TAG>_national_focuses()` in `core/common/scripted_effects/99_sandbox_<TAG>_scripted_effects.hsl` runs from `on_startup` and from the per-tag weekly hook (one `99_sandbox_<TAG>_on_actions.hsl` per tagged focus family: AFG, CHI, CHL, COG, ENG, EST, GER, HOL, HUN, JAP, NOR, POL, SOV, SPR, USA). The CHI file is the exception that proves the pattern: it registers eight `on_weekly_*` hooks (CHI, PRC, MAN, YUN, GXC, SHX, XSM, SIK) because the Chinese focus families share one updater. The updater clears the focus's `*_targets[]`, appends each listed state's owner via `$add_state_owner_to_targets(...)`, then computes the antagonism factor over **unique other-country owners** into a single country variable (`GER_demand_slovenia_antagonism`, `GER_carve_up_czechoslovakia_antagonism`, `GER_realize_mittelafrika_antagonism`, ...) as `1 - sum_f / n`, defaulting to `1` when no other owner exists. The focus then reads that variable with a plain `factor(...)`; it never re-walks the states.
+The owner lists are built weekly, not per focus evaluation. Each `update_<TAG>_national_focuses()` in `core/common/scripted_effects/99_sandbox_<TAG>_scripted_effects.hsl` runs from `on_startup` and from the per-tag weekly hook (one `99_sandbox_<TAG>_on_actions.hsl` per tagged focus family: AFG, CHI, CHL, COG, ENG, EST, GER, HOL, HUN, JAP, NOR, POL, SOV, SPR, USA). The CHI file is the exception that proves the pattern: it registers eight `on_weekly_*` hooks (CHI, PRC, MAN, YUN, GXC, SHX, XSM, SIK) because the Chinese focus families share one updater. The updater clears the focus's `*_targets[]`, appends each listed state's owner via `$add_state_owner_to_targets(...)`, then computes the antagonism factor over **unique other-country owners** into a single country variable (`GER_demand_slovenia_antagonism`, `GER_carve_up_czechoslovakia_antagonism`, `GER_realize_mittelafrika_antagonism`, ...) as `1 - sum_f / n`, defaulting to `1` when no other owner exists. When `n > 0`, `$sandbox_fold_dynamic_force_assessment(<var>)` computes the deduplicated Defensive coalition union across all unique non-self target owners and folds the `0.0 -> 1.0 -> 1.25` Force assessment multiplier into the stored antagonism variable for AI countries. The focus then reads that variable with a plain `factor(...)`; it never re-walks the states.
 
 **Antagonism** with a *tag alias*. Some tags used by vanilla focus trees are not countries but aliases from `common/country_tag_aliases/tag_aliases.txt` (`SPA`, `SPB`, `SPC`, `SPD`, `VIC`, `SOU`, `SOB`, `SOS`, `SOT`, `SOP`, `BUF`, `BUZ`, `FGR`, `FNO`, `MOT`, `RDS`, `RSI`, `SB1`-`SB4`). An alias resolves to a country only while its trigger holds (e.g. `SOS` is the Stalinist half of a Soviet civil war); otherwise it is `None`, and entering it as a scope (`$SOS->...`) logs `Invalid Scope` in `error.log` every time the block is evaluated. Ordinary tags are safe even when the country does not exist on the map. For aliases, never enter the scope unguarded:
 ```

@@ -46,6 +46,7 @@ update_GER_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &GER_realize_mittelafrika_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(GER_realize_mittelafrika_antagonism)
       else:
         &GER_realize_mittelafrika_antagonism = 1
 
@@ -75,6 +76,7 @@ update_GER_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &GER_carve_up_czechoslovakia_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(GER_carve_up_czechoslovakia_antagonism)
       else:
         &GER_carve_up_czechoslovakia_antagonism = 1
 
@@ -95,6 +97,7 @@ update_GER_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &GER_demand_slovenia_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(GER_demand_slovenia_antagonism)
       else:
         &GER_demand_slovenia_antagonism = 1
 

@@ -584,6 +584,11 @@ focus_tree[id = mexico_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($GUA) + $opinion_factor($HON) + $opinion_factor($ELS)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($GUA)
+        $force_assessment_target_into($HON)
+        $force_assessment_target_into($ELS)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -613,6 +618,11 @@ focus_tree[id = mexico_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($NIC) + $opinion_factor($COS) + $opinion_factor($PAN)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($NIC)
+        $force_assessment_target_into($COS)
+        $force_assessment_target_into($PAN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -649,6 +659,18 @@ focus_tree[id = mexico_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CUB) + $opinion_factor($DOM) + $opinion_factor($HAI) + $opinion_factor($BAH) + $opinion_factor($BAS) + $opinion_factor($JAM) + $opinion_factor($PUE) + $opinion_factor($CRC) + $opinion_factor($TRI) + $opinion_factor($GDL)) / 10
+        $force_assessment_init()
+        $force_assessment_target_into($CUB)
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($HAI)
+        $force_assessment_target_into($BAH)
+        $force_assessment_target_into($BAS)
+        $force_assessment_target_into($JAM)
+        $force_assessment_target_into($PUE)
+        $force_assessment_target_into($CRC)
+        $force_assessment_target_into($TRI)
+        $force_assessment_target_into($GDL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -697,6 +719,11 @@ focus_tree[id = mexico_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($COL) + $opinion_factor($ECU) + $opinion_factor($VEN)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($COL)
+        $force_assessment_target_into($ECU)
+        $force_assessment_target_into($VEN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -729,6 +756,14 @@ focus_tree[id = mexico_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ARG) + $opinion_factor($CHL) + $opinion_factor($URG) + $opinion_factor($PAR) + $opinion_factor($BOL) + $opinion_factor($PRU)) / 6
+        $force_assessment_init()
+        $force_assessment_target_into($ARG)
+        $force_assessment_target_into($CHL)
+        $force_assessment_target_into($URG)
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($BOL)
+        $force_assessment_target_into($PRU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

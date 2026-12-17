@@ -548,6 +548,10 @@ focus_tree[id = persian_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PER) + $opinion_factor($GER)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PER)
+        $force_assessment_target_into($GER)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -612,6 +616,10 @@ focus_tree[id = persian_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($IRQ) + $opinion_factor($SOU)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($SOU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1135,6 +1143,10 @@ focus_tree[id = persian_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($SYR) + $opinion_factor($LEB)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SYR)
+        $force_assessment_target_into($LEB)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1158,6 +1170,12 @@ focus_tree[id = persian_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($JOR) + $opinion_factor($PAL) + $opinion_factor($EGY) + $opinion_factor($ENG)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($JOR)
+        $force_assessment_target_into($PAL)
+        $force_assessment_target_into($EGY)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1451,6 +1469,10 @@ focus_tree[id = persian_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($KUR) + $opinion_factor($AZR)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($KUR)
+        $force_assessment_target_into($AZR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1761,6 +1783,10 @@ focus_tree[id = persian_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAK) + $opinion_factor($RAJ)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAK)
+        $force_assessment_target_into($RAJ)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

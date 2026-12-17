@@ -25,6 +25,7 @@ update_POL_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &POL_support_monarchy_in_CZE_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(POL_support_monarchy_in_CZE_antagonism)
       else:
         &POL_support_monarchy_in_CZE_antagonism = 1
 
@@ -48,5 +49,6 @@ update_POL_national_focuses():
               PREV.sum_f += clamp(PREV.opinion@THIS / $sandbox_opinion_scale(), -1.0, 1.0)
       if n > 0:
         &POL_reclaim_west_slavia_antagonism = 1 - sum_f / n
+        $sandbox_fold_dynamic_force_assessment(POL_reclaim_west_slavia_antagonism)
       else:
         &POL_reclaim_west_slavia_antagonism = 1

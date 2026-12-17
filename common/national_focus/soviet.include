@@ -1332,6 +1332,12 @@ focus_tree[id = soviet_focus]:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) +
           $opinion_factor($GER) +
           $opinion_factor($ITA)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1383,6 +1389,12 @@ focus_tree[id = soviet_focus]:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) +
           $opinion_factor($GER) +
           $opinion_factor($ITA)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($GER)
+        $force_assessment_target_into($ITA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1484,6 +1496,11 @@ focus_tree[id = soviet_focus]:
       +modifier:
         antagonism = 1 - 1 / 3 *
           ($opinion_factor($EST) + $opinion_factor($LAT) + $opinion_factor($LIT))
+        $force_assessment_init()
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($LAT)
+        $force_assessment_target_into($LIT)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1651,6 +1668,11 @@ focus_tree[id = soviet_focus]:
       +modifier:
         antagonism = 1 - 1 / 3 *
           ($opinion_factor($AFG) + $opinion_factor($IRQ) + $opinion_factor($PER))
+        $force_assessment_init()
+        $force_assessment_target_into($AFG)
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($PER)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2675,6 +2697,11 @@ focus_tree[id = soviet_focus]:
       +modifier:
         antagonism = 1 - ($opinion_factor($EST) + $opinion_factor($LIT) +
           $opinion_factor($LAT)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($EST)
+        $force_assessment_target_into($LIT)
+        $force_assessment_target_into($LAT)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2743,6 +2770,10 @@ focus_tree[id = soviet_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CAN) + $opinion_factor($USA)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($CAN)
+        $force_assessment_target_into($USA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2766,6 +2797,10 @@ focus_tree[id = soviet_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($AFG) + $opinion_factor($PER)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($AFG)
+        $force_assessment_target_into($PER)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -2795,6 +2830,13 @@ focus_tree[id = soviet_focus]:
           $opinion_factor($FRA) +
           $opinion_factor($RAJ) +
           $opinion_factor($PAK)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($TUR)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($RAJ)
+        $force_assessment_target_into($PAK)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

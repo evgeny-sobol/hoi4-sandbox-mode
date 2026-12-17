@@ -401,6 +401,11 @@ focus_tree[id = chilean_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAR) + $opinion_factor($BOL) + $opinion_factor($URG)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($PAR)
+        $force_assessment_target_into($BOL)
+        $force_assessment_target_into($URG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -429,6 +434,10 @@ focus_tree[id = chilean_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BRA) + $opinion_factor($POR)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($BRA)
+        $force_assessment_target_into($POR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -450,6 +459,10 @@ focus_tree[id = chilean_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PRU) + $opinion_factor($ECU)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PRU)
+        $force_assessment_target_into($ECU)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1025,6 +1038,11 @@ focus_tree[id = chilean_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($GYA) + $opinion_factor($SUR) + $opinion_factor($CAY)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($GYA)
+        $force_assessment_target_into($SUR)
+        $force_assessment_target_into($CAY)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1061,6 +1079,18 @@ focus_tree[id = chilean_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($CUB) + $opinion_factor($DOM) + $opinion_factor($HAI) + $opinion_factor($BAH) + $opinion_factor($BAS) + $opinion_factor($JAM) + $opinion_factor($PUE) + $opinion_factor($CRC) + $opinion_factor($TRI) + $opinion_factor($GDL)) / 10
+        $force_assessment_init()
+        $force_assessment_target_into($CUB)
+        $force_assessment_target_into($DOM)
+        $force_assessment_target_into($HAI)
+        $force_assessment_target_into($BAH)
+        $force_assessment_target_into($BAS)
+        $force_assessment_target_into($JAM)
+        $force_assessment_target_into($PUE)
+        $force_assessment_target_into($CRC)
+        $force_assessment_target_into($TRI)
+        $force_assessment_target_into($GDL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1294,6 +1324,11 @@ focus_tree[id = chilean_focus_tree]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($JAP) + $opinion_factor($NZL) + $opinion_factor($AST)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($JAP)
+        $force_assessment_target_into($NZL)
+        $force_assessment_target_into($AST)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

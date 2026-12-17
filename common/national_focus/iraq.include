@@ -413,6 +413,10 @@ focus_tree[id = iraq_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAL) + $opinion_factor($ENG)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($PAL)
+        $force_assessment_target_into($ENG)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -496,6 +500,19 @@ focus_tree[id = iraq_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($PAL) + $opinion_factor($ENG) + $opinion_factor($ISR) + $opinion_factor($LEB) + $opinion_factor($SYR) + $opinion_factor($SAU) + $opinion_factor($OMA) + $opinion_factor($IMO) + $opinion_factor($YEM) + $opinion_factor($FSA) + $opinion_factor($KUW)) / 11
+        $force_assessment_init()
+        $force_assessment_target_into($PAL)
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($ISR)
+        $force_assessment_target_into($LEB)
+        $force_assessment_target_into($SYR)
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($OMA)
+        $force_assessment_target_into($IMO)
+        $force_assessment_target_into($YEM)
+        $force_assessment_target_into($FSA)
+        $force_assessment_target_into($KUW)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -545,6 +562,15 @@ focus_tree[id = iraq_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($EGY) + $opinion_factor($LBA) + $opinion_factor($ITA) + $opinion_factor($FRA) + $opinion_factor($ALG) + $opinion_factor($TUN)) / 7
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($EGY)
+        $force_assessment_target_into($LBA)
+        $force_assessment_target_into($ITA)
+        $force_assessment_target_into($FRA)
+        $force_assessment_target_into($ALG)
+        $force_assessment_target_into($TUN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -583,6 +609,12 @@ focus_tree[id = iraq_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($RIF) + $opinion_factor($MOR) + $opinion_factor($SPR) + $opinion_factor($POR)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($RIF)
+        $force_assessment_target_into($MOR)
+        $force_assessment_target_into($SPR)
+        $force_assessment_target_into($POR)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

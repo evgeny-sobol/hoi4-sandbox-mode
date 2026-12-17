@@ -754,6 +754,13 @@ focus_tree[id = british_focus]:
           $opinion_factor($HOL) +
           $opinion_factor($VEN) +
           $opinion_factor($CRC)) / 5
+        $force_assessment_init()
+        $force_assessment_target_into($IRQ)
+        $force_assessment_target_into($PER)
+        $force_assessment_target_into($HOL)
+        $force_assessment_target_into($VEN)
+        $force_assessment_target_into($CRC)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -880,6 +887,11 @@ focus_tree[id = british_focus]:
       +modifier:
         antagonism = 1 - 1 / 3 *
           ($opinion_factor($SWE) + $opinion_factor($NOR) + $opinion_factor($DEN))
+        $force_assessment_init()
+        $force_assessment_target_into($SWE)
+        $force_assessment_target_into($NOR)
+        $force_assessment_target_into($DEN)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -958,6 +970,10 @@ focus_tree[id = british_focus]:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($BEL) + $opinion_factor($HOL)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($BEL)
+        $force_assessment_target_into($HOL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1165,6 +1181,11 @@ focus_tree[id = british_focus]:
       +modifier:
         antagonism = 1 - 1 / 3 *
           ($opinion_factor($SOV) + $opinion_factor($AFG) + $opinion_factor($PER))
+        $force_assessment_init()
+        $force_assessment_target_into($SOV)
+        $force_assessment_target_into($AFG)
+        $force_assessment_target_into($PER)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:
@@ -1310,6 +1331,12 @@ focus_tree[id = british_focus]:
         antagonism = 1 - ($opinion_factor($CAN) + $opinion_factor($SAF) +
           $opinion_factor($AST) +
           $opinion_factor($NZL)) / 4
+        $force_assessment_init()
+        $force_assessment_target_into($CAN)
+        $force_assessment_target_into($SAF)
+        $force_assessment_target_into($AST)
+        $force_assessment_target_into($NZL)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       +modifier:

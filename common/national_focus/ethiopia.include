@@ -997,6 +997,11 @@ focus_tree[id = ethiopia_tree]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($ITA) + $opinion_factor($FRA)) / 3
+        $force_assessment_init()
+        $force_assessment_target_into($ENG)
+        $force_assessment_target_into($ITA)
+        $force_assessment_target_into($FRA)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
@@ -1025,6 +1030,10 @@ focus_tree[id = ethiopia_tree]:
         $ai_war_support_modifier()
       modifier:
         antagonism = 1 - ($opinion_factor($SAU) + $opinion_factor($YEM)) / 2
+        $force_assessment_init()
+        $force_assessment_target_into($SAU)
+        $force_assessment_target_into($YEM)
+        $force_assessment_scale(antagonism)
         factor(antagonism)
         is_sandbox_mode_on()
       modifier:
