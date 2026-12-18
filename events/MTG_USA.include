@@ -1,4 +1,6 @@
-# docs/gdd/Civil Wars.md Pattern A: MTTH civil-war event, not focus-queued.
+# Focus ignition, exempt from the cap (ADR-0006): only .2 queues this event, and
+# .2 comes from USA_ally_with_the_silver_shirts / USA_voter_registration_act or
+# from .32, which needs the flag those focuses set through .1. Log only.
 country_event[id = mtg_usa_civil_war_democrats.20]:
-  +trigger:
-    sandbox_civil_war_ai_allowed()
+  immediate:
+    $sandbox_log_cw_event(mtg_usa_civil_war_democrats.20)
