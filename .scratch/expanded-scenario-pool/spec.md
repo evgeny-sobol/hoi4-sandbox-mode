@@ -1,6 +1,6 @@
 # Expanded Scenario Pool (`_sandbox`, vanilla)
 
-Status: planned
+Status: done
 Scope: vanilla HoI4 (`_sandbox` only; `_sandbox-r56` deferred)
 
 ## Decisions

@@ -147,7 +147,7 @@ country_event:
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, nationalist_china_ult_6_defy)
 
-# Ultimatum 3b (JAP): Tokyo is a great-power target, so the price is
+# Ultimatum 3b (JAP): Tokyo is a major-power target, so the price is
 # the power arm - concessions, transferred industry and dropped
 # guarantees, behind the mutual pact.
 country_event:

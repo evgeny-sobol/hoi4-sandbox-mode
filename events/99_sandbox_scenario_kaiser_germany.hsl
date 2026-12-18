@@ -90,7 +90,7 @@ country_event:
       $create_wargoal(PREV, topple_government)
     $sandbox_log_sc(sc_crisis, kaiser_germany_ult_3_defy)
 
-# Ultimatum 5 (FRA): Paris is a great-power target, so the price is the
+# Ultimatum 5 (FRA): Paris is a major-power target, so the price is the
 # power arm - concessions, transferred industry and dropped guarantees,
 # behind the mutual pact.
 country_event:

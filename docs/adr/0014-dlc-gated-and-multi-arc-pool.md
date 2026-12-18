@@ -25,8 +25,10 @@ introduces three structural tensions:
 
 1. **DLC-gated arcs in the pool**: Allow arcs that depend on paid DLCs in
    `_sandbox`. Each such arc spec declares its required DLCs, and the generated
-   `eligible` predicate checks `has_dlc` so the arc is silently excluded from
-   random selection when the player does not own the required DLC.
+   `eligible` predicate checks `has_dlc` (or the any-of `has_dlc_any` group,
+   where vanilla unlocks the tree under alternative DLCs - Poland: United
+   and Ready or No Step Back) so the arc is silently excluded from random
+   selection when the player does not own the required DLC.
 2. **Uniform roll over arcs (including regional powers)**: Regional-power
    aggressors join the same random pool as majors (including `HUN`, reversing
    its earlier exclusion). When a country has multiple arcs, random selection
@@ -57,7 +59,8 @@ introduces three structural tensions:
 ## Consequences
 
 - `core/tools/build_scenario_catalog.py` and the arc spec schema need two
-  small additions: optional DLC requirements emitted into `eligible` (Wave 1)
+  small additions: optional DLC requirements (`has_dlc` all-of and
+  `has_dlc_any` any-of) emitted into `eligible` (Wave 1)
   and optional `gate.civil_war_max_months` emitted into the civil-war derail
   check (Wave 2).
 - Majors with two arcs roll twice as often as regional powers with one arc in

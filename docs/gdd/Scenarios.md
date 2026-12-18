@@ -221,11 +221,11 @@ The rungs are arc-relative: every arc counts `sandbox_scenario_arc_months` from
 its own pick (a repick resets the clock to 0), and each spec sets its own
 thresholds in `[ladder]`.
 
-| Rung | Phase | Fires at (`crises_at_month` / `peak_at_month`) | Releases |
-|---|---|---|---|
-| smolder | 0 | month 0 | seed only |
-| crises | 1 | 12 (GER 1, ITA, JAP, ROM, CHI), 10 (ENG 6, HUN), 14 (FRA 5, BRA, GER 16, FRA 18, ENG 19), 16 (SOV 4, POL, PER, USA 12, SOV 17), 18 (TUR) | crisis events (claims, incidents) |
-| peak | 2 | 24 (GER 1, ITA, JAP, ROM, CHI), 20 (ENG 6, HUN), 30 (FRA 5, POL), 28 (PER, BRA, GER 16, FRA 18, ENG 19), 32 (SOV 4, USA 12, SOV 17), 34 (TUR) | ultimatums to targets, join offers |
+| Rung    | Phase | Fires at (`crises_at_month` / `peak_at_month`)                                                                                                | Releases                           |
+|---------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------|
+| smolder | 0     | month 0                                                                                                                                       | seed only                          |
+| crises  | 1     | 12 (GER 1, ITA, JAP, ROM, CHI), 10 (ENG 6, HUN), 14 (FRA 5, BRA, GER 16, FRA 18, ENG 19), 16 (SOV 4, POL, PER, USA 12, SOV 17), 18 (TUR)      | crisis events (claims, incidents)  |
+| peak    | 2     | 24 (GER 1, ITA, JAP, ROM, CHI), 20 (ENG 6, HUN), 30 (FRA 5, POL), 28 (PER, BRA, GER 16, FRA 18, ENG 19), 32 (SOV 4, USA 12, SOV 17), 34 (TUR) | ultimatums to targets, join offers |
 
 There is no single template calendar: the values above are what the
 eighteen shipped specs declare. GER 1 / ITA / JAP / ROM / CHI sit on the
