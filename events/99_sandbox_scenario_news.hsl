@@ -810,3 +810,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_45_a)
+
+# romanov_russia: crises rung. A looks across the ocean to Ottawa,
+# B east to Hsinking.
+news_event:
+  id(sandbox_news.46)
+  title(sandbox_news_46_t)
+  desc:
+    text(sandbox_news_46_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_46_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_46_a)
+
+# romanov_russia: peak rung. A sends notes to Ottawa and Washington,
+# B to Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.47)
+  title(sandbox_news_47_t)
+  desc:
+    text(sandbox_news_47_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_47_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_47_a)
+
+# romanov_russia: settlement. A closes with Ottawa and Washington,
+# B with Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.48)
+  title(sandbox_news_48_t)
+  desc:
+    text(sandbox_news_48_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_48_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_48_a)

@@ -4,7 +4,8 @@
 #   sandbox_scenario: 0 none, 1 nazi_germany, 2 fascist_italy, 3 militarist_japan, 4 soviet_west,
 #     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism, 9 balkan_dominance,
 #     10 habsburg_restoration, 11 pahlavi_imperium, 12 communist_america,
-#     13 ottoman_restoration, 14 estado_novo, 15 nationalist_china, 16 kaiser_germany
+#     13 ottoman_restoration, 14 estado_novo, 15 nationalist_china, 16 kaiser_germany,
+#     17 romanov_russia
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -44,6 +45,8 @@ sandbox_set_targets():
     gen_nationalist_china_scenario_set_targets()
   if global.sandbox_scenario == 16:
     gen_kaiser_germany_scenario_set_targets()
+  if global.sandbox_scenario == 17:
+    gen_romanov_russia_scenario_set_targets()
 
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
@@ -80,6 +83,7 @@ sandbox_pick_scenario():
   gen_estado_novo_scenario_pin()
   gen_nationalist_china_scenario_pin()
   gen_kaiser_germany_scenario_pin()
+  gen_romanov_russia_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -100,6 +104,7 @@ sandbox_pick_scenario():
     gen_estado_novo_scenario_eligible()
     gen_nationalist_china_scenario_eligible()
     gen_kaiser_germany_scenario_eligible()
+    gen_romanov_russia_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -134,6 +139,7 @@ sandbox_pick_scenario():
   gen_estado_novo_scenario_roll_variant()
   gen_nationalist_china_scenario_roll_variant()
   gen_kaiser_germany_scenario_roll_variant()
+  gen_romanov_russia_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -151,6 +157,7 @@ sandbox_pick_scenario():
   gen_estado_novo_scenario_pick_log()
   gen_nationalist_china_scenario_pick_log()
   gen_kaiser_germany_scenario_pick_log()
+  gen_romanov_russia_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -172,6 +179,7 @@ sandbox_scenario_log_variant():
   gen_estado_novo_scenario_log_variant()
   gen_nationalist_china_scenario_log_variant()
   gen_kaiser_germany_scenario_log_variant()
+  gen_romanov_russia_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -216,6 +224,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(15)
     if country_exists(GER) and GER->is_ai(yes) and 16 not in global.sandbox_derailed_arcs[] and not GER->has_war_with(BEL) and not GER->has_war_with(LUX) and not GER->has_war_with(FRA) and not GER->has_war_with(POL) and not GER->has_war_with(SOV) and has_dlc("Gotterdammerung"):
       eligible[].add(16)
+    if country_exists(SOV) and SOV->is_ai(yes) and 17 not in global.sandbox_derailed_arcs[] and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
+      eligible[].add(17)
     if country_exists(USA) and USA->is_ai(yes) and 7 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(CAN) and not USA->has_war_with(MEX):
       eligible[].add(7)
     if eligible[].size() == 0:
@@ -267,6 +277,7 @@ sandbox_scenario_maybe_repick():
       gen_estado_novo_scenario_roll_variant()
       gen_nationalist_china_scenario_roll_variant()
       gen_kaiser_germany_scenario_roll_variant()
+      gen_romanov_russia_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -314,6 +325,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 16:
         $sandbox_log_sc(sc_repick, kaiser_germany)
         $sandbox_log_sc(sc_pick, kaiser_germany)
+      if global.sandbox_scenario == 17:
+        $sandbox_log_sc(sc_repick, romanov_russia)
+        $sandbox_log_sc(sc_pick, romanov_russia)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -351,6 +365,8 @@ sandbox_seed_actors():
     gen_nationalist_china_scenario_seed()
   if global.sandbox_scenario == 16:
     gen_kaiser_germany_scenario_seed()
+  if global.sandbox_scenario == 17:
+    gen_romanov_russia_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -402,6 +418,7 @@ sandbox_scenario_tick():
   gen_estado_novo_scenario_tick()
   gen_nationalist_china_scenario_tick()
   gen_kaiser_germany_scenario_tick()
+  gen_romanov_russia_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -1503,6 +1520,78 @@ sandbox_fire_kaiser_germany_peak():
         id(sandbox_news.44)
       sandbox_select_kaiser_germany_joiners()
 
+# Crises phase for romanov_russia: provocation lands on the aggressor's
+# desk. The variant picks the ocean: A presses Ottawa, B presses
+# Hsinking, so a variant whose own lead target is gone raises no crisis
+# instead of the other variant's. The world broadcast rides the rung
+# and fires once either way.
+sandbox_fire_romanov_russia_crises():
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 1:
+    SOV:
+      if global.sandbox_target_variant == 0 and country_exists(CAN) and not SOV->has_war_with(CAN):
+        country_event:
+          id(sandbox_romanov_russia.1)
+      elif global.sandbox_target_variant != 0 and country_exists(MAN) and not SOV->has_war_with(MAN):
+        country_event:
+          id(sandbox_romanov_russia.1)
+      news_event:
+        id(sandbox_news.46)
+
+# Peak phase for romanov_russia: ultimatums to the chosen targets, then
+# join offers.
+sandbox_fire_romanov_russia_peak():
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    SOV:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(CAN):
+        CAN:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, can_gone)
+      if country_exists(CAN) and not SOV->has_war_with(CAN):
+        CAN:
+          country_event:
+            id(sandbox_romanov_russia.2)
+      if country_exists(USA):
+        USA:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, usa_gone)
+      if country_exists(USA) and not SOV->has_war_with(USA):
+        USA:
+          country_event:
+            id(sandbox_romanov_russia.3)
+    else:
+      if country_exists(MAN):
+        MAN:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, man_gone)
+      if country_exists(MAN) and not SOV->has_war_with(MAN):
+        MAN:
+          country_event:
+            id(sandbox_romanov_russia.6)
+      if country_exists(JAP):
+        JAP:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, jap_gone)
+      if country_exists(JAP) and not SOV->has_war_with(JAP):
+        JAP:
+          country_event:
+            id(sandbox_romanov_russia.7)
+    SOV:
+      news_event:
+        id(sandbox_news.47)
+      sandbox_select_romanov_russia_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -1535,6 +1624,8 @@ sandbox_scenario_s7_telemetry():
     gen_nationalist_china_scenario_telemetry()
   if global.sandbox_scenario == 16 and global.sandbox_scenario_phase < 3:
     gen_kaiser_germany_scenario_telemetry()
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase < 3:
+    gen_romanov_russia_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -1612,6 +1703,10 @@ sandbox_resolve_appeasement():
     GER:
       if $sandbox_targets_all_submitted(GER):
         $sandbox_appease_arc(kaiser_germany_appeased, sandbox_news.45)
+  elif global.sandbox_scenario == 17:
+    SOV:
+      if $sandbox_targets_all_submitted(SOV):
+        $sandbox_appease_arc(romanov_russia_appeased, sandbox_news.48)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -1680,6 +1775,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, kaiser_germany_war)
     $sandbox_log_sc(sc_success, kaiser_germany_war)
     $sandbox_log_sc(sc_end, kaiser_germany_war)
+  elif global.sandbox_scenario == 17:
+    $sandbox_log_sc(sc_ignite, romanov_russia_war)
+    $sandbox_log_sc(sc_success, romanov_russia_war)
+    $sandbox_log_sc(sc_end, romanov_russia_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -1734,6 +1833,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 16:
       GER:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 17:
+      SOV:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -1783,6 +1885,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 16:
       GER:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 17:
+      SOV:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -1842,6 +1947,9 @@ sandbox_log_peak_timeout_detail():
     elif global.sandbox_scenario == 16:
       GER:
         sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 17:
+      SOV:
+        sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
 sandbox_log_peak_timeout_actor():
@@ -1898,3 +2006,5 @@ sandbox_scenario_check_derail():
     gen_nationalist_china_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 16:
     gen_kaiser_germany_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 17:
+    gen_romanov_russia_scenario_derail()

@@ -443,6 +443,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
+| 17 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `restore_the_old_eastern_empire`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
 
 ### Arc 4: Soviet west scenario
 
@@ -510,6 +511,90 @@ flowchart TD
         SOV_third_five_year_plan --> SOV_shift_to_armaments_production
         SOV_claims_in_baltic x--x SOV_respect_baltic_self_determination
         SOV_reorganize_the_pc_of_heavy_industry x--x SOV_shift_to_armaments_production
+    end
+```
+
+### Arc 17: Romanov russia scenario
+
+The restoration arc: beaten but not defeated, the exiles unify around
+the true Tsars, the black hundreds are embraced, the zemsky sobor is
+reconvened and the Romanov reconstruction begins - through a civil war
+for the crown that this arc tolerates longer than the standard cap.
+The variant roll picks the old eastern empire overseas (CAN, USA) or
+the Pacific empire (MAN, JAP); the ladder releases claims and incidents
+at the crises rung and ultimatums plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: can_on_sov, jap_on_sov, man_on_sov, sov_on_can, sov_on_jap, sov_on_man, sov_on_usa, usa_on_sov; `sc_justify`: sov_on_can, sov_on_jap, sov_on_man, sov_on_usa.
+
+```mermaid
+flowchart TD
+    subgraph arc17
+        SOV_an_empire_in_the_pacific[["SOV_an_empire_in_the_pacific"]]
+        SOV_article_124["SOV_article_124"]
+        SOV_beaten_but_not_defeated(["SOV_beaten_but_not_defeated"])
+        SOV_consolidate_power["SOV_consolidate_power"]
+        SOV_eastern_expansion["SOV_eastern_expansion"]
+        SOV_embrace_the_black_hundreds[["SOV_embrace_the_black_hundreds"]]
+        SOV_fascist_youth_union["SOV_fascist_youth_union"]
+        SOV_intervention_in_the_americas["SOV_intervention_in_the_americas"]
+        SOV_memories_of_1905["SOV_memories_of_1905"]
+        SOV_muster_the_old_guard["SOV_muster_the_old_guard"]
+        SOV_national_unification["SOV_national_unification"]
+        SOV_organize_wreckers["SOV_organize_wreckers"]
+        SOV_pacify_the_rim["SOV_pacify_the_rim"]
+        SOV_rebuild_the_far_eastern_fleet["SOV_rebuild_the_far_eastern_fleet"]
+        SOV_rebuild_the_savior_cathedral["SOV_rebuild_the_savior_cathedral"]
+        SOV_reconvene_the_zemsky_sobor[["SOV_reconvene_the_zemsky_sobor"]]
+        SOV_reformalize_the_role_of_the_patriarchate["SOV_reformalize_the_role_of_the_patriarchate"]
+        SOV_reopen_novodevichi["SOV_reopen_novodevichi"]
+        SOV_restore_the_old_eastern_empire[["SOV_restore_the_old_eastern_empire"]]
+        SOV_romanov_reconstruction[["SOV_romanov_reconstruction"]]
+        SOV_south_manchuria_railway["SOV_south_manchuria_railway"]
+        SOV_the_eyes_fear["SOV_the_eyes_fear"]
+        SOV_the_hands_do["SOV_the_hands_do"]
+        SOV_the_lonely_island["SOV_the_lonely_island"]
+        SOV_the_synod["SOV_the_synod"]
+        SOV_the_true_tsars[["SOV_the_true_tsars"]]
+        SOV_tolkachi["SOV_tolkachi"]
+        SOV_unification_of_the_exiles[["SOV_unification_of_the_exiles"]]
+        SOV_womens_fascist_movement["SOV_womens_fascist_movement"]
+        SOV_article_124 --> SOV_reopen_novodevichi
+        SOV_beaten_but_not_defeated --> SOV_article_124
+        SOV_beaten_but_not_defeated --> SOV_unification_of_the_exiles
+        SOV_consolidate_power --> SOV_reconvene_the_zemsky_sobor
+        SOV_eastern_expansion --> SOV_intervention_in_the_americas
+        SOV_embrace_the_black_hundreds --> SOV_fascist_youth_union
+        SOV_embrace_the_black_hundreds --> SOV_muster_the_old_guard
+        SOV_fascist_youth_union --> SOV_organize_wreckers
+        SOV_fascist_youth_union --> SOV_south_manchuria_railway
+        SOV_fascist_youth_union --> SOV_tolkachi
+        SOV_intervention_in_the_americas --> SOV_restore_the_old_eastern_empire
+        SOV_memories_of_1905 --> SOV_the_lonely_island
+        SOV_muster_the_old_guard --> SOV_organize_wreckers
+        SOV_muster_the_old_guard --> SOV_south_manchuria_railway
+        SOV_muster_the_old_guard --> SOV_tolkachi
+        SOV_national_unification --> SOV_embrace_the_black_hundreds
+        SOV_organize_wreckers --> SOV_the_eyes_fear
+        SOV_pacify_the_rim --> SOV_eastern_expansion
+        SOV_pacify_the_rim --> SOV_rebuild_the_far_eastern_fleet
+        SOV_rebuild_the_far_eastern_fleet --> SOV_memories_of_1905
+        SOV_rebuild_the_savior_cathedral --> SOV_reformalize_the_role_of_the_patriarchate
+        SOV_reconvene_the_zemsky_sobor --> SOV_romanov_reconstruction
+        SOV_reformalize_the_role_of_the_patriarchate --> SOV_reconvene_the_zemsky_sobor
+        SOV_reopen_novodevichi --> SOV_rebuild_the_savior_cathedral
+        SOV_reopen_novodevichi --> SOV_the_synod
+        SOV_romanov_reconstruction --> SOV_pacify_the_rim
+        SOV_south_manchuria_railway --> SOV_the_eyes_fear
+        SOV_the_eyes_fear --> SOV_the_hands_do
+        SOV_the_hands_do --> SOV_consolidate_power
+        SOV_the_lonely_island --> SOV_an_empire_in_the_pacific
+        SOV_the_synod --> SOV_reformalize_the_role_of_the_patriarchate
+        SOV_the_true_tsars --> SOV_embrace_the_black_hundreds
+        SOV_tolkachi --> SOV_the_eyes_fear
+        SOV_unification_of_the_exiles --> SOV_national_unification
+        SOV_unification_of_the_exiles --> SOV_the_true_tsars
+        SOV_unification_of_the_exiles --> SOV_womens_fascist_movement
+        SOV_womens_fascist_movement --> SOV_embrace_the_black_hundreds
     end
 ```
 
