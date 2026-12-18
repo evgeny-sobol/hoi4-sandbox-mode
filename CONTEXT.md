@@ -193,8 +193,8 @@ _Avoid_: great power, big country (a major is not a world power)
 
 **Civil-war cap**:
 The limit of one concurrent civil war for the AI: while one war runs, the AI
-starts no new event/mission ignition. A focus ignition is exempt, but a
-running focus ignition still occupies the slot.
+starts no new event/mission ignition. A focus ignition is exempt, and so is a
+war the live arc requires, but either one still occupies the slot.
 _Avoid_: limit, threshold
 
 **Focus ignition**:
@@ -205,12 +205,14 @@ _Avoid_: ignition (that is the scenario term), focus war
 
 **Event/mission ignition**:
 A civil war that starts from a non-focus script (event, mission, decision,
-on_action, balance of power). Subject to the civil-war cap.
+on_action, balance of power). Subject to the civil-war cap, unless the live arc
+requires that war.
 _Avoid_: scripted war, event war
 
 **Civil-war cooldown**:
 The random wait of 0 to 12 months after a capped civil war ends, before the
-AI may start another event/mission ignition. A focus ignition ignores it.
+AI may start another event/mission ignition. A focus ignition and a war the
+live arc requires ignore it.
 _Avoid_: delay, pause
 
 **Civil-war fuse**:

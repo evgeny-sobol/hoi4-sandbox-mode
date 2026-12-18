@@ -36,3 +36,12 @@ sandbox_scenario_pin_is_communist_france:
   raw has_game_rule: { rule = sandbox_scenario option = communist_france }
 sandbox_scenario_pin_is_communist_britain:
   raw has_game_rule: { rule = sandbox_scenario option = communist_britain }
+
+# The live arc cannot advance without the Soviet civil war, so that war ignores
+# the civil-war cap and the cooldown (docs/gdd/Civil Wars.md "Live-arc
+# exemption"). THIS is the Soviet Union. The number is the `number` of
+# SOV romanov_russia in docs/scenarios/; it differs from the Rt56 one.
+# The core retry sandbox_retry_sov_civil_war_fuse calls this by name.
+sandbox_arc_requires_soviet_war:
+  is_live_scenario_driving_aggressor()
+  global.sandbox_scenario == 17

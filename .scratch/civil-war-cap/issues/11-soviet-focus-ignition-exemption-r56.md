@@ -1,6 +1,6 @@
 # 11 - A Soviet focus ignition does not wait for the slot (r56)
 
-Status: ready-for-agent
+Status: resolved
 Type: task
 Blocked by: none
 
@@ -34,10 +34,33 @@ civil war over.
 
 ## Acceptance criteria
 
-- [ ] Each of the three focuses starts its war while the cap is reached, and while the cooldown runs.
-- [ ] A war from the daily roll, with none of the three focuses completed, still waits for the slot.
-- [ ] No weekly `cw_defer` line appears for a Soviet war whose focus is completed.
-- [ ] The war starts once: the focus and the weekly retry do not both fire it.
-- [ ] The running war is counted in the slot.
-- [ ] `docs/gdd/Civil Wars.md` and `docs/gdd/Road to 56.md` no longer say that the focus ignition stays capped in Rt56.
-- [ ] Both mods compile with zero errors, and core is in sync in both.
+- [x] Each of the three focuses starts its war while the cap is reached, and while the cooldown runs.
+- [x] A war from the daily roll, with none of the three focuses completed, still waits for the slot.
+- [x] No weekly `cw_defer` line appears for a Soviet war whose focus is completed.
+- [x] The war starts once: the focus and the weekly retry do not both fire it.
+- [x] The running war is counted in the slot.
+- [x] `docs/gdd/Civil Wars.md` and `docs/gdd/Road to 56.md` no longer say that the focus ignition stays capped in Rt56.
+- [x] Both mods compile with zero errors, and core is in sync in both.
+
+## Answer
+
+Each Soviet war-starter event in `_sandbox-r56` now passes when its own ignition
+focus is completed, capped or not. The weekly retry in core no longer defers for
+a completed focus. Both routes check `SOV_soviet_civil_war`, so the war starts
+once.
+
+Two things differ from the ticket text:
+
+- "The daily roll waits for the slot as today" was not true. The roll sets
+  `SOV_civil_war_triggered_flag` before it fires, and that flag stops the next
+  roll and the ignition focuses. A capped war was therefore lost, not deferred.
+  The retry now fires `NSB_soviet_civil_war_common.003` again once the slot is
+  free, and logs `cw_defer` until then.
+- The exiles' war is also exempt from the roll's wait while arc 19 is live,
+  under the rule of ticket 10 (`sandbox_arc_requires_soviet_war()`, ADR-0014).
+
+In `_sandbox` the events still carry no overlay, and the roll branch is idle
+because vanilla rolls for a human only.
+
+Checked statically (compile, emitted script, fuse guard, core sync). Not yet
+seen in a game session.

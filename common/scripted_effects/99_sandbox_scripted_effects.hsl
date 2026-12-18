@@ -1108,26 +1108,33 @@ sandbox_retry_eth_civil_war_fuse():
         hours(4)
 
 
+# Two fuses share the Soviet war-starter events, and the completed focus tells
+# them apart (docs/gdd/Civil Wars.md "Focus exemption"):
+# - focus completed: a focus ignition, never held back. This is a backstop for
+#   the event the focus queues; both check SOV_soviet_civil_war, so the war
+#   starts once.
+# - only SOV_civil_war_triggered_flag: the on_daily_SOV roll. It sets the flag
+#   before it fires, and the flag stops both the next roll and the focuses, so a
+#   capped roll is lost unless it is fired again here. Vanilla rolls for a human
+#   only, hence is_ai.
+# The global flags are read directly: SOV_soviet_civil_war_not_started() is also
+# false while only the roll's flag is set.
 sandbox_retry_sov_civil_war_fuse():
-  if original_tag($SOV) and SOV_soviet_civil_war_not_started() and not has_civil_war():
+  if original_tag($SOV) and is_ai(yes) and not has_civil_war() and not has_global_flag(SOV_soviet_civil_war) and not has_global_flag(SOV_soviet_civil_war_over):
     if has_completed_focus(SOV_left_opposition_coup):
-      if sandbox_civil_war_ai_blocked():
-        $sandbox_log_cw_defer(NSB_soviet_communist_civil_war.001)
-      else:
-        $sandbox_log_cw_event(NSB_soviet_communist_civil_war.001)
-        country_event(NSB_soviet_communist_civil_war.001)
+      $sandbox_log_cw_event(NSB_soviet_communist_civil_war.001)
+      country_event(NSB_soviet_communist_civil_war.001)
     elif has_completed_focus(SOV_coup_detat):
-      if sandbox_civil_war_ai_blocked():
-        $sandbox_log_cw_defer(NSB_soviet_communist_civil_war.003)
-      else:
-        $sandbox_log_cw_event(NSB_soviet_communist_civil_war.003)
-        country_event(NSB_soviet_communist_civil_war.003)
+      $sandbox_log_cw_event(NSB_soviet_communist_civil_war.003)
+      country_event(NSB_soviet_communist_civil_war.003)
     elif has_completed_focus(SOV_the_hands_do):
-      if sandbox_civil_war_ai_blocked():
-        $sandbox_log_cw_defer(NSB_Soviet_fascist_civil_war.001)
+      $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)
+      country_event(NSB_Soviet_fascist_civil_war.001)
+    elif has_country_flag(SOV_civil_war_triggered_flag):
+      if sandbox_civil_war_ai_blocked() and not sandbox_arc_requires_soviet_war():
+        $sandbox_log_cw_defer(NSB_soviet_civil_war_common.003)
       else:
-        $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)
-        country_event(NSB_Soviet_fascist_civil_war.001)
+        country_event(NSB_soviet_civil_war_common.003)
 
 
 sandbox_retry_gre_civil_war_fuse():
