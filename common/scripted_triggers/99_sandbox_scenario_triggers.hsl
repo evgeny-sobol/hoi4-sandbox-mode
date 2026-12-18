@@ -34,3 +34,5 @@ sandbox_scenario_pin_is_romanov_russia:
   raw has_game_rule: { rule = sandbox_scenario option = romanov_russia }
 sandbox_scenario_pin_is_communist_france:
   raw has_game_rule: { rule = sandbox_scenario option = communist_france }
+sandbox_scenario_pin_is_communist_britain:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_britain }

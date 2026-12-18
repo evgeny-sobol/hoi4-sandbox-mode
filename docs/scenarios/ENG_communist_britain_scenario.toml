@@ -1,0 +1,71 @@
+# Arc 19: Communist Britain. Aggressor ENG takes the trades-union road
+# to a communist government, then liberates the home of Marx in
+# variant A or crushes the American dream in variant B. Second arc
+# for ENG (see Arc 6).
+
+id = "communist_britain_scenario"
+number = 19
+status = "ready"
+aggressor = "ENG"
+key = "communist_britain"
+
+has_dlc = ["Man the Guns"]
+
+targets = { a = ["GER"], b = ["USA"] }
+
+suppress = [
+  "ENG_the_kings_party",
+  "ENG_organize_the_blackshirts",
+  "ENG_steady_as_she_goes"
+]
+
+notes = """
+The revolution arc: Britain takes a change in course, concedes to the
+trade unions, settles accounts with the royal family and the upper
+class, and emerges under a communist government - then carries the
+revolution to Germany in variant A or across the Atlantic to the
+United States in variant B. The ladder releases claims and incidents
+at the crises rung and ultimatums plus join offers at peak. The arc
+holds its clock until the regime change lands.
+"""
+
+[gate]
+hold_ideology = "communism"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+
+[ladder]
+crises_at_month = 14
+peak_at_month = 28
+crises_func = "sandbox_fire_communist_britain_crises"
+peak_func = "sandbox_fire_communist_britain_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_communist_britain.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "ENG_a_change_in_course",
+  "ENG_concessions_to_the_trade_unions",
+  "ENG_the_fate_of_the_royal_family",
+  "ENG_eliminate_the_upper_class",
+  "ENG_for_the_good_of_the_revolution",
+  "ENG_the_british_communist_alternative",
+  "ENG_liberate_the_home_of_marx"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "ENG_a_change_in_course",
+  "ENG_concessions_to_the_trade_unions",
+  "ENG_the_fate_of_the_royal_family",
+  "ENG_eliminate_the_upper_class",
+  "ENG_for_the_good_of_the_revolution",
+  "ENG_the_british_communist_alternative",
+  "ENG_crush_the_dream"
+]

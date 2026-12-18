@@ -2838,3 +2838,148 @@ sandbox_select_communist_france_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_communist_britain_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(GER)
+  else:
+    global.&sandbox_targets[].add(USA)
+
+gen_communist_britain_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  ENG:
+    sandbox_seed_from_targets()
+
+gen_communist_britain_scenario_tick():
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 14:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_communist_britain_crises()
+  elif global.sandbox_scenario == 19 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 28:
+    if global.sandbox_target_variant == 0:
+      ENG:
+        if has_completed_focus(ENG_liberate_the_home_of_marx):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_communist_britain_peak()
+        elif global.sandbox_scenario_arc_months >= 40:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_communist_britain_peak()
+    else:
+      ENG:
+        if has_completed_focus(ENG_crush_the_dream):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_communist_britain_peak()
+        elif global.sandbox_scenario_arc_months >= 40:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_communist_britain_peak()
+
+gen_communist_britain_scenario_roll_variant():
+  if global.sandbox_scenario == 19:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_communist_britain_scenario_log_variant():
+  if global.sandbox_scenario == 19 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 19 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_communist_britain_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    ENG:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(GER):
+      GER:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(ENG) or is_justifying_wargoal_against(ENG):
+          $sandbox_log_sc(sc_goal, ger_on_eng)
+    ENG:
+      if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+        $sandbox_log_sc(sc_goal, eng_on_ger)
+      if is_justifying_wargoal_against(GER):
+        $sandbox_log_sc(sc_justify, eng_on_ger)
+  else:
+    ENG:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(USA):
+      USA:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(ENG) or is_justifying_wargoal_against(ENG):
+          $sandbox_log_sc(sc_goal, usa_on_eng)
+    ENG:
+      if has_wargoal_against(USA) or is_justifying_wargoal_against(USA):
+        $sandbox_log_sc(sc_goal, eng_on_usa)
+      if is_justifying_wargoal_against(USA):
+        $sandbox_log_sc(sc_justify, eng_on_usa)
+
+gen_communist_britain_scenario_derail():
+  if country_exists(ENG) and not ENG->has_government(communism):
+    global.&sandbox_scenario_hold_months += 1
+    global.&sandbox_scenario_arc_months = 0
+    if global.sandbox_scenario_hold_months >= 30:
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, no_regime_change)
+      $sandbox_log_sc(sc_end, no_regime_change)
+  else:
+    global.&sandbox_scenario_hold_months = 0
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(ENG):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, eng_gone)
+      $sandbox_log_sc(sc_end, eng_gone)
+    elif ENG->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, eng_capitulated)
+      $sandbox_log_sc(sc_end, eng_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail1(ENG, GER)
+      else:
+        $sandbox_check_targets_derail1(ENG, USA)
+
+gen_communist_britain_scenario_pin():
+  if sandbox_scenario_pin_is_communist_britain():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 19
+
+gen_communist_britain_scenario_eligible():
+  if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
+    eligible[].add(19)
+
+gen_communist_britain_scenario_pick_log():
+  if global.sandbox_scenario == 19:
+    $sandbox_log_sc(sc_pick, communist_britain)
+
+
+sandbox_select_communist_britain_joiners():
+  global.&scenario_join_same_ideology = 1
+  global.&scenario_join_same_continent = 0
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_communist_britain.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_communist_britain.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0
