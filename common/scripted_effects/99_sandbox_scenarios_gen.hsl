@@ -1019,3 +1019,173 @@ sandbox_select_monarchical_great_britain_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_sanation_revanchism_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(LIT)
+    global.&sandbox_targets[].add(LAT)
+    global.&sandbox_targets[].add(EST)
+  else:
+    global.&sandbox_targets[].add(CZE)
+    global.&sandbox_targets[].add(LIT)
+
+gen_sanation_revanchism_scenario_seed():
+  POL:
+    sandbox_seed_from_targets()
+
+gen_sanation_revanchism_scenario_tick():
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 16:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_sanation_revanchism_crises()
+  elif global.sandbox_scenario == 8 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 30:
+    if global.sandbox_target_variant == 0:
+      POL:
+        if has_completed_focus(POL_baltic_ultimatums):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_sanation_revanchism_peak()
+        elif global.sandbox_scenario_arc_months >= 42:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_sanation_revanchism_peak()
+    else:
+      POL:
+        if has_completed_focus(POL_annex_czech):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_sanation_revanchism_peak()
+        elif global.sandbox_scenario_arc_months >= 42:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_sanation_revanchism_peak()
+
+gen_sanation_revanchism_scenario_roll_variant():
+  if global.sandbox_scenario == 8:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_sanation_revanchism_scenario_log_variant():
+  if global.sandbox_scenario == 8 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 8 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_sanation_revanchism_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    POL:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(LIT):
+      LIT:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(POL) or is_justifying_wargoal_against(POL):
+          $sandbox_log_sc(sc_goal, lit_on_pol)
+    if country_exists(LAT):
+      LAT:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(POL) or is_justifying_wargoal_against(POL):
+          $sandbox_log_sc(sc_goal, lat_on_pol)
+    if country_exists(EST):
+      EST:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(POL) or is_justifying_wargoal_against(POL):
+          $sandbox_log_sc(sc_goal, est_on_pol)
+    POL:
+      if has_wargoal_against(LIT) or is_justifying_wargoal_against(LIT):
+        $sandbox_log_sc(sc_goal, pol_on_lit)
+      if is_justifying_wargoal_against(LIT):
+        $sandbox_log_sc(sc_justify, pol_on_lit)
+      if has_wargoal_against(LAT) or is_justifying_wargoal_against(LAT):
+        $sandbox_log_sc(sc_goal, pol_on_lat)
+      if is_justifying_wargoal_against(LAT):
+        $sandbox_log_sc(sc_justify, pol_on_lat)
+      if has_wargoal_against(EST) or is_justifying_wargoal_against(EST):
+        $sandbox_log_sc(sc_goal, pol_on_est)
+      if is_justifying_wargoal_against(EST):
+        $sandbox_log_sc(sc_justify, pol_on_est)
+  else:
+    POL:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(CZE):
+      CZE:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(POL) or is_justifying_wargoal_against(POL):
+          $sandbox_log_sc(sc_goal, cze_on_pol)
+    if country_exists(LIT):
+      LIT:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(POL) or is_justifying_wargoal_against(POL):
+          $sandbox_log_sc(sc_goal, lit_on_pol)
+    POL:
+      if has_wargoal_against(CZE) or is_justifying_wargoal_against(CZE):
+        $sandbox_log_sc(sc_goal, pol_on_cze)
+      if is_justifying_wargoal_against(CZE):
+        $sandbox_log_sc(sc_justify, pol_on_cze)
+      if has_wargoal_against(LIT) or is_justifying_wargoal_against(LIT):
+        $sandbox_log_sc(sc_goal, pol_on_lit)
+      if is_justifying_wargoal_against(LIT):
+        $sandbox_log_sc(sc_justify, pol_on_lit)
+
+gen_sanation_revanchism_scenario_derail():
+  if not country_exists(POL):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, pol_gone)
+    $sandbox_log_sc(sc_end, pol_gone)
+  elif POL->has_capitulated():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, pol_capitulated)
+    $sandbox_log_sc(sc_end, pol_capitulated)
+  else:
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail3(POL, LIT, LAT, EST)
+    else:
+      $sandbox_check_targets_derail2(POL, CZE, LIT)
+
+gen_sanation_revanchism_scenario_pin():
+  if sandbox_scenario_pin_is_sanation_revanchism():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 8
+
+gen_sanation_revanchism_scenario_eligible():
+  if country_exists(POL) and POL->is_ai(yes) and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST) and not POL->has_war_with(CZE) and (has_dlc("Poland: United and Ready") or has_dlc("No Step Back")):
+    eligible[].add(8)
+
+gen_sanation_revanchism_scenario_pick_log():
+  if global.sandbox_scenario == 8:
+    $sandbox_log_sc(sc_pick, sanation_revanchism)
+
+
+sandbox_select_sanation_revanchism_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_sanation_revanchism.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_sanation_revanchism.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

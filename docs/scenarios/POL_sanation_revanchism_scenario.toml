@@ -1,0 +1,73 @@
+# Arc 8: Sanation revanchism. Aggressor POL consolidates the Sanation
+# government, then presses its neighbours: the Baltic states in variant A,
+# Czechoslovakia and Lithuania in variant B.
+
+id = "sanation_revanchism_scenario"
+number = 8
+status = "ready"
+aggressor = "POL"
+key = "sanation_revanchism"
+
+# Vanilla unlocks the Polish tree under either DLC (common/national_focus/
+# poland.txt: has_dlc "Poland: United and Ready" OR "No Step Back"), so the
+# gate is any-of, not all-of.
+has_dlc_any = ["Poland: United and Ready", "No Step Back"]
+
+targets = { a = ["LIT", "LAT", "EST"], b = ["CZE", "LIT"] }
+
+suppress = [
+  "POL_organize_the_peasants_strike",
+  "POL_nationalist_constitution",
+  "POL_assemble_the_regency_council",
+  "POL_restore_the_sejm",
+  "POL_the_left_chairman",
+  "POL_the_sanation_left"
+]
+
+notes = """
+The Sanation arc: Poland completes the April constitution, consolidates the
+Sanation government around the colonels, and turns outward. The variant roll
+picks the Baltic trio (LIT, LAT, EST) or the southern pair (CZE, LIT); the
+ladder releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 30
+crises_func = "sandbox_fire_sanation_revanchism_crises"
+peak_func = "sandbox_fire_sanation_revanchism_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_sanation_revanchism.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "POL_complete_april_constitution",
+  "POL_polish_militarism",
+  "POL_consolidate_sanation_government",
+  "POL_the_sanation_right",
+  "POL_second_man_of_the_state",
+  "POL_ozon",
+  "POL_polish_revanchism",
+  "POL_lithuanian_annexation",
+  "POL_baltic_ultimatums"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "POL_complete_april_constitution",
+  "POL_polish_militarism",
+  "POL_consolidate_sanation_government",
+  "POL_the_sanation_right",
+  "POL_second_man_of_the_state",
+  "POL_ozon",
+  "POL_polish_revanchism",
+  "POL_pan_slavic_revanchism",
+  "POL_annex_czech"
+]

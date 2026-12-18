@@ -534,3 +534,57 @@ flowchart TD
         ENG_organize_the_blackshirts x--x ENG_the_kings_party
     end
 ```
+
+## Poland
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 8 | POL | Sanation revanchism scenario | LIT, LAT, EST | CZE, LIT | `complete_april_constitution`, `polish_militarism`, `consolidate_sanation_government`, `the_sanation_right`, `second_man_of_the_state`, `ozon`, `polish_revanchism`, `lithuanian_annexation`, `baltic_ultimatums`, `complete_april_constitution`, `polish_militarism`, `consolidate_sanation_government`, `the_sanation_right`, `second_man_of_the_state`, `ozon`, `polish_revanchism`, `pan_slavic_revanchism`, `annex_czech` | ready |
+
+### Arc 8: Sanation revanchism scenario
+
+The Sanation arc: Poland completes the April constitution, consolidates the
+Sanation government around the colonels, and turns outward. The variant roll
+picks the Baltic trio (LIT, LAT, EST) or the southern pair (CZE, LIT); the
+ladder releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak.
+
+**Telemetry labels**: `sc_goal`: cze_on_pol, est_on_pol, lat_on_pol, lit_on_pol, pol_on_cze, pol_on_est, pol_on_lat, pol_on_lit; `sc_justify`: pol_on_cze, pol_on_est, pol_on_lat, pol_on_lit.
+
+```mermaid
+flowchart TD
+    subgraph arc8
+        POL_annex_czech[["POL_annex_czech"]]
+        POL_baltic_ultimatums[["POL_baltic_ultimatums"]]
+        POL_common_organization_of_society(["POL_common_organization_of_society"])
+        POL_complete_april_constitution(["POL_complete_april_constitution"])
+        POL_consolidate_sanation_government[["POL_consolidate_sanation_government"]]
+        POL_draw_closer_to_britain["POL_draw_closer_to_britain"]
+        POL_internationalism(["POL_internationalism"])
+        POL_liberalism_focus["POL_liberalism_focus"]
+        POL_lithuanian_annexation[["POL_lithuanian_annexation"]]
+        POL_ozon[["POL_ozon"]]
+        POL_pan_slavic_revanchism[["POL_pan_slavic_revanchism"]]
+        POL_polish_militarism[["POL_polish_militarism"]]
+        POL_polish_revanchism[["POL_polish_revanchism"]]
+        POL_second_man_of_the_state[["POL_second_man_of_the_state"]]
+        POL_the_castle["POL_the_castle"]
+        POL_the_sanation_left["POL_the_sanation_left"]
+        POL_the_sanation_right[["POL_the_sanation_right"]]
+        POL_complete_april_constitution --> POL_polish_militarism
+        POL_consolidate_sanation_government --> POL_the_castle
+        POL_consolidate_sanation_government --> POL_the_sanation_left
+        POL_consolidate_sanation_government --> POL_the_sanation_right
+        POL_internationalism --> POL_liberalism_focus
+        POL_liberalism_focus --> POL_draw_closer_to_britain
+        POL_lithuanian_annexation --> POL_baltic_ultimatums
+        POL_ozon --> POL_polish_revanchism
+        POL_pan_slavic_revanchism --> POL_annex_czech
+        POL_polish_militarism --> POL_consolidate_sanation_government
+        POL_polish_revanchism --> POL_baltic_ultimatums
+        POL_polish_revanchism --> POL_lithuanian_annexation
+        POL_polish_revanchism --> POL_pan_slavic_revanchism
+        POL_second_man_of_the_state --> POL_ozon
+        POL_the_sanation_right --> POL_second_man_of_the_state
+    end
+```

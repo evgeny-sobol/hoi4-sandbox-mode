@@ -297,3 +297,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_18_a)
+
+# sanation_revanchism: crises rung. A looks north to the Baltic, B south
+# to Prague.
+news_event:
+  id(sandbox_news.19)
+  title(sandbox_news_19_t)
+  desc:
+    text(sandbox_news_19_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_19_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_19_a)
+
+# sanation_revanchism: peak rung. A sends notes to Kaunas, Riga and
+# Tallinn, B to Prague and Kaunas.
+news_event:
+  id(sandbox_news.20)
+  title(sandbox_news_20_t)
+  desc:
+    text(sandbox_news_20_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_20_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_20_a)
+
+# sanation_revanchism: settlement. A closes with the Baltic capitals,
+# B with Prague and Kaunas.
+news_event:
+  id(sandbox_news.21)
+  title(sandbox_news_21_t)
+  desc:
+    text(sandbox_news_21_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_21_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_21_a)
