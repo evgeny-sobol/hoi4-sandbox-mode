@@ -4,6 +4,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $root_modifier()
       +modifier:
         $crossroad_modifier(2)
@@ -210,6 +212,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
       +modifier:
         $crossroad_modifier(2)
@@ -238,6 +242,9 @@ focus_tree[id = romanian_focus]:
           $ROM->is_friend_of_PREV()
           $BUL->is_friend_of_PREV()
           $HUN->is_friend_of_PREV()
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_balkans_dominance)
+
 
   focus[id = ROM_puppet_bulgaria]:
     available:
@@ -246,6 +253,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($BUL)
@@ -253,6 +262,9 @@ focus_tree[id = romanian_focus]:
         $ai_rivalry_modifier($BUL)
       +modifier:
         $ai_betrayal_modifier_vs($BUL)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_puppet_bulgaria)
+
 
   focus[id = ROM_align_hungary]:
     available:
@@ -261,6 +273,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($HUN)
@@ -268,6 +282,9 @@ focus_tree[id = romanian_focus]:
         $ai_rivalry_modifier($HUN)
       +modifier:
         $ai_betrayal_modifier_vs($HUN)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_align_hungary)
+
 
   focus[id = ROM_secure_greece]:
     available:
@@ -276,6 +293,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($GRE)
@@ -283,6 +302,9 @@ focus_tree[id = romanian_focus]:
         $ai_rivalry_modifier($GRE)
       +modifier:
         $ai_betrayal_modifier_vs($GRE)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_secure_greece)
+
 
   focus[id = ROM_divide_yugoslavia]:
     available:
@@ -321,6 +343,8 @@ focus_tree[id = romanian_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($TUR)
@@ -328,6 +352,9 @@ focus_tree[id = romanian_focus]:
         $ai_rivalry_modifier($TUR)
       +modifier:
         $ai_betrayal_modifier_vs($TUR)
+    +completion_reward:
+      $sandbox_log_sc_focus(ROM_secure_the_bosporus)
+
 
   focus[id = ROM_institute_royal_dictatorship]:
     ai_will_do:

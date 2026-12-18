@@ -37,6 +37,24 @@ sandbox_restraint_BEL:
     id(BEL)
     value(-200)
 
+sandbox_restraint_BUL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BUL)
+    BUL in global.sandbox_targets[]
+    BUL->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(BUL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(BUL)
+    value(-200)
+
 sandbox_restraint_CAN:
   allowed:
     always()
@@ -145,6 +163,24 @@ sandbox_restraint_FRA:
     id(FRA)
     value(-200)
 
+sandbox_restraint_GRE:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(GRE)
+    GRE in global.sandbox_targets[]
+    GRE->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(GRE)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(GRE)
+    value(-200)
+
 sandbox_restraint_HOL:
   allowed:
     always()
@@ -161,6 +197,24 @@ sandbox_restraint_HOL:
   ai_strategy:
     type(conquer)
     id(HOL)
+    value(-200)
+
+sandbox_restraint_HUN:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(HUN)
+    HUN in global.sandbox_targets[]
+    HUN->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(HUN)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(HUN)
     value(-200)
 
 sandbox_restraint_IRE:
@@ -377,6 +431,24 @@ sandbox_restraint_SWI:
   ai_strategy:
     type(conquer)
     id(SWI)
+    value(-200)
+
+sandbox_restraint_TUR:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(TUR)
+    TUR in global.sandbox_targets[]
+    TUR->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(TUR)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(TUR)
     value(-200)
 
 sandbox_restraint_USA:

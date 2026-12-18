@@ -35,3 +35,7 @@ sandbox_scenario:
     name(sanation_revanchism)
     text("RULE_OPTION_SANDBOX_SANATION_REVANCHISM")
     desc("RULE_OPTION_SANDBOX_SANATION_REVANCHISM_DESC")
+  option:
+    name(balkan_dominance)
+    text("RULE_OPTION_SANDBOX_BALKAN_DOMINANCE")
+    desc("RULE_OPTION_SANDBOX_BALKAN_DOMINANCE_DESC")

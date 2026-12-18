@@ -588,3 +588,34 @@ flowchart TD
         POL_the_sanation_right --> POL_second_man_of_the_state
     end
 ```
+
+## Romania
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 9 | ROM | Balkan dominance scenario | BUL, HUN | BUL, GRE, TUR | `balkans_dominance`, `puppet_bulgaria`, `align_hungary`, `balkans_dominance`, `puppet_bulgaria`, `secure_greece`, `secure_the_bosporus` | ready |
+
+### Arc 9: Balkan dominance scenario
+
+The Balkan arc: Romania drops the Greater Romania defence line, moves on
+Bulgaria first, then turns on the neighbour the roll names - Hungary in
+variant A, or Greece and the straits in variant B. The ladder releases
+claims and incidents at the crises rung and ultimatums plus join offers
+at peak.
+
+**Telemetry labels**: `sc_goal`: bul_on_rom, gre_on_rom, hun_on_rom, rom_on_bul, rom_on_gre, rom_on_hun, rom_on_tur, tur_on_rom; `sc_justify`: rom_on_bul, rom_on_gre, rom_on_hun, rom_on_tur.
+
+```mermaid
+flowchart TD
+    subgraph arc9
+        ROM_align_hungary[["ROM_align_hungary"]]
+        ROM_balkans_dominance(["ROM_balkans_dominance"])
+        ROM_puppet_bulgaria[["ROM_puppet_bulgaria"]]
+        ROM_secure_greece[["ROM_secure_greece"]]
+        ROM_secure_the_bosporus[["ROM_secure_the_bosporus"]]
+        ROM_balkans_dominance --> ROM_align_hungary
+        ROM_balkans_dominance --> ROM_puppet_bulgaria
+        ROM_puppet_bulgaria --> ROM_secure_greece
+        ROM_secure_greece --> ROM_secure_the_bosporus
+    end
+```

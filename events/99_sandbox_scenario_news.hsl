@@ -354,3 +354,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_21_a)
+
+# balkan_dominance: crises rung. A looks to Sofia and Budapest, B south
+# and east to Athens and the straits.
+news_event:
+  id(sandbox_news.22)
+  title(sandbox_news_22_t)
+  desc:
+    text(sandbox_news_22_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_22_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_22_a)
+
+# balkan_dominance: peak rung. A sends notes to Sofia and Budapest, B to
+# Sofia, Athens and the straits.
+news_event:
+  id(sandbox_news.23)
+  title(sandbox_news_23_t)
+  desc:
+    text(sandbox_news_23_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_23_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_23_a)
+
+# balkan_dominance: settlement. A closes with Sofia and Budapest, B with
+# Sofia, Athens and the straits.
+news_event:
+  id(sandbox_news.24)
+  title(sandbox_news_24_t)
+  desc:
+    text(sandbox_news_24_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_24_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_24_a)
