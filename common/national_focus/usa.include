@@ -499,6 +499,11 @@ focus_tree[id = usa_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+        not is_live_scenario_aggressor()
+    completion_reward:
+      $sandbox_log_cw_ignition(USA_voter_registration_act)
 
 
   focus[id = USA_national_prosperity_program]:
