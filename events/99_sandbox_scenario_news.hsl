@@ -753,3 +753,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_42_a)
+
+# kaiser_germany: crises rung. A looks west to Brussels, B east to
+# Warsaw.
+news_event:
+  id(sandbox_news.43)
+  title(sandbox_news_43_t)
+  desc:
+    text(sandbox_news_43_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_43_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_43_a)
+
+# kaiser_germany: peak rung. A sends notes to Brussels, the Grand
+# Duchy and Paris, B to Warsaw and Moscow.
+news_event:
+  id(sandbox_news.44)
+  title(sandbox_news_44_t)
+  desc:
+    text(sandbox_news_44_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_44_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_44_a)
+
+# kaiser_germany: settlement. A closes with Brussels, the Grand Duchy
+# and Paris, B with Warsaw and Moscow.
+news_event:
+  id(sandbox_news.45)
+  title(sandbox_news_45_t)
+  desc:
+    text(sandbox_news_45_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_45_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_45_a)

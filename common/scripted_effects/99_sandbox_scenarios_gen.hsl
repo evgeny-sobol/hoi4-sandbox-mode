@@ -2319,3 +2319,184 @@ sandbox_select_nationalist_china_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_kaiser_germany_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(BEL)
+    global.&sandbox_targets[].add(LUX)
+    global.&sandbox_targets[].add(FRA)
+  else:
+    global.&sandbox_targets[].add(POL)
+    global.&sandbox_targets[].add(SOV)
+
+gen_kaiser_germany_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 18
+  GER:
+    sandbox_seed_from_targets()
+
+gen_kaiser_germany_scenario_tick():
+  if global.sandbox_scenario == 16 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 14:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_kaiser_germany_crises()
+  elif global.sandbox_scenario == 16 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 28:
+    if global.sandbox_target_variant == 0:
+      GER:
+        if has_completed_focus(GER_schlieffen_once_more_ww):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kaiser_germany_peak()
+        elif global.sandbox_scenario_arc_months >= 40:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kaiser_germany_peak()
+    else:
+      GER:
+        if has_completed_focus(GER_strike_eastward):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kaiser_germany_peak()
+        elif global.sandbox_scenario_arc_months >= 40:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_kaiser_germany_peak()
+
+gen_kaiser_germany_scenario_roll_variant():
+  if global.sandbox_scenario == 16:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_kaiser_germany_scenario_log_variant():
+  if global.sandbox_scenario == 16 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 16 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_kaiser_germany_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    GER:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(BEL):
+      BEL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, bel_on_ger)
+    if country_exists(LUX):
+      LUX:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, lux_on_ger)
+    if country_exists(FRA):
+      FRA:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, fra_on_ger)
+    GER:
+      if has_wargoal_against(BEL) or is_justifying_wargoal_against(BEL):
+        $sandbox_log_sc(sc_goal, ger_on_bel)
+      if is_justifying_wargoal_against(BEL):
+        $sandbox_log_sc(sc_justify, ger_on_bel)
+      if has_wargoal_against(LUX) or is_justifying_wargoal_against(LUX):
+        $sandbox_log_sc(sc_goal, ger_on_lux)
+      if is_justifying_wargoal_against(LUX):
+        $sandbox_log_sc(sc_justify, ger_on_lux)
+      if has_wargoal_against(FRA) or is_justifying_wargoal_against(FRA):
+        $sandbox_log_sc(sc_goal, ger_on_fra)
+      if is_justifying_wargoal_against(FRA):
+        $sandbox_log_sc(sc_justify, ger_on_fra)
+  else:
+    GER:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(POL):
+      POL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, pol_on_ger)
+    if country_exists(SOV):
+      SOV:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(GER) or is_justifying_wargoal_against(GER):
+          $sandbox_log_sc(sc_goal, sov_on_ger)
+    GER:
+      if has_wargoal_against(POL) or is_justifying_wargoal_against(POL):
+        $sandbox_log_sc(sc_goal, ger_on_pol)
+      if is_justifying_wargoal_against(POL):
+        $sandbox_log_sc(sc_justify, ger_on_pol)
+      if has_wargoal_against(SOV) or is_justifying_wargoal_against(SOV):
+        $sandbox_log_sc(sc_goal, ger_on_sov)
+      if is_justifying_wargoal_against(SOV):
+        $sandbox_log_sc(sc_justify, ger_on_sov)
+
+gen_kaiser_germany_scenario_derail():
+  if country_exists(GER) and not GER->has_government(neutrality):
+    global.&sandbox_scenario_hold_months += 1
+    global.&sandbox_scenario_arc_months = 0
+    if global.sandbox_scenario_hold_months >= 30:
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, no_regime_change)
+      $sandbox_log_sc(sc_end, no_regime_change)
+  else:
+    global.&sandbox_scenario_hold_months = 0
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(GER):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, ger_gone)
+      $sandbox_log_sc(sc_end, ger_gone)
+    elif GER->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, ger_capitulated)
+      $sandbox_log_sc(sc_end, ger_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail3(GER, BEL, LUX, FRA)
+      else:
+        $sandbox_check_targets_derail2(GER, POL, SOV)
+
+gen_kaiser_germany_scenario_pin():
+  if sandbox_scenario_pin_is_kaiser_germany():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 16
+
+gen_kaiser_germany_scenario_eligible():
+  if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(BEL) and not GER->has_war_with(LUX) and not GER->has_war_with(FRA) and not GER->has_war_with(POL) and not GER->has_war_with(SOV) and has_dlc("Gotterdammerung"):
+    eligible[].add(16)
+
+gen_kaiser_germany_scenario_pick_log():
+  if global.sandbox_scenario == 16:
+    $sandbox_log_sc(sc_pick, kaiser_germany)
+
+
+sandbox_select_kaiser_germany_joiners():
+  global.&scenario_join_same_ideology = 1
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_kaiser_germany.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_kaiser_germany.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

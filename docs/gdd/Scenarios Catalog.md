@@ -108,6 +108,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 1 | GER | Nazi germany scenario | CZE, POL | FRA, ENG | `remilitarize_the_rhineland`, `anschluss`, `demand_sudetenland`, `danzig_or_war`, `around_maginot`, `war_with_france` | ready |
+| 16 | GER | Kaiser germany scenario | BEL, LUX, FRA | POL, SOV | `oppose_hitler_ww`, `tend_to_the_future_of_germany`, `monarchist_sentiment`, `revive_the_kaiserreich_ww`, `return_of_the_kaiser_ww`, `realpolitik`, `reject_the_locarno_treaty`, `schlieffen_once_more_ww`, `oppose_hitler_ww`, `tend_to_the_future_of_germany`, `monarchist_sentiment`, `revive_the_kaiserreich_ww`, `return_of_the_kaiser_ww`, `restore_the_brest_litovsk_borders`, `subduing_the_baltic_states`, `strike_eastward` | ready |
 
 ### Arc 1: Nazi germany scenario
 
@@ -151,6 +152,86 @@ flowchart TD
         GER_remilitarize_the_rhineland --> GER_reorganize_the_wehrmacht
         GER_reorganize_the_wehrmacht --> GER_anschluss
         GER_heed_von_neuraths_concerns x--x GER_reorganize_the_wehrmacht
+    end
+```
+
+### Arc 16: Kaiser germany scenario
+
+The monarchist arc: Germany opposes Hitler, tenders the future of the
+Reich to the monarchists and brings back the Kaiser after the civil
+war for the crown. The variant roll picks the western coup de main
+(BEL, LUX, FRA) or the eastern restoration (POL, SOV); the ladder
+releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak. The arc holds its clock until the regime change
+lands, and tolerates a longer civil war than the standard cap while
+the crown is fought for.
+
+**Telemetry labels**: `sc_goal`: bel_on_ger, fra_on_ger, ger_on_bel, ger_on_fra, ger_on_lux, ger_on_pol, ger_on_sov, lux_on_ger, pol_on_ger, sov_on_ger; `sc_justify`: ger_on_bel, ger_on_fra, ger_on_lux, ger_on_pol, ger_on_sov.
+
+```mermaid
+flowchart TD
+    subgraph arc16
+        GER_build_the_eastern_bulwark["GER_build_the_eastern_bulwark"]
+        GER_danzig_for_guarantees_ww(["GER_danzig_for_guarantees_ww"])
+        GER_demand_further_polish_concessions["GER_demand_further_polish_concessions"]
+        GER_demand_lithuanian_integration["GER_demand_lithuanian_integration"]
+        GER_demand_the_return_of_southern_jutland["GER_demand_the_return_of_southern_jutland"]
+        GER_establish_eastern_grand_duchies["GER_establish_eastern_grand_duchies"]
+        GER_hold_joint_military_drills["GER_hold_joint_military_drills"]
+        GER_liberate_oppressed_people["GER_liberate_oppressed_people"]
+        GER_memel_ultimatum["GER_memel_ultimatum"]
+        GER_monarchist_sentiment[["GER_monarchist_sentiment"]]
+        GER_offer_military_production_support["GER_offer_military_production_support"]
+        GER_oppose_hitler_ww(["GER_oppose_hitler_ww"])
+        GER_realpolitik[["GER_realpolitik"]]
+        GER_reject_the_locarno_treaty[["GER_reject_the_locarno_treaty"]]
+        GER_restore_eastern_imperial_possessions["GER_restore_eastern_imperial_possessions"]
+        GER_restore_the_brest_litovsk_borders[["GER_restore_the_brest_litovsk_borders"]]
+        GER_return_of_the_kaiser_ww[["GER_return_of_the_kaiser_ww"]]
+        GER_revive_the_kaiserreich_ww[["GER_revive_the_kaiserreich_ww"]]
+        GER_safeguard_poland(["GER_safeguard_poland"])
+        GER_safeguard_the_baltic_ww(["GER_safeguard_the_baltic_ww"])
+        GER_schlieffen_once_more_ww[["GER_schlieffen_once_more_ww"]]
+        GER_strike_eastward[["GER_strike_eastward"]]
+        GER_subduing_the_baltic_states[["GER_subduing_the_baltic_states"]]
+        GER_tend_to_the_future_of_germany[["GER_tend_to_the_future_of_germany"]]
+        GER_tributes_for_guarantees(["GER_tributes_for_guarantees"])
+        GER_build_the_eastern_bulwark --> GER_hold_joint_military_drills
+        GER_danzig_for_guarantees_ww --> GER_build_the_eastern_bulwark
+        GER_danzig_for_guarantees_ww --> GER_liberate_oppressed_people
+        GER_danzig_for_guarantees_ww --> GER_offer_military_production_support
+        GER_demand_further_polish_concessions --> GER_establish_eastern_grand_duchies
+        GER_demand_lithuanian_integration --> GER_establish_eastern_grand_duchies
+        GER_demand_the_return_of_southern_jutland --> GER_reject_the_locarno_treaty
+        GER_establish_eastern_grand_duchies --> GER_subduing_the_baltic_states
+        GER_hold_joint_military_drills --> GER_strike_eastward
+        GER_liberate_oppressed_people --> GER_hold_joint_military_drills
+        GER_memel_ultimatum --> GER_demand_lithuanian_integration
+        GER_monarchist_sentiment --> GER_revive_the_kaiserreich_ww
+        GER_offer_military_production_support --> GER_hold_joint_military_drills
+        GER_oppose_hitler_ww --> GER_tend_to_the_future_of_germany
+        GER_realpolitik --> GER_reject_the_locarno_treaty
+        GER_realpolitik --> GER_restore_the_brest_litovsk_borders
+        GER_reject_the_locarno_treaty --> GER_schlieffen_once_more_ww
+        GER_restore_eastern_imperial_possessions --> GER_demand_further_polish_concessions
+        GER_restore_the_brest_litovsk_borders --> GER_memel_ultimatum
+        GER_restore_the_brest_litovsk_borders --> GER_restore_eastern_imperial_possessions
+        GER_return_of_the_kaiser_ww --> GER_demand_the_return_of_southern_jutland
+        GER_revive_the_kaiserreich_ww --> GER_realpolitik
+        GER_revive_the_kaiserreich_ww --> GER_return_of_the_kaiser_ww
+        GER_safeguard_poland --> GER_build_the_eastern_bulwark
+        GER_safeguard_poland --> GER_liberate_oppressed_people
+        GER_safeguard_poland --> GER_offer_military_production_support
+        GER_safeguard_the_baltic_ww --> GER_build_the_eastern_bulwark
+        GER_safeguard_the_baltic_ww --> GER_liberate_oppressed_people
+        GER_safeguard_the_baltic_ww --> GER_offer_military_production_support
+        GER_subduing_the_baltic_states --> GER_strike_eastward
+        GER_tend_to_the_future_of_germany --> GER_monarchist_sentiment
+        GER_tributes_for_guarantees --> GER_build_the_eastern_bulwark
+        GER_tributes_for_guarantees --> GER_liberate_oppressed_people
+        GER_tributes_for_guarantees --> GER_offer_military_production_support
+        GER_danzig_for_guarantees_ww x--x GER_safeguard_poland
+        GER_safeguard_the_baltic_ww x--x GER_tributes_for_guarantees
     end
 ```
 

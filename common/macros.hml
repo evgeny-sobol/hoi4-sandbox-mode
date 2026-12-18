@@ -410,6 +410,26 @@ macro ai_scenario_focus_suppress():
   factor(0)
   is_live_scenario_aggressor()
 
+# Arc-scoped forms (multi-arc aggressors, ADR-0014): the boost or suppress
+# holds only while the named arc is the live scenario, so two arcs sharing
+# one aggressor tag never cross-talk. The builder emits these only for
+# aggressors with more than one wired arc.
+macro ai_scenario_focus_boost_arc(_arc_):
+  factor(5)
+  is_live_scenario_aggressor()
+  global.sandbox_scenario == _arc_
+
+macro ai_scenario_focus_boost_variant_arc(_arc_, _variant_):
+  factor(5)
+  is_live_scenario_aggressor()
+  global.sandbox_scenario == _arc_
+  global.sandbox_target_variant == _variant_
+
+macro ai_scenario_focus_suppress_arc(_arc_):
+  factor(0)
+  is_live_scenario_aggressor()
+  global.sandbox_scenario == _arc_
+
 # Civil-war AI (docs/gdd/Civil Wars.md). The 0.25 and the cap's factor(0) MUST
 # be separate modifiers: if the cap trigger fails, that modifier is skipped
 # and a folded factor(0) would also drop the 0.25.

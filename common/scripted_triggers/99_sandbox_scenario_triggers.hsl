@@ -28,3 +28,5 @@ sandbox_scenario_pin_is_estado_novo:
   raw has_game_rule: { rule = sandbox_scenario option = estado_novo }
 sandbox_scenario_pin_is_nationalist_china:
   raw has_game_rule: { rule = sandbox_scenario option = nationalist_china }
+sandbox_scenario_pin_is_kaiser_germany:
+  raw has_game_rule: { rule = sandbox_scenario option = kaiser_germany }
