@@ -51,8 +51,10 @@ variants are catalog alts; a single-variant arc always uses A.
 _Avoid_: target set, option, side
 
 **Aggressor**:
-The arc's driving country, the one the director seeds, boosts and gates. Its
-tag is passed explicitly into derail/gate checks, never read from scope.
+The arc's driving country, the one the director seeds, boosts and gates. It
+may be a major power or a regional power, and a single country may be the
+aggressor of more than one arc. Its tag is passed explicitly into derail/gate
+checks, never read from scope.
 _Avoid_: attacker, actor, protagonist
 
 **Ladder**:
@@ -101,6 +103,12 @@ An arc whose key focuses and targets exist in the target mod without
 substitution and without a DLC gate. Portability is a per-mod property: an arc
 can be portable in one mod and not another.
 _Avoid_: compatible, supported, available
+
+**DLC-gated arc**:
+An arc whose focus tree or key branch requires one or more paid DLCs. It
+declares its required DLCs in the arc spec and is excluded from the random
+pool when any required DLC is absent.
+_Avoid_: paid arc, expansion arc, optional arc
 
 **Character**:
 A person record: name, portraits, and one or more roles.
