@@ -600,9 +600,10 @@ flowchart TD
 
 ## France
 
-| # | Aggressor | Arc | Variant a | Key focuses | Status |
-|---|---|---|---|---|---|
-| 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX | `proclaim_the_third_empire`, `army_reform` | ready |
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX |  | `proclaim_the_third_empire`, `army_reform` | ready |
+| 18 | FRA | Communist france scenario | ENG, GER | ITA, SPR | `form_the_popular_front`, `invite_communist_ministers`, `strengthen_the_unions`, `celebrate_the_commune`, `force_the_issue`, `revolution_to_the_utmost`, `destroy_the_counter_revolution`, `loyalty_to_the_cause`, `carry_the_revolution_north`, `carry_the_revolution_east`, `form_the_popular_front`, `invite_communist_ministers`, `strengthen_the_unions`, `celebrate_the_commune`, `force_the_issue`, `revolution_to_the_utmost`, `destroy_the_counter_revolution`, `loyalty_to_the_cause`, `carry_the_revolution_south`, `carry_the_revolution_west` | ready |
 
 ### Arc 5: Napoleonic france scenario
 
@@ -673,6 +674,54 @@ flowchart TD
         FRA_aggressive_focus x--x FRA_defensive_focus
         FRA_air_dominance x--x FRA_battle_of_maneuver
         FRA_firepower_kills x--x FRA_methodical_battle
+    end
+```
+
+### Arc 18: Communist france scenario
+
+The revolution arc: France forms the Popular Front, invites communist
+ministers, celebrates the Commune and forces the issue into a communist
+government, then carries the revolution abroad. The variant roll picks
+the northern and eastern capitals (ENG, GER) or the southern and
+western ones (ITA, SPR); the ladder releases claims and incidents at
+the crises rung and ultimatums plus join offers at peak. The arc holds
+its clock until the regime change lands, and tolerates a longer civil
+war than the standard cap while the revolution is fought for.
+
+**Telemetry labels**: `sc_goal`: eng_on_fra, fra_on_eng, fra_on_ger, fra_on_ita, fra_on_spr, ger_on_fra, ita_on_fra, spr_on_fra; `sc_justify`: fra_on_eng, fra_on_ger, fra_on_ita, fra_on_spr.
+
+```mermaid
+flowchart TD
+    subgraph arc18
+        FRA_carry_the_revolution_east[["FRA_carry_the_revolution_east"]]
+        FRA_carry_the_revolution_north[["FRA_carry_the_revolution_north"]]
+        FRA_carry_the_revolution_south[["FRA_carry_the_revolution_south"]]
+        FRA_carry_the_revolution_west[["FRA_carry_the_revolution_west"]]
+        FRA_celebrate_the_commune[["FRA_celebrate_the_commune"]]
+        FRA_destroy_the_counter_revolution[["FRA_destroy_the_counter_revolution"]]
+        FRA_force_the_issue[["FRA_force_the_issue"]]
+        FRA_form_the_popular_front(["FRA_form_the_popular_front"])
+        FRA_invite_communist_ministers[["FRA_invite_communist_ministers"]]
+        FRA_legal_equality["FRA_legal_equality"]
+        FRA_loyalty_to_the_cause[["FRA_loyalty_to_the_cause"]]
+        FRA_revolution_to_the_utmost[["FRA_revolution_to_the_utmost"]]
+        FRA_strengthen_the_unions[["FRA_strengthen_the_unions"]]
+        FRA_womens_suffrage["FRA_womens_suffrage"]
+        FRA_carry_the_revolution_east --> FRA_carry_the_revolution_south
+        FRA_carry_the_revolution_north --> FRA_carry_the_revolution_east
+        FRA_carry_the_revolution_north --> FRA_carry_the_revolution_west
+        FRA_carry_the_revolution_west --> FRA_carry_the_revolution_south
+        FRA_celebrate_the_commune --> FRA_force_the_issue
+        FRA_destroy_the_counter_revolution --> FRA_loyalty_to_the_cause
+        FRA_force_the_issue --> FRA_revolution_to_the_utmost
+        FRA_form_the_popular_front --> FRA_invite_communist_ministers
+        FRA_invite_communist_ministers --> FRA_strengthen_the_unions
+        FRA_invite_communist_ministers --> FRA_womens_suffrage
+        FRA_legal_equality --> FRA_force_the_issue
+        FRA_loyalty_to_the_cause --> FRA_carry_the_revolution_north
+        FRA_revolution_to_the_utmost --> FRA_destroy_the_counter_revolution
+        FRA_strengthen_the_unions --> FRA_celebrate_the_commune
+        FRA_womens_suffrage --> FRA_legal_equality
     end
 ```
 

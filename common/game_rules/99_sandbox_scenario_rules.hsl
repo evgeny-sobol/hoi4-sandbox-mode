@@ -71,3 +71,7 @@ sandbox_scenario:
     name(romanov_russia)
     text("RULE_OPTION_SANDBOX_ROMANOV_RUSSIA")
     desc("RULE_OPTION_SANDBOX_ROMANOV_RUSSIA_DESC")
+  option:
+    name(communist_france)
+    text("RULE_OPTION_SANDBOX_COMMUNIST_FRANCE")
+    desc("RULE_OPTION_SANDBOX_COMMUNIST_FRANCE_DESC")

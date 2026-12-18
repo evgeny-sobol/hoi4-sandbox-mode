@@ -867,3 +867,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_48_a)
+
+# communist_france: crises rung. A looks north across the Channel,
+# B south across the Alps.
+news_event:
+  id(sandbox_news.49)
+  title(sandbox_news_49_t)
+  desc:
+    text(sandbox_news_49_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_49_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_49_a)
+
+# communist_france: peak rung. A sends notes to London and Berlin,
+# B to Rome and Madrid.
+news_event:
+  id(sandbox_news.50)
+  title(sandbox_news_50_t)
+  desc:
+    text(sandbox_news_50_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_50_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_50_a)
+
+# communist_france: settlement. A closes with London and Berlin,
+# B with Rome and Madrid.
+news_event:
+  id(sandbox_news.51)
+  title(sandbox_news_51_t)
+  desc:
+    text(sandbox_news_51_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_51_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_51_a)
