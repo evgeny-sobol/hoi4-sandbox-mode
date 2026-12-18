@@ -998,7 +998,12 @@ macro sandbox_check_peak_timeout():
 macro sandbox_check_aggressor_civil_war():
   if has_civil_war():
     global.&sandbox_scenario_civil_war_months += 1
-    if global.sandbox_scenario_civil_war_months >= 12:
+    # Per-arc cap stamped at pick/seed (gate.civil_war_max_months,
+    # ADR-0014); an unstamped or below-floor value falls back to 12.
+    cw_limit = global.sandbox_scenario_civil_war_max_months
+    if cw_limit < 12:
+      cw_limit = 12
+    if global.sandbox_scenario_civil_war_months >= cw_limit:
       global.&sandbox_scenario_phase = 3
       $sandbox_log_sc(sc_derail, aggressor_civil_war)
       $sandbox_log_sc(sc_end, aggressor_civil_war)

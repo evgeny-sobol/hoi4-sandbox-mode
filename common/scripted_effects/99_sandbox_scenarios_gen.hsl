@@ -10,6 +10,7 @@ gen_nazi_germany_scenario_set_targets():
     global.&sandbox_targets[].add(ENG)
 
 gen_nazi_germany_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   GER:
     sandbox_seed_from_targets()
 
@@ -168,6 +169,7 @@ gen_fascist_italy_scenario_set_targets():
     global.&sandbox_targets[].add(SWI)
 
 gen_fascist_italy_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   ITA:
     sandbox_seed_from_targets()
 
@@ -326,6 +328,7 @@ gen_militarist_japan_scenario_set_targets():
     global.&sandbox_targets[].add(MON)
 
 gen_militarist_japan_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   JAP:
     sandbox_seed_from_targets()
 
@@ -485,6 +488,7 @@ gen_soviet_west_scenario_set_targets():
     global.&sandbox_targets[].add(ROM)
 
 gen_soviet_west_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   SOV:
     sandbox_seed_from_targets()
 
@@ -652,6 +656,7 @@ gen_napoleonic_france_scenario_set_targets():
     global.&sandbox_targets[].add(LUX)
 
 gen_napoleonic_france_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   FRA:
     sandbox_seed_from_targets()
 
@@ -783,6 +788,7 @@ gen_monarchical_great_britain_scenario_set_targets():
     global.&sandbox_targets[].add(IRE)
 
 gen_monarchical_great_britain_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   ENG:
     sandbox_seed_from_targets()
 
@@ -1030,6 +1036,7 @@ gen_sanation_revanchism_scenario_set_targets():
     global.&sandbox_targets[].add(LIT)
 
 gen_sanation_revanchism_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   POL:
     sandbox_seed_from_targets()
 
@@ -1200,6 +1207,7 @@ gen_balkan_dominance_scenario_set_targets():
     global.&sandbox_targets[].add(TUR)
 
 gen_balkan_dominance_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   ROM:
     sandbox_seed_from_targets()
 
@@ -1368,6 +1376,7 @@ gen_habsburg_restoration_scenario_set_targets():
     global.&sandbox_targets[].add(CZE)
 
 gen_habsburg_restoration_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   HUN:
     sandbox_seed_from_targets()
 
@@ -1514,6 +1523,7 @@ gen_pahlavi_imperium_scenario_set_targets():
     global.&sandbox_targets[].add(IRQ)
 
 gen_pahlavi_imperium_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   PER:
     sandbox_seed_from_targets()
 
@@ -1661,6 +1671,7 @@ gen_communist_america_scenario_set_targets():
     global.&sandbox_targets[].add(GER)
 
 gen_communist_america_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
   USA:
     sandbox_seed_from_targets()
 
