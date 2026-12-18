@@ -95,8 +95,11 @@ def ultimatum_problems(mod: pathlib.Path) -> list[str]:
     if not catalog_path.is_file():
         return [f"{mod.name}: missing {CATALOG}"]
     peaks = peak_ultimatums(catalog_path.read_text(encoding="utf-8", errors="replace"))
-    if len(peaks) != 6:
-        out.append(f"{mod.name}: {len(peaks)} peak function(s) in the catalog, expected 6")
+    arc_files = [p for p in (mod / EVENTS).glob("99_sandbox_scenario_*.hsl")
+                 if p.name != "99_sandbox_scenario_news.hsl"]
+    if len(peaks) != len(arc_files):
+        out.append(f"{mod.name}: {len(peaks)} peak function(s) in the catalog, "
+                   f"expected {len(arc_files)} (one per arc event file)")
     for arc, ids in peaks.items():
         if not ids:
             out.append(f"{mod.name}: {arc} peak fires no ultimatum event")

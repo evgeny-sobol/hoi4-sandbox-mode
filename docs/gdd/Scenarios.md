@@ -22,18 +22,27 @@ and most documentation; this file describes what is specific to vanilla.
 ## Selection
 
 One arc per session, chosen at startup: pinned by a game rule or rolled at
-random over the arcs whose aggressor exists **and is run by the AI**. Arc ids are fixed per major
-(1 GER, 2 ITA, 3 JAP, 4 SOV, 5 FRA, 6 ENG); the USA arc is an authored draft
-without a `number`, so the builder emits no code for it and it cannot be picked.
+random over the arcs whose aggressor exists, **is run by the AI**, and whose
+declared DLC requirements are met (ADR-0014). Arc ids are fixed: 1 GER,
+2 ITA, 3 JAP, 4 SOV, 5 FRA, 6 ENG, 8 POL, 9 ROM, 10 HUN, 11 PER, 12 USA
+(communist America). Id 7 is unused: the fascist-USA draft has no `number`,
+so the builder emits no code for it and it cannot be picked. Regional
+aggressors (POL, ROM, HUN, PER) share the single random pool with the
+majors; selection stays a uniform roll over eligible arcs, not a
+two-stage roll by aggressor (ADR-0014).
 The pick rolls the target variant evenly (`targets` keys `a`, `b`, ...; a
 single-variant arc uses `a`, and the index - not the letter - is what
 `sandbox_target_variant` holds) and logs `sc_pick` plus `sc_variant`.
 
 ### Pool and selection
 
-`sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the six generated `gen_<arc>_scenario_pin()` functions, each of which asks its own `sandbox_scenario_pin_is_<arc>()` trigger (a raw `has_game_rule: { rule = sandbox_scenario option = ... }`) and sets `global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the `sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the rest are bare arc keys.
+`sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the eleven generated `gen_<arc>_scenario_pin()` functions
+(one per wired arc, ids 1-6 and 8-12), each of which asks its own `sandbox_scenario_pin_is_<arc>()` trigger (a raw `has_game_rule: { rule = sandbox_scenario option = ... }`) and sets `global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the `sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the rest are bare arc keys.
 
-- A human aggressor is never drawn (ADR-0009). The director's levers all act on AI countries, so an arc whose aggressor the player controls would be an arc nobody drives: the ladder would issue wargoals and wait for the player to press them. `on_startup` and `sandbox_scenario_maybe_repick()` therefore apply the same predicate, `country_exists` **and** `is_ai(yes)`, and the generated `gen_<arc>_scenario_eligible()` carries both. A pinned session is unaffected: the pin bypasses the pool entirely.
+- A human aggressor is never drawn (ADR-0009). The director's levers all act on AI countries, so an arc whose aggressor the player controls would be an arc nobody drives: the ladder would issue wargoals and wait for the player to press them. `on_startup` and `sandbox_scenario_maybe_repick()` therefore apply the same predicate, `country_exists` **and** `is_ai(yes)`, and the generated `gen_<arc>_scenario_eligible()` carries both. It also
+chains the arc's DLC gate (see the schema below), so a DLC-gated arc is
+silently excluded when a required DLC is absent. A pinned session is
+unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then the size is copied into a plain temp variable (`eligible_last = eligible[].size()`, `eligible_last -= 1`) and `roll = randi(0, eligible_last)`. Do not inline the size into a math block: `{ value = eligible^num subtract = 1 }` fails to parse in the engine ("Errors occurred while reading math expression defaulting to 0") and the roll silently collapses to index 0. The repick uses the same form. An empty pool sets `sandbox_scenario = 0` (no arc).
 - An arc already at war is kept out of the pool (issue 04). Strict: the aggressor must not be at war with **any** declared target of **any** variant, so a half-spent arc is skipped rather than handed a war the director did not ignite. The target variant is rolled after the arc is drawn, so this is the only form the filter can take; with it, every variant of a drawable arc is unpressed by construction and the variant roll needs no war test of its own. A skipped arc is not marked derailed, so it returns to the pool on a later repick.
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
@@ -43,16 +52,16 @@ single-variant arc uses `a`, and the index - not the letter - is what
 
 ### Excluded majors
 
-- **HUN**: the Habsburg restoration arc is out of scope for this pool by user
-  decision; its vanilla focuses do exist should it be added later.
-- **USA**: the fascist-America arc is authored as a spec (`draft`, no `number`)
-  and is parked. Removing it from the code (commit `3a48253`) deleted its events
-  file, its pin game-rule option and its pin trigger, so arc id 7 is no longer
-  dispatchable; `sandbox_scenario_maybe_repick()` still tests
-  `country_exists(USA) and 7 not in ...`, which is harmless because
-  `sandbox_set_targets()`,
-  `sandbox_seed_actors()` and the tick dispatcher have no id-7 branch. The spec
-  stays for when the regime-flip design is reworked.
+- **USA fascist draft only**: the fascist-America arc is authored as a spec
+  (`draft`, no `number`) and is parked. Removing it from the code (commit
+  `3a48253`) deleted its events file, its pin game-rule option and its pin
+  trigger, so arc id 7 is no longer dispatchable; `sandbox_scenario_maybe_repick()`
+  still tests `country_exists(USA) and 7 not in ...`, which is harmless
+  because `sandbox_set_targets()`, `sandbox_seed_actors()` and the tick
+  dispatcher have no id-7 branch. The spec stays for when the regime-flip
+  design is reworked. The shipped USA arc is Arc 12 (communist America),
+  and HUN ships as Arc 10, so no aggressor is excluded from the pool any
+  more; a country may carry more than one arc (ADR-0014).
 
 ## Arc schema
 
@@ -93,6 +102,8 @@ key = "nazi_germany"         # short slug for the pin trigger and pick label; op
 
 targets = { a = ["CZE", "POL"], b = ["FRA", "ENG"] }  # target variants, rolled evenly
 suppress = ["GER_austria_first"]  # optional: focus ids the AI must not pick while the arc is live
+has_dlc = ["No Step Back"]  # optional: DLCs that must ALL be owned (ADR-0014)
+has_dlc_any = ["Poland: United and Ready", "No Step Back"]  # optional: at least one must be owned
 
 [ladder]                    # months from arc start
 crises_at_month = 12
@@ -146,14 +157,24 @@ the hand-written rung functions); absent means no generated tick branch. The
 optional `key` names the pin trigger suffix and pick label; absent means no
 generated pick data. `joiners` requires `select = "top_n_by_scorer"`, positive
 integer `n`, and non-empty `invite_event`, plus optional `require` filters
-(`"same_ideology"`, `"same_continent"`). Every variant holds 1-4 targets (the
+(`"same_ideology"`, `"same_continent"`). The optional top-level `has_dlc`
+list of non-empty strings declares paid DLCs the arc's content requires
+(ADR-0014): each entry chains as `and has_dlc("<name>")` on the generated
+eligible `if` line, and absence or an empty list means no gate. The
+optional `has_dlc_any` list is the any-of counterpart for trees vanilla
+unlocks under alternative DLCs: at least one listed DLC must be owned,
+emitted as `(has_dlc("<a>") or has_dlc("<b>"))` on the same line (a single
+entry needs no group). Poland is the shipped example: its tree opens under
+Poland: United and Ready OR No Step Back, so Arc 8 declares `has_dlc_any`
+with both names, while single-DLC trees (Graveyard of Empires for PER, Man
+the Guns for USA) use plain `has_dlc`. Every variant holds 1-4 targets (the
 derail arms cover that range). Every `targets` key is covered by at least one
 path; every listed `variants` entry is a `targets` key. Boosts follow the live
 variant: shared focuses stay boosted whenever the aggressor is live,
 path-specific focuses only while their variant runs, and an entry's optional
 `after` holds its boost back until every listed focus is completed (shared
 ancestors of a gated path stay ungated). The peak rung waits for the AI to
-complete the last focus of the live path (humans proceed on schedule), with a
+complete the last focus of the live path, with a
 fallback twelve months past the peak month; put rarely-bypassed focuses last,
 since a bypassed tail stalls to the fallback. The optional `suppress` list
 closes focuses for the AI while the aggressor is live
@@ -182,12 +203,13 @@ thresholds in `[ladder]`.
 | Rung | Phase | Fires at (`crises_at_month` / `peak_at_month`) | Releases |
 |---|---|---|---|
 | smolder | 0 | month 0 | seed only |
-| crises | 1 | 12 (GER, ITA, JAP), 10 (ENG), 14 (FRA), 16 (SOV) | crisis events (claims, incidents) |
-| peak | 2 | 24 (GER, ITA, JAP), 20 (ENG), 30 (FRA), 32 (SOV) | ultimatums to targets, join offers |
+| crises | 1 | 12 (GER, ITA, JAP, ROM), 10 (ENG, HUN), 14 (FRA), 16 (SOV, POL, PER, USA) | crisis events (claims, incidents) |
+| peak | 2 | 24 (GER, ITA, JAP, ROM), 20 (ENG, HUN), 30 (FRA, POL), 28 (PER), 32 (SOV, USA) | ultimatums to targets, join offers |
 
-There is no single template calendar: the values above are what the six shipped
-specs declare. GER / ITA / JAP sit on the original 12-and-24 template; ENG runs
-a compressed 10/20, FRA 14/30 and SOV 16/32. The cartesian calendar in
+There is no single template calendar: the values above are what the eleven
+shipped specs declare. GER / ITA / JAP / ROM sit on the original 12-and-24
+template; ENG and HUN run a compressed 10/20; FRA 14/30, POL 16/30,
+PER 16/28 and SOV / USA 16/32. The cartesian calendar in
 364-day months (36.1.1 / 37.1.1 / 38.1.1) is the same for a 12/24 arc.
 
 **Peak gating.** The peak rung does not simply fire at `peak_at_month`. The
@@ -385,8 +407,9 @@ snapshot to compare against, so it raises `sandbox_scenario_repick_pending`,
 which the next tick consumes for the same repick.
 On a random session the repick appends the arc to `global.sandbox_derailed_arcs[]`,
 clears every country's `scenario_enemies[]`, and rolls a fresh arc over the
-eligible, never-derailed ids 1-7 (equal weights, like the initial pick; ids 1-6
-ship, 7 is the USA draft and is never eligible in practice). Nothing eligible
+eligible, never-derailed wired ids (equal weights, like the initial pick;
+ids 1-6 and 8-12 ship, 7 is the parked USA draft with no dispatchable
+branches). Nothing eligible
 logs `sc_repick none_eligible` plus a `sc_repick_detail` line naming the
 `country_exists` flags. Pinned sessions (`sandbox_scenario_pin == 1`) go quiet:
 the phase stays 3 and nothing is repicked.
@@ -659,9 +682,9 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
 
 ## Out of scope for this iteration
 
-- Flip and imperial arcs (DLC-gated focus branches in vanilla; they live in the
-  Rt56 overlay).
-- The full 28-arc catalog: only the content-portable subset ships here (six
-  arcs plus the USA draft).
+- Wave 2 civil-war arcs (`gate.civil_war_max_months`, ADR-0014): the
+  regime-flip catalogue beyond Wave 1.
+- The full 28-arc catalog: only the Wave 1 subset ships here (eleven wired
+  arcs, ids 1-6 and 8-12, plus the parked USA draft).
 - Concurrent arcs.
 - Scenario behaviour in historical mode: sandbox-only.
