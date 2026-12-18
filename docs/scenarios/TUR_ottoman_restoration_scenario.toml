@@ -1,0 +1,67 @@
+# Arc 13: Ottoman restoration. Aggressor TUR pivots to the past, purges
+# the Kemalists, restores the divan and brings back the sultan, then
+# presses its neighbours: Greece and Iraq in variant A, Greece and
+# Yugoslavia in variant B.
+
+id = "ottoman_restoration_scenario"
+number = 13
+status = "ready"
+aggressor = "TUR"
+key = "ottoman_restoration"
+
+has_dlc = ["Battle for the Bosporus"]
+
+targets = { a = ["GRE", "IRQ"], b = ["GRE", "YUG"] }
+
+suppress = [
+  "TUR_continue_to_prioritise_balkan_integrity",
+  "TUR_reconfigure_our_foreign_policy",
+  "TUR_support_the_golden_square",
+  "TUR_turanist_ambition"
+]
+
+notes = """
+The restoration arc: Turkey pivots to the past, purges the Kemalists,
+restores the divan and returns the sultan, whose restored government is
+what carries the imperial claims that follow. The variant roll picks
+the southern pair (GRE, IRQ) or the Balkan pair (GRE, YUG); the ladder
+releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak. The long ladder matches the deep tree: the crown
+focuses sit near the end of a long democratic trunk. No civil-war cap
+override is declared: the trunk's flip comes from focus rewards, not a
+scripted civil war.
+"""
+
+[ladder]
+crises_at_month = 18
+peak_at_month = 34
+crises_func = "sandbox_fire_ottoman_restoration_crises"
+peak_func = "sandbox_fire_ottoman_restoration_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_ottoman_restoration.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "TUR_pivot_to_the_past",
+  "TUR_purge_the_kemalists",
+  "TUR_restore_the_divan",
+  "TUR_return_of_the_sultan",
+  "TUR_reclaim_macedonia",
+  "TUR_secure_the_iraqi_oil"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "TUR_pivot_to_the_past",
+  "TUR_purge_the_kemalists",
+  "TUR_restore_the_divan",
+  "TUR_return_of_the_sultan",
+  "TUR_reclaim_macedonia",
+  "TUR_press_the_austro_hungarian_claim"
+]

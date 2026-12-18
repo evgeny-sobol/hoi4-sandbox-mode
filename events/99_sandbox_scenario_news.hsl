@@ -582,3 +582,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_33_a)
+
+# ottoman_restoration: crises rung. Athens in every variant, Baghdad
+# or Belgrade added in the second position.
+news_event:
+  id(sandbox_news.34)
+  title(sandbox_news_34_t)
+  desc:
+    text(sandbox_news_34_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_34_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_34_a)
+
+# ottoman_restoration: peak rung. A sends notes to Athens and Baghdad,
+# B to Athens and Belgrade.
+news_event:
+  id(sandbox_news.35)
+  title(sandbox_news_35_t)
+  desc:
+    text(sandbox_news_35_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_35_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_35_a)
+
+# ottoman_restoration: settlement. Athens cedes the Macedonian districts
+# in every variant; Baghdad or Belgrade settle alongside.
+news_event:
+  id(sandbox_news.36)
+  title(sandbox_news_36_t)
+  desc:
+    text(sandbox_news_36_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_36_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_36_a)

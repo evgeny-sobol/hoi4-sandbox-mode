@@ -51,3 +51,7 @@ sandbox_scenario:
     name(communist_america)
     text("RULE_OPTION_SANDBOX_COMMUNIST_AMERICA")
     desc("RULE_OPTION_SANDBOX_COMMUNIST_AMERICA_DESC")
+  option:
+    name(ottoman_restoration)
+    text("RULE_OPTION_SANDBOX_OTTOMAN_RESTORATION")
+    desc("RULE_OPTION_SANDBOX_OTTOMAN_RESTORATION_DESC")

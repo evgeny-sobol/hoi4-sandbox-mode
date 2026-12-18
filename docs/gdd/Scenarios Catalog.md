@@ -731,3 +731,181 @@ flowchart TD
         PER_war_plan_darius --> PER_usurp_afghanistan
     end
 ```
+
+## Turkey
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 13 | TUR | Ottoman restoration scenario | GRE, IRQ | GRE, YUG | `pivot_to_the_past`, `purge_the_kemalists`, `restore_the_divan`, `return_of_the_sultan`, `reclaim_macedonia`, `secure_the_iraqi_oil`, `pivot_to_the_past`, `purge_the_kemalists`, `restore_the_divan`, `return_of_the_sultan`, `reclaim_macedonia`, `press_the_austro_hungarian_claim` | ready |
+
+### Arc 13: Ottoman restoration scenario
+
+The restoration arc: Turkey pivots to the past, purges the Kemalists,
+restores the divan and returns the sultan, whose restored government is
+what carries the imperial claims that follow. The variant roll picks
+the southern pair (GRE, IRQ) or the Balkan pair (GRE, YUG); the ladder
+releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak. The long ladder matches the deep tree: the crown
+focuses sit near the end of a long democratic trunk. No civil-war cap
+override is declared: the trunk's flip comes from focus rewards, not a
+scripted civil war.
+
+**Telemetry labels**: `sc_goal`: gre_on_tur, irq_on_tur, tur_on_gre, tur_on_irq, tur_on_yug, yug_on_tur; `sc_justify`: tur_on_gre, tur_on_irq, tur_on_yug.
+
+```mermaid
+flowchart TD
+    subgraph arc13
+        TUR_a_common_destiny_for_all_of_turkey["TUR_a_common_destiny_for_all_of_turkey"]
+        TUR_abuse_the_office_of_soil_products["TUR_abuse_the_office_of_soil_products"]
+        TUR_approve_the_funkplan["TUR_approve_the_funkplan"]
+        TUR_assess_our_future["TUR_assess_our_future"]
+        TUR_continue_the_policy_of_etatism["TUR_continue_the_policy_of_etatism"]
+        TUR_cooperate_with_the_debt_council["TUR_cooperate_with_the_debt_council"]
+        TUR_create_the_turkish_workers_militia["TUR_create_the_turkish_workers_militia"]
+        TUR_deal_for_the_oniki_islands["TUR_deal_for_the_oniki_islands"]
+        TUR_democratic_capstone_focus["TUR_democratic_capstone_focus"]
+        TUR_democratic_transition_focus["TUR_democratic_transition_focus"]
+        TUR_expanding_our_armaments["TUR_expanding_our_armaments"]
+        TUR_fatherland_first["TUR_fatherland_first"]
+        TUR_form_the_redshirts["TUR_form_the_redshirts"]
+        TUR_fully_integrate_the_is_bank["TUR_fully_integrate_the_is_bank"]
+        TUR_georgian_manganese_extraction["TUR_georgian_manganese_extraction"]
+        TUR_halk_ve_devlet["TUR_halk_ve_devlet"]
+        TUR_holding_our_first_multi_party_election["TUR_holding_our_first_multi_party_election"]
+        TUR_hunt_down_fifth_columnist_islamists["TUR_hunt_down_fifth_columnist_islamists"]
+        TUR_integrate_the_fascist_council["TUR_integrate_the_fascist_council"]
+        TUR_intervene_in_the_spanish_civil_war["TUR_intervene_in_the_spanish_civil_war"]
+        TUR_invite_german_officers_to_izmir["TUR_invite_german_officers_to_izmir"]
+        TUR_join_the_axis["TUR_join_the_axis"]
+        TUR_kemalism_and_the_modern_movement["TUR_kemalism_and_the_modern_movement"]
+        TUR_kemalist_socialist_theory["TUR_kemalist_socialist_theory"]
+        TUR_lift_the_ban_on_other_political_parties["TUR_lift_the_ban_on_other_political_parties"]
+        TUR_loosen_the_laws_on_secularism["TUR_loosen_the_laws_on_secularism"]
+        TUR_patriotism_over_internationalism["TUR_patriotism_over_internationalism"]
+        TUR_peace_at_home["TUR_peace_at_home"]
+        TUR_peace_in_the_world["TUR_peace_in_the_world"]
+        TUR_permit_regional_elections["TUR_permit_regional_elections"]
+        TUR_pivot_to_the_past[["TUR_pivot_to_the_past"]]
+        TUR_press_the_austro_hungarian_claim[["TUR_press_the_austro_hungarian_claim"]]
+        TUR_privatize_our_infrastructure["TUR_privatize_our_infrastructure"]
+        TUR_privatize_the_anadolu_agency["TUR_privatize_the_anadolu_agency"]
+        TUR_purchase_italian_light_tanks["TUR_purchase_italian_light_tanks"]
+        TUR_purge_the_kemalists[["TUR_purge_the_kemalists"]]
+        TUR_purify_the_diyanet["TUR_purify_the_diyanet"]
+        TUR_ratify_the_six_arrows["TUR_ratify_the_six_arrows"]
+        TUR_rebuilding_our_nation["TUR_rebuilding_our_nation"]
+        TUR_reclaim_macedonia[["TUR_reclaim_macedonia"]]
+        TUR_rehabilitate_the_kadro_movement["TUR_rehabilitate_the_kadro_movement"]
+        TUR_reinvigorate_turkish_nationalism["TUR_reinvigorate_turkish_nationalism"]
+        TUR_restack_the_officer_corps["TUR_restack_the_officer_corps"]
+        TUR_restore_the_divan[["TUR_restore_the_divan"]]
+        TUR_return_of_the_sultan[["TUR_return_of_the_sultan"]]
+        TUR_revive_turkish_revolutionism["TUR_revive_turkish_revolutionism"]
+        TUR_salt_the_scars_of_the_great_war["TUR_salt_the_scars_of_the_great_war"]
+        TUR_secure_the_iraqi_oil[["TUR_secure_the_iraqi_oil"]]
+        TUR_the_clodius_agreement["TUR_the_clodius_agreement"]
+        TUR_the_german_turkish_friendship_treaty(["TUR_the_german_turkish_friendship_treaty"])
+        TUR_the_guardians_of_kemalism["TUR_the_guardians_of_kemalism"]
+        TUR_the_hatay_issue["TUR_the_hatay_issue"]
+        TUR_the_italo_turkish_naval_academy["TUR_the_italo_turkish_naval_academy"]
+        TUR_the_montreux_convention(["TUR_the_montreux_convention"])
+        TUR_the_pontic_redoubt["TUR_the_pontic_redoubt"]
+        TUR_the_sanayiciler["TUR_the_sanayiciler"]
+        TUR_the_second_five_year_plan["TUR_the_second_five_year_plan"]
+        TUR_the_sun_language_theory["TUR_the_sun_language_theory"]
+        TUR_the_tuz_golu_training_facility["TUR_the_tuz_golu_training_facility"]
+        TUR_turk_ulusu["TUR_turk_ulusu"]
+        TUR_turkish_state_railways["TUR_turkish_state_railways"]
+        TUR_utilize_foreign_capital["TUR_utilize_foreign_capital"]
+        TUR_variant_turkish_tax_focus["TUR_variant_turkish_tax_focus"]
+        TUR_a_common_destiny_for_all_of_turkey --> TUR_hunt_down_fifth_columnist_islamists
+        TUR_approve_the_funkplan --> TUR_invite_german_officers_to_izmir
+        TUR_assess_our_future --> TUR_the_hatay_issue
+        TUR_continue_the_policy_of_etatism --> TUR_ratify_the_six_arrows
+        TUR_continue_the_policy_of_etatism --> TUR_revive_turkish_revolutionism
+        TUR_cooperate_with_the_debt_council --> TUR_utilize_foreign_capital
+        TUR_create_the_turkish_workers_militia --> TUR_halk_ve_devlet
+        TUR_deal_for_the_oniki_islands --> TUR_salt_the_scars_of_the_great_war
+        TUR_democratic_capstone_focus --> TUR_pivot_to_the_past
+        TUR_democratic_transition_focus --> TUR_expanding_our_armaments
+        TUR_democratic_transition_focus --> TUR_permit_regional_elections
+        TUR_expanding_our_armaments --> TUR_privatize_our_infrastructure
+        TUR_fatherland_first --> TUR_abuse_the_office_of_soil_products
+        TUR_fatherland_first --> TUR_deal_for_the_oniki_islands
+        TUR_form_the_redshirts --> TUR_deal_for_the_oniki_islands
+        TUR_fully_integrate_the_is_bank --> TUR_privatize_the_anadolu_agency
+        TUR_fully_integrate_the_is_bank --> TUR_ratify_the_six_arrows
+        TUR_georgian_manganese_extraction --> TUR_salt_the_scars_of_the_great_war
+        TUR_halk_ve_devlet --> TUR_georgian_manganese_extraction
+        TUR_holding_our_first_multi_party_election --> TUR_democratic_transition_focus
+        TUR_hunt_down_fifth_columnist_islamists --> TUR_salt_the_scars_of_the_great_war
+        TUR_integrate_the_fascist_council --> TUR_fatherland_first
+        TUR_integrate_the_fascist_council --> TUR_form_the_redshirts
+        TUR_integrate_the_fascist_council --> TUR_restack_the_officer_corps
+        TUR_intervene_in_the_spanish_civil_war --> TUR_a_common_destiny_for_all_of_turkey
+        TUR_invite_german_officers_to_izmir --> TUR_join_the_axis
+        TUR_join_the_axis --> TUR_the_tuz_golu_training_facility
+        TUR_kemalism_and_the_modern_movement --> TUR_integrate_the_fascist_council
+        TUR_kemalism_and_the_modern_movement --> TUR_intervene_in_the_spanish_civil_war
+        TUR_kemalist_socialist_theory --> TUR_intervene_in_the_spanish_civil_war
+        TUR_kemalist_socialist_theory --> TUR_patriotism_over_internationalism
+        TUR_lift_the_ban_on_other_political_parties --> TUR_holding_our_first_multi_party_election
+        TUR_loosen_the_laws_on_secularism --> TUR_purify_the_diyanet
+        TUR_patriotism_over_internationalism --> TUR_create_the_turkish_workers_militia
+        TUR_peace_at_home --> TUR_turkish_state_railways
+        TUR_peace_in_the_world --> TUR_democratic_capstone_focus
+        TUR_permit_regional_elections --> TUR_privatize_our_infrastructure
+        TUR_pivot_to_the_past --> TUR_purge_the_kemalists
+        TUR_privatize_our_infrastructure --> TUR_democratic_capstone_focus
+        TUR_privatize_the_anadolu_agency --> TUR_lift_the_ban_on_other_political_parties
+        TUR_purchase_italian_light_tanks --> TUR_the_italo_turkish_naval_academy
+        TUR_purge_the_kemalists --> TUR_rebuilding_our_nation
+        TUR_purge_the_kemalists --> TUR_restore_the_divan
+        TUR_purify_the_diyanet --> TUR_restack_the_officer_corps
+        TUR_ratify_the_six_arrows --> TUR_assess_our_future
+        TUR_ratify_the_six_arrows --> TUR_peace_at_home
+        TUR_ratify_the_six_arrows --> TUR_privatize_the_anadolu_agency
+        TUR_ratify_the_six_arrows --> TUR_revive_turkish_revolutionism
+        TUR_ratify_the_six_arrows --> TUR_the_sanayiciler
+        TUR_rebuilding_our_nation --> TUR_return_of_the_sultan
+        TUR_reclaim_macedonia --> TUR_press_the_austro_hungarian_claim
+        TUR_rehabilitate_the_kadro_movement --> TUR_kemalism_and_the_modern_movement
+        TUR_rehabilitate_the_kadro_movement --> TUR_kemalist_socialist_theory
+        TUR_reinvigorate_turkish_nationalism --> TUR_loosen_the_laws_on_secularism
+        TUR_reinvigorate_turkish_nationalism --> TUR_the_second_five_year_plan
+        TUR_reinvigorate_turkish_nationalism --> TUR_the_sun_language_theory
+        TUR_restack_the_officer_corps --> TUR_fatherland_first
+        TUR_restack_the_officer_corps --> TUR_the_pontic_redoubt
+        TUR_restore_the_divan --> TUR_return_of_the_sultan
+        TUR_return_of_the_sultan --> TUR_reclaim_macedonia
+        TUR_revive_turkish_revolutionism --> TUR_rehabilitate_the_kadro_movement
+        TUR_revive_turkish_revolutionism --> TUR_reinvigorate_turkish_nationalism
+        TUR_the_clodius_agreement --> TUR_approve_the_funkplan
+        TUR_the_clodius_agreement --> TUR_purchase_italian_light_tanks
+        TUR_the_german_turkish_friendship_treaty --> TUR_the_clodius_agreement
+        TUR_the_guardians_of_kemalism --> TUR_turk_ulusu
+        TUR_the_guardians_of_kemalism --> TUR_variant_turkish_tax_focus
+        TUR_the_hatay_issue --> TUR_peace_in_the_world
+        TUR_the_hatay_issue --> TUR_turk_ulusu
+        TUR_the_italo_turkish_naval_academy --> TUR_join_the_axis
+        TUR_the_montreux_convention --> TUR_continue_the_policy_of_etatism
+        TUR_the_montreux_convention --> TUR_fully_integrate_the_is_bank
+        TUR_the_pontic_redoubt --> TUR_abuse_the_office_of_soil_products
+        TUR_the_sanayiciler --> TUR_cooperate_with_the_debt_council
+        TUR_the_second_five_year_plan --> TUR_the_guardians_of_kemalism
+        TUR_the_second_five_year_plan --> TUR_the_sun_language_theory
+        TUR_the_sun_language_theory --> TUR_the_pontic_redoubt
+        TUR_the_sun_language_theory --> TUR_variant_turkish_tax_focus
+        TUR_the_tuz_golu_training_facility --> TUR_secure_the_iraqi_oil
+        TUR_turk_ulusu --> TUR_abuse_the_office_of_soil_products
+        TUR_turkish_state_railways --> TUR_the_guardians_of_kemalism
+        TUR_turkish_state_railways --> TUR_the_second_five_year_plan
+        TUR_utilize_foreign_capital --> TUR_democratic_transition_focus
+        TUR_variant_turkish_tax_focus --> TUR_the_pontic_redoubt
+        TUR_variant_turkish_tax_focus --> TUR_turk_ulusu
+        TUR_continue_the_policy_of_etatism x--x TUR_fully_integrate_the_is_bank
+        TUR_kemalism_and_the_modern_movement x--x TUR_kemalist_socialist_theory
+        TUR_peace_at_home x--x TUR_revive_turkish_revolutionism
+        TUR_rehabilitate_the_kadro_movement x--x TUR_reinvigorate_turkish_nationalism
+    end
+```

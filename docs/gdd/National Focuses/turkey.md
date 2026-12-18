@@ -264,88 +264,89 @@ swimlane-beta TD
         n135["TUR_extend_an_olive_branch_to_bulgaria"]
         n136["TUR_fortifying_the_bosporus"]
         n137["TUR_guarding_our_western_frontiers"]
-        n138["TUR_officers_of_the_revolution"]
-        n139["TUR_pack_for_a_long_winter"]
-        n140["TUR_preempt_bulgarian_alignment"]
-        n141["TUR_refining_our_strategies"]
-        n142["TUR_secure_the_iraqi_oil"]
-        n143["TUR_seize_religious_property"]
-        n144{"TUR_strengthening_our_navies"}
-        n145["TUR_support_the_golden_square"]
-        n146["TUR_supporting_the_east"]
-        n147["TUR_the_pan_national_association_of_ulemas"]
+        n138["TUR_imperial_factories"]
+        n139["TUR_officers_of_the_revolution"]
+        n140["TUR_pack_for_a_long_winter"]
+        n141["TUR_preempt_bulgarian_alignment"]
+        n142["TUR_refining_our_strategies"]
+        n143["TUR_reinstate_the_darulfununu_sahane"]
+        n144["TUR_secure_the_iraqi_oil"]
+        n145["TUR_seize_religious_property"]
+        n146{"TUR_strengthening_our_navies"}
+        n147["TUR_support_the_golden_square"]
+        n148["TUR_supporting_the_east"]
+        n149["TUR_the_pan_national_association_of_ulemas"]
+        n150["TUR_third_expedition_to_aceh"]
     end
     subgraph tier_19["Tier 19"]
-        n148["TUR_avenge_the_treaty_of_sevres"]
-        n149["TUR_combined_operational_strategies"]
-        n150["TUR_desert_camel_corps"]
-        n151["TUR_edirne_research_exchange"]
-        n152["TUR_imperial_factories"]
-        n153["TUR_lift_the_turkiye_komunist_partisis_exile"]
-        n154{"TUR_mediterranean_merchant_fleet"}
-        n155["TUR_partnership_pact_with_bulgaria"]
-        n156["TUR_peninsular_network_of_factories"]
-        n157{"TUR_pressure_portugal_to_join"}
-        n158["TUR_rebuke_the_treaty_of_lausanne"]
-        n159["TUR_reinstate_the_darulfununu_sahane"]
-        n160["TUR_scrapping_our_debts"]
-        n161["TUR_strike_at_the_fascist_menace"]
-        n162["TUR_the_turkish_tank_project"]
-        n163["TUR_turkish_panzers"]
+        n151["TUR_avenge_the_treaty_of_sevres"]
+        n152["TUR_combined_operational_strategies"]
+        n153["TUR_desert_camel_corps"]
+        n154["TUR_edirne_research_exchange"]
+        n155["TUR_lift_the_turkiye_komunist_partisis_exile"]
+        n156{"TUR_mediterranean_merchant_fleet"}
+        n157["TUR_partnership_pact_with_bulgaria"]
+        n158["TUR_peninsular_network_of_factories"]
+        n159{"TUR_pressure_portugal_to_join"}
+        n160["TUR_rebuke_the_treaty_of_lausanne"]
+        n161["TUR_scrapping_our_debts"]
+        n162["TUR_strike_at_the_fascist_menace"]
+        n163["TUR_the_turkish_tank_project"]
+        n164["TUR_turkish_panzers"]
     end
     subgraph tier_20["Tier 20"]
-        n164["TUR_brace_against_the_red_menace"]
-        n165{"TUR_cleanse_iberia_of_bolshevism"}
-        n166{"TUR_court_the_spanish"}
-        n167["TUR_crush_the_warmongers_in_rome"]
-        n168["TUR_establish_the_committee_of_pan_turkism"]
-        n169["TUR_learning_from_the_tripolitanian_war"]
-        n170["TUR_reconciling_kemalism_with_bolshevism"]
-        n171["TUR_securing_iran"]
-        n172["TUR_seizing_the_romanian_oil_fields"]
-        n173["TUR_taking_responsibility_for_the_air_war"]
-        n174["TUR_the_red_apples_of_sevres"]
+        n165["TUR_brace_against_the_red_menace"]
+        n166{"TUR_cleanse_iberia_of_bolshevism"}
+        n167{"TUR_court_the_spanish"}
+        n168["TUR_crush_the_warmongers_in_rome"]
+        n169["TUR_establish_the_committee_of_pan_turkism"]
+        n170["TUR_learning_from_the_tripolitanian_war"]
+        n171["TUR_reconciling_kemalism_with_bolshevism"]
+        n172["TUR_securing_iran"]
+        n173["TUR_seizing_the_romanian_oil_fields"]
+        n174["TUR_taking_responsibility_for_the_air_war"]
+        n175["TUR_the_red_apples_of_sevres"]
     end
     subgraph tier_21["Tier 21"]
-        n175["TUR_capitalise_on_rising_kurdish_nationalism"]
-        n176["TUR_collectivising_our_agriculture"]
-        n177["TUR_end_the_british_hegemony"]
-        n178["TUR_integrate_german_officers_into_the_army"]
-        n179["TUR_punish_french_weakness"]
-        n180["TUR_realize_the_nightmare_of_meiji"]
-        n181["TUR_stop_the_stalinist_charade"]
-        n182["TUR_strike_the_british_imperialists"]
-        n183["TUR_taking_over_defense_of_the_gulf"]
-        n184["TUR_we_must_not_fall"]
+        n176["TUR_capitalise_on_rising_kurdish_nationalism"]
+        n177["TUR_collectivising_our_agriculture"]
+        n178["TUR_end_the_british_hegemony"]
+        n179["TUR_integrate_german_officers_into_the_army"]
+        n180["TUR_punish_french_weakness"]
+        n181["TUR_realize_the_nightmare_of_meiji"]
+        n182["TUR_stop_the_stalinist_charade"]
+        n183["TUR_strike_the_british_imperialists"]
+        n184["TUR_taking_over_defense_of_the_gulf"]
+        n185["TUR_we_must_not_fall"]
     end
     subgraph tier_22["Tier 22"]
-        n185["TUR_foreign_brigades_for_the_revolution"]
-        n186["TUR_issue_an_ultimatium_to_the_bulgarians"]
-        n187["TUR_restoring_our_nations_pride"]
-        n188["TUR_victory_or_death_against_communism"]
+        n186["TUR_foreign_brigades_for_the_revolution"]
+        n187["TUR_issue_an_ultimatium_to_the_bulgarians"]
+        n188["TUR_restoring_our_nations_pride"]
+        n189["TUR_victory_or_death_against_communism"]
     end
     subgraph tier_23["Tier 23"]
-        n189["TUR_misak_i_milli"]
+        n190["TUR_misak_i_milli"]
     end
     subgraph tier_24["Tier 24"]
-        n190{"TUR_annul_the_ankara_anlasmasi"}
-        n191{"TUR_rebuke_the_treaty_of_kars"}
-        n192["TUR_recover_the_kardzhali_vilayet"]
+        n191{"TUR_annul_the_ankara_anlasmasi"}
+        n192{"TUR_rebuke_the_treaty_of_kars"}
+        n193["TUR_recover_the_kardzhali_vilayet"]
     end
     subgraph tier_25["Tier 25"]
-        n193["TUR_cypriot_and_oniki_ilhak"]
-        n194["TUR_konfederasyon"]
-        n195["TUR_liberate_the_kurdish_diaspora"]
-        n196["TUR_reuniting_thrace_through_force"]
-        n197["TUR_unite_the_azeri_diaspora"]
+        n194["TUR_cypriot_and_oniki_ilhak"]
+        n195["TUR_konfederasyon"]
+        n196["TUR_liberate_the_kurdish_diaspora"]
+        n197["TUR_reuniting_thrace_through_force"]
+        n198["TUR_unite_the_azeri_diaspora"]
     end
     subgraph tier_26["Tier 26"]
-        n198["TUR_turanist_ambition"]
+        n199["TUR_turanist_ambition"]
     end
     subgraph tier_27["Tier 27"]
-        n199["TUR_cin_turkleri"]
-        n200["TUR_crowning_ourselves_with_the_fin_ugor"]
-        n201["TUR_subdue_the_magyars"]
+        n200["TUR_cin_turkleri"]
+        n201["TUR_crowning_ourselves_with_the_fin_ugor"]
+        n202["TUR_subdue_the_magyars"]
     end
     n48 --> n53
     n65 --> n66
@@ -356,30 +357,30 @@ swimlane-beta TD
     n104 --> n108
     n106 --> n108
     n95 --> n99
-    n189 --> n190
+    n190 --> n191
     n102 --> n109
     n80 --> n82
     n87 --> n89
     n122 --> n129
     n26 --> n27
-    n144 --> n148
+    n146 --> n151
     n76 --> n83
     n95 --> n100
-    n156 --> n164
-    n149 --> n164
-    n151 --> n164
-    n127 --> n130
-    n162 --> n175
-    n170 --> n175
-    n121 --> n131
-    n198 --> n199
-    n157 --> n165
+    n158 --> n165
+    n152 --> n165
     n154 --> n165
+    n127 --> n130
+    n163 --> n176
+    n171 --> n176
+    n121 --> n131
+    n199 --> n200
+    n159 --> n166
+    n156 --> n166
     n114 --> n115
-    n160 --> n176
-    n170 --> n176
-    n135 --> n149
-    n140 --> n149
+    n161 --> n177
+    n171 --> n177
+    n135 --> n152
+    n141 --> n152
     n90 --> n101
     n96 --> n101
     n21 --> n22
@@ -392,31 +393,31 @@ swimlane-beta TD
     n31 --> n33
     n119 --> n132
     n115 --> n132
-    n157 --> n166
-    n154 --> n166
+    n159 --> n167
+    n156 --> n167
     n83 --> n90
     n88 --> n90
     n49 --> n54
-    n198 --> n200
-    n156 --> n167
-    n149 --> n167
-    n151 --> n167
-    n192 --> n193
+    n199 --> n201
+    n158 --> n168
+    n152 --> n168
+    n154 --> n168
+    n193 --> n194
     n56 --> n67
     n60 --> n67
     n63 --> n68
     n43 --> n68
     n39 --> n46
     n45 --> n46
-    n146 --> n150
+    n148 --> n153
     n91 --> n102
-    n124 --> n151
-    n135 --> n151
-    n140 --> n151
-    n166 --> n177
-    n165 --> n177
+    n124 --> n154
+    n135 --> n154
+    n141 --> n154
+    n167 --> n178
+    n166 --> n178
     n121 --> n133
-    n163 --> n168
+    n164 --> n169
     n116 --> n134
     n117 --> n134
     n46 --> n55
@@ -425,8 +426,8 @@ swimlane-beta TD
     n120 --> n135
     n47 --> n60
     n58 --> n60
-    n181 --> n185
-    n182 --> n185
+    n182 --> n186
+    n183 --> n186
     n47 --> n56
     n105 --> n110
     n101 --> n110
@@ -439,18 +440,19 @@ swimlane-beta TD
     n34 --> n39
     n80 --> n84
     n53 --> n62
-    n147 --> n152
+    n118 --> n138
+    n125 --> n138
     n112 --> n119
-    n158 --> n178
-    n168 --> n178
+    n160 --> n179
+    n169 --> n179
     n40 --> n47
     n110 --> n120
     n40 --> n48
     n41 --> n48
     n114 --> n121
     n89 --> n103
-    n175 --> n186
-    n176 --> n186
+    n176 --> n187
+    n177 --> n187
     n99 --> n111
     n100 --> n111
     n103 --> n112
@@ -461,44 +463,44 @@ swimlane-beta TD
     n113 --> n122
     n35 --> n40
     n35 --> n41
-    n191 --> n194
-    n148 --> n169
-    n161 --> n169
-    n190 --> n195
+    n192 --> n195
+    n151 --> n170
+    n162 --> n170
+    n191 --> n196
     n29 --> n34
-    n143 --> n153
-    n137 --> n153
+    n145 --> n155
+    n137 --> n155
     n36 --> n42
-    n136 --> n154
+    n136 --> n156
     n22 --> n25
     n23 --> n25
-    n184 --> n189
-    n188 --> n189
-    n187 --> n189
-    n185 --> n189
-    n186 --> n189
+    n185 --> n190
+    n189 --> n190
+    n188 --> n190
+    n186 --> n190
+    n187 --> n190
     n61 --> n70
-    n126 --> n138
-    n119 --> n139
-    n134 --> n155
+    n126 --> n139
+    n119 --> n140
+    n134 --> n157
     n41 --> n49
     n26 --> n28
     n37 --> n43
-    n135 --> n156
-    n140 --> n156
+    n135 --> n158
+    n141 --> n158
     n46 --> n57
     n68 --> n71
-    n120 --> n140
+    n120 --> n141
     n93 --> n106
-    n133 --> n157
-    n131 --> n157
+    n133 --> n159
+    n131 --> n159
     n55 --> n63
     n57 --> n63
     n23 --> n29
     n26 --> n29
     n86 --> n91
-    n166 --> n179
-    n165 --> n179
+    n167 --> n180
+    n166 --> n180
     n87 --> n92
     n71 --> n74
     n42 --> n50
@@ -506,57 +508,57 @@ swimlane-beta TD
     n22 --> n26
     n98 --> n113
     n73 --> n76
-    n174 --> n180
+    n175 --> n181
     n74 --> n77
-    n189 --> n191
-    n145 --> n158
-    n142 --> n158
+    n190 --> n192
+    n147 --> n160
+    n144 --> n160
     n85 --> n93
     n108 --> n123
-    n153 --> n170
+    n155 --> n171
     n68 --> n75
     n66 --> n75
     n72 --> n75
-    n189 --> n192
-    n125 --> n141
+    n190 --> n193
+    n125 --> n142
     n30 --> n35
-    n147 --> n159
-    n123 --> n159
+    n118 --> n143
+    n123 --> n143
     n30 --> n36
     n75 --> n78
     n50 --> n58
     n47 --> n58
     n74 --> n79
-    n177 --> n187
-    n179 --> n187
-    n178 --> n187
+    n178 --> n188
+    n180 --> n188
+    n179 --> n188
     n79 --> n85
     n77 --> n85
-    n192 --> n196
+    n193 --> n197
     n26 --> n30
     n22 --> n30
     n67 --> n72
     n69 --> n72
     n62 --> n72
-    n138 --> n160
-    n128 --> n142
-    n155 --> n171
-    n126 --> n143
-    n122 --> n143
-    n155 --> n172
+    n139 --> n161
+    n128 --> n144
+    n157 --> n172
+    n126 --> n145
+    n122 --> n145
+    n157 --> n173
     n86 --> n94
-    n169 --> n181
-    n109 --> n144
-    n126 --> n144
-    n144 --> n161
-    n169 --> n182
-    n198 --> n201
-    n128 --> n145
-    n123 --> n146
-    n130 --> n183
-    n171 --> n183
-    n156 --> n173
-    n162 --> n173
+    n170 --> n182
+    n109 --> n146
+    n126 --> n146
+    n146 --> n162
+    n170 --> n183
+    n199 --> n202
+    n128 --> n147
+    n123 --> n148
+    n130 --> n184
+    n172 --> n184
+    n158 --> n174
+    n163 --> n174
     n75 --> n80
     n110 --> n124
     n78 --> n86
@@ -572,59 +574,60 @@ swimlane-beta TD
     n113 --> n126
     n92 --> n107
     n107 --> n114
-    n118 --> n147
-    n123 --> n147
-    n125 --> n147
+    n118 --> n149
+    n123 --> n149
+    n125 --> n149
     n111 --> n127
     n52 --> n64
     n59 --> n64
     n58 --> n64
-    n150 --> n174
-    n152 --> n174
-    n159 --> n174
-    n141 --> n174
+    n153 --> n175
+    n138 --> n175
+    n143 --> n175
+    n142 --> n175
     n26 --> n31
     n38 --> n44
     n36 --> n44
     n36 --> n52
     n44 --> n52
     n88 --> n96
-    n129 --> n162
+    n129 --> n163
     n112 --> n128
+    n125 --> n150
     n76 --> n88
     n26 --> n32
-    n193 --> n198
-    n196 --> n198
-    n194 --> n198
-    n197 --> n198
-    n195 --> n198
+    n194 --> n199
+    n197 --> n199
+    n195 --> n199
+    n198 --> n199
+    n196 --> n199
     n51 --> n65
     n59 --> n65
     n37 --> n65
-    n139 --> n163
+    n140 --> n164
     n28 --> n38
-    n191 --> n197
+    n192 --> n198
     n83 --> n97
     n33 --> n45
     n51 --> n59
     n52 --> n59
-    n177 --> n188
-    n179 --> n188
-    n178 --> n188
-    n183 --> n188
-    n171 --> n184
+    n178 --> n189
+    n180 --> n189
+    n179 --> n189
+    n184 --> n189
+    n172 --> n185
     n109 x--x n111
     n109 x--x n112
     n109 x--x n113
     n109 x--x n114
-    n148 x--x n161
+    n151 x--x n162
     n131 x--x n133
-    n165 x--x n166
+    n166 x--x n167
     n22 x--x n23
     n73 x--x n71
     n73 x--x n75
-    n177 x--x n179
-    n135 x--x n140
+    n178 x--x n180
+    n135 x--x n141
     n111 x--x n112
     n111 x--x n113
     n111 x--x n114
@@ -632,12 +635,12 @@ swimlane-beta TD
     n112 x--x n114
     n104 x--x n106
     n40 x--x n41
-    n194 x--x n197
-    n195 x--x n197
-    n139 x--x n128
+    n195 x--x n198
+    n196 x--x n198
+    n140 x--x n128
     n28 x--x n30
     n71 x--x n75
     n113 x--x n114
     n35 x--x n36
-    n142 x--x n145
+    n144 x--x n147
 ```

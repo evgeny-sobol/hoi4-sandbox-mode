@@ -4,25 +4,40 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_montreux_convention)
+
 
   focus[id = TUR_continue_the_policy_of_etatism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_continue_the_policy_of_etatism)
+
 
   focus[id = TUR_fully_integrate_the_is_bank]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_fully_integrate_the_is_bank)
+
 
   focus[id = TUR_continue_the_sumerbank_industrialization_scheme]:
     ai_will_do:
@@ -38,65 +53,125 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_ratify_the_six_arrows)
+
 
   focus[id = TUR_privatize_the_anadolu_agency]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_privatize_the_anadolu_agency)
+
 
   focus[id = TUR_lift_the_ban_on_other_political_parties]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_lift_the_ban_on_other_political_parties)
+
 
   focus[id = TUR_holding_our_first_multi_party_election]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_holding_our_first_multi_party_election)
+
 
   focus[id = TUR_democratic_transition_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_democratic_transition_focus)
+
 
   focus[id = TUR_expanding_our_armaments]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_expanding_our_armaments)
+
 
   focus[id = TUR_permit_regional_elections]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_permit_regional_elections)
+
 
   focus[id = TUR_privatize_our_infrastructure]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_privatize_our_infrastructure)
+
 
   focus[id = TUR_democratic_capstone_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(TUR_democratic_capstone_focus)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_democratic_capstone_focus)
+
 
   focus[id = TUR_the_sanayiciler]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_sanayiciler)
+
 
   focus[id = TUR_cooperate_with_the_debt_council]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_cooperate_with_the_debt_council)
+
 
   focus[id = TUR_utilize_foreign_capital]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_utilize_foreign_capital)
+
 
   focus[id = TUR_treaty_of_saadabad]:
     ai_will_do:
@@ -107,156 +182,306 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_assess_our_future)
+
 
   focus[id = TUR_the_hatay_issue]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_hatay_issue)
+
 
   focus[id = TUR_peace_in_the_world]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_peace_in_the_world)
+
 
   focus[id = TUR_peace_at_home]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_peace_at_home)
+
 
   focus[id = TUR_revive_turkish_revolutionism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_revive_turkish_revolutionism)
+
 
   focus[id = TUR_turkish_state_railways]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_turkish_state_railways)
+
 
   focus[id = TUR_reinvigorate_turkish_nationalism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_reinvigorate_turkish_nationalism)
+
   focus[id = TUR_the_second_five_year_plan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_second_five_year_plan)
+
 
   focus[id = TUR_the_guardians_of_kemalism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_guardians_of_kemalism)
+
 
   focus[id = TUR_the_sun_language_theory]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_sun_language_theory)
+
 
   focus[id = TUR_variant_turkish_tax_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_variant_turkish_tax_focus)
+
 
   focus[id = TUR_turk_ulusu]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_turk_ulusu)
+
 
   focus[id = TUR_loosen_the_laws_on_secularism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_loosen_the_laws_on_secularism)
+
 
   focus[id = TUR_purify_the_diyanet]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_purify_the_diyanet)
+
 
   focus[id = TUR_rehabilitate_the_kadro_movement]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_rehabilitate_the_kadro_movement)
+
   focus[id = TUR_kemalism_and_the_modern_movement]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_kemalism_and_the_modern_movement)
+
 
   focus[id = TUR_integrate_the_fascist_council]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_integrate_the_fascist_council)
+
 
   focus[id = TUR_restack_the_officer_corps]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(TUR_restack_the_officer_corps)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_restack_the_officer_corps)
+
 
   focus[id = TUR_form_the_redshirts]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_form_the_redshirts)
+
 
   focus[id = TUR_fatherland_first]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_fatherland_first)
+
 
   focus[id = TUR_the_pontic_redoubt]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_pontic_redoubt)
+
 
   focus[id = TUR_abuse_the_office_of_soil_products]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_abuse_the_office_of_soil_products)
+
 
   focus[id = TUR_deal_for_the_oniki_islands]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_deal_for_the_oniki_islands)
+
 
   focus[id = TUR_kemalist_socialist_theory]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_kemalist_socialist_theory)
+
   focus[id = TUR_intervene_in_the_spanish_civil_war]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_intervene_in_the_spanish_civil_war)
+
 
   focus[id = TUR_a_common_destiny_for_all_of_turkey]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_a_common_destiny_for_all_of_turkey)
+
 
   focus[id = TUR_hunt_down_fifth_columnist_islamists]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_hunt_down_fifth_columnist_islamists)
+
 
   focus[id = TUR_patriotism_over_internationalism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_patriotism_over_internationalism)
+
 
   focus[id = TUR_create_the_turkish_workers_militia]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_create_the_turkish_workers_militia)
+
 
   focus[id = TUR_halk_ve_devlet]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_halk_ve_devlet)
+
 
   focus[id = TUR_nationalise_all_private_industry]:
     ai_will_do:
@@ -267,42 +492,77 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_georgian_manganese_extraction)
+
 
   focus[id = TUR_salt_the_scars_of_the_great_war]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_salt_the_scars_of_the_great_war)
+
 
   focus[id = TUR_pivot_to_the_past]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_pivot_to_the_past)
+
 
   focus[id = TUR_purge_the_kemalists]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_high_tyranny_tilt()
     completion_reward:
       $add_tyranny(20)
     +available:
       is_liberal_leader(no)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_purge_the_kemalists)
+
 
   focus[id = TUR_restore_the_divan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_restore_the_divan)
+
 
   focus[id = TUR_rebuilding_our_nation]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_rebuilding_our_nation)
+
 
   focus[id = TUR_return_of_the_sultan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_return_of_the_sultan)
+
 
   focus[id = TUR_reclaim_macedonia]:
     +available:
@@ -311,6 +571,8 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($GRE)
@@ -318,6 +580,9 @@ focus_tree[id = turkish_focus]:
         $ai_rivalry_modifier($GRE)
       +modifier:
         $ai_betrayal_modifier_vs($GRE)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_reclaim_macedonia)
+
 
   focus[id = TUR_join_the_central_powers]:
     ai_will_do:
@@ -336,6 +601,8 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($YUG) + $opinion_factor($ROM)) / 2
@@ -352,6 +619,9 @@ focus_tree[id = turkish_focus]:
         or:
           $YUG->is_friend_of_PREV()
           $ROM->is_friend_of_PREV()
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_press_the_austro_hungarian_claim)
+
 
   focus[id = TUR_aligning_bulgaria]:
     ai_will_do:
@@ -461,6 +731,8 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = TUR_reaffirm_the_balkan_pact]:
     ai_will_do:
@@ -586,6 +858,8 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = TUR_the_anglo_turkish_agreement]:
     ai_will_do:
@@ -695,31 +969,61 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_german_turkish_friendship_treaty)
+
 
   focus[id = TUR_the_clodius_agreement]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_clodius_agreement)
+
 
   focus[id = TUR_purchase_italian_light_tanks]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_purchase_italian_light_tanks)
+
 
   focus[id = TUR_approve_the_funkplan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_approve_the_funkplan)
+
 
   focus[id = TUR_the_italo_turkish_naval_academy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_italo_turkish_naval_academy)
+
 
   focus[id = TUR_invite_german_officers_to_izmir]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_invite_german_officers_to_izmir)
+
 
   focus[id = TUR_the_mediterranean_entente]:
     ai_will_do:
@@ -729,6 +1033,11 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_join_the_axis)
+
   focus[id = TUR_invite_bulgaria]:
     ai_will_do:
       +modifier:
@@ -856,7 +1165,12 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_the_tuz_golu_training_facility)
+
 
   focus[id = TUR_pack_for_a_long_winter]:
     ai_will_do:
@@ -870,6 +1184,8 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(TUR_support_the_golden_square)
@@ -881,6 +1197,8 @@ focus_tree[id = turkish_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($IRQ)
@@ -888,6 +1206,9 @@ focus_tree[id = turkish_focus]:
         $ai_rivalry_modifier($IRQ)
       +modifier:
         $ai_betrayal_modifier_vs($IRQ)
+    +completion_reward:
+      $sandbox_log_sc_focus(TUR_secure_the_iraqi_oil)
+
 
   focus[id = TUR_rebuke_the_treaty_of_lausanne]:
     available:
@@ -1187,6 +1508,8 @@ focus_tree[id = turkish_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
 
   focus[id = TUR_subdue_the_magyars]:
     available:
