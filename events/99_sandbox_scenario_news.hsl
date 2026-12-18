@@ -525,3 +525,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_30_a)
+
+# communist_america: crises rung. A looks across the Atlantic, B
+# across the Pacific.
+news_event:
+  id(sandbox_news.31)
+  title(sandbox_news_31_t)
+  desc:
+    text(sandbox_news_31_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_31_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_31_a)
+
+# communist_america: peak rung. A sends notes to London and Paris,
+# B to Tokyo and Berlin.
+news_event:
+  id(sandbox_news.32)
+  title(sandbox_news_32_t)
+  desc:
+    text(sandbox_news_32_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_32_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_32_a)
+
+# communist_america: settlement. A closes with London and Paris,
+# B with Tokyo and Berlin.
+news_event:
+  id(sandbox_news.33)
+  title(sandbox_news_33_t)
+  desc:
+    text(sandbox_news_33_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_33_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_33_a)

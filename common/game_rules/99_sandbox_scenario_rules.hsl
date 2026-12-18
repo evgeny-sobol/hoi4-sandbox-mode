@@ -47,3 +47,7 @@ sandbox_scenario:
     name(pahlavi_imperium)
     text("RULE_OPTION_SANDBOX_PAHLAVI_IMPERIUM")
     desc("RULE_OPTION_SANDBOX_PAHLAVI_IMPERIUM_DESC")
+  option:
+    name(communist_america)
+    text("RULE_OPTION_SANDBOX_COMMUNIST_AMERICA")
+    desc("RULE_OPTION_SANDBOX_COMMUNIST_AMERICA_DESC")

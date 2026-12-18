@@ -13,9 +13,10 @@ do not edit by hand. The arc schema lives in `docs/gdd/Scenarios.md`.
 
 ## United States
 
-| # | Aggressor | Arc | Variant a | Key focuses | Status |
-|---|---|---|---|---|---|
-| - | USA | Fascist america scenario | CAN, MEX | `ally_with_the_silver_shirts`, `recruit_the_free_corps`, `work_with_the_bund`, `voter_registration_act`, `national_prosperity_program`, `privatize_the_TVA`, `de_regulate_the_banking_sector`, `national_employment_strategy`, `honor_the_confederacy` | draft |
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| - | USA | Fascist america scenario | CAN, MEX |  | `ally_with_the_silver_shirts`, `recruit_the_free_corps`, `work_with_the_bund`, `voter_registration_act`, `national_prosperity_program`, `privatize_the_TVA`, `de_regulate_the_banking_sector`, `national_employment_strategy`, `honor_the_confederacy` | draft |
+| 12 | USA | Communist america scenario | ENG, FRA | JAP, GER | `continue_the_new_deal`, `wpa`, `agricultural_adjustment_act`, `suspend_the_presecution`, `reach_out_to_the_ware_group`, `end_monarchism`, `shatter_the_empires` | ready |
 
 ### Arc -: Fascist america scenario
 
@@ -66,6 +67,39 @@ flowchart TD
         USA_send_lindbergh_to_germany --> USA_recruit_the_free_corps
         USA_send_lindbergh_to_germany --> USA_work_with_the_bund
         USA_work_with_the_bund --> USA_honor_the_confederacy
+    end
+```
+
+### Arc 12: Communist america scenario
+
+The anti-imperial arc: America continues the New Deal, courts the Ware
+group while communist support builds past the threshold the later
+focuses demand, ends monarchism abroad and shatters the empires. The
+variant roll picks the Atlantic pair (ENG, FRA) or the Pacific pair
+(JAP, GER); the ladder releases claims and incidents at the crises rung
+and ultimatums plus join offers at peak. No hold gate: the trunk runs
+under a democratic government and the gate focuses ask for communist
+support, not a communist government.
+
+**Telemetry labels**: `sc_goal`: eng_on_usa, fra_on_usa, ger_on_usa, jap_on_usa, usa_on_eng, usa_on_fra, usa_on_ger, usa_on_jap; `sc_justify`: usa_on_eng, usa_on_fra, usa_on_ger, usa_on_jap.
+
+```mermaid
+flowchart TD
+    subgraph arc12
+        USA_agricultural_adjustment_act[["USA_agricultural_adjustment_act"]]
+        USA_continue_the_new_deal(["USA_continue_the_new_deal"])
+        USA_end_monarchism[["USA_end_monarchism"]]
+        USA_reach_out_to_the_ware_group[["USA_reach_out_to_the_ware_group"]]
+        USA_shatter_the_empires[["USA_shatter_the_empires"]]
+        USA_suspend_the_presecution[["USA_suspend_the_presecution"]]
+        USA_wpa[["USA_wpa"]]
+        USA_agricultural_adjustment_act --> USA_reach_out_to_the_ware_group
+        USA_continue_the_new_deal --> USA_suspend_the_presecution
+        USA_continue_the_new_deal --> USA_wpa
+        USA_end_monarchism --> USA_shatter_the_empires
+        USA_reach_out_to_the_ware_group --> USA_end_monarchism
+        USA_suspend_the_presecution --> USA_reach_out_to_the_ware_group
+        USA_wpa --> USA_agricultural_adjustment_act
     end
 ```
 

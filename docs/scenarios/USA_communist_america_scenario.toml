@@ -1,0 +1,49 @@
+# Arc 12: Communist anti-imperialism. Aggressor USA runs the New Deal
+# trunk while communist support builds, then presses the empires:
+# ENG and FRA in variant A, JAP and GER in variant B.
+
+id = "communist_america_scenario"
+number = 12
+status = "ready"
+aggressor = "USA"
+key = "communist_america"
+
+has_dlc = ["Man the Guns"]
+
+targets = { a = ["ENG", "FRA"], b = ["JAP", "GER"] }
+
+suppress = ["USA_reestablish_the_gold_standard"]
+
+notes = """
+The anti-imperial arc: America continues the New Deal, courts the Ware
+group while communist support builds past the threshold the later
+focuses demand, ends monarchism abroad and shatters the empires. The
+variant roll picks the Atlantic pair (ENG, FRA) or the Pacific pair
+(JAP, GER); the ladder releases claims and incidents at the crises rung
+and ultimatums plus join offers at peak. No hold gate: the trunk runs
+under a democratic government and the gate focuses ask for communist
+support, not a communist government.
+"""
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 32
+crises_func = "sandbox_fire_communist_america_crises"
+peak_func = "sandbox_fire_communist_america_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_communist_america.4"
+require = ["same_ideology"]
+
+[[paths]]
+focuses = [
+  "USA_continue_the_new_deal",
+  "USA_wpa",
+  "USA_agricultural_adjustment_act",
+  "USA_suspend_the_presecution",
+  "USA_reach_out_to_the_ware_group",
+  "USA_end_monarchism",
+  "USA_shatter_the_empires"
+]

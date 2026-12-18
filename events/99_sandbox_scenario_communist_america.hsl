@@ -1,0 +1,178 @@
+# docs/gdd/Scenarios Catalog.md: arc events for communist_america.
+add_namespace(sandbox_communist_america)
+
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge
+# follows the live variant: variant A heats ENG, variant B heats JAP.
+country_event:
+  id(sandbox_communist_america.1)
+  title(sandbox_communist_america_1_t)
+  desc(sandbox_communist_america_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(USA)
+  option:
+    name(sandbox_communist_america_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, communist_america_crisis)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(ENG, 10)
+    else:
+      $sandbox_add_rivalry_vs(JAP, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_communist_america_1_b)
+    ai_chance:
+      factor(15)
+
+# Ultimatum 2a (ENG): London is a great-power target, so the price is
+# the power arm - concessions, transferred industry and dropped
+# guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_communist_america.2)
+  title(sandbox_communist_america_2_t)
+  desc(sandbox_communist_america_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(ENG)
+  option:
+    name(sandbox_communist_america_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(USA)
+    $sandbox_submit_drop_guarantees(USA)
+    $sandbox_mutual_nap(USA)
+    $sandbox_submit_record()
+    USA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_2_submit)
+  option:
+    name(sandbox_communist_america_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    USA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_2_defy)
+
+# Ultimatum 3a (FRA): Paris pays the same power price as London.
+country_event:
+  id(sandbox_communist_america.3)
+  title(sandbox_communist_america_3_t)
+  desc(sandbox_communist_america_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(FRA)
+  option:
+    name(sandbox_communist_america_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(USA)
+    $sandbox_submit_drop_guarantees(USA)
+    $sandbox_mutual_nap(USA)
+    $sandbox_submit_record()
+    USA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_3_submit)
+  option:
+    name(sandbox_communist_america_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    USA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_3_defy)
+
+# Ultimatum 2b (JAP): Tokyo pays the power price across the Pacific.
+country_event:
+  id(sandbox_communist_america.6)
+  title(sandbox_communist_america_6_t)
+  desc(sandbox_communist_america_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(JAP)
+  option:
+    name(sandbox_communist_america_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(USA)
+    $sandbox_submit_drop_guarantees(USA)
+    $sandbox_mutual_nap(USA)
+    $sandbox_submit_record()
+    USA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_6_submit)
+  option:
+    name(sandbox_communist_america_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    USA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_6_defy)
+
+# Ultimatum 3b (GER): Berlin pays the same power price.
+country_event:
+  id(sandbox_communist_america.7)
+  title(sandbox_communist_america_7_t)
+  desc(sandbox_communist_america_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(GER)
+  option:
+    name(sandbox_communist_america_7_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(USA)
+    $sandbox_submit_drop_guarantees(USA)
+    $sandbox_mutual_nap(USA)
+    $sandbox_submit_record()
+    USA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_7_submit)
+  option:
+    name(sandbox_communist_america_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    USA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_america_ult_7_defy)
+
+# Peak phase: a top-2 same-ideology candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_communist_america.4)
+  title(sandbox_communist_america_4_t)
+  desc(sandbox_communist_america_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(USA)
+  option:
+    name(sandbox_communist_america_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_skip_leave_faction)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(USA)
+    $sandbox_log_sc(sc_join, communist_america_joined)
+  option:
+    name(sandbox_communist_america_4_b)
+    ai_chance:
+      factor(10)
