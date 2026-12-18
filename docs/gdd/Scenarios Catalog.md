@@ -909,3 +909,114 @@ flowchart TD
         TUR_rehabilitate_the_kadro_movement x--x TUR_reinvigorate_turkish_nationalism
     end
 ```
+
+## Brazil
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 14 | BRA | Estado novo scenario | BOL, URG | BOL, CHL | `tribunal_de_seguranca_nacional`, `ensure_continued_military_support`, `estado_novo`, `the_polaca`, `domination_of_the_americas`, `attack_bolivia`, `tribunal_de_seguranca_nacional`, `ensure_continued_military_support`, `estado_novo`, `the_polaca`, `domination_of_the_americas`, `attack_bolivia`, `attack_chile` | ready |
+
+### Arc 14: Estado novo scenario
+
+The Estado Novo arc: Brazil builds the national security tribunal,
+keeps the military's support and proclaims the new state under Vargas,
+whose restored government then carries the domination of the Americas
+southward. The variant roll picks the River Plate pair (BOL, URG) or
+the Pacific pair (BOL, CHL); the ladder releases claims and incidents
+at the crises rung and ultimatums plus join offers at peak. The arc
+holds its clock until the regime change lands: Brazil starts
+democratic, and the domination focuses ask for the new government.
+
+**Telemetry labels**: `sc_goal`: bol_on_bra, bra_on_bol, bra_on_chl, bra_on_urg, chl_on_bra, urg_on_bra; `sc_justify`: bra_on_bol, bra_on_chl, bra_on_urg.
+
+```mermaid
+flowchart TD
+    subgraph arc14
+        BRA_anaue(["BRA_anaue"])
+        BRA_attack_bolivia[["BRA_attack_bolivia"]]
+        BRA_attack_chile[["BRA_attack_chile"]]
+        BRA_ban_political_parties["BRA_ban_political_parties"]
+        BRA_brazil_integral["BRA_brazil_integral"]
+        BRA_cohen_plan["BRA_cohen_plan"]
+        BRA_constitutional_monarchy["BRA_constitutional_monarchy"]
+        BRA_decree_no_37["BRA_decree_no_37"]
+        BRA_demand_portugese_submission["BRA_demand_portugese_submission"]
+        BRA_demand_portugese_territory["BRA_demand_portugese_territory"]
+        BRA_departamento_feminino["BRA_departamento_feminino"]
+        BRA_domination_of_the_americas[["BRA_domination_of_the_americas"]]
+        BRA_empire_of_brazil["BRA_empire_of_brazil"]
+        BRA_ensure_continued_military_support[["BRA_ensure_continued_military_support"]]
+        BRA_establish_psad["BRA_establish_psad"]
+        BRA_estado_novo[["BRA_estado_novo"]]
+        BRA_ethical_internationalism["BRA_ethical_internationalism"]
+        BRA_federal_employment_plan["BRA_federal_employment_plan"]
+        BRA_guyana_crisis["BRA_guyana_crisis"]
+        BRA_in_vargas_we_trust["BRA_in_vargas_we_trust"]
+        BRA_integrity_of_the_fatherland["BRA_integrity_of_the_fatherland"]
+        BRA_paraguay_intervention["BRA_paraguay_intervention"]
+        BRA_petropolis_line["BRA_petropolis_line"]
+        BRA_reclaim_territory_in_south_america["BRA_reclaim_territory_in_south_america"]
+        BRA_reject_cosmopolitanism["BRA_reject_cosmopolitanism"]
+        BRA_restoration_of_honor["BRA_restoration_of_honor"]
+        BRA_restore_the_coffee_barons["BRA_restore_the_coffee_barons"]
+        BRA_reward_army_loyalty["BRA_reward_army_loyalty"]
+        BRA_romanticize_the_old_empire(["BRA_romanticize_the_old_empire"])
+        BRA_secure_our_borders["BRA_secure_our_borders"]
+        BRA_the_polaca[["BRA_the_polaca"]]
+        BRA_tribunal_de_seguranca_nacional(["BRA_tribunal_de_seguranca_nacional"])
+        BRA_undermine_democracy["BRA_undermine_democracy"]
+        BRA_use_the_national_security_law["BRA_use_the_national_security_law"]
+        BRA_vassouras_line["BRA_vassouras_line"]
+        BRA_work_with_the_integralists["BRA_work_with_the_integralists"]
+        BRA_anaue --> BRA_departamento_feminino
+        BRA_anaue --> BRA_reject_cosmopolitanism
+        BRA_attack_bolivia --> BRA_attack_chile
+        BRA_ban_political_parties --> BRA_decree_no_37
+        BRA_ban_political_parties --> BRA_federal_employment_plan
+        BRA_brazil_integral --> BRA_ethical_internationalism
+        BRA_cohen_plan --> BRA_estado_novo
+        BRA_constitutional_monarchy --> BRA_undermine_democracy
+        BRA_decree_no_37 --> BRA_reward_army_loyalty
+        BRA_demand_portugese_submission --> BRA_restoration_of_honor
+        BRA_demand_portugese_territory --> BRA_restoration_of_honor
+        BRA_departamento_feminino --> BRA_in_vargas_we_trust
+        BRA_departamento_feminino --> BRA_integrity_of_the_fatherland
+        BRA_domination_of_the_americas --> BRA_guyana_crisis
+        BRA_empire_of_brazil --> BRA_demand_portugese_submission
+        BRA_empire_of_brazil --> BRA_demand_portugese_territory
+        BRA_empire_of_brazil --> BRA_reclaim_territory_in_south_america
+        BRA_ensure_continued_military_support --> BRA_cohen_plan
+        BRA_ensure_continued_military_support --> BRA_estado_novo
+        BRA_establish_psad --> BRA_decree_no_37
+        BRA_establish_psad --> BRA_federal_employment_plan
+        BRA_estado_novo --> BRA_the_polaca
+        BRA_ethical_internationalism --> BRA_domination_of_the_americas
+        BRA_federal_employment_plan --> BRA_reward_army_loyalty
+        BRA_guyana_crisis --> BRA_attack_bolivia
+        BRA_guyana_crisis --> BRA_paraguay_intervention
+        BRA_in_vargas_we_trust --> BRA_brazil_integral
+        BRA_integrity_of_the_fatherland --> BRA_brazil_integral
+        BRA_paraguay_intervention --> BRA_attack_chile
+        BRA_petropolis_line --> BRA_restore_the_coffee_barons
+        BRA_reclaim_territory_in_south_america --> BRA_restoration_of_honor
+        BRA_reject_cosmopolitanism --> BRA_in_vargas_we_trust
+        BRA_reject_cosmopolitanism --> BRA_integrity_of_the_fatherland
+        BRA_restoration_of_honor --> BRA_secure_our_borders
+        BRA_restore_the_coffee_barons --> BRA_constitutional_monarchy
+        BRA_reward_army_loyalty --> BRA_secure_our_borders
+        BRA_romanticize_the_old_empire --> BRA_petropolis_line
+        BRA_romanticize_the_old_empire --> BRA_vassouras_line
+        BRA_secure_our_borders --> BRA_domination_of_the_americas
+        BRA_the_polaca --> BRA_ban_political_parties
+        BRA_the_polaca --> BRA_establish_psad
+        BRA_tribunal_de_seguranca_nacional --> BRA_ensure_continued_military_support
+        BRA_tribunal_de_seguranca_nacional --> BRA_work_with_the_integralists
+        BRA_undermine_democracy --> BRA_use_the_national_security_law
+        BRA_use_the_national_security_law --> BRA_empire_of_brazil
+        BRA_vassouras_line --> BRA_restore_the_coffee_barons
+        BRA_work_with_the_integralists --> BRA_cohen_plan
+        BRA_demand_portugese_submission x--x BRA_demand_portugese_territory
+        BRA_in_vargas_we_trust x--x BRA_integrity_of_the_fatherland
+        BRA_petropolis_line x--x BRA_vassouras_line
+    end
+```

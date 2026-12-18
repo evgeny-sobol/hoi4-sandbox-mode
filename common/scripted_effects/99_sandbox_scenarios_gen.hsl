@@ -1979,3 +1979,172 @@ sandbox_select_ottoman_restoration_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_estado_novo_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(BOL)
+    global.&sandbox_targets[].add(URG)
+  else:
+    global.&sandbox_targets[].add(BOL)
+    global.&sandbox_targets[].add(CHL)
+
+gen_estado_novo_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  BRA:
+    sandbox_seed_from_targets()
+
+gen_estado_novo_scenario_tick():
+  if global.sandbox_scenario == 14 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 14:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_estado_novo_crises()
+  elif global.sandbox_scenario == 14 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 28:
+    if global.sandbox_target_variant == 0:
+      BRA:
+        if has_completed_focus(BRA_attack_bolivia):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_estado_novo_peak()
+        elif global.sandbox_scenario_arc_months >= 40:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_estado_novo_peak()
+    else:
+      BRA:
+        if has_completed_focus(BRA_attack_chile):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_estado_novo_peak()
+        elif global.sandbox_scenario_arc_months >= 40:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_estado_novo_peak()
+
+gen_estado_novo_scenario_roll_variant():
+  if global.sandbox_scenario == 14:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_estado_novo_scenario_log_variant():
+  if global.sandbox_scenario == 14 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 14 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_estado_novo_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    BRA:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(BOL):
+      BOL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(BRA) or is_justifying_wargoal_against(BRA):
+          $sandbox_log_sc(sc_goal, bol_on_bra)
+    if country_exists(URG):
+      URG:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(BRA) or is_justifying_wargoal_against(BRA):
+          $sandbox_log_sc(sc_goal, urg_on_bra)
+    BRA:
+      if has_wargoal_against(BOL) or is_justifying_wargoal_against(BOL):
+        $sandbox_log_sc(sc_goal, bra_on_bol)
+      if is_justifying_wargoal_against(BOL):
+        $sandbox_log_sc(sc_justify, bra_on_bol)
+      if has_wargoal_against(URG) or is_justifying_wargoal_against(URG):
+        $sandbox_log_sc(sc_goal, bra_on_urg)
+      if is_justifying_wargoal_against(URG):
+        $sandbox_log_sc(sc_justify, bra_on_urg)
+  else:
+    BRA:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(BOL):
+      BOL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(BRA) or is_justifying_wargoal_against(BRA):
+          $sandbox_log_sc(sc_goal, bol_on_bra)
+    if country_exists(CHL):
+      CHL:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(BRA) or is_justifying_wargoal_against(BRA):
+          $sandbox_log_sc(sc_goal, chl_on_bra)
+    BRA:
+      if has_wargoal_against(BOL) or is_justifying_wargoal_against(BOL):
+        $sandbox_log_sc(sc_goal, bra_on_bol)
+      if is_justifying_wargoal_against(BOL):
+        $sandbox_log_sc(sc_justify, bra_on_bol)
+      if has_wargoal_against(CHL) or is_justifying_wargoal_against(CHL):
+        $sandbox_log_sc(sc_goal, bra_on_chl)
+      if is_justifying_wargoal_against(CHL):
+        $sandbox_log_sc(sc_justify, bra_on_chl)
+
+gen_estado_novo_scenario_derail():
+  if country_exists(BRA) and not BRA->has_government(neutrality):
+    global.&sandbox_scenario_hold_months += 1
+    global.&sandbox_scenario_arc_months = 0
+    if global.sandbox_scenario_hold_months >= 30:
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, no_regime_change)
+      $sandbox_log_sc(sc_end, no_regime_change)
+  else:
+    global.&sandbox_scenario_hold_months = 0
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(BRA):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, bra_gone)
+      $sandbox_log_sc(sc_end, bra_gone)
+    elif BRA->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, bra_capitulated)
+      $sandbox_log_sc(sc_end, bra_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail2(BRA, BOL, URG)
+      else:
+        $sandbox_check_targets_derail2(BRA, BOL, CHL)
+
+gen_estado_novo_scenario_pin():
+  if sandbox_scenario_pin_is_estado_novo():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 14
+
+gen_estado_novo_scenario_eligible():
+  if country_exists(BRA) and BRA->is_ai(yes) and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
+    eligible[].add(14)
+
+gen_estado_novo_scenario_pick_log():
+  if global.sandbox_scenario == 14:
+    $sandbox_log_sc(sc_pick, estado_novo)
+
+
+sandbox_select_estado_novo_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_estado_novo.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_estado_novo.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

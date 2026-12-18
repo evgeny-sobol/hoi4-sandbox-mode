@@ -55,3 +55,7 @@ sandbox_scenario:
     name(ottoman_restoration)
     text("RULE_OPTION_SANDBOX_OTTOMAN_RESTORATION")
     desc("RULE_OPTION_SANDBOX_OTTOMAN_RESTORATION_DESC")
+  option:
+    name(estado_novo)
+    text("RULE_OPTION_SANDBOX_ESTADO_NOVO")
+    desc("RULE_OPTION_SANDBOX_ESTADO_NOVO_DESC")

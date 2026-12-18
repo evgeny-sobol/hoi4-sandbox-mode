@@ -24,3 +24,5 @@ sandbox_scenario_pin_is_communist_america:
   raw has_game_rule: { rule = sandbox_scenario option = communist_america }
 sandbox_scenario_pin_is_ottoman_restoration:
   raw has_game_rule: { rule = sandbox_scenario option = ottoman_restoration }
+sandbox_scenario_pin_is_estado_novo:
+  raw has_game_rule: { rule = sandbox_scenario option = estado_novo }

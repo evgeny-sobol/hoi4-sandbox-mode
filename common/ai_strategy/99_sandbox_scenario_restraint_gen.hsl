@@ -73,6 +73,24 @@ sandbox_restraint_BEL:
     id(BEL)
     value(-200)
 
+sandbox_restraint_BOL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(BOL)
+    BOL in global.sandbox_targets[]
+    BOL->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(BOL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(BOL)
+    value(-200)
+
 sandbox_restraint_BUL:
   allowed:
     always()
@@ -125,6 +143,24 @@ sandbox_restraint_CHI:
   ai_strategy:
     type(conquer)
     id(CHI)
+    value(-200)
+
+sandbox_restraint_CHL:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(CHL)
+    CHL in global.sandbox_targets[]
+    CHL->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(CHL)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(CHL)
     value(-200)
 
 sandbox_restraint_CZE:
@@ -521,6 +557,24 @@ sandbox_restraint_TUR:
   ai_strategy:
     type(conquer)
     id(TUR)
+    value(-200)
+
+sandbox_restraint_URG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(URG)
+    URG in global.sandbox_targets[]
+    URG->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(URG)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(URG)
     value(-200)
 
 sandbox_restraint_USA:

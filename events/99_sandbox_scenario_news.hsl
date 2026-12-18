@@ -639,3 +639,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_36_a)
+
+# estado_novo: crises rung. La Paz in every variant, Montevideo or
+# Santiago added behind it.
+news_event:
+  id(sandbox_news.37)
+  title(sandbox_news_37_t)
+  desc:
+    text(sandbox_news_37_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_37_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_37_a)
+
+# estado_novo: peak rung. A sends notes to La Paz and Montevideo,
+# B to La Paz and Santiago.
+news_event:
+  id(sandbox_news.38)
+  title(sandbox_news_38_t)
+  desc:
+    text(sandbox_news_38_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_38_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_38_a)
+
+# estado_novo: settlement. La Paz accepts the protectorate in every
+# variant; Montevideo or Santiago settle alongside.
+news_event:
+  id(sandbox_news.39)
+  title(sandbox_news_39_t)
+  desc:
+    text(sandbox_news_39_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_39_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_39_a)
