@@ -619,3 +619,36 @@ flowchart TD
         ROM_secure_greece --> ROM_secure_the_bosporus
     end
 ```
+
+## Hungary
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 10 | HUN | Habsburg restoration scenario | AUS | AUS, CZE | `balanced_budget`, `strengthen_the_monarchists`, `elect_a_king`, `invite_the_habsburg_prince`, `take_austria_by_force` | ready |
+
+### Arc 10: Habsburg restoration scenario
+
+The restoration arc: Hungary balances its budget, strengthens the
+monarchists, elects a king and invites the Habsburg prince home, then
+moves on Austria before anyone else can take it. The variant roll picks
+Austria alone or Austria with Czechoslovakia; the ladder releases claims
+and incidents at the crises rung and ultimatums plus join offers at peak.
+The fast ladder is deliberate: the arc must act before Berlin
+consumes Austria itself.
+
+**Telemetry labels**: `sc_goal`: aus_on_hun, cze_on_hun, hun_on_aus, hun_on_cze; `sc_justify`: hun_on_aus, hun_on_cze.
+
+```mermaid
+flowchart TD
+    subgraph arc10
+        HUN_balanced_budget(["HUN_balanced_budget"])
+        HUN_elect_a_king[["HUN_elect_a_king"]]
+        HUN_invite_the_habsburg_prince[["HUN_invite_the_habsburg_prince"]]
+        HUN_strengthen_the_monarchists[["HUN_strengthen_the_monarchists"]]
+        HUN_take_austria_by_force[["HUN_take_austria_by_force"]]
+        HUN_balanced_budget --> HUN_strengthen_the_monarchists
+        HUN_elect_a_king --> HUN_invite_the_habsburg_prince
+        HUN_invite_the_habsburg_prince --> HUN_take_austria_by_force
+        HUN_strengthen_the_monarchists --> HUN_elect_a_king
+    end
+```

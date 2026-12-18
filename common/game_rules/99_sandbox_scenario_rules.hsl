@@ -39,3 +39,7 @@ sandbox_scenario:
     name(balkan_dominance)
     text("RULE_OPTION_SANDBOX_BALKAN_DOMINANCE")
     desc("RULE_OPTION_SANDBOX_BALKAN_DOMINANCE_DESC")
+  option:
+    name(habsburg_restoration)
+    text("RULE_OPTION_SANDBOX_HABSBURG_RESTORATION")
+    desc("RULE_OPTION_SANDBOX_HABSBURG_RESTORATION_DESC")

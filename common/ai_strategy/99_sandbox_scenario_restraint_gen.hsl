@@ -19,6 +19,24 @@ sandbox_restraint_AST:
     id(AST)
     value(-200)
 
+sandbox_restraint_AUS:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(AUS)
+    AUS in global.sandbox_targets[]
+    AUS->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(AUS)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(AUS)
+    value(-200)
+
 sandbox_restraint_BEL:
   allowed:
     always()

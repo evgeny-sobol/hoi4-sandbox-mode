@@ -2,7 +2,8 @@
 # once at on_startup in HAI scope; the ladder tick runs monthly.
 # State (globals, all 0 until picked):
 #   sandbox_scenario: 0 none, 1 nazi_germany, 2 fascist_italy, 3 militarist_japan, 4 soviet_west,
-#     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism, 9 balkan_dominance
+#     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism, 9 balkan_dominance,
+#     10 habsburg_restoration
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -28,6 +29,8 @@ sandbox_set_targets():
     gen_sanation_revanchism_scenario_set_targets()
   if global.sandbox_scenario == 9:
     gen_balkan_dominance_scenario_set_targets()
+  if global.sandbox_scenario == 10:
+    gen_habsburg_restoration_scenario_set_targets()
 
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
@@ -57,6 +60,7 @@ sandbox_pick_scenario():
   gen_monarchical_great_britain_scenario_pin()
   gen_sanation_revanchism_scenario_pin()
   gen_balkan_dominance_scenario_pin()
+  gen_habsburg_restoration_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -70,6 +74,7 @@ sandbox_pick_scenario():
     gen_monarchical_great_britain_scenario_eligible()
     gen_sanation_revanchism_scenario_eligible()
     gen_balkan_dominance_scenario_eligible()
+    gen_habsburg_restoration_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -97,6 +102,7 @@ sandbox_pick_scenario():
   gen_monarchical_great_britain_scenario_roll_variant()
   gen_sanation_revanchism_scenario_roll_variant()
   gen_balkan_dominance_scenario_roll_variant()
+  gen_habsburg_restoration_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -107,6 +113,7 @@ sandbox_pick_scenario():
   gen_monarchical_great_britain_scenario_pick_log()
   gen_sanation_revanchism_scenario_pick_log()
   gen_balkan_dominance_scenario_pick_log()
+  gen_habsburg_restoration_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -121,6 +128,7 @@ sandbox_scenario_log_variant():
   gen_monarchical_great_britain_scenario_log_variant()
   gen_sanation_revanchism_scenario_log_variant()
   gen_balkan_dominance_scenario_log_variant()
+  gen_habsburg_restoration_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
 # Eligibility matches the generated pick: the aggressor must exist, be run by the
@@ -151,6 +159,8 @@ sandbox_scenario_maybe_repick():
       eligible[].add(8)
     if country_exists(ROM) and ROM->is_ai(yes) and 9 not in global.sandbox_derailed_arcs[] and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN) and not ROM->has_war_with(GRE) and not ROM->has_war_with(TUR):
       eligible[].add(9)
+    if country_exists(HUN) and HUN->is_ai(yes) and 10 not in global.sandbox_derailed_arcs[] and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE):
+      eligible[].add(10)
     if country_exists(USA) and USA->is_ai(yes) and 7 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(CAN) and not USA->has_war_with(MEX):
       eligible[].add(7)
     if eligible[].size() == 0:
@@ -195,6 +205,7 @@ sandbox_scenario_maybe_repick():
       gen_monarchical_great_britain_scenario_roll_variant()
       gen_sanation_revanchism_scenario_roll_variant()
       gen_balkan_dominance_scenario_roll_variant()
+      gen_habsburg_restoration_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -221,6 +232,9 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 9:
         $sandbox_log_sc(sc_repick, balkan_dominance)
         $sandbox_log_sc(sc_pick, balkan_dominance)
+      if global.sandbox_scenario == 10:
+        $sandbox_log_sc(sc_repick, habsburg_restoration)
+        $sandbox_log_sc(sc_pick, habsburg_restoration)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -244,6 +258,8 @@ sandbox_seed_actors():
     gen_sanation_revanchism_scenario_seed()
   if global.sandbox_scenario == 9:
     gen_balkan_dominance_scenario_seed()
+  if global.sandbox_scenario == 10:
+    gen_habsburg_restoration_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -288,6 +304,7 @@ sandbox_scenario_tick():
   gen_monarchical_great_britain_scenario_tick()
   gen_sanation_revanchism_scenario_tick()
   gen_balkan_dominance_scenario_tick()
+  gen_habsburg_restoration_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -901,6 +918,64 @@ sandbox_fire_balkan_dominance_peak():
         id(sandbox_news.23)
       sandbox_select_balkan_dominance_joiners()
 
+# Crises phase for habsburg_restoration: provocation lands on the
+# aggressor's desk. Austria is the object in every variant, so the crisis
+# always presses Vienna; the world broadcast rides the rung and fires
+# once either way.
+sandbox_fire_habsburg_restoration_crises():
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase == 1:
+    HUN:
+      if country_exists(AUS) and not HUN->has_war_with(AUS):
+        country_event:
+          id(sandbox_habsburg_restoration.1)
+      news_event:
+        id(sandbox_news.25)
+
+# Peak phase for habsburg_restoration: ultimatums to the chosen targets,
+# then join offers. Austria takes the same note in both variants.
+sandbox_fire_habsburg_restoration_peak():
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    HUN:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(AUS):
+        AUS:
+          $sandbox_log_target_status(HUN)
+      else:
+        HUN:
+          $sandbox_log_sc(sc_target, aus_gone)
+      if country_exists(AUS) and not HUN->has_war_with(AUS):
+        AUS:
+          country_event:
+            id(sandbox_habsburg_restoration.2)
+    else:
+      if country_exists(AUS):
+        AUS:
+          $sandbox_log_target_status(HUN)
+      else:
+        HUN:
+          $sandbox_log_sc(sc_target, aus_gone)
+      if country_exists(AUS) and not HUN->has_war_with(AUS):
+        AUS:
+          country_event:
+            id(sandbox_habsburg_restoration.2)
+      if country_exists(CZE):
+        CZE:
+          $sandbox_log_target_status(HUN)
+      else:
+        HUN:
+          $sandbox_log_sc(sc_target, cze_gone)
+      if country_exists(CZE) and not HUN->has_war_with(CZE):
+        CZE:
+          country_event:
+            id(sandbox_habsburg_restoration.6)
+    HUN:
+      news_event:
+        id(sandbox_news.26)
+      sandbox_select_habsburg_restoration_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -919,6 +994,8 @@ sandbox_scenario_s7_telemetry():
     gen_sanation_revanchism_scenario_telemetry()
   if global.sandbox_scenario == 9 and global.sandbox_scenario_phase < 3:
     gen_balkan_dominance_scenario_telemetry()
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase < 3:
+    gen_habsburg_restoration_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -968,6 +1045,10 @@ sandbox_resolve_appeasement():
     ROM:
       if $sandbox_targets_all_submitted(ROM):
         $sandbox_appease_arc(balkan_dominance_appeased, sandbox_news.24)
+  elif global.sandbox_scenario == 10:
+    HUN:
+      if $sandbox_targets_all_submitted(HUN):
+        $sandbox_appease_arc(habsburg_restoration_appeased, sandbox_news.27)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -1008,6 +1089,10 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, balkan_dominance_war)
     $sandbox_log_sc(sc_success, balkan_dominance_war)
     $sandbox_log_sc(sc_end, balkan_dominance_war)
+  elif global.sandbox_scenario == 10:
+    $sandbox_log_sc(sc_ignite, habsburg_restoration_war)
+    $sandbox_log_sc(sc_success, habsburg_restoration_war)
+    $sandbox_log_sc(sc_end, habsburg_restoration_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -1041,6 +1126,9 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 9:
       ROM:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 10:
+      HUN:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -1069,6 +1157,9 @@ sandbox_scenario_check_civil_war_derail():
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 9:
       ROM:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 10:
+      HUN:
         $sandbox_check_aggressor_civil_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": derail dispatcher.
@@ -1106,6 +1197,9 @@ sandbox_log_peak_timeout_detail():
         sandbox_log_peak_timeout_actor()
     elif global.sandbox_scenario == 9:
       ROM:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 10:
+      HUN:
         sandbox_log_peak_timeout_actor()
 
 # Runs in the aggressor's scope: THIS is the aggressor whose peak timed out.
@@ -1149,3 +1243,5 @@ sandbox_scenario_check_derail():
     gen_sanation_revanchism_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 9:
     gen_balkan_dominance_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 10:
+    gen_habsburg_restoration_scenario_derail()

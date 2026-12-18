@@ -411,3 +411,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_24_a)
+
+# habsburg_restoration: crises rung. Vienna in every variant, Prague
+# added in the second.
+news_event:
+  id(sandbox_news.25)
+  title(sandbox_news_25_t)
+  desc:
+    text(sandbox_news_25_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_25_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_25_a)
+
+# habsburg_restoration: peak rung. A sends its note to Vienna alone,
+# B adds Prague.
+news_event:
+  id(sandbox_news.26)
+  title(sandbox_news_26_t)
+  desc:
+    text(sandbox_news_26_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_26_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_26_a)
+
+# habsburg_restoration: settlement. Vienna accepts the Crown in every
+# variant, Prague cedes the crown lands in the second.
+news_event:
+  id(sandbox_news.27)
+  title(sandbox_news_27_t)
+  desc:
+    text(sandbox_news_27_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_27_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_27_a)

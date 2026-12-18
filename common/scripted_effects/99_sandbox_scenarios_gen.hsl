@@ -1359,3 +1359,149 @@ sandbox_select_balkan_dominance_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_habsburg_restoration_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(AUS)
+  else:
+    global.&sandbox_targets[].add(AUS)
+    global.&sandbox_targets[].add(CZE)
+
+gen_habsburg_restoration_scenario_seed():
+  HUN:
+    sandbox_seed_from_targets()
+
+gen_habsburg_restoration_scenario_tick():
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 10:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_habsburg_restoration_crises()
+  elif global.sandbox_scenario == 10 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 20:
+    if global.sandbox_target_variant == 0:
+      HUN:
+        if has_completed_focus(HUN_take_austria_by_force):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_habsburg_restoration_peak()
+        elif global.sandbox_scenario_arc_months >= 32:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_habsburg_restoration_peak()
+    else:
+      HUN:
+        if has_completed_focus(HUN_take_austria_by_force):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_habsburg_restoration_peak()
+        elif global.sandbox_scenario_arc_months >= 32:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_habsburg_restoration_peak()
+
+gen_habsburg_restoration_scenario_roll_variant():
+  if global.sandbox_scenario == 10:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_habsburg_restoration_scenario_log_variant():
+  if global.sandbox_scenario == 10 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 10 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_habsburg_restoration_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    HUN:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(AUS):
+      AUS:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(HUN) or is_justifying_wargoal_against(HUN):
+          $sandbox_log_sc(sc_goal, aus_on_hun)
+    HUN:
+      if has_wargoal_against(AUS) or is_justifying_wargoal_against(AUS):
+        $sandbox_log_sc(sc_goal, hun_on_aus)
+      if is_justifying_wargoal_against(AUS):
+        $sandbox_log_sc(sc_justify, hun_on_aus)
+  else:
+    HUN:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(AUS):
+      AUS:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(HUN) or is_justifying_wargoal_against(HUN):
+          $sandbox_log_sc(sc_goal, aus_on_hun)
+    if country_exists(CZE):
+      CZE:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(HUN) or is_justifying_wargoal_against(HUN):
+          $sandbox_log_sc(sc_goal, cze_on_hun)
+    HUN:
+      if has_wargoal_against(AUS) or is_justifying_wargoal_against(AUS):
+        $sandbox_log_sc(sc_goal, hun_on_aus)
+      if is_justifying_wargoal_against(AUS):
+        $sandbox_log_sc(sc_justify, hun_on_aus)
+      if has_wargoal_against(CZE) or is_justifying_wargoal_against(CZE):
+        $sandbox_log_sc(sc_goal, hun_on_cze)
+      if is_justifying_wargoal_against(CZE):
+        $sandbox_log_sc(sc_justify, hun_on_cze)
+
+gen_habsburg_restoration_scenario_derail():
+  if not country_exists(HUN):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, hun_gone)
+    $sandbox_log_sc(sc_end, hun_gone)
+  elif HUN->has_capitulated():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, hun_capitulated)
+    $sandbox_log_sc(sc_end, hun_capitulated)
+  else:
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail1(HUN, AUS)
+    else:
+      $sandbox_check_targets_derail2(HUN, AUS, CZE)
+
+gen_habsburg_restoration_scenario_pin():
+  if sandbox_scenario_pin_is_habsburg_restoration():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 10
+
+gen_habsburg_restoration_scenario_eligible():
+  if country_exists(HUN) and HUN->is_ai(yes) and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE):
+    eligible[].add(10)
+
+gen_habsburg_restoration_scenario_pick_log():
+  if global.sandbox_scenario == 10:
+    $sandbox_log_sc(sc_pick, habsburg_restoration)
+
+
+sandbox_select_habsburg_restoration_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_habsburg_restoration.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_habsburg_restoration.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0
