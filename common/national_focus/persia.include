@@ -503,16 +503,23 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
       +modifier:
         f = 1 + mtth:monarchy_factor
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_the_pahlavi_imperium)
+
 
   focus[id = PER_stand_with_giants]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
@@ -809,9 +816,14 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:monarchy_factor) / (2 * mtth:monarchy_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_legacy_of_greatness)
+
 
   focus[id = PER_assassinate_reza_shah]:
     ai_will_do:
@@ -950,6 +962,11 @@ focus_tree[id = persian_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_assessing_the_opposition)
+
 
   focus[id = PER_the_unification_initiative]:
     ai_will_do:
@@ -1001,11 +1018,21 @@ focus_tree[id = persian_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_imperial_expansionism)
+
 
   focus[id = PER_tehran_moscow_pact]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_tehran_moscow_pact)
+
 
   focus[id = PER_establish_special_unit]:
     ai_will_do:
@@ -1016,16 +1043,31 @@ focus_tree[id = persian_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_demand_iraqi_territory)
+
 
   focus[id = PER_demand_afghan_territory]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_demand_afghan_territory)
+
 
   focus[id = PER_war_plan_darius]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_war_plan_darius)
+
 
   focus[id = PER_foothold_in_indus]:
     ai_will_do:
@@ -1039,6 +1081,8 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($AFG)
@@ -1046,6 +1090,9 @@ focus_tree[id = persian_focus_tree]:
         $ai_rivalry_modifier($AFG)
       +modifier:
         $ai_betrayal_modifier_vs($AFG)
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_usurp_afghanistan)
+
 
   focus[id = PER_invasion_of_india]:
     available:
@@ -1116,6 +1163,11 @@ focus_tree[id = persian_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_war_plan_cambyses)
+
 
   focus[id = PER_path_through_iraq]:
     available:
@@ -1124,6 +1176,8 @@ focus_tree[id = persian_focus_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($IRQ)
@@ -1131,6 +1185,9 @@ focus_tree[id = persian_focus_tree]:
         $ai_rivalry_modifier($IRQ)
       +modifier:
         $ai_betrayal_modifier_vs($IRQ)
+    +completion_reward:
+      $sandbox_log_sc_focus(PER_path_through_iraq)
+
 
   focus[id = PER_demand_west_asia]:
     available:
@@ -1229,6 +1286,8 @@ focus_tree[id = persian_focus_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
   focus[id = PER_stage_mass_protests]:

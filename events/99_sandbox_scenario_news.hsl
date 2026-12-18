@@ -468,3 +468,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_27_a)
+
+# pahlavi_imperium: crises rung. Kabul in every variant, Baghdad added
+# in the second.
+news_event:
+  id(sandbox_news.28)
+  title(sandbox_news_28_t)
+  desc:
+    text(sandbox_news_28_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_28_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_28_a)
+
+# pahlavi_imperium: peak rung. A sends its note to Kabul alone, B adds
+# Baghdad.
+news_event:
+  id(sandbox_news.29)
+  title(sandbox_news_29_t)
+  desc:
+    text(sandbox_news_29_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_29_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_29_a)
+
+# pahlavi_imperium: settlement. Kabul cedes the demanded districts in
+# every variant, Baghdad the river cities in the second.
+news_event:
+  id(sandbox_news.30)
+  title(sandbox_news_30_t)
+  desc:
+    text(sandbox_news_30_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_30_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_30_a)

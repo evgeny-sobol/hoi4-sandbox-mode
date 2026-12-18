@@ -652,3 +652,48 @@ flowchart TD
         HUN_strengthen_the_monarchists --> HUN_elect_a_king
     end
 ```
+
+## Persia
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 11 | PER | Pahlavi imperium scenario | AFG | AFG, IRQ | `the_pahlavi_imperium`, `legacy_of_greatness`, `assessing_the_opposition`, `imperial_expansionism`, `tehran_moscow_pact`, `demand_afghan_territory`, `war_plan_darius`, `usurp_afghanistan`, `the_pahlavi_imperium`, `legacy_of_greatness`, `assessing_the_opposition`, `imperial_expansionism`, `tehran_moscow_pact`, `demand_afghan_territory`, `demand_iraqi_territory`, `war_plan_cambyses`, `path_through_iraq` | ready |
+
+### Arc 11: Pahlavi imperium scenario
+
+The imperial arc: Persia takes the Pahlavi imperium road, assesses the
+opposition, and turns expansionist with a pact signed in Tehran. The
+variant roll picks Afghanistan alone or Afghanistan with Iraq; the
+ladder releases claims and incidents at the crises rung and ultimatums
+plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: afg_on_per, irq_on_per, per_on_afg, per_on_irq; `sc_justify`: per_on_afg, per_on_irq.
+
+```mermaid
+flowchart TD
+    subgraph arc11
+        PER_assessing_the_opposition[["PER_assessing_the_opposition"]]
+        PER_demand_afghan_territory[["PER_demand_afghan_territory"]]
+        PER_demand_iraqi_territory[["PER_demand_iraqi_territory"]]
+        PER_imperial_expansionism[["PER_imperial_expansionism"]]
+        PER_legacy_of_greatness[["PER_legacy_of_greatness"]]
+        PER_path_through_iraq[["PER_path_through_iraq"]]
+        PER_tehran_moscow_pact[["PER_tehran_moscow_pact"]]
+        PER_the_pahlavi_imperium(["PER_the_pahlavi_imperium"])
+        PER_usurp_afghanistan[["PER_usurp_afghanistan"]]
+        PER_war_plan_cambyses[["PER_war_plan_cambyses"]]
+        PER_war_plan_darius[["PER_war_plan_darius"]]
+        PER_assessing_the_opposition --> PER_imperial_expansionism
+        PER_demand_afghan_territory --> PER_war_plan_cambyses
+        PER_demand_afghan_territory --> PER_war_plan_darius
+        PER_demand_iraqi_territory --> PER_war_plan_cambyses
+        PER_demand_iraqi_territory --> PER_war_plan_darius
+        PER_imperial_expansionism --> PER_tehran_moscow_pact
+        PER_legacy_of_greatness --> PER_assessing_the_opposition
+        PER_tehran_moscow_pact --> PER_demand_afghan_territory
+        PER_tehran_moscow_pact --> PER_demand_iraqi_territory
+        PER_the_pahlavi_imperium --> PER_legacy_of_greatness
+        PER_war_plan_cambyses --> PER_path_through_iraq
+        PER_war_plan_darius --> PER_usurp_afghanistan
+    end
+```

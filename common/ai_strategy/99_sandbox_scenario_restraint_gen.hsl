@@ -1,6 +1,24 @@
 # Generated from docs/scenarios/*.toml by core/tools/build_scenario_catalog.py -
 # do not edit by hand. Per-target war-declaration restraint (spec .scratch/force-assessment).
 
+sandbox_restraint_AFG:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(AFG)
+    AFG in global.sandbox_targets[]
+    AFG->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(AFG)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(AFG)
+    value(-200)
+
 sandbox_restraint_AST:
   allowed:
     always()
@@ -251,6 +269,24 @@ sandbox_restraint_IRE:
   ai_strategy:
     type(conquer)
     id(IRE)
+    value(-200)
+
+sandbox_restraint_IRQ:
+  allowed:
+    always()
+  enable:
+    is_live_scenario_driving_aggressor()
+    country_exists(IRQ)
+    IRQ in global.sandbox_targets[]
+    IRQ->has_country_flag(sandbox_scenario_hold)
+  abort_when_not_enabled()
+  ai_strategy:
+    type(declare_war)
+    id(IRQ)
+    value(-2000)
+  ai_strategy:
+    type(conquer)
+    id(IRQ)
     value(-200)
 
 sandbox_restraint_ITA:
