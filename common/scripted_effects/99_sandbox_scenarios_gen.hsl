@@ -2148,3 +2148,174 @@ sandbox_select_estado_novo_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_nationalist_china_scenario_set_targets():
+  if global.sandbox_target_variant == 0:
+    global.&sandbox_targets[].add(SIK)
+    global.&sandbox_targets[].add(XSM)
+    global.&sandbox_targets[].add(TIB)
+  else:
+    global.&sandbox_targets[].add(MAN)
+    global.&sandbox_targets[].add(JAP)
+
+gen_nationalist_china_scenario_seed():
+  global.&sandbox_scenario_civil_war_max_months = 12
+  CHI:
+    sandbox_seed_from_targets()
+
+gen_nationalist_china_scenario_tick():
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 0 and global.sandbox_scenario_arc_months >= 12:
+    global.&sandbox_scenario_phase = 1
+    $sandbox_log_sc(sc_phase, crises)
+    sandbox_fire_nationalist_china_crises()
+  elif global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 24:
+    if global.sandbox_target_variant == 0:
+      CHI:
+        if has_completed_focus(CHI_preemptive_strike):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_nationalist_china_peak()
+        elif global.sandbox_scenario_arc_months >= 36:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_nationalist_china_peak()
+    else:
+      CHI:
+        if has_completed_focus(CHI_preempt_the_inevitable):
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_nationalist_china_peak()
+        elif global.sandbox_scenario_arc_months >= 36:
+          global.&sandbox_scenario_phase = 2
+          $sandbox_log_sc(sc_phase, peak)
+          sandbox_fire_nationalist_china_peak()
+
+gen_nationalist_china_scenario_roll_variant():
+  if global.sandbox_scenario == 15:
+    variant_roll = randi(0, 1)
+    if variant_roll == 0:
+      global.&sandbox_target_variant = 0
+    else:
+      global.&sandbox_target_variant = 1
+
+gen_nationalist_china_scenario_log_variant():
+  if global.sandbox_scenario == 15 and global.sandbox_target_variant == 0:
+    $sandbox_log_sc(sc_variant, a)
+  elif global.sandbox_scenario == 15 and global.sandbox_target_variant == 1:
+    $sandbox_log_sc(sc_variant, b)
+
+gen_nationalist_china_scenario_telemetry():
+  if global.sandbox_target_variant == 0:
+    CHI:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(SIK):
+      SIK:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, sik_on_chi)
+    if country_exists(XSM):
+      XSM:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, xsm_on_chi)
+    if country_exists(TIB):
+      TIB:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, tib_on_chi)
+    CHI:
+      if has_wargoal_against(SIK) or is_justifying_wargoal_against(SIK):
+        $sandbox_log_sc(sc_goal, chi_on_sik)
+      if is_justifying_wargoal_against(SIK):
+        $sandbox_log_sc(sc_justify, chi_on_sik)
+      if has_wargoal_against(XSM) or is_justifying_wargoal_against(XSM):
+        $sandbox_log_sc(sc_goal, chi_on_xsm)
+      if is_justifying_wargoal_against(XSM):
+        $sandbox_log_sc(sc_justify, chi_on_xsm)
+      if has_wargoal_against(TIB) or is_justifying_wargoal_against(TIB):
+        $sandbox_log_sc(sc_goal, chi_on_tib)
+      if is_justifying_wargoal_against(TIB):
+        $sandbox_log_sc(sc_justify, chi_on_tib)
+  else:
+    CHI:
+      sc_div = num_divisions
+      sc_fab = num_of_factories
+      $sandbox_log_sc_power()
+    if country_exists(MAN):
+      MAN:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, man_on_chi)
+    if country_exists(JAP):
+      JAP:
+        sc_div = num_divisions
+        sc_fab = num_of_factories
+        $sandbox_log_sc_power()
+        if has_wargoal_against(CHI) or is_justifying_wargoal_against(CHI):
+          $sandbox_log_sc(sc_goal, jap_on_chi)
+    CHI:
+      if has_wargoal_against(MAN) or is_justifying_wargoal_against(MAN):
+        $sandbox_log_sc(sc_goal, chi_on_man)
+      if is_justifying_wargoal_against(MAN):
+        $sandbox_log_sc(sc_justify, chi_on_man)
+      if has_wargoal_against(JAP) or is_justifying_wargoal_against(JAP):
+        $sandbox_log_sc(sc_goal, chi_on_jap)
+      if is_justifying_wargoal_against(JAP):
+        $sandbox_log_sc(sc_justify, chi_on_jap)
+
+gen_nationalist_china_scenario_derail():
+  if not country_exists(CHI):
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, chi_gone)
+    $sandbox_log_sc(sc_end, chi_gone)
+  elif CHI->has_capitulated():
+    global.&sandbox_scenario_phase = 3
+    $sandbox_log_sc(sc_derail, chi_capitulated)
+    $sandbox_log_sc(sc_end, chi_capitulated)
+  else:
+    if global.sandbox_target_variant == 0:
+      $sandbox_check_targets_derail3(CHI, SIK, XSM, TIB)
+    else:
+      $sandbox_check_targets_derail2(CHI, MAN, JAP)
+
+gen_nationalist_china_scenario_pin():
+  if sandbox_scenario_pin_is_nationalist_china():
+    global.&sandbox_scenario_pin = 1
+    global.&sandbox_scenario = 15
+
+gen_nationalist_china_scenario_eligible():
+  if country_exists(CHI) and CHI->is_ai(yes) and not CHI->has_war_with(SIK) and not CHI->has_war_with(XSM) and not CHI->has_war_with(TIB) and not CHI->has_war_with(MAN) and not CHI->has_war_with(JAP) and has_dlc("No Compromise, No Surrender"):
+    eligible[].add(15)
+
+gen_nationalist_china_scenario_pick_log():
+  if global.sandbox_scenario == 15:
+    $sandbox_log_sc(sc_pick, nationalist_china)
+
+
+sandbox_select_nationalist_china_joiners():
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 1
+  sandbox_snapshot_join_industry()
+  get_sorted_scored_countries(scenario_join_scorer, scenario_join_candidates[], scenario_join_scores[])
+  if scenario_join_scores[0] > 0:
+    var:scenario_join_candidates[0]:
+      country_event:
+        id(sandbox_nationalist_china.4)
+      $sandbox_log_sc(sc_offer, invited)
+  if scenario_join_scores[1] > 0:
+    var:scenario_join_candidates[1]:
+      country_event:
+        id(sandbox_nationalist_china.4)
+      $sandbox_log_sc(sc_offer, invited)
+  global.&scenario_join_same_ideology = 0
+  global.&scenario_join_same_continent = 0

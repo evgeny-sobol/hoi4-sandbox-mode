@@ -1020,3 +1020,90 @@ flowchart TD
         BRA_petropolis_line x--x BRA_vassouras_line
     end
 ```
+
+## China_nationalist_sea
+
+| # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
+|---|---|---|---|---|---|---|
+| 15 | CHI | Nationalist china scenario | SIK, XSM, TIB | MAN, JAP | `dang_guo`, `denounce_feudalism`, `one_nation_undivided`, `from_many_to_one`, `the_sky_cannot_have_two_suns`, `preemptive_strike`, `dang_guo`, `prepare_for_a_change_in_leadership`, `avoid_another_crisis`, `preempt_the_inevitable` | ready |
+
+### Arc 15: Nationalist china scenario
+
+The unification arc: Nationalist China takes the party-state road,
+denounces feudalism and speaks of one nation undivided, then turns on
+the warlords of the interior - or, in the other variant, prepares for
+the leadership change, avoids another crisis and pre-empts the
+inevitable war with Japan. The ladder releases claims and incidents at
+the crises rung and ultimatums plus join offers at peak.
+
+**Telemetry labels**: `sc_goal`: chi_on_jap, chi_on_man, chi_on_sik, chi_on_tib, chi_on_xsm, jap_on_chi, man_on_chi, sik_on_chi, tib_on_chi, xsm_on_chi; `sc_justify`: chi_on_jap, chi_on_man, chi_on_sik, chi_on_tib, chi_on_xsm.
+
+```mermaid
+flowchart TD
+    subgraph arc15
+        CHI_a_functioning_bureaucracy_first["CHI_a_functioning_bureaucracy_first"]
+        CHI_affirm_civilian_primacy["CHI_affirm_civilian_primacy"]
+        CHI_appoint_sympathetic_judges["CHI_appoint_sympathetic_judges"]
+        CHI_avoid_another_crisis[["CHI_avoid_another_crisis"]]
+        CHI_close_whampoa["CHI_close_whampoa"]
+        CHI_dang_guo(["CHI_dang_guo"])
+        CHI_denounce_feudalism[["CHI_denounce_feudalism"]]
+        CHI_expand_the_tongzi_jun["CHI_expand_the_tongzi_jun"]
+        CHI_from_many_to_one[["CHI_from_many_to_one"]]
+        CHI_impair_the_control_yuan["CHI_impair_the_control_yuan"]
+        CHI_infiltrate_the_examination_yuan["CHI_infiltrate_the_examination_yuan"]
+        CHI_inspect_the_troops["CHI_inspect_the_troops"]
+        CHI_introduce_the_baojia_system["CHI_introduce_the_baojia_system"]
+        CHI_lay_the_foundation_for_a_united_china["CHI_lay_the_foundation_for_a_united_china"]
+        CHI_look_for_allies["CHI_look_for_allies"]
+        CHI_one_nation_undivided[["CHI_one_nation_undivided"]]
+        CHI_our_people_in_the_legislative["CHI_our_people_in_the_legislative"]
+        CHI_politicise_the_process["CHI_politicise_the_process"]
+        CHI_preempt_the_inevitable[["CHI_preempt_the_inevitable"]]
+        CHI_preemptive_strike[["CHI_preemptive_strike"]]
+        CHI_prepare_for_a_change_in_leadership[["CHI_prepare_for_a_change_in_leadership"]]
+        CHI_take_control_of_the_executive_yuan["CHI_take_control_of_the_executive_yuan"]
+        CHI_the_freedom_to_abject["CHI_the_freedom_to_abject"]
+        CHI_the_sky_cannot_have_two_suns[["CHI_the_sky_cannot_have_two_suns"]]
+        CHI_towards_a_popular_army["CHI_towards_a_popular_army"]
+        CHI_towards_a_professional_army["CHI_towards_a_professional_army"]
+        CHI_a_functioning_bureaucracy_first --> CHI_preemptive_strike
+        CHI_affirm_civilian_primacy --> CHI_preemptive_strike
+        CHI_appoint_sympathetic_judges --> CHI_the_freedom_to_abject
+        CHI_avoid_another_crisis --> CHI_preempt_the_inevitable
+        CHI_close_whampoa --> CHI_affirm_civilian_primacy
+        CHI_dang_guo --> CHI_denounce_feudalism
+        CHI_dang_guo --> CHI_prepare_for_a_change_in_leadership
+        CHI_denounce_feudalism --> CHI_one_nation_undivided
+        CHI_expand_the_tongzi_jun --> CHI_inspect_the_troops
+        CHI_from_many_to_one --> CHI_towards_a_popular_army
+        CHI_from_many_to_one --> CHI_towards_a_professional_army
+        CHI_impair_the_control_yuan --> CHI_the_freedom_to_abject
+        CHI_infiltrate_the_examination_yuan --> CHI_a_functioning_bureaucracy_first
+        CHI_infiltrate_the_examination_yuan --> CHI_politicise_the_process
+        CHI_inspect_the_troops --> CHI_from_many_to_one
+        CHI_introduce_the_baojia_system --> CHI_inspect_the_troops
+        CHI_lay_the_foundation_for_a_united_china --> CHI_look_for_allies
+        CHI_look_for_allies --> CHI_infiltrate_the_examination_yuan
+        CHI_look_for_allies --> CHI_our_people_in_the_legislative
+        CHI_look_for_allies --> CHI_take_control_of_the_executive_yuan
+        CHI_one_nation_undivided --> CHI_expand_the_tongzi_jun
+        CHI_one_nation_undivided --> CHI_introduce_the_baojia_system
+        CHI_our_people_in_the_legislative --> CHI_appoint_sympathetic_judges
+        CHI_our_people_in_the_legislative --> CHI_close_whampoa
+        CHI_our_people_in_the_legislative --> CHI_impair_the_control_yuan
+        CHI_politicise_the_process --> CHI_preemptive_strike
+        CHI_prepare_for_a_change_in_leadership --> CHI_avoid_another_crisis
+        CHI_prepare_for_a_change_in_leadership --> CHI_lay_the_foundation_for_a_united_china
+        CHI_take_control_of_the_executive_yuan --> CHI_appoint_sympathetic_judges
+        CHI_take_control_of_the_executive_yuan --> CHI_impair_the_control_yuan
+        CHI_the_freedom_to_abject --> CHI_preemptive_strike
+        CHI_the_sky_cannot_have_two_suns --> CHI_preemptive_strike
+        CHI_towards_a_popular_army --> CHI_the_sky_cannot_have_two_suns
+        CHI_towards_a_professional_army --> CHI_the_sky_cannot_have_two_suns
+        CHI_a_functioning_bureaucracy_first x--x CHI_politicise_the_process
+        CHI_denounce_feudalism x--x CHI_prepare_for_a_change_in_leadership
+        CHI_expand_the_tongzi_jun x--x CHI_introduce_the_baojia_system
+        CHI_towards_a_popular_army x--x CHI_towards_a_professional_army
+    end
+```

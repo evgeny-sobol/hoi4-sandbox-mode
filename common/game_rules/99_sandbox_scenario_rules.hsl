@@ -59,3 +59,7 @@ sandbox_scenario:
     name(estado_novo)
     text("RULE_OPTION_SANDBOX_ESTADO_NOVO")
     desc("RULE_OPTION_SANDBOX_ESTADO_NOVO_DESC")
+  option:
+    name(nationalist_china)
+    text("RULE_OPTION_SANDBOX_NATIONALIST_CHINA")
+    desc("RULE_OPTION_SANDBOX_NATIONALIST_CHINA_DESC")

@@ -696,3 +696,60 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_39_a)
+
+# nationalist_china: crises rung. A looks west to the warlords,
+# B north to Manchuria.
+news_event:
+  id(sandbox_news.40)
+  title(sandbox_news_40_t)
+  desc:
+    text(sandbox_news_40_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_40_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_40_a)
+
+# nationalist_china: peak rung. A sends notes to the western warlords,
+# B to Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.41)
+  title(sandbox_news_41_t)
+  desc:
+    text(sandbox_news_41_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_41_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_41_a)
+
+# nationalist_china: settlement. A closes with the western warlords,
+# B with Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.42)
+  title(sandbox_news_42_t)
+  desc:
+    text(sandbox_news_42_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_42_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_42_a)
