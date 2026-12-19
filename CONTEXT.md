@@ -41,8 +41,9 @@ _Avoid_: branch, chain, route
 **Closed path**:
 A path with at least one key focus the aggressor can no longer complete,
 because of a focus it has already taken or is taking now. The fork may sit on
-the key focus itself or higher in its prerequisite tree. Flags, government and
-other availability conditions do not close a path.
+the key focus itself or higher in its prerequisite tree, and it closes the path
+whichever way the tree writes the exclusion. Flags, government and other
+availability conditions do not close a path.
 _Avoid_: blocked path, locked branch, derail (that parks a live arc)
 
 **Contradictory path**:
@@ -50,6 +51,12 @@ A path whose key focuses no aggressor can all complete, because one of them
 needs a fork that excludes another. It is a flaw of the arc spec itself, while a
 closed path comes from what the aggressor did in one session.
 _Avoid_: broken path, dead path, closed path
+
+**Grant**:
+Something the director gives the aggressor when it picks an arc, so that the
+path can open. It is taken back if the arc derails before the aggressor starts
+the path.
+_Avoid_: cheat, bonus, buildup (that is Scenario buildup)
 
 **ready / draft** (arc status):
 An arc spec's `status`. `ready` means the arc is in the shipped pool; `draft`
