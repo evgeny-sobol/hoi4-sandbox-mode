@@ -198,13 +198,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $root_modifier()
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_begin_rearmament)
 
 
   focus[id = FRA_defensive_focus]:
@@ -224,13 +220,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_aggressive_focus)
 
 
   focus[id = FRA_firepower_kills]:
@@ -238,13 +230,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_firepower_kills)
 
 
   focus[id = FRA_methodical_battle]:
@@ -252,13 +240,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_methodical_battle)
 
 
   focus[id = FRA_infantry_focus]:
@@ -266,11 +250,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_infantry_focus)
 
 
   focus[id = FRA_artillery_focus]:
@@ -278,11 +258,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_artillery_focus)
 
 
   focus[id = FRA_heavy_armor_focus]:
@@ -290,11 +266,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_heavy_armor_focus)
 
 
   focus[id = FRA_division_cuirassee]:
@@ -309,11 +281,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_fortification_focus)
 
 
   focus[id = FRA_alpine_forts]:
@@ -321,11 +289,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_alpine_forts)
 
 
   focus[id = FRA_extend_the_maginot_line]:
@@ -333,11 +297,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_extend_the_maginot_line)
 
 
   focus[id = FRA_army_reform]:
@@ -345,11 +305,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_army_reform)
 
 
   focus[id = FRA_infantry_tanks]:
@@ -378,13 +334,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_battle_of_maneuver)
 
 
   focus[id = FRA_air_dominance]:
@@ -392,13 +344,9 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_air_dominance)
 
 
   focus[id = FRA_motorized_focus]:
@@ -406,11 +354,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_motorized_focus)
 
 
   focus[id = FRA_mechanized_focus]:
@@ -418,11 +362,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_mechanized_focus)
 
 
   focus[id = FRA_light_medium_armor]:
@@ -430,11 +370,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_light_medium_armor)
 
 
   focus[id = FRA_cas_focus]:
@@ -442,11 +378,7 @@ focus_tree[id = french_focus]:
       modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_cas_focus)
 
 
   focus[id = FRA_air_ground_cooperation]:
@@ -454,11 +386,7 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_air_ground_cooperation)
 
 
   focus[id = FRA_flying_artillery]:
@@ -466,15 +394,11 @@ focus_tree[id = french_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(5)
-      +modifier:
         $ai_mic_modifier()
 
 # ▄▀▀▄ ▄▀▀▀▄ █▄ ▄█ █▄ ▄█ █  █ █▄  █ █ ▄▀▀▀ ▀▀█▀▀ ▄▀▀▀
 # █  ▄ █   █ █ ▀ █ █ ▀ █ █  █ █ ▀▄█ █  ▀▀▄   █    ▀▀▄
 #  ▀▀   ▀▀▀  ▀   ▀ ▀   ▀  ▀▀  ▀   ▀ ▀ ▀▀▀    ▀   ▀▀▀
-    +completion_reward:
-      $sandbox_log_sc_focus(FRA_flying_artillery)
 
   focus[id = FRA_strengthen_the_unions]:
     ai_will_do:

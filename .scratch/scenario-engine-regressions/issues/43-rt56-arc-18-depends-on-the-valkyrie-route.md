@@ -1,6 +1,6 @@
 # 43 - Rt56 arc 18 depends on how the AI runs Operation Valkyrie
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -32,8 +32,21 @@ Found by the static audit of ticket 39; no game run.
 
 - [ ] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+Both variants of Rt56 arc 18 now share one path: `GER_die_letzte_verschwoerung`,
+then `GER_found_the_german_interim_government`, which is also the peak gate. The
+war comes from the peak ultimatum.
+
+The first box stays open on purpose: the interim government still depends on the
+Valkyrie decisions. Whether the AI reaches Valkyrie, and how often it takes the
+Canaris route, needs a pinned observer run.
+
+Both mods compile, `build_scenario_catalog.py --check` is in sync and the
+static checks in `.scratch/scripts` pass. No game run.
 
 ## Comments
 
@@ -60,12 +73,12 @@ belli comes from the peak ultimatum.
 - focus boosts, path triggers and the catalog follow from the spec
 
 **Acceptance criteria:**
-- [ ] No path of arc 18 names `GER_step_back_into_the_international_community`,
+- [x] No path of arc 18 names `GER_step_back_into_the_international_community`,
       `GER_vanquish_the_eastern_threat`, `GER_clear_the_facist_lair` or
       `GER_blitzkrieg_across_the_pacific`
-- [ ] The peak ultimatum still covers every target of both variants
-- [ ] The notes say the war comes from the ultimatum
-- [ ] The mod compiles and `--check` is in sync
+- [x] The peak ultimatum still covers every target of both variants
+- [x] The notes say the war comes from the ultimatum
+- [x] The mod compiles and `--check` is in sync
 
 **Out of scope:**
 - The interim government itself: on the Canaris route of Operation Valkyrie it

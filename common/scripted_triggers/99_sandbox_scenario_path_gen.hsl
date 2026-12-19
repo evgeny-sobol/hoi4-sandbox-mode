@@ -144,11 +144,6 @@ sandbox_militarist_japan_path_closed():
       focus = JAP_support_the_kodoha_faction
       progress > 0
     }
-    has_completed_focus(JAP_the_harakiri_debate)
-    raw focus_progress: {
-      focus = JAP_the_harakiri_debate
-      progress > 0
-    }
     has_completed_focus(JAP_the_unthinkable_option)
     raw focus_progress: {
       focus = JAP_the_unthinkable_option
@@ -187,19 +182,6 @@ sandbox_soviet_west_path_closed():
       focus = SOV_the_right_opposition
       progress > 0
     }
-    AND:
-      OR:
-        has_completed_focus(SOV_reorganize_the_pc_of_heavy_industry)
-        raw focus_progress: {
-          focus = SOV_reorganize_the_pc_of_heavy_industry
-          progress > 0
-        }
-      OR:
-        has_completed_focus(SOV_shift_to_armaments_production)
-        raw focus_progress: {
-          focus = SOV_shift_to_armaments_production
-          progress > 0
-        }
 
 sandbox_napoleonic_france_path_closed():
   OR:
@@ -218,87 +200,27 @@ sandbox_napoleonic_france_path_closed():
       focus = FRA_orleanist_restoration
       progress > 0
     }
+    AND:
+      OR:
+        has_completed_focus(FRA_review_foreign_policy)
+        raw focus_progress: {
+          focus = FRA_review_foreign_policy
+          progress > 0
+        }
+      not has_completed_focus(FRA_utilize_the_leagues)
     has_completed_focus(FRA_the_legitimate_heir)
     raw focus_progress: {
       focus = FRA_the_legitimate_heir
       progress > 0
     }
-    AND:
-      OR:
-        has_completed_focus(FRA_aggressive_focus)
-        raw focus_progress: {
-          focus = FRA_aggressive_focus
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_defensive_focus)
-        raw focus_progress: {
-          focus = FRA_defensive_focus
-          progress > 0
-        }
-    AND:
-      OR:
-        has_completed_focus(FRA_aggressive_focus)
-        raw focus_progress: {
-          focus = FRA_aggressive_focus
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_air_dominance)
-        raw focus_progress: {
-          focus = FRA_air_dominance
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_battle_of_maneuver)
-        raw focus_progress: {
-          focus = FRA_battle_of_maneuver
-          progress > 0
-        }
-    AND:
-      OR:
-        has_completed_focus(FRA_defensive_focus)
-        raw focus_progress: {
-          focus = FRA_defensive_focus
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_firepower_kills)
-        raw focus_progress: {
-          focus = FRA_firepower_kills
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_methodical_battle)
-        raw focus_progress: {
-          focus = FRA_methodical_battle
-          progress > 0
-        }
-    AND:
-      OR:
-        has_completed_focus(FRA_air_dominance)
-        raw focus_progress: {
-          focus = FRA_air_dominance
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_battle_of_maneuver)
-        raw focus_progress: {
-          focus = FRA_battle_of_maneuver
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_firepower_kills)
-        raw focus_progress: {
-          focus = FRA_firepower_kills
-          progress > 0
-        }
-      OR:
-        has_completed_focus(FRA_methodical_battle)
-        raw focus_progress: {
-          focus = FRA_methodical_battle
-          progress > 0
-        }
+
+sandbox_monarchical_great_britain_grant_kept():
+  OR:
+    has_completed_focus(ENG_the_kings_party)
+    raw focus_progress: {
+      focus = ENG_the_kings_party
+      progress > 0
+    }
 
 sandbox_monarchical_great_britain_path_closed():
   OR:
@@ -353,6 +275,14 @@ sandbox_sanation_revanchism_path_closed():
       focus = POL_camp_of_national_unity
       progress > 0
     }
+    AND:
+      OR:
+        has_completed_focus(POL_camp_of_national_unity)
+        raw focus_progress: {
+          focus = POL_camp_of_national_unity
+          progress > 0
+        }
+      not has_completed_focus(POL_the_sanation_right)
     has_completed_focus(POL_dissolve_the_bbwr)
     raw focus_progress: {
       focus = POL_dissolve_the_bbwr
@@ -373,6 +303,14 @@ sandbox_sanation_revanchism_path_closed():
       focus = POL_organize_the_peasants_strike
       progress > 0
     }
+    AND:
+      OR:
+        has_completed_focus(POL_ozon)
+        raw focus_progress: {
+          focus = POL_ozon
+          progress > 0
+        }
+      not has_completed_focus(POL_the_sanation_right)
     has_completed_focus(POL_restore_the_sejm)
     raw focus_progress: {
       focus = POL_restore_the_sejm
@@ -383,6 +321,14 @@ sandbox_sanation_revanchism_path_closed():
       focus = POL_the_left_chairman
       progress > 0
     }
+    AND:
+      OR:
+        has_completed_focus(POL_the_left_chairman)
+        raw focus_progress: {
+          focus = POL_the_left_chairman
+          progress > 0
+        }
+      not has_completed_focus(POL_the_sanation_right)
 
 sandbox_balkan_dominance_path_closed():
   OR:
@@ -484,6 +430,22 @@ sandbox_estado_novo_path_closed():
       focus = BRA_estado_moderno
       progress > 0
     }
+    AND:
+      OR:
+        has_completed_focus(BRA_estado_moderno)
+        raw focus_progress: {
+          focus = BRA_estado_moderno
+          progress > 0
+        }
+      not has_completed_focus(BRA_ensure_continued_military_support)
+    AND:
+      OR:
+        has_completed_focus(BRA_estado_novo)
+        raw focus_progress: {
+          focus = BRA_estado_novo
+          progress > 0
+        }
+      not has_completed_focus(BRA_ensure_continued_military_support)
     has_completed_focus(BRA_prepare_for_second_intentona)
     raw focus_progress: {
       focus = BRA_prepare_for_second_intentona
@@ -617,6 +579,14 @@ sandbox_communist_france_path_closed():
       focus = FRA_reconciliation
       progress > 0
     }
+    AND:
+      OR:
+        has_completed_focus(FRA_review_foreign_policy)
+        raw focus_progress: {
+          focus = FRA_review_foreign_policy
+          progress > 0
+        }
+      not has_completed_focus(FRA_invite_communist_ministers)
     has_completed_focus(FRA_revive_the_national_bloc)
     raw focus_progress: {
       focus = FRA_revive_the_national_bloc

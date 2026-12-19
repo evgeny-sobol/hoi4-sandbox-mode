@@ -1,6 +1,6 @@
 # 44 - Closed path test misses exclusions written in `available`
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -26,10 +26,23 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+The builder now reads `NOT = { has_completed_focus }` (also under `OR` inside
+the `NOT`) from `available`, and closes the path while the excluded focus is not
+completed. Conditions under `OR`, `if` or another scope are ignored, and the
+contradiction check does not use exclusions.
+
+Exclusions now seen on wired paths: arcs 5, 8, 14 and 18 in vanilla; arcs 8, 16,
+17 and 18 in Rt56. The Rt56 path of arc 5 has no such focus, so the fourth box
+applies to vanilla only.
+
+Builder tests 99/99, both mods compile and `--check` is in sync. No game run.
 
 ## Comments
 
@@ -70,12 +83,12 @@ exclusion.
   path that has a valid order
 
 **Acceptance criteria:**
-- [ ] A builder test shows a path closed by an `available` exclusion
-- [ ] A builder test shows that a condition under `OR` or `if` closes nothing
-- [ ] A builder test shows that a completed excluded focus closes nothing
-- [ ] In both mods, arc 5 is skipped after FRA took
+- [x] A builder test shows a path closed by an `available` exclusion
+- [x] A builder test shows that a condition under `OR` or `if` closes nothing
+- [x] A builder test shows that a completed excluded focus closes nothing
+- [x] In both mods, arc 5 is skipped after FRA took
       `FRA_review_foreign_policy` without its later focus
-- [ ] Both mods are regenerated, compile, and `--check` is in sync; core is
+- [x] Both mods are regenerated, compile, and `--check` is in sync; core is
       committed before the mods
 
 **Out of scope:**

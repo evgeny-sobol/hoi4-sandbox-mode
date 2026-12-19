@@ -1,6 +1,6 @@
 # 41 - The abdication crisis decides arcs 6 and 19
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
 Blocked by: none
 
@@ -30,10 +30,25 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+- `[grant]` takes a list, `flags`, and `keep_if_started` may be any focus of the
+  aggressor's tree. Arc 13 moved to the new form.
+- Arc 6 grants `edward_viii_married_wallis_simpson` and
+  `ENG_edward_abdicating`, kept once ENG has started `ENG_the_kings_party`. It is
+  skipped by `sandbox_eng_throne_lost`.
+- Arc 19 (Rt56 arc 21) is skipped by `sandbox_eng_refused_to_abdicate`.
+- Rt56 `99_sandbox_scenarios.hsl` now calls `gen_scenario_release_grants()`.
+
+Builder tests 99/99, both mods compile and `--check` is in sync.
+
+Open: a pinned observer run of arc 6 to see that `ENG_the_kings_party` is taken
+and `mtg_britain.1` does not fire.
 
 ## Comments
 
@@ -73,10 +88,10 @@ Britain that refused to abdicate
 **Acceptance criteria:**
 - [ ] In a game where arc 6 is picked at startup, `ENG_the_kings_party` can be
       taken and `mtg_britain.1` does not fire, historical focus on or off
-- [ ] A derail before the path starts removes both flags
-- [ ] Arc 6 and arc 19 are skipped in the cases above and eligible at startup
-- [ ] Builder tests cover any schema change
-- [ ] Both mods compile and the catalog builder `--check` is in sync; core is committed before the mods
+- [x] A derail before the path starts removes both flags
+- [x] Arc 6 and arc 19 are skipped in the cases above and eligible at startup
+- [x] Builder tests cover any schema change
+- [x] Both mods compile and the catalog builder `--check` is in sync; core is committed before the mods
 
 **Out of scope:**
 - Hiding the American monarchy decisions that the marriage flag makes visible

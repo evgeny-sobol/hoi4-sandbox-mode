@@ -37,7 +37,7 @@ belli against Iraq comes from the peak ultimatum alone (ticket 38).
 """
 
 [grant]
-flag = "TUR_ottoman_officers_invited_back"
+flags = ["TUR_ottoman_officers_invited_back"]
 keep_if_started = "TUR_pivot_to_the_past"
 
 [ladder]

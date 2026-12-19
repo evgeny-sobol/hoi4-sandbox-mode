@@ -1,6 +1,6 @@
 # 40 - Arc 4 path waits for a peace conference
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -26,10 +26,19 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+`SOV_restoration_and_development` is off both paths of arc 4 in both mods. The
+industry focuses that led only to it lost the arc's boost, and their forks no
+longer close the arc.
+
+Both mods compile, `build_scenario_catalog.py --check` is in sync and the
+static checks in `.scratch/scripts` pass. No game run.
 
 ## Comments
 
@@ -54,10 +63,10 @@ needed only to reach it are no longer boosted by this arc.
 - focus boosts, path triggers and the catalog follow from the spec
 
 **Acceptance criteria:**
-- [ ] No path of arc 4 names the focus, in either mod
-- [ ] `sandbox_soviet_west_path_closed()` no longer closes the arc because of
+- [x] No path of arc 4 names the focus, in either mod
+- [x] `sandbox_soviet_west_path_closed()` no longer closes the arc because of
       forks that only mattered for the removed focus
-- [ ] Both mods compile and the catalog builder `--check` is in sync
+- [x] Both mods compile and the catalog builder `--check` is in sync
 
 **Out of scope:**
 - Granting the flag of the fourth five-year plan

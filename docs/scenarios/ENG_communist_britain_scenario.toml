@@ -32,6 +32,8 @@ following Moscow, which excludes that alternative, so the casus belli
 against the USA comes from the peak ultimatum alone (ticket 38).
 """
 
+skip_if = "sandbox_eng_refused_to_abdicate"
+
 [gate]
 hold_ideology = "communism"
 hold_max_months = 30

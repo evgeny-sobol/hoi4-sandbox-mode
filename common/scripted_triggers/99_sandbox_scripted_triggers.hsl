@@ -354,3 +354,30 @@ sandbox_cw_kin_candidate:
   has_same_ideology_as_PREV()
   not has_war_with(PREV)
   THIS not in PREV.cw_back_kin[]
+
+# Arc eligibility, named by a spec's `skip_if`: true = the director does not
+# pick the arc. Evaluated in the aggressor's scope.
+
+# romanov_russia: the Great Purge closes the root for good, a Soviet civil war
+# closes the focuses that follow it.
+sandbox_romanov_path_lost:
+  OR:
+    AND:
+      not has_completed_focus(SOV_beaten_but_not_defeated)
+      raw check_variable: { SOV_great_purge_counter > 0 }
+    SOV_soviet_civil_war_not_started(no)
+
+# monarchical_great_britain: Edward VIII gave up the throne without the
+# director's grant.
+sandbox_eng_throne_lost:
+  OR:
+    has_country_flag(ENG_abdication_crisis_changed_mind)
+    AND:
+      has_country_flag(ENG_edward_abdicating)
+      not has_country_flag(sandbox_granted_ENG_edward_abdicating)
+
+# communist_britain: a king who refused to abdicate keeps the trade unions out.
+sandbox_eng_refused_to_abdicate:
+  not has_completed_focus(ENG_concessions_to_the_trade_unions)
+  has_country_flag(edward_viii_refused_to_abdicate_flag)
+  not has_country_flag(ENG_abdication_crisis_changed_mind)

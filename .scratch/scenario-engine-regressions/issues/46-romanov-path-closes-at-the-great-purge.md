@@ -1,6 +1,6 @@
 # 46 - Romanov path closes at the first great purge
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -23,10 +23,19 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+A spec can now name a hand-written scripted trigger in `skip_if`; the generated
+eligibility skips the arc while it holds and logs `sc_skip`. Arc 17 (Rt56 arc
+19) names `sandbox_romanov_path_lost`: the purge counter is raised while the
+root is not completed, or `SOV_soviet_civil_war_not_started` no longer holds.
+
+Builder tests 99/99, both mods compile and `--check` is in sync. No game run.
 
 ## Comments
 
@@ -60,11 +69,11 @@ stays eligible.
   it must survive regeneration from the spec
 
 **Acceptance criteria:**
-- [ ] Arc 17 (Rt56 arc 19) is eligible at startup in both mods
-- [ ] It is skipped after a paranoia event raised the counter with the root not
+- [x] Arc 17 (Rt56 arc 19) is eligible at startup in both mods
+- [x] It is skipped after a paranoia event raised the counter with the root not
       completed, and after a Soviet civil war
-- [ ] Other arcs keep their eligibility
-- [ ] Both mods compile and `--check` is in sync; builder tests cover the new
+- [x] Other arcs keep their eligibility
+- [x] Both mods compile and `--check` is in sync; builder tests cover the new
       condition if the builder changes
 
 **Out of scope:**

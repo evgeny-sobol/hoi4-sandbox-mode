@@ -373,7 +373,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 3 | JAP | Militarist japan scenario | CHI, AST | SOV, MON | `reinforce_the_beijing_garrison`, `new_order_in_east_asia`, `sea_greater_east_asian_co_properity_sphere`, `nanshin_ron`, `ensure_temporary_peace_with_china`, `formalize_japan_china_manchukuo_alliance`, `sea_greater_east_asian_co_properity_sphere`, `hokushin_ron` | ready |
+| 3 | JAP | Militarist japan scenario | CHI, AST | SOV, MON | `reinforce_the_beijing_garrison`, `new_order_in_east_asia`, `sea_greater_east_asian_co_properity_sphere`, `nanshin_ron`, `ensure_temporary_peace_with_china`, `sea_greater_east_asian_co_properity_sphere`, `hokushin_ron` | ready |
 
 ### Arc 3: Militarist japan scenario
 
@@ -390,7 +390,6 @@ flowchart TD
     subgraph arc3
         JAP_enact_religious_organizations_law["JAP_enact_religious_organizations_law"]
         JAP_ensure_temporary_peace_with_china[["JAP_ensure_temporary_peace_with_china"]]
-        JAP_formalize_japan_china_manchukuo_alliance[["JAP_formalize_japan_china_manchukuo_alliance"]]
         JAP_hokushin_ron[["JAP_hokushin_ron"]]
         JAP_imperial_rule_assistance_association["JAP_imperial_rule_assistance_association"]
         JAP_issue_the_ten_commandments_for_marriage["JAP_issue_the_ten_commandments_for_marriage"]
@@ -418,7 +417,6 @@ flowchart TD
         JAP_new_order_movement --> JAP_imperial_rule_assistance_association
         JAP_promulgate_the_military_ministers_system --> JAP_reprimand_hamada_kunimatsu
         JAP_promulgate_the_military_ministers_system --> JAP_the_harakiri_debate
-        JAP_reiterate_the_three_principles_of_hirota --> JAP_formalize_japan_china_manchukuo_alliance
         JAP_reiterate_the_three_principles_of_hirota --> JAP_sea_national_spiritual_mobliization_movement
         JAP_reprimand_hamada_kunimatsu --> JAP_reiterate_the_three_principles_of_hirota
         JAP_revere_the_emperor_destroy_the_traitors --> JAP_hokushin_ron
@@ -442,7 +440,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
+| 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
 | 17 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
 
 ### Arc 4: Soviet west scenario
@@ -463,16 +461,8 @@ flowchart TD
         SOV_claims_on_poland[["SOV_claims_on_poland"]]
         SOV_control_scandinavia[["SOV_control_scandinavia"]]
         SOV_demand_eastern_poland[["SOV_demand_eastern_poland"]]
-        SOV_finish_the_five_year_plan["SOV_finish_the_five_year_plan"]
-        SOV_heavy_industry(["SOV_heavy_industry"])
-        SOV_industrial_modernization["SOV_industrial_modernization"]
-        SOV_infrastructure_effort_nsb(["SOV_infrastructure_effort_nsb"])
-        SOV_optimize_production_lines["SOV_optimize_production_lines"]
-        SOV_reorganize_the_pc_of_heavy_industry["SOV_reorganize_the_pc_of_heavy_industry"]
         SOV_respect_baltic_self_determination[["SOV_respect_baltic_self_determination"]]
-        SOV_restoration_and_development[["SOV_restoration_and_development"]]
         SOV_secure_leningrad[["SOV_secure_leningrad"]]
-        SOV_shift_to_armaments_production["SOV_shift_to_armaments_production"]
         SOV_the_anti_soviet_trotskyist_center["SOV_the_anti_soviet_trotskyist_center"]
         SOV_the_bloc_of_rights_and_trotskyites[["SOV_the_bloc_of_rights_and_trotskyites"]]
         SOV_the_centre["SOV_the_centre"]
@@ -482,22 +472,14 @@ flowchart TD
         SOV_the_stalin_constitution["SOV_the_stalin_constitution"]
         SOV_the_workers_dictatorship["SOV_the_workers_dictatorship"]
         SOV_the_zinovyevite_terrorist_center["SOV_the_zinovyevite_terrorist_center"]
-        SOV_third_five_year_plan["SOV_third_five_year_plan"]
         SOV_baltic_security --> SOV_claims_in_baltic
         SOV_baltic_security --> SOV_respect_baltic_self_determination
         SOV_claims_in_baltic --> SOV_claims_on_poland
         SOV_claims_in_baltic --> SOV_secure_leningrad
         SOV_claims_on_poland --> SOV_demand_eastern_poland
-        SOV_finish_the_five_year_plan --> SOV_third_five_year_plan
-        SOV_heavy_industry --> SOV_finish_the_five_year_plan
-        SOV_industrial_modernization --> SOV_restoration_and_development
-        SOV_infrastructure_effort_nsb --> SOV_finish_the_five_year_plan
-        SOV_optimize_production_lines --> SOV_restoration_and_development
-        SOV_reorganize_the_pc_of_heavy_industry --> SOV_industrial_modernization
         SOV_respect_baltic_self_determination --> SOV_claims_on_poland
         SOV_respect_baltic_self_determination --> SOV_secure_leningrad
         SOV_secure_leningrad --> SOV_control_scandinavia
-        SOV_shift_to_armaments_production --> SOV_optimize_production_lines
         SOV_the_anti_soviet_trotskyist_center --> SOV_the_workers_dictatorship
         SOV_the_centre --> SOV_the_stalin_constitution
         SOV_the_comintern --> SOV_baltic_security
@@ -507,10 +489,7 @@ flowchart TD
         SOV_the_stalin_constitution --> SOV_the_zinovyevite_terrorist_center
         SOV_the_workers_dictatorship --> SOV_the_military_conspiracy
         SOV_the_zinovyevite_terrorist_center --> SOV_the_anti_soviet_trotskyist_center
-        SOV_third_five_year_plan --> SOV_reorganize_the_pc_of_heavy_industry
-        SOV_third_five_year_plan --> SOV_shift_to_armaments_production
         SOV_claims_in_baltic x--x SOV_respect_baltic_self_determination
-        SOV_reorganize_the_pc_of_heavy_industry x--x SOV_shift_to_armaments_production
     end
 ```
 
@@ -600,7 +579,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX |  | `proclaim_the_third_empire`, `army_reform` | ready |
+| 5 | FRA | Napoleonic france scenario | BEL, HOL, LUX |  | `proclaim_the_third_empire` | ready |
 | 18 | FRA | Communist france scenario | ENG, GER | ITA, SPR | `form_the_popular_front`, `invite_communist_ministers`, `strengthen_the_unions`, `celebrate_the_commune`, `force_the_issue`, `revolution_to_the_utmost`, `destroy_the_counter_revolution`, `loyalty_to_the_cause`, `carry_the_revolution_north`, `carry_the_revolution_east`, `form_the_popular_front`, `invite_communist_ministers`, `strengthen_the_unions`, `celebrate_the_commune`, `force_the_issue`, `revolution_to_the_utmost`, `destroy_the_counter_revolution`, `loyalty_to_the_cause`, `carry_the_revolution_south`, `carry_the_revolution_west` | ready |
 
 ### Arc 5: Napoleonic france scenario
@@ -616,62 +595,17 @@ offers are filtered to states on France's continent that share its government.
 ```mermaid
 flowchart TD
     subgraph arc5
-        FRA_aggressive_focus["FRA_aggressive_focus"]
-        FRA_air_dominance["FRA_air_dominance"]
-        FRA_air_ground_cooperation["FRA_air_ground_cooperation"]
-        FRA_alpine_forts["FRA_alpine_forts"]
-        FRA_army_reform[["FRA_army_reform"]]
-        FRA_artillery_focus["FRA_artillery_focus"]
-        FRA_battle_of_maneuver["FRA_battle_of_maneuver"]
-        FRA_begin_rearmament(["FRA_begin_rearmament"])
-        FRA_cas_focus["FRA_cas_focus"]
-        FRA_defensive_focus["FRA_defensive_focus"]
-        FRA_extend_the_maginot_line["FRA_extend_the_maginot_line"]
-        FRA_firepower_kills["FRA_firepower_kills"]
-        FRA_flying_artillery["FRA_flying_artillery"]
-        FRA_fortification_focus["FRA_fortification_focus"]
-        FRA_heavy_armor_focus["FRA_heavy_armor_focus"]
-        FRA_infantry_focus["FRA_infantry_focus"]
-        FRA_light_medium_armor["FRA_light_medium_armor"]
-        FRA_mechanized_focus["FRA_mechanized_focus"]
-        FRA_methodical_battle["FRA_methodical_battle"]
-        FRA_motorized_focus["FRA_motorized_focus"]
         FRA_proclaim_the_third_empire[["FRA_proclaim_the_third_empire"]]
         FRA_repeal_the_law_of_exile["FRA_repeal_the_law_of_exile"]
         FRA_revise_the_constitution["FRA_revise_the_constitution"]
         FRA_revive_the_national_bloc(["FRA_revive_the_national_bloc"])
         FRA_the_council_of_rambouillet["FRA_the_council_of_rambouillet"]
         FRA_utilize_the_leagues["FRA_utilize_the_leagues"]
-        FRA_aggressive_focus --> FRA_air_dominance
-        FRA_aggressive_focus --> FRA_battle_of_maneuver
-        FRA_air_dominance --> FRA_cas_focus
-        FRA_air_ground_cooperation --> FRA_flying_artillery
-        FRA_alpine_forts --> FRA_extend_the_maginot_line
-        FRA_artillery_focus --> FRA_heavy_armor_focus
-        FRA_battle_of_maneuver --> FRA_motorized_focus
-        FRA_begin_rearmament --> FRA_aggressive_focus
-        FRA_begin_rearmament --> FRA_defensive_focus
-        FRA_cas_focus --> FRA_air_ground_cooperation
-        FRA_defensive_focus --> FRA_firepower_kills
-        FRA_defensive_focus --> FRA_methodical_battle
-        FRA_extend_the_maginot_line --> FRA_army_reform
-        FRA_firepower_kills --> FRA_infantry_focus
-        FRA_flying_artillery --> FRA_army_reform
-        FRA_fortification_focus --> FRA_alpine_forts
-        FRA_heavy_armor_focus --> FRA_army_reform
-        FRA_infantry_focus --> FRA_artillery_focus
-        FRA_light_medium_armor --> FRA_army_reform
-        FRA_mechanized_focus --> FRA_light_medium_armor
-        FRA_methodical_battle --> FRA_fortification_focus
-        FRA_motorized_focus --> FRA_mechanized_focus
         FRA_repeal_the_law_of_exile --> FRA_proclaim_the_third_empire
         FRA_revise_the_constitution --> FRA_repeal_the_law_of_exile
         FRA_revive_the_national_bloc --> FRA_utilize_the_leagues
         FRA_the_council_of_rambouillet --> FRA_revise_the_constitution
         FRA_utilize_the_leagues --> FRA_the_council_of_rambouillet
-        FRA_aggressive_focus x--x FRA_defensive_focus
-        FRA_air_dominance x--x FRA_battle_of_maneuver
-        FRA_firepower_kills x--x FRA_methodical_battle
     end
 ```
 

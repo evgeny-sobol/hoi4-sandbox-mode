@@ -1,6 +1,6 @@
 # 48 - Arc 3 variant b waits for China to accept demands
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -22,10 +22,18 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+`JAP_formalize_japan_china_manchukuo_alliance` is off variant b of arc 3 in both
+mods.
+
+Both mods compile, `build_scenario_catalog.py --check` is in sync and the
+static checks in `.scratch/scripts` pass. No game run.
 
 ## Comments
 
@@ -51,9 +59,9 @@ reach it are no longer boosted.
   and notes
 
 **Acceptance criteria:**
-- [ ] No path of arc 3 names the focus, in either mod
-- [ ] Variant a is unchanged
-- [ ] Both mods compile and the catalog builder `--check` is in sync
+- [x] No path of arc 3 names the focus, in either mod
+- [x] Variant a is unchanged
+- [x] Both mods compile and the catalog builder `--check` is in sync
 
 **Out of scope:**
 - Forcing China's answer to the demands

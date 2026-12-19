@@ -1,6 +1,6 @@
 # 45 - French path ends wait for a starting spirit to go
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -23,10 +23,20 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+Vanilla arc 5 ends at `FRA_proclaim_the_third_empire`, now its peak gate. Rt56
+arc 20 ends at `FRA_strike_empire` (variant a) and
+`FRA_help_the_spanish_republicans` (variant b). Rt56 arc 5 keeps
+`FRA_army_reform`.
+
+Both mods compile, `build_scenario_catalog.py --check` is in sync and the
+static checks in `.scratch/scripts` pass. No game run.
 
 ## Comments
 
@@ -52,9 +62,9 @@ longer boosted.
   `communist_france`: `paths` and notes
 
 **Acceptance criteria:**
-- [ ] Neither removed focus is named or boosted by its arc
-- [ ] Rt56 arc 5 keeps `FRA_army_reform`, and vanilla arc 18 is unchanged
-- [ ] Both mods compile and the catalog builder `--check` is in sync
+- [x] Neither removed focus is named or boosted by its arc
+- [x] Rt56 arc 5 keeps `FRA_army_reform`, and vanilla arc 18 is unchanged
+- [x] Both mods compile and the catalog builder `--check` is in sync
 
 **Out of scope:**
 - Removing starting spirits from the director

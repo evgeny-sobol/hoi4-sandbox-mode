@@ -1,6 +1,6 @@
 # 42 - Rt56 arc 18 variant b needs a focus of the old German tree
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -31,10 +31,18 @@ Found by the static audit of ticket 39; no game run.
 
 ## Acceptance
 
-- [ ] The path named above can be finished in a game, or it is no longer part of
+- [x] The path named above can be finished in a game, or it is no longer part of
       a wired arc.
-- [ ] Both mods are checked where both have the arc; they compile and
+- [x] Both mods are checked where both have the arc; they compile and
       `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+Done together with ticket 43: `GER_blitzkrieg_across_the_pacific` is off the path
+of Rt56 arc 18.
+
+Both mods compile, `build_scenario_catalog.py --check` is in sync and the
+static checks in `.scratch/scripts` pass. No game run.
 
 ## Comments
 
@@ -62,10 +70,10 @@ it. Variant b still gets its casus belli on USA from the peak ultimatum.
   the spec
 
 **Acceptance criteria:**
-- [ ] No key focus of arc 18 needs a game rule value that its root excludes
-- [ ] The arc spec notes and the generated catalog no longer promise a strike
+- [x] No key focus of arc 18 needs a game rule value that its root excludes
+- [x] The arc spec notes and the generated catalog no longer promise a strike
       across the Pacific through a focus
-- [ ] The mod compiles and the catalog builder `--check` is in sync
+- [x] The mod compiles and the catalog builder `--check` is in sync
 
 **Out of scope:**
 - The other focuses of arc 18 that depend on Operation Valkyrie (ticket 43)

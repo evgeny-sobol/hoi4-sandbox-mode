@@ -23,6 +23,14 @@ Ireland; the ladder releases claims and incidents at the crises rung and
 ultimatums plus join offers at peak.
 """
 
+skip_if = "sandbox_eng_throne_lost"
+
+# The crisis that would leave Edward VIII on the throne as the path needs him
+# never starts for the historical AI, so the pick settles it.
+[grant]
+flags = ["edward_viii_married_wallis_simpson", "ENG_edward_abdicating"]
+keep_if_started = "ENG_the_kings_party"
+
 [ladder]
 crises_at_month = 10
 peak_at_month = 20

@@ -40,6 +40,5 @@ require = ["same_ideology", "same_continent"]
 [[paths]]
 variants = ["a"]
 focuses = [
-  "FRA_proclaim_the_third_empire",
-  "FRA_army_reform"
+  "FRA_proclaim_the_third_empire"
 ]

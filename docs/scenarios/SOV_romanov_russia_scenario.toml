@@ -33,6 +33,8 @@ casus belli against Canada and the USA comes from the peak ultimatum
 alone (ticket 38).
 """
 
+skip_if = "sandbox_romanov_path_lost"
+
 [gate]
 hold_ideology = "neutrality"
 hold_max_months = 36

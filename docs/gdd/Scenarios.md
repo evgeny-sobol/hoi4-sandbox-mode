@@ -49,7 +49,8 @@ silently excluded when a required DLC is absent. A pinned session is
 unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then the size is copied into a plain temp variable (`eligible_last = eligible[].size()`, `eligible_last -= 1`) and `roll = randi(0, eligible_last)`. Do not inline the size into a math block: `{ value = eligible^num subtract = 1 }` fails to parse in the engine ("Errors occurred while reading math expression defaulting to 0") and the roll silently collapses to index 0. The repick uses the same form. An empty pool sets `sandbox_scenario = 0` (no arc).
 - An arc already at war is kept out of the pool (issue 04). Strict: the aggressor must not be at war with **any** declared target of **any** variant, so a half-spent arc is skipped rather than handed a war the director did not ignite. The target variant is rolled after the arc is drawn, so this is the only form the filter can take; with it, every variant of a drawable arc is unpressed by construction and the variant roll needs no war test of its own. A skipped arc is not marked derailed, so it returns to the pool on a later repick.
-- An arc with a closed path is kept out of the pool. A path is closed when at least one key focus can no longer be completed because of a focus the aggressor has already taken or is taking now: a mutually exclusive focus, on the key focus itself or higher up its prerequisite tree (every `prerequisite` block must stay satisfiable; one focus inside a block is enough). Flags, government and `available` blocks are not part of the test. The builder derives it from the compiled focus tree into `sandbox_<arc>_path_closed()` (`common/scripted_triggers/99_sandbox_scenario_path_gen.hsl`); if the path of any target variant is closed, the whole arc is not eligible. The test runs at the startup pick and at every repick. A skip logs one `sc_skip <arc>` line and stores no state, so the arc is tested again next time. A pinned session is unaffected.
+- An arc with a closed path is kept out of the pool. A path is closed when at least one key focus can no longer be completed because of a focus the aggressor has already taken or is taking now: a mutually exclusive focus, on the key focus itself or higher up its prerequisite tree (every `prerequisite` block must stay satisfiable; one focus inside a block is enough), or a focus that the `available` block of an uncompleted focus rules out with `NOT = { has_completed_focus }`. Flags, government and conditional parts of `available` (under `OR` or `if`) are not part of the test. The builder derives it from the compiled focus tree into `sandbox_<arc>_path_closed()` (`common/scripted_triggers/99_sandbox_scenario_path_gen.hsl`); if the path of any target variant is closed, the whole arc is not eligible. The test runs at the startup pick and at every repick. A skip logs one `sc_skip <arc>` line and stores no state, so the arc is tested again next time. A pinned session is unaffected.
+- A spec may name a hand-written scripted trigger in `skip_if` for a condition the focus tree cannot show: a counter, a war or an event outcome that shuts the path for good. While it holds, the arc is skipped and logged the same way.
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
 - A derail repicks the same way over the never-derailed arcs (`sandbox_scenario_maybe_repick()`); a derailed arc never re-enters the pool in the same session.
 - Target variants are rolled evenly at pick (`randi(0, key_count - 1)` in the generated `roll_variant`) and remain fixed for the session. Every arc's roll function runs, so a repick re-rolls the variant.
@@ -136,11 +137,11 @@ hold_max_months = 30
 hold_reason = "no_regime_change"
 civil_war_max_months = 18  # optional: civil-war derail cap (integer >= 12, default 12)
 
-[grant]                     # optional: a story flag the pick gives the aggressor
-flag = "TUR_ottoman_officers_invited_back"
-keep_if_started = "TUR_pivot_to_the_past"  # a focus of a path
+[grant]                     # optional: story flags the pick gives the aggressor
+flags = ["TUR_ottoman_officers_invited_back"]
+keep_if_started = "TUR_pivot_to_the_past"  # a focus of the aggressor's tree
 
-# Ordered focus paths: each table runs from a branch entry to a war leaf and
+# Ordered focus paths: each table runs from a branch entry to the peak gate and
 # declares the variants it serves (absent means shared across all variants).
 [[paths]]
 focuses = ["GER_remilitarize_the_rhineland", "GER_anschluss", "GER_demand_sudetenland"]
@@ -224,14 +225,17 @@ consecutive civil-war months against the stamped cap, floored at 12.
 Shipped overrides: Arc 16 Kaiser 18, Arc 17 Romanov 24, Arc 18 communist
 France 18; every other arc keeps the standard 12.
 
-The optional `grant` table is for a path focus that waits on a story flag the
-aggressor may never get on its own. The generated seed sets `flag` on the
-aggressor when the arc is picked (startup, repick or pin), unless it is already
-set. If the arc derails before the aggressor has completed or started
-`keep_if_started`, `gen_scenario_release_grants()` takes back a flag the pick
-set; ignition and appeasement keep it. The hand-written tick must call that
-function around `sandbox_scenario_check_derail()`, and the builder rejects a
-spec set with a grant and no call, as well as a grant combined with a hold gate.
+The optional `grant` table is for a path focus that waits on story flags the
+aggressor may never get on its own. The generated seed sets every one of
+`flags` on the aggressor when the arc is picked (startup, repick or pin), except
+those already set. If the arc derails before the aggressor has completed or
+started `keep_if_started`, `gen_scenario_release_grants()` takes back the flags
+the pick set; ignition and appeasement keep them. The hand-written tick must
+call that function around `sandbox_scenario_check_derail()`, and the builder
+rejects a spec set with a grant and no call, as well as a grant combined with a
+hold gate. Arc 6 uses it to settle the abdication crisis: the marriage flag
+opens `ENG_the_kings_party` and `ENG_edward_abdicating` keeps the abdication
+event from firing.
 Arc 13 is the only user: its grant stands in for the officers' return, which
 vanilla only reaches through a Turkish civil war.
 

@@ -680,7 +680,7 @@ gen_napoleonic_france_scenario_tick():
   elif global.sandbox_scenario == 5 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 30:
     if global.sandbox_target_variant == 0:
       FRA:
-        if has_completed_focus(FRA_army_reform):
+        if has_completed_focus(FRA_proclaim_the_third_empire):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_napoleonic_france_peak()
@@ -805,6 +805,12 @@ gen_monarchical_great_britain_scenario_set_targets():
 gen_monarchical_great_britain_scenario_seed():
   global.&sandbox_scenario_civil_war_max_months = 12
   ENG:
+    if not has_country_flag(edward_viii_married_wallis_simpson):
+      set_country_flag(edward_viii_married_wallis_simpson)
+      set_country_flag(sandbox_granted_edward_viii_married_wallis_simpson)
+    if not has_country_flag(ENG_edward_abdicating):
+      set_country_flag(ENG_edward_abdicating)
+      set_country_flag(sandbox_granted_ENG_edward_abdicating)
     sandbox_seed_from_targets()
 
 gen_monarchical_great_britain_scenario_tick():
@@ -1016,7 +1022,7 @@ gen_monarchical_great_britain_scenario_pin():
 
 gen_monarchical_great_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
-    if ENG->sandbox_monarchical_great_britain_path_closed():
+    if ENG->sandbox_monarchical_great_britain_path_closed() or ENG->sandbox_eng_throne_lost():
       $sandbox_log_sc(sc_skip, monarchical_great_britain)
     else:
       eligible[].add(6)
@@ -2693,7 +2699,7 @@ gen_romanov_russia_scenario_pin():
 
 gen_romanov_russia_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
-    if SOV->sandbox_romanov_russia_path_closed():
+    if SOV->sandbox_romanov_russia_path_closed() or SOV->sandbox_romanov_path_lost():
       $sandbox_log_sc(sc_skip, romanov_russia)
     else:
       eligible[].add(17)
@@ -3013,7 +3019,7 @@ gen_communist_britain_scenario_pin():
 
 gen_communist_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
-    if ENG->sandbox_communist_britain_path_closed():
+    if ENG->sandbox_communist_britain_path_closed() or ENG->sandbox_eng_refused_to_abdicate():
       $sandbox_log_sc(sc_skip, communist_britain)
     else:
       eligible[].add(19)
@@ -3042,6 +3048,14 @@ sandbox_select_communist_britain_joiners():
   global.&scenario_join_same_continent = 0
 
 gen_scenario_release_grants():
+  if global.sandbox_scenario == 6 and country_exists(ENG):
+    ENG:
+      if has_country_flag(sandbox_granted_edward_viii_married_wallis_simpson) and not sandbox_monarchical_great_britain_grant_kept():
+        clr_country_flag(edward_viii_married_wallis_simpson)
+        clr_country_flag(sandbox_granted_edward_viii_married_wallis_simpson)
+      if has_country_flag(sandbox_granted_ENG_edward_abdicating) and not sandbox_monarchical_great_britain_grant_kept():
+        clr_country_flag(ENG_edward_abdicating)
+        clr_country_flag(sandbox_granted_ENG_edward_abdicating)
   if global.sandbox_scenario == 13 and country_exists(TUR):
     TUR:
       if has_country_flag(sandbox_granted_TUR_ottoman_officers_invited_back) and not sandbox_ottoman_restoration_grant_kept():

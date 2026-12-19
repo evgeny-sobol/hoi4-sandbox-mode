@@ -101,15 +101,11 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(4)
-      +modifier:
         $root_modifier()
       +modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_1)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_infrastructure_effort_nsb)
 
 
   focus[id = SOV_heavy_industry]:
@@ -117,29 +113,21 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(4)
-      +modifier:
         $root_modifier()
       +modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_1)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_heavy_industry)
 
 
   focus[id = SOV_finish_the_five_year_plan]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_1)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_finish_the_five_year_plan)
 
 
   focus[id = SOV_improve_railway_network]:
@@ -151,14 +139,10 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_2)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_third_five_year_plan)
 
 
   focus[id = SOV_increase_state_reserves]:
@@ -170,32 +154,24 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_3)
         is_sandbox_mode_on()
       modifier:
         $crossroad_modifier(2)
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_reorganize_the_pc_of_heavy_industry)
 
 
   focus[id = SOV_shift_to_armaments_production]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_3)
         is_sandbox_mode_on()
       modifier:
         $crossroad_modifier(2)
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_shift_to_armaments_production)
 
 
   focus[id = SOV_steel_casting_industry]:
@@ -217,42 +193,30 @@ focus_tree[id = soviet_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_4)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_industrial_modernization)
 
 
   focus[id = SOV_optimize_production_lines]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         not $compare(num_of_controlled_factories, "<", SOV_fyp_factory_requirement_tier_4)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_optimize_production_lines)
 
 
   focus[id = SOV_restoration_and_development]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_arc(4)
       modifier:
         factor(@HIGH_PRIORITY)
         SOV_fourth_five_year_plan_available()
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_restoration_and_development)
 
 
   focus[id = SOV_fourth_five_year_plan]:
