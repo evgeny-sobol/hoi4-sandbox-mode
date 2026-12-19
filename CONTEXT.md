@@ -28,7 +28,7 @@ _Avoid_: config, manifest, data file
 
 **Path**:
 One ordered sequence of key focuses inside an arc's spec, from a branch entry
-to a war leaf. An arc has one or more paths; each path declares the target
+to the focus that gates the peak, war focus or not. An arc has one or more paths; each path declares the target
 variants it serves (a missing field means shared) and an optional `after` focus
 list that holds the path's boost until those focuses are completed. The director
 boosts each path's foci plus their prerequisite closure only while one of its
@@ -37,6 +37,19 @@ last focus of the live path is the peak gate: AI ultimatums wait for it. Put
 rarely-bypassed focuses last: a bypassed tail stalls the arc to the peak
 fallback.
 _Avoid_: branch, chain, route
+
+**Closed path**:
+A path with at least one key focus the aggressor can no longer complete,
+because of a focus it has already taken or is taking now. The fork may sit on
+the key focus itself or higher in its prerequisite tree. Flags, government and
+other availability conditions do not close a path.
+_Avoid_: blocked path, locked branch, derail (that parks a live arc)
+
+**Contradictory path**:
+A path whose key focuses no aggressor can all complete, because one of them
+needs a fork that excludes another. It is a flaw of the arc spec itself, while a
+closed path comes from what the aggressor did in one session.
+_Avoid_: broken path, dead path, closed path
 
 **ready / draft** (arc status):
 An arc spec's `status`. `ready` means the arc is in the shipped pool; `draft`
