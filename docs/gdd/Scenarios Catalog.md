@@ -443,7 +443,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
 | 4 | SOV | Soviet west scenario | EST, LAT, LIT | POL, ROM | `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `claims_in_baltic`, `secure_leningrad`, `control_scandinavia`, `restoration_and_development`, `the_bloc_of_rights_and_trotskyites`, `the_comintern`, `baltic_security`, `respect_baltic_self_determination`, `claims_on_poland`, `demand_eastern_poland` | ready |
-| 17 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `restore_the_old_eastern_empire`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
+| 17 | SOV | Romanov russia scenario | CAN, USA | MAN, JAP | `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `beaten_but_not_defeated`, `unification_of_the_exiles`, `the_true_tsars`, `embrace_the_black_hundreds`, `reconvene_the_zemsky_sobor`, `romanov_reconstruction`, `an_empire_in_the_pacific` | ready |
 
 ### Arc 4: Soviet west scenario
 
@@ -522,7 +522,11 @@ reconvened and the Romanov reconstruction begins - through a civil war
 for the crown that this arc tolerates longer than the standard cap.
 The variant roll picks the old eastern empire overseas (CAN, USA) or
 the Pacific empire (MAN, JAP); the ladder releases claims and incidents
-at the crises rung and ultimatums plus join offers at peak.
+at the crises rung and ultimatums plus join offers at peak. Variant A
+ends at the Romanov reconstruction: the old eastern empire focus needs
+the dismantled zemsky sobor, which excludes the reconstruction, so the
+casus belli against Canada and the USA comes from the peak ultimatum
+alone (ticket 38).
 
 **Telemetry labels**: `sc_goal`: can_on_sov, jap_on_sov, man_on_sov, sov_on_can, sov_on_jap, sov_on_man, sov_on_usa, usa_on_sov; `sc_justify`: sov_on_can, sov_on_jap, sov_on_man, sov_on_usa.
 
@@ -533,10 +537,8 @@ flowchart TD
         SOV_article_124["SOV_article_124"]
         SOV_beaten_but_not_defeated(["SOV_beaten_but_not_defeated"])
         SOV_consolidate_power["SOV_consolidate_power"]
-        SOV_eastern_expansion["SOV_eastern_expansion"]
         SOV_embrace_the_black_hundreds[["SOV_embrace_the_black_hundreds"]]
         SOV_fascist_youth_union["SOV_fascist_youth_union"]
-        SOV_intervention_in_the_americas["SOV_intervention_in_the_americas"]
         SOV_memories_of_1905["SOV_memories_of_1905"]
         SOV_muster_the_old_guard["SOV_muster_the_old_guard"]
         SOV_national_unification["SOV_national_unification"]
@@ -547,7 +549,6 @@ flowchart TD
         SOV_reconvene_the_zemsky_sobor[["SOV_reconvene_the_zemsky_sobor"]]
         SOV_reformalize_the_role_of_the_patriarchate["SOV_reformalize_the_role_of_the_patriarchate"]
         SOV_reopen_novodevichi["SOV_reopen_novodevichi"]
-        SOV_restore_the_old_eastern_empire[["SOV_restore_the_old_eastern_empire"]]
         SOV_romanov_reconstruction[["SOV_romanov_reconstruction"]]
         SOV_south_manchuria_railway["SOV_south_manchuria_railway"]
         SOV_the_eyes_fear["SOV_the_eyes_fear"]
@@ -562,20 +563,17 @@ flowchart TD
         SOV_beaten_but_not_defeated --> SOV_article_124
         SOV_beaten_but_not_defeated --> SOV_unification_of_the_exiles
         SOV_consolidate_power --> SOV_reconvene_the_zemsky_sobor
-        SOV_eastern_expansion --> SOV_intervention_in_the_americas
         SOV_embrace_the_black_hundreds --> SOV_fascist_youth_union
         SOV_embrace_the_black_hundreds --> SOV_muster_the_old_guard
         SOV_fascist_youth_union --> SOV_organize_wreckers
         SOV_fascist_youth_union --> SOV_south_manchuria_railway
         SOV_fascist_youth_union --> SOV_tolkachi
-        SOV_intervention_in_the_americas --> SOV_restore_the_old_eastern_empire
         SOV_memories_of_1905 --> SOV_the_lonely_island
         SOV_muster_the_old_guard --> SOV_organize_wreckers
         SOV_muster_the_old_guard --> SOV_south_manchuria_railway
         SOV_muster_the_old_guard --> SOV_tolkachi
         SOV_national_unification --> SOV_embrace_the_black_hundreds
         SOV_organize_wreckers --> SOV_the_eyes_fear
-        SOV_pacify_the_rim --> SOV_eastern_expansion
         SOV_pacify_the_rim --> SOV_rebuild_the_far_eastern_fleet
         SOV_rebuild_the_far_eastern_fleet --> SOV_memories_of_1905
         SOV_rebuild_the_savior_cathedral --> SOV_reformalize_the_role_of_the_patriarchate
@@ -730,7 +728,7 @@ flowchart TD
 | # | Aggressor | Arc | Variant a | Variant b | Variant c | Variant d | Key focuses | Status |
 |---|---|---|---|---|---|---|---|---|
 | 6 | ENG | Monarchical great britain scenario | ITA, IRE | JAP, IRE | SOV, IRE | USA, IRE | `consolidate_the_british_isles`, `take_out_the_regia_marina`, `consolidate_the_british_isles`, `bring_the_dominions_back_into_the_fold`, `consolidate_the_british_isles`, `imperial_conscription`, `pre_empt_the_ideological_threat`, `consolidate_the_british_isles`, `unite_the_anglosphere` | ready |
-| 19 | ENG | Communist britain scenario | GER | USA |  |  | `a_change_in_course`, `concessions_to_the_trade_unions`, `the_fate_of_the_royal_family`, `eliminate_the_upper_class`, `for_the_good_of_the_revolution`, `the_british_communist_alternative`, `liberate_the_home_of_marx`, `a_change_in_course`, `concessions_to_the_trade_unions`, `the_fate_of_the_royal_family`, `eliminate_the_upper_class`, `for_the_good_of_the_revolution`, `the_british_communist_alternative`, `crush_the_dream` | ready |
+| 19 | ENG | Communist britain scenario | GER | USA |  |  | `a_change_in_course`, `concessions_to_the_trade_unions`, `the_fate_of_the_royal_family`, `eliminate_the_upper_class`, `for_the_good_of_the_revolution`, `the_british_communist_alternative`, `liberate_the_home_of_marx`, `a_change_in_course`, `concessions_to_the_trade_unions`, `the_fate_of_the_royal_family`, `eliminate_the_upper_class`, `for_the_good_of_the_revolution`, `the_british_communist_alternative` | ready |
 
 ### Arc 6: Monarchical great britain scenario
 
@@ -793,7 +791,10 @@ class, and emerges under a communist government - then carries the
 revolution to Germany in variant A or across the Atlantic to the
 United States in variant B. The ladder releases claims and incidents
 at the crises rung and ultimatums plus join offers at peak. The arc
-holds its clock until the regime change lands.
+holds its clock until the regime change lands. Variant B ends at the
+British communist alternative: the American dream focus needs
+following Moscow, which excludes that alternative, so the casus belli
+against the USA comes from the peak ultimatum alone (ticket 38).
 
 **Telemetry labels**: `sc_goal`: eng_on_ger, eng_on_usa, ger_on_eng, usa_on_eng; `sc_justify`: eng_on_ger, eng_on_usa.
 
@@ -801,22 +802,18 @@ holds its clock until the regime change lands.
 flowchart TD
     subgraph arc19
         ENG_a_change_in_course(["ENG_a_change_in_course"])
-        ENG_bermuda_invasion_launch_point["ENG_bermuda_invasion_launch_point"]
         ENG_concessions_to_the_trade_unions[["ENG_concessions_to_the_trade_unions"]]
-        ENG_crush_the_dream[["ENG_crush_the_dream"]]
         ENG_eliminate_the_upper_class[["ENG_eliminate_the_upper_class"]]
         ENG_enforce_decolonization["ENG_enforce_decolonization"]
         ENG_for_the_good_of_the_revolution[["ENG_for_the_good_of_the_revolution"]]
         ENG_liberate_the_home_of_marx[["ENG_liberate_the_home_of_marx"]]
         ENG_preparing_the_second_front["ENG_preparing_the_second_front"]
         ENG_reach_out_across_the_channel["ENG_reach_out_across_the_channel"]
-        ENG_tackle_capitalism(["ENG_tackle_capitalism"])
         ENG_tackle_fascism(["ENG_tackle_fascism"])
         ENG_the_british_communist_alternative[["ENG_the_british_communist_alternative"]]
         ENG_the_fate_of_the_royal_family[["ENG_the_fate_of_the_royal_family"]]
         ENG_the_one_true_revolution["ENG_the_one_true_revolution"]
         ENG_a_change_in_course --> ENG_concessions_to_the_trade_unions
-        ENG_bermuda_invasion_launch_point --> ENG_crush_the_dream
         ENG_concessions_to_the_trade_unions --> ENG_eliminate_the_upper_class
         ENG_concessions_to_the_trade_unions --> ENG_the_fate_of_the_royal_family
         ENG_eliminate_the_upper_class --> ENG_for_the_good_of_the_revolution
@@ -824,14 +821,12 @@ flowchart TD
         ENG_for_the_good_of_the_revolution --> ENG_the_british_communist_alternative
         ENG_preparing_the_second_front --> ENG_liberate_the_home_of_marx
         ENG_reach_out_across_the_channel --> ENG_the_one_true_revolution
-        ENG_tackle_capitalism --> ENG_bermuda_invasion_launch_point
         ENG_tackle_fascism --> ENG_preparing_the_second_front
         ENG_the_british_communist_alternative --> ENG_enforce_decolonization
         ENG_the_british_communist_alternative --> ENG_reach_out_across_the_channel
         ENG_the_fate_of_the_royal_family --> ENG_for_the_good_of_the_revolution
         ENG_the_one_true_revolution --> ENG_liberate_the_home_of_marx
         ENG_enforce_decolonization x--x ENG_reach_out_across_the_channel
-        ENG_tackle_capitalism x--x ENG_tackle_fascism
     end
 ```
 
@@ -1002,7 +997,7 @@ flowchart TD
 
 | # | Aggressor | Arc | Variant a | Variant b | Key focuses | Status |
 |---|---|---|---|---|---|---|
-| 13 | TUR | Ottoman restoration scenario | GRE, IRQ | GRE, YUG | `pivot_to_the_past`, `purge_the_kemalists`, `restore_the_divan`, `return_of_the_sultan`, `reclaim_macedonia`, `secure_the_iraqi_oil`, `pivot_to_the_past`, `purge_the_kemalists`, `restore_the_divan`, `return_of_the_sultan`, `reclaim_macedonia`, `press_the_austro_hungarian_claim` | ready |
+| 13 | TUR | Ottoman restoration scenario | GRE, IRQ | GRE, YUG | `pivot_to_the_past`, `purge_the_kemalists`, `restore_the_divan`, `return_of_the_sultan`, `reclaim_macedonia`, `pivot_to_the_past`, `purge_the_kemalists`, `restore_the_divan`, `return_of_the_sultan`, `reclaim_macedonia`, `press_the_austro_hungarian_claim` | ready |
 
 ### Arc 13: Ottoman restoration scenario
 
@@ -1012,167 +1007,75 @@ what carries the imperial claims that follow. The variant roll picks
 the southern pair (GRE, IRQ) or the Balkan pair (GRE, YUG); the ladder
 releases claims and incidents at the crises rung and ultimatums plus
 join offers at peak. The long ladder matches the deep tree: the crown
-focuses sit near the end of a long democratic trunk. No civil-war cap
-override is declared: the trunk's flip comes from focus rewards, not a
-scripted civil war.
+focuses sit near the end of a long democratic trunk. The first path
+focus needs the flag TUR_ottoman_officers_invited_back, which vanilla
+sets only through the officers' civil war, so the director grants it at
+the pick (ticket 37). No civil-war cap override is declared. Variant A
+ends at reclaiming Macedonia: the Iraqi oil focus needs the
+reconfigured foreign policy, which excludes the pivot, so the casus
+belli against Iraq comes from the peak ultimatum alone (ticket 38).
 
 **Telemetry labels**: `sc_goal`: gre_on_tur, irq_on_tur, tur_on_gre, tur_on_irq, tur_on_yug, yug_on_tur; `sc_justify`: tur_on_gre, tur_on_irq, tur_on_yug.
 
 ```mermaid
 flowchart TD
     subgraph arc13
-        TUR_a_common_destiny_for_all_of_turkey["TUR_a_common_destiny_for_all_of_turkey"]
-        TUR_abuse_the_office_of_soil_products["TUR_abuse_the_office_of_soil_products"]
-        TUR_approve_the_funkplan["TUR_approve_the_funkplan"]
         TUR_assess_our_future["TUR_assess_our_future"]
         TUR_continue_the_policy_of_etatism["TUR_continue_the_policy_of_etatism"]
         TUR_cooperate_with_the_debt_council["TUR_cooperate_with_the_debt_council"]
-        TUR_create_the_turkish_workers_militia["TUR_create_the_turkish_workers_militia"]
-        TUR_deal_for_the_oniki_islands["TUR_deal_for_the_oniki_islands"]
         TUR_democratic_capstone_focus["TUR_democratic_capstone_focus"]
         TUR_democratic_transition_focus["TUR_democratic_transition_focus"]
         TUR_expanding_our_armaments["TUR_expanding_our_armaments"]
-        TUR_fatherland_first["TUR_fatherland_first"]
-        TUR_form_the_redshirts["TUR_form_the_redshirts"]
         TUR_fully_integrate_the_is_bank["TUR_fully_integrate_the_is_bank"]
-        TUR_georgian_manganese_extraction["TUR_georgian_manganese_extraction"]
-        TUR_halk_ve_devlet["TUR_halk_ve_devlet"]
         TUR_holding_our_first_multi_party_election["TUR_holding_our_first_multi_party_election"]
-        TUR_hunt_down_fifth_columnist_islamists["TUR_hunt_down_fifth_columnist_islamists"]
-        TUR_integrate_the_fascist_council["TUR_integrate_the_fascist_council"]
-        TUR_intervene_in_the_spanish_civil_war["TUR_intervene_in_the_spanish_civil_war"]
-        TUR_invite_german_officers_to_izmir["TUR_invite_german_officers_to_izmir"]
-        TUR_join_the_axis["TUR_join_the_axis"]
-        TUR_kemalism_and_the_modern_movement["TUR_kemalism_and_the_modern_movement"]
-        TUR_kemalist_socialist_theory["TUR_kemalist_socialist_theory"]
         TUR_lift_the_ban_on_other_political_parties["TUR_lift_the_ban_on_other_political_parties"]
-        TUR_loosen_the_laws_on_secularism["TUR_loosen_the_laws_on_secularism"]
-        TUR_patriotism_over_internationalism["TUR_patriotism_over_internationalism"]
-        TUR_peace_at_home["TUR_peace_at_home"]
         TUR_peace_in_the_world["TUR_peace_in_the_world"]
         TUR_permit_regional_elections["TUR_permit_regional_elections"]
         TUR_pivot_to_the_past[["TUR_pivot_to_the_past"]]
         TUR_press_the_austro_hungarian_claim[["TUR_press_the_austro_hungarian_claim"]]
         TUR_privatize_our_infrastructure["TUR_privatize_our_infrastructure"]
         TUR_privatize_the_anadolu_agency["TUR_privatize_the_anadolu_agency"]
-        TUR_purchase_italian_light_tanks["TUR_purchase_italian_light_tanks"]
         TUR_purge_the_kemalists[["TUR_purge_the_kemalists"]]
-        TUR_purify_the_diyanet["TUR_purify_the_diyanet"]
         TUR_ratify_the_six_arrows["TUR_ratify_the_six_arrows"]
         TUR_rebuilding_our_nation["TUR_rebuilding_our_nation"]
         TUR_reclaim_macedonia[["TUR_reclaim_macedonia"]]
-        TUR_rehabilitate_the_kadro_movement["TUR_rehabilitate_the_kadro_movement"]
-        TUR_reinvigorate_turkish_nationalism["TUR_reinvigorate_turkish_nationalism"]
-        TUR_restack_the_officer_corps["TUR_restack_the_officer_corps"]
         TUR_restore_the_divan[["TUR_restore_the_divan"]]
         TUR_return_of_the_sultan[["TUR_return_of_the_sultan"]]
-        TUR_revive_turkish_revolutionism["TUR_revive_turkish_revolutionism"]
-        TUR_salt_the_scars_of_the_great_war["TUR_salt_the_scars_of_the_great_war"]
-        TUR_secure_the_iraqi_oil[["TUR_secure_the_iraqi_oil"]]
-        TUR_the_clodius_agreement["TUR_the_clodius_agreement"]
-        TUR_the_german_turkish_friendship_treaty(["TUR_the_german_turkish_friendship_treaty"])
-        TUR_the_guardians_of_kemalism["TUR_the_guardians_of_kemalism"]
         TUR_the_hatay_issue["TUR_the_hatay_issue"]
-        TUR_the_italo_turkish_naval_academy["TUR_the_italo_turkish_naval_academy"]
         TUR_the_montreux_convention(["TUR_the_montreux_convention"])
-        TUR_the_pontic_redoubt["TUR_the_pontic_redoubt"]
         TUR_the_sanayiciler["TUR_the_sanayiciler"]
-        TUR_the_second_five_year_plan["TUR_the_second_five_year_plan"]
-        TUR_the_sun_language_theory["TUR_the_sun_language_theory"]
-        TUR_the_tuz_golu_training_facility["TUR_the_tuz_golu_training_facility"]
-        TUR_turk_ulusu["TUR_turk_ulusu"]
-        TUR_turkish_state_railways["TUR_turkish_state_railways"]
         TUR_utilize_foreign_capital["TUR_utilize_foreign_capital"]
-        TUR_variant_turkish_tax_focus["TUR_variant_turkish_tax_focus"]
-        TUR_a_common_destiny_for_all_of_turkey --> TUR_hunt_down_fifth_columnist_islamists
-        TUR_approve_the_funkplan --> TUR_invite_german_officers_to_izmir
         TUR_assess_our_future --> TUR_the_hatay_issue
         TUR_continue_the_policy_of_etatism --> TUR_ratify_the_six_arrows
-        TUR_continue_the_policy_of_etatism --> TUR_revive_turkish_revolutionism
         TUR_cooperate_with_the_debt_council --> TUR_utilize_foreign_capital
-        TUR_create_the_turkish_workers_militia --> TUR_halk_ve_devlet
-        TUR_deal_for_the_oniki_islands --> TUR_salt_the_scars_of_the_great_war
         TUR_democratic_capstone_focus --> TUR_pivot_to_the_past
         TUR_democratic_transition_focus --> TUR_expanding_our_armaments
         TUR_democratic_transition_focus --> TUR_permit_regional_elections
         TUR_expanding_our_armaments --> TUR_privatize_our_infrastructure
-        TUR_fatherland_first --> TUR_abuse_the_office_of_soil_products
-        TUR_fatherland_first --> TUR_deal_for_the_oniki_islands
-        TUR_form_the_redshirts --> TUR_deal_for_the_oniki_islands
         TUR_fully_integrate_the_is_bank --> TUR_privatize_the_anadolu_agency
         TUR_fully_integrate_the_is_bank --> TUR_ratify_the_six_arrows
-        TUR_georgian_manganese_extraction --> TUR_salt_the_scars_of_the_great_war
-        TUR_halk_ve_devlet --> TUR_georgian_manganese_extraction
         TUR_holding_our_first_multi_party_election --> TUR_democratic_transition_focus
-        TUR_hunt_down_fifth_columnist_islamists --> TUR_salt_the_scars_of_the_great_war
-        TUR_integrate_the_fascist_council --> TUR_fatherland_first
-        TUR_integrate_the_fascist_council --> TUR_form_the_redshirts
-        TUR_integrate_the_fascist_council --> TUR_restack_the_officer_corps
-        TUR_intervene_in_the_spanish_civil_war --> TUR_a_common_destiny_for_all_of_turkey
-        TUR_invite_german_officers_to_izmir --> TUR_join_the_axis
-        TUR_join_the_axis --> TUR_the_tuz_golu_training_facility
-        TUR_kemalism_and_the_modern_movement --> TUR_integrate_the_fascist_council
-        TUR_kemalism_and_the_modern_movement --> TUR_intervene_in_the_spanish_civil_war
-        TUR_kemalist_socialist_theory --> TUR_intervene_in_the_spanish_civil_war
-        TUR_kemalist_socialist_theory --> TUR_patriotism_over_internationalism
         TUR_lift_the_ban_on_other_political_parties --> TUR_holding_our_first_multi_party_election
-        TUR_loosen_the_laws_on_secularism --> TUR_purify_the_diyanet
-        TUR_patriotism_over_internationalism --> TUR_create_the_turkish_workers_militia
-        TUR_peace_at_home --> TUR_turkish_state_railways
         TUR_peace_in_the_world --> TUR_democratic_capstone_focus
         TUR_permit_regional_elections --> TUR_privatize_our_infrastructure
         TUR_pivot_to_the_past --> TUR_purge_the_kemalists
         TUR_privatize_our_infrastructure --> TUR_democratic_capstone_focus
         TUR_privatize_the_anadolu_agency --> TUR_lift_the_ban_on_other_political_parties
-        TUR_purchase_italian_light_tanks --> TUR_the_italo_turkish_naval_academy
         TUR_purge_the_kemalists --> TUR_rebuilding_our_nation
         TUR_purge_the_kemalists --> TUR_restore_the_divan
-        TUR_purify_the_diyanet --> TUR_restack_the_officer_corps
         TUR_ratify_the_six_arrows --> TUR_assess_our_future
-        TUR_ratify_the_six_arrows --> TUR_peace_at_home
         TUR_ratify_the_six_arrows --> TUR_privatize_the_anadolu_agency
-        TUR_ratify_the_six_arrows --> TUR_revive_turkish_revolutionism
         TUR_ratify_the_six_arrows --> TUR_the_sanayiciler
         TUR_rebuilding_our_nation --> TUR_return_of_the_sultan
         TUR_reclaim_macedonia --> TUR_press_the_austro_hungarian_claim
-        TUR_rehabilitate_the_kadro_movement --> TUR_kemalism_and_the_modern_movement
-        TUR_rehabilitate_the_kadro_movement --> TUR_kemalist_socialist_theory
-        TUR_reinvigorate_turkish_nationalism --> TUR_loosen_the_laws_on_secularism
-        TUR_reinvigorate_turkish_nationalism --> TUR_the_second_five_year_plan
-        TUR_reinvigorate_turkish_nationalism --> TUR_the_sun_language_theory
-        TUR_restack_the_officer_corps --> TUR_fatherland_first
-        TUR_restack_the_officer_corps --> TUR_the_pontic_redoubt
         TUR_restore_the_divan --> TUR_return_of_the_sultan
         TUR_return_of_the_sultan --> TUR_reclaim_macedonia
-        TUR_revive_turkish_revolutionism --> TUR_rehabilitate_the_kadro_movement
-        TUR_revive_turkish_revolutionism --> TUR_reinvigorate_turkish_nationalism
-        TUR_the_clodius_agreement --> TUR_approve_the_funkplan
-        TUR_the_clodius_agreement --> TUR_purchase_italian_light_tanks
-        TUR_the_german_turkish_friendship_treaty --> TUR_the_clodius_agreement
-        TUR_the_guardians_of_kemalism --> TUR_turk_ulusu
-        TUR_the_guardians_of_kemalism --> TUR_variant_turkish_tax_focus
         TUR_the_hatay_issue --> TUR_peace_in_the_world
-        TUR_the_hatay_issue --> TUR_turk_ulusu
-        TUR_the_italo_turkish_naval_academy --> TUR_join_the_axis
         TUR_the_montreux_convention --> TUR_continue_the_policy_of_etatism
         TUR_the_montreux_convention --> TUR_fully_integrate_the_is_bank
-        TUR_the_pontic_redoubt --> TUR_abuse_the_office_of_soil_products
         TUR_the_sanayiciler --> TUR_cooperate_with_the_debt_council
-        TUR_the_second_five_year_plan --> TUR_the_guardians_of_kemalism
-        TUR_the_second_five_year_plan --> TUR_the_sun_language_theory
-        TUR_the_sun_language_theory --> TUR_the_pontic_redoubt
-        TUR_the_sun_language_theory --> TUR_variant_turkish_tax_focus
-        TUR_the_tuz_golu_training_facility --> TUR_secure_the_iraqi_oil
-        TUR_turk_ulusu --> TUR_abuse_the_office_of_soil_products
-        TUR_turkish_state_railways --> TUR_the_guardians_of_kemalism
-        TUR_turkish_state_railways --> TUR_the_second_five_year_plan
         TUR_utilize_foreign_capital --> TUR_democratic_transition_focus
-        TUR_variant_turkish_tax_focus --> TUR_the_pontic_redoubt
-        TUR_variant_turkish_tax_focus --> TUR_turk_ulusu
         TUR_continue_the_policy_of_etatism x--x TUR_fully_integrate_the_is_bank
-        TUR_kemalism_and_the_modern_movement x--x TUR_kemalist_socialist_theory
-        TUR_peace_at_home x--x TUR_revive_turkish_revolutionism
-        TUR_rehabilitate_the_kadro_movement x--x TUR_reinvigorate_turkish_nationalism
     end
 ```
 

@@ -43,12 +43,13 @@ single-variant arc uses `a`, and the index - not the letter - is what
 `sandbox_pick_scenario()` (HAI scope, `on_startup`) first calls the eighteen generated `gen_<arc>_scenario_pin()` functions
 (one per wired arc, ids 1-6 and 8-19), each of which asks its own `sandbox_scenario_pin_is_<arc>()` trigger (a raw `has_game_rule: { rule = sandbox_scenario option = ... }`) and sets `global.sandbox_scenario_pin = 1` on a match. Game-rule option ids are not l10n keys and need no localisation entry; the `sandbox_nazi_germany` option id is the only one with a `sandbox_` prefix, the rest are bare arc keys.
 
-- A human aggressor is never drawn (ADR-0009). The director's levers all act on AI countries, so an arc whose aggressor the player controls would be an arc nobody drives: the ladder would issue wargoals and wait for the player to press them. `on_startup` and `sandbox_scenario_maybe_repick()` therefore apply the same predicate, `country_exists` **and** `is_ai(yes)`, and the generated `gen_<arc>_scenario_eligible()` carries both. It also
+- A human aggressor is never drawn (ADR-0009). The director's levers all act on AI countries, so an arc whose aggressor the player controls would be an arc nobody drives: the ladder would issue wargoals and wait for the player to press them. `on_startup` and `sandbox_scenario_maybe_repick()` therefore call the same generated `gen_<arc>_scenario_eligible()`, which carries `country_exists` **and** `is_ai(yes)`. It also
 chains the arc's DLC gate (see the schema below), so a DLC-gated arc is
 silently excluded when a required DLC is absent. A pinned session is
 unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then the size is copied into a plain temp variable (`eligible_last = eligible[].size()`, `eligible_last -= 1`) and `roll = randi(0, eligible_last)`. Do not inline the size into a math block: `{ value = eligible^num subtract = 1 }` fails to parse in the engine ("Errors occurred while reading math expression defaulting to 0") and the roll silently collapses to index 0. The repick uses the same form. An empty pool sets `sandbox_scenario = 0` (no arc).
 - An arc already at war is kept out of the pool (issue 04). Strict: the aggressor must not be at war with **any** declared target of **any** variant, so a half-spent arc is skipped rather than handed a war the director did not ignite. The target variant is rolled after the arc is drawn, so this is the only form the filter can take; with it, every variant of a drawable arc is unpressed by construction and the variant roll needs no war test of its own. A skipped arc is not marked derailed, so it returns to the pool on a later repick.
+- An arc with a closed path is kept out of the pool. A path is closed when at least one key focus can no longer be completed because of a focus the aggressor has already taken or is taking now: a mutually exclusive focus, on the key focus itself or higher up its prerequisite tree (every `prerequisite` block must stay satisfiable; one focus inside a block is enough). Flags, government and `available` blocks are not part of the test. The builder derives it from the compiled focus tree into `sandbox_<arc>_path_closed()` (`common/scripted_triggers/99_sandbox_scenario_path_gen.hsl`); if the path of any target variant is closed, the whole arc is not eligible. The test runs at the startup pick and at every repick. A skip logs one `sc_skip <arc>` line and stores no state, so the arc is tested again next time. A pinned session is unaffected.
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
 - A derail repicks the same way over the never-derailed arcs (`sandbox_scenario_maybe_repick()`); a derailed arc never re-enters the pool in the same session.
 - Target variants are rolled evenly at pick (`randi(0, key_count - 1)` in the generated `roll_variant`) and remain fixed for the session. Every arc's roll function runs, so a repick re-rolls the variant.
@@ -135,6 +136,10 @@ hold_max_months = 30
 hold_reason = "no_regime_change"
 civil_war_max_months = 18  # optional: civil-war derail cap (integer >= 12, default 12)
 
+[grant]                     # optional: a story flag the pick gives the aggressor
+flag = "TUR_ottoman_officers_invited_back"
+keep_if_started = "TUR_pivot_to_the_past"  # a focus of a path
+
 # Ordered focus paths: each table runs from a branch entry to a war leaf and
 # declares the variants it serves (absent means shared across all variants).
 [[paths]]
@@ -174,7 +179,11 @@ Poland: United and Ready OR No Step Back, so Arc 8 declares `has_dlc_any`
 with both names, while single-DLC trees (Graveyard of Empires for PER, Man
 the Guns for USA) use plain `has_dlc`. Every variant holds 1-4 targets (the
 derail arms cover that range). Every `targets` key is covered by at least one
-path; every listed `variants` entry is a `targets` key. Boosts follow the live
+path; every listed `variants` entry is a `targets` key. No variant's
+path may be contradictory: some legal choice of focuses must hold every key
+focus of the variant at once (prerequisite blocks are all required, one focus
+inside a block is enough, mutually exclusive focuses never combine), and
+`--check` rejects a spec that has none. Boosts follow the live
 variant: shared focuses stay boosted whenever the aggressor is live,
 path-specific focuses only while their variant runs, and an entry's optional
 `after` holds its boost back until every listed focus is completed (shared
@@ -214,6 +223,17 @@ cap), and `$sandbox_check_aggressor_civil_war()` compares the
 consecutive civil-war months against the stamped cap, floored at 12.
 Shipped overrides: Arc 16 Kaiser 18, Arc 17 Romanov 24, Arc 18 communist
 France 18; every other arc keeps the standard 12.
+
+The optional `grant` table is for a path focus that waits on a story flag the
+aggressor may never get on its own. The generated seed sets `flag` on the
+aggressor when the arc is picked (startup, repick or pin), unless it is already
+set. If the arc derails before the aggressor has completed or started
+`keep_if_started`, `gen_scenario_release_grants()` takes back a flag the pick
+set; ignition and appeasement keep it. The hand-written tick must call that
+function around `sandbox_scenario_check_derail()`, and the builder rejects a
+spec set with a grant and no call, as well as a grant combined with a hold gate.
+Arc 13 is the only user: its grant stands in for the officers' return, which
+vanilla only reaches through a Turkish civil war.
 
 ## Ladder
 
@@ -475,7 +495,7 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 - Monthly host chain: `on_monthly` runs per country, so the tick fires in exactly one host per month. HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts()` (the per-mod fallback, `pass` in vanilla, FRA-then-HUN in Rt56). The same HAI host also runs `sandbox_civil_war_cooldown_tick()` and `sandbox_cw_backing_monthly()`.
 - Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
 - Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_capitulation` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`), and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.

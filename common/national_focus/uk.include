@@ -1669,13 +1669,9 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
-      +modifier:
         f = 1 + mtth:fascism_factor - mtth:democracy_factor
         factor(f)
         is_sandbox_mode_on()
-    +completion_reward:
-      $sandbox_log_sc_focus(ENG_tackle_capitalism)
 
 
   focus[id = ENG_preparing_the_second_front]:
@@ -1692,10 +1688,6 @@ focus_tree[id = british_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
-    +completion_reward:
-      $sandbox_log_sc_focus(ENG_bermuda_invasion_launch_point)
 
 
   focus[id = ENG_crush_the_dream]:
@@ -1705,8 +1697,6 @@ focus_tree[id = british_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(19, b)
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($USA)
@@ -1714,8 +1704,6 @@ focus_tree[id = british_focus]:
         $ai_rivalry_modifier($USA)
       +modifier:
         $ai_betrayal_modifier_vs($USA)
-    +completion_reward:
-      $sandbox_log_sc_focus(ENG_crush_the_dream)
 
 
   focus[id = ENG_socialist_science_pool]:

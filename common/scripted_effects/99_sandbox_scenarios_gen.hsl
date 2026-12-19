@@ -135,7 +135,10 @@ gen_nazi_germany_scenario_pin():
 
 gen_nazi_germany_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(CZE) and not GER->has_war_with(POL) and not GER->has_war_with(FRA) and not GER->has_war_with(ENG):
-    eligible[].add(1)
+    if GER->sandbox_nazi_germany_path_closed():
+      $sandbox_log_sc(sc_skip, nazi_germany)
+    else:
+      eligible[].add(1)
 
 gen_nazi_germany_scenario_pick_log():
   if global.sandbox_scenario == 1:
@@ -294,7 +297,10 @@ gen_fascist_italy_scenario_pin():
 
 gen_fascist_italy_scenario_eligible():
   if country_exists(ITA) and ITA->is_ai(yes) and not ITA->has_war_with(ENG) and not ITA->has_war_with(FRA) and not ITA->has_war_with(YUG) and not ITA->has_war_with(SWI):
-    eligible[].add(2)
+    if ITA->sandbox_fascist_italy_path_closed():
+      $sandbox_log_sc(sc_skip, fascist_italy)
+    else:
+      eligible[].add(2)
 
 gen_fascist_italy_scenario_pick_log():
   if global.sandbox_scenario == 2:
@@ -453,7 +459,10 @@ gen_militarist_japan_scenario_pin():
 
 gen_militarist_japan_scenario_eligible():
   if country_exists(JAP) and JAP->is_ai(yes) and not JAP->has_war_with(CHI) and not JAP->has_war_with(AST) and not JAP->has_war_with(SOV) and not JAP->has_war_with(MON):
-    eligible[].add(3)
+    if JAP->sandbox_militarist_japan_path_closed():
+      $sandbox_log_sc(sc_skip, militarist_japan)
+    else:
+      eligible[].add(3)
 
 gen_militarist_japan_scenario_pick_log():
   if global.sandbox_scenario == 3:
@@ -624,7 +633,10 @@ gen_soviet_west_scenario_pin():
 
 gen_soviet_west_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(EST) and not SOV->has_war_with(LAT) and not SOV->has_war_with(LIT) and not SOV->has_war_with(POL) and not SOV->has_war_with(ROM):
-    eligible[].add(4)
+    if SOV->sandbox_soviet_west_path_closed():
+      $sandbox_log_sc(sc_skip, soviet_west)
+    else:
+      eligible[].add(4)
 
 gen_soviet_west_scenario_pick_log():
   if global.sandbox_scenario == 4:
@@ -748,7 +760,10 @@ gen_napoleonic_france_scenario_pin():
 
 gen_napoleonic_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(BEL) and not FRA->has_war_with(HOL) and not FRA->has_war_with(LUX):
-    eligible[].add(5)
+    if FRA->sandbox_napoleonic_france_path_closed():
+      $sandbox_log_sc(sc_skip, napoleonic_france)
+    else:
+      eligible[].add(5)
 
 gen_napoleonic_france_scenario_pick_log():
   if global.sandbox_scenario == 5:
@@ -1001,7 +1016,10 @@ gen_monarchical_great_britain_scenario_pin():
 
 gen_monarchical_great_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
-    eligible[].add(6)
+    if ENG->sandbox_monarchical_great_britain_path_closed():
+      $sandbox_log_sc(sc_skip, monarchical_great_britain)
+    else:
+      eligible[].add(6)
 
 gen_monarchical_great_britain_scenario_pick_log():
   if global.sandbox_scenario == 6:
@@ -1172,7 +1190,10 @@ gen_sanation_revanchism_scenario_pin():
 
 gen_sanation_revanchism_scenario_eligible():
   if country_exists(POL) and POL->is_ai(yes) and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST) and not POL->has_war_with(CZE) and (has_dlc("Poland: United and Ready") or has_dlc("No Step Back")):
-    eligible[].add(8)
+    if POL->sandbox_sanation_revanchism_path_closed():
+      $sandbox_log_sc(sc_skip, sanation_revanchism)
+    else:
+      eligible[].add(8)
 
 gen_sanation_revanchism_scenario_pick_log():
   if global.sandbox_scenario == 8:
@@ -1343,7 +1364,10 @@ gen_balkan_dominance_scenario_pin():
 
 gen_balkan_dominance_scenario_eligible():
   if country_exists(ROM) and ROM->is_ai(yes) and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN) and not ROM->has_war_with(GRE) and not ROM->has_war_with(TUR):
-    eligible[].add(9)
+    if ROM->sandbox_balkan_dominance_path_closed():
+      $sandbox_log_sc(sc_skip, balkan_dominance)
+    else:
+      eligible[].add(9)
 
 gen_balkan_dominance_scenario_pick_log():
   if global.sandbox_scenario == 9:
@@ -1490,7 +1514,10 @@ gen_habsburg_restoration_scenario_pin():
 
 gen_habsburg_restoration_scenario_eligible():
   if country_exists(HUN) and HUN->is_ai(yes) and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE):
-    eligible[].add(10)
+    if HUN->sandbox_habsburg_restoration_path_closed():
+      $sandbox_log_sc(sc_skip, habsburg_restoration)
+    else:
+      eligible[].add(10)
 
 gen_habsburg_restoration_scenario_pick_log():
   if global.sandbox_scenario == 10:
@@ -1637,7 +1664,10 @@ gen_pahlavi_imperium_scenario_pin():
 
 gen_pahlavi_imperium_scenario_eligible():
   if country_exists(PER) and PER->is_ai(yes) and not PER->has_war_with(AFG) and not PER->has_war_with(IRQ) and has_dlc("Graveyard of Empires"):
-    eligible[].add(11)
+    if PER->sandbox_pahlavi_imperium_path_closed():
+      $sandbox_log_sc(sc_skip, pahlavi_imperium)
+    else:
+      eligible[].add(11)
 
 gen_pahlavi_imperium_scenario_pick_log():
   if global.sandbox_scenario == 11:
@@ -1796,7 +1826,10 @@ gen_communist_america_scenario_pin():
 
 gen_communist_america_scenario_eligible():
   if country_exists(USA) and USA->is_ai(yes) and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER) and has_dlc("Man the Guns"):
-    eligible[].add(12)
+    if USA->sandbox_communist_america_path_closed():
+      $sandbox_log_sc(sc_skip, communist_america)
+    else:
+      eligible[].add(12)
 
 gen_communist_america_scenario_pick_log():
   if global.sandbox_scenario == 12:
@@ -1832,6 +1865,9 @@ gen_ottoman_restoration_scenario_set_targets():
 gen_ottoman_restoration_scenario_seed():
   global.&sandbox_scenario_civil_war_max_months = 12
   TUR:
+    if not has_country_flag(TUR_ottoman_officers_invited_back):
+      set_country_flag(TUR_ottoman_officers_invited_back)
+      set_country_flag(sandbox_granted_TUR_ottoman_officers_invited_back)
     sandbox_seed_from_targets()
 
 gen_ottoman_restoration_scenario_tick():
@@ -1842,7 +1878,7 @@ gen_ottoman_restoration_scenario_tick():
   elif global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 34:
     if global.sandbox_target_variant == 0:
       TUR:
-        if has_completed_focus(TUR_secure_the_iraqi_oil):
+        if has_completed_focus(TUR_reclaim_macedonia):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_ottoman_restoration_peak()
@@ -1955,7 +1991,10 @@ gen_ottoman_restoration_scenario_pin():
 
 gen_ottoman_restoration_scenario_eligible():
   if country_exists(TUR) and TUR->is_ai(yes) and not TUR->has_war_with(GRE) and not TUR->has_war_with(IRQ) and not TUR->has_war_with(YUG) and has_dlc("Battle for the Bosporus"):
-    eligible[].add(13)
+    if TUR->sandbox_ottoman_restoration_path_closed():
+      $sandbox_log_sc(sc_skip, ottoman_restoration)
+    else:
+      eligible[].add(13)
 
 gen_ottoman_restoration_scenario_pick_log():
   if global.sandbox_scenario == 13:
@@ -2124,7 +2163,10 @@ gen_estado_novo_scenario_pin():
 
 gen_estado_novo_scenario_eligible():
   if country_exists(BRA) and BRA->is_ai(yes) and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
-    eligible[].add(14)
+    if BRA->sandbox_estado_novo_path_closed():
+      $sandbox_log_sc(sc_skip, estado_novo)
+    else:
+      eligible[].add(14)
 
 gen_estado_novo_scenario_pick_log():
   if global.sandbox_scenario == 14:
@@ -2295,7 +2337,10 @@ gen_nationalist_china_scenario_pin():
 
 gen_nationalist_china_scenario_eligible():
   if country_exists(CHI) and CHI->is_ai(yes) and not CHI->has_war_with(SIK) and not CHI->has_war_with(XSM) and not CHI->has_war_with(TIB) and not CHI->has_war_with(MAN) and not CHI->has_war_with(JAP) and has_dlc("No Compromise, No Surrender"):
-    eligible[].add(15)
+    if CHI->sandbox_nationalist_china_path_closed():
+      $sandbox_log_sc(sc_skip, nationalist_china)
+    else:
+      eligible[].add(15)
 
 gen_nationalist_china_scenario_pick_log():
   if global.sandbox_scenario == 15:
@@ -2476,7 +2521,10 @@ gen_kaiser_germany_scenario_pin():
 
 gen_kaiser_germany_scenario_eligible():
   if country_exists(GER) and GER->is_ai(yes) and not GER->has_war_with(BEL) and not GER->has_war_with(LUX) and not GER->has_war_with(FRA) and not GER->has_war_with(POL) and not GER->has_war_with(SOV) and has_dlc("Gotterdammerung"):
-    eligible[].add(16)
+    if GER->sandbox_kaiser_germany_path_closed():
+      $sandbox_log_sc(sc_skip, kaiser_germany)
+    else:
+      eligible[].add(16)
 
 gen_kaiser_germany_scenario_pick_log():
   if global.sandbox_scenario == 16:
@@ -2522,7 +2570,7 @@ gen_romanov_russia_scenario_tick():
   elif global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 1 and global.sandbox_scenario_arc_months >= 32:
     if global.sandbox_target_variant == 0:
       SOV:
-        if has_completed_focus(SOV_restore_the_old_eastern_empire):
+        if has_completed_focus(SOV_romanov_reconstruction):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_romanov_russia_peak()
@@ -2645,7 +2693,10 @@ gen_romanov_russia_scenario_pin():
 
 gen_romanov_russia_scenario_eligible():
   if country_exists(SOV) and SOV->is_ai(yes) and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
-    eligible[].add(17)
+    if SOV->sandbox_romanov_russia_path_closed():
+      $sandbox_log_sc(sc_skip, romanov_russia)
+    else:
+      eligible[].add(17)
 
 gen_romanov_russia_scenario_pick_log():
   if global.sandbox_scenario == 17:
@@ -2814,7 +2865,10 @@ gen_communist_france_scenario_pin():
 
 gen_communist_france_scenario_eligible():
   if country_exists(FRA) and FRA->is_ai(yes) and not FRA->has_war_with(ENG) and not FRA->has_war_with(GER) and not FRA->has_war_with(ITA) and not FRA->has_war_with(SPR) and has_dlc("La Resistance"):
-    eligible[].add(18)
+    if FRA->sandbox_communist_france_path_closed():
+      $sandbox_log_sc(sc_skip, communist_france)
+    else:
+      eligible[].add(18)
 
 gen_communist_france_scenario_pick_log():
   if global.sandbox_scenario == 18:
@@ -2868,7 +2922,7 @@ gen_communist_britain_scenario_tick():
           sandbox_fire_communist_britain_peak()
     else:
       ENG:
-        if has_completed_focus(ENG_crush_the_dream):
+        if has_completed_focus(ENG_the_british_communist_alternative):
           global.&sandbox_scenario_phase = 2
           $sandbox_log_sc(sc_phase, peak)
           sandbox_fire_communist_britain_peak()
@@ -2959,7 +3013,10 @@ gen_communist_britain_scenario_pin():
 
 gen_communist_britain_scenario_eligible():
   if country_exists(ENG) and ENG->is_ai(yes) and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
-    eligible[].add(19)
+    if ENG->sandbox_communist_britain_path_closed():
+      $sandbox_log_sc(sc_skip, communist_britain)
+    else:
+      eligible[].add(19)
 
 gen_communist_britain_scenario_pick_log():
   if global.sandbox_scenario == 19:
@@ -2983,3 +3040,10 @@ sandbox_select_communist_britain_joiners():
       $sandbox_log_sc(sc_offer, invited)
   global.&scenario_join_same_ideology = 0
   global.&scenario_join_same_continent = 0
+
+gen_scenario_release_grants():
+  if global.sandbox_scenario == 13 and country_exists(TUR):
+    TUR:
+      if has_country_flag(sandbox_granted_TUR_ottoman_officers_invited_back) and not sandbox_ottoman_restoration_grant_kept():
+        clr_country_flag(TUR_ottoman_officers_invited_back)
+        clr_country_flag(sandbox_granted_TUR_ottoman_officers_invited_back)

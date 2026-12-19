@@ -26,7 +26,11 @@ reconvened and the Romanov reconstruction begins - through a civil war
 for the crown that this arc tolerates longer than the standard cap.
 The variant roll picks the old eastern empire overseas (CAN, USA) or
 the Pacific empire (MAN, JAP); the ladder releases claims and incidents
-at the crises rung and ultimatums plus join offers at peak.
+at the crises rung and ultimatums plus join offers at peak. Variant A
+ends at the Romanov reconstruction: the old eastern empire focus needs
+the dismantled zemsky sobor, which excludes the reconstruction, so the
+casus belli against Canada and the USA comes from the peak ultimatum
+alone (ticket 38).
 """
 
 [gate]
@@ -55,8 +59,7 @@ focuses = [
   "SOV_the_true_tsars",
   "SOV_embrace_the_black_hundreds",
   "SOV_reconvene_the_zemsky_sobor",
-  "SOV_romanov_reconstruction",
-  "SOV_restore_the_old_eastern_empire"
+  "SOV_romanov_reconstruction"
 ]
 
 [[paths]]

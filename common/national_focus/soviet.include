@@ -2856,7 +2856,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_arc(17)
+        $ai_scenario_focus_boost_variant_arc(17, b)
     +completion_reward:
       $sandbox_log_sc_focus(SOV_pacify_the_rim)
 
@@ -2865,10 +2865,6 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(17, a)
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_eastern_expansion)
 
 
   focus[id = SOV_intervention_in_the_americas]:
@@ -2876,11 +2872,7 @@ focus_tree[id = soviet_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant_arc(17, a)
-      +modifier:
         $crossroad_modifier(2)
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_intervention_in_the_americas)
 
 
   focus[id = SOV_restore_the_old_eastern_empire]:
@@ -2894,8 +2886,6 @@ focus_tree[id = soviet_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
-      +modifier:
-        $ai_scenario_focus_boost_variant_arc(17, a)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -2913,8 +2903,6 @@ focus_tree[id = soviet_focus]:
         or:
           $CAN->is_friend_of_PREV()
           $USA->is_friend_of_PREV()
-    +completion_reward:
-      $sandbox_log_sc_focus(SOV_restore_the_old_eastern_empire)
 
 
   focus[id = SOV_into_central_asia]:

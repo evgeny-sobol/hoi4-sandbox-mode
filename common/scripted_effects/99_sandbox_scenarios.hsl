@@ -196,54 +196,54 @@ sandbox_scenario_log_variant():
   gen_communist_britain_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
-# Eligibility matches the generated pick: the aggressor must exist, be run by the
-# AI (ADR-0009), and not already be at war with ANY declared target of any
-# variant (issue 04). Strict on purpose: the director would rather keep a
-# half-spent arc out of the pool than hand the session a war it did not ignite.
-# A skipped arc is not appended to sandbox_derailed_arcs[], so it returns to the
-# pool on a later repick.
+# Each arc with a spec is offered by its generated gen_<arc>_eligible(), the
+# same gate as the first pick: the aggressor exists, is run by the AI
+# (ADR-0009), is not at war with any declared target of any variant (issue 04),
+# owns the DLC, and its path is not closed (CONTEXT.md). Only the derail ledger
+# is added here. An arc skipped by the gate is not appended to
+# sandbox_derailed_arcs[], so it returns to the pool on a later repick.
 sandbox_scenario_maybe_repick():
   if global.sandbox_scenario_pin == 0:
     global.&sandbox_derailed_arcs[].add(global.sandbox_scenario)
     for every_country():
       &scenario_enemies[].clear()
     eligible[].clear()
-    if country_exists(GER) and GER->is_ai(yes) and 1 not in global.sandbox_derailed_arcs[] and not GER->has_war_with(CZE) and not GER->has_war_with(POL) and not GER->has_war_with(FRA) and not GER->has_war_with(ENG):
-      eligible[].add(1)
-    if country_exists(ITA) and ITA->is_ai(yes) and 2 not in global.sandbox_derailed_arcs[] and not ITA->has_war_with(ENG) and not ITA->has_war_with(FRA) and not ITA->has_war_with(YUG) and not ITA->has_war_with(SWI):
-      eligible[].add(2)
-    if country_exists(JAP) and JAP->is_ai(yes) and 3 not in global.sandbox_derailed_arcs[] and not JAP->has_war_with(CHI) and not JAP->has_war_with(AST) and not JAP->has_war_with(SOV) and not JAP->has_war_with(MON):
-      eligible[].add(3)
-    if country_exists(SOV) and SOV->is_ai(yes) and 4 not in global.sandbox_derailed_arcs[] and not SOV->has_war_with(EST) and not SOV->has_war_with(LAT) and not SOV->has_war_with(LIT) and not SOV->has_war_with(POL) and not SOV->has_war_with(ROM):
-      eligible[].add(4)
-    if country_exists(FRA) and FRA->is_ai(yes) and 5 not in global.sandbox_derailed_arcs[] and not FRA->has_war_with(BEL) and not FRA->has_war_with(HOL) and not FRA->has_war_with(LUX):
-      eligible[].add(5)
-    if country_exists(ENG) and ENG->is_ai(yes) and 6 not in global.sandbox_derailed_arcs[] and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
-      eligible[].add(6)
-    if country_exists(POL) and POL->is_ai(yes) and 8 not in global.sandbox_derailed_arcs[] and not POL->has_war_with(LIT) and not POL->has_war_with(LAT) and not POL->has_war_with(EST) and not POL->has_war_with(CZE) and (has_dlc("Poland: United and Ready") or has_dlc("No Step Back")):
-      eligible[].add(8)
-    if country_exists(ROM) and ROM->is_ai(yes) and 9 not in global.sandbox_derailed_arcs[] and not ROM->has_war_with(BUL) and not ROM->has_war_with(HUN) and not ROM->has_war_with(GRE) and not ROM->has_war_with(TUR):
-      eligible[].add(9)
-    if country_exists(HUN) and HUN->is_ai(yes) and 10 not in global.sandbox_derailed_arcs[] and not HUN->has_war_with(AUS) and not HUN->has_war_with(CZE):
-      eligible[].add(10)
-    if country_exists(PER) and PER->is_ai(yes) and 11 not in global.sandbox_derailed_arcs[] and not PER->has_war_with(AFG) and not PER->has_war_with(IRQ) and has_dlc("Graveyard of Empires"):
-      eligible[].add(11)
-    if country_exists(USA) and USA->is_ai(yes) and 12 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER) and has_dlc("Man the Guns"):
-      eligible[].add(12)
-    if country_exists(TUR) and TUR->is_ai(yes) and 13 not in global.sandbox_derailed_arcs[] and not TUR->has_war_with(GRE) and not TUR->has_war_with(IRQ) and not TUR->has_war_with(YUG) and has_dlc("Battle for the Bosporus"):
-      eligible[].add(13)
-    if country_exists(BRA) and BRA->is_ai(yes) and 14 not in global.sandbox_derailed_arcs[] and not BRA->has_war_with(BOL) and not BRA->has_war_with(URG) and not BRA->has_war_with(CHL) and has_dlc("Trial of Allegiance"):
-      eligible[].add(14)
-    if country_exists(CHI) and CHI->is_ai(yes) and 15 not in global.sandbox_derailed_arcs[] and not CHI->has_war_with(SIK) and not CHI->has_war_with(XSM) and not CHI->has_war_with(TIB) and not CHI->has_war_with(MAN) and not CHI->has_war_with(JAP) and has_dlc("No Compromise, No Surrender"):
-      eligible[].add(15)
-    if country_exists(GER) and GER->is_ai(yes) and 16 not in global.sandbox_derailed_arcs[] and not GER->has_war_with(BEL) and not GER->has_war_with(LUX) and not GER->has_war_with(FRA) and not GER->has_war_with(POL) and not GER->has_war_with(SOV) and has_dlc("Gotterdammerung"):
-      eligible[].add(16)
-    if country_exists(SOV) and SOV->is_ai(yes) and 17 not in global.sandbox_derailed_arcs[] and not SOV->has_war_with(CAN) and not SOV->has_war_with(USA) and not SOV->has_war_with(MAN) and not SOV->has_war_with(JAP) and has_dlc("No Step Back"):
-      eligible[].add(17)
-    if country_exists(FRA) and FRA->is_ai(yes) and 18 not in global.sandbox_derailed_arcs[] and not FRA->has_war_with(ENG) and not FRA->has_war_with(GER) and not FRA->has_war_with(ITA) and not FRA->has_war_with(SPR) and has_dlc("La Resistance"):
-      eligible[].add(18)
-    if country_exists(ENG) and ENG->is_ai(yes) and 19 not in global.sandbox_derailed_arcs[] and not ENG->has_war_with(GER) and not ENG->has_war_with(USA) and has_dlc("Man the Guns"):
-      eligible[].add(19)
+    if 1 not in global.sandbox_derailed_arcs[]:
+      gen_nazi_germany_scenario_eligible()
+    if 2 not in global.sandbox_derailed_arcs[]:
+      gen_fascist_italy_scenario_eligible()
+    if 3 not in global.sandbox_derailed_arcs[]:
+      gen_militarist_japan_scenario_eligible()
+    if 4 not in global.sandbox_derailed_arcs[]:
+      gen_soviet_west_scenario_eligible()
+    if 5 not in global.sandbox_derailed_arcs[]:
+      gen_napoleonic_france_scenario_eligible()
+    if 6 not in global.sandbox_derailed_arcs[]:
+      gen_monarchical_great_britain_scenario_eligible()
+    if 8 not in global.sandbox_derailed_arcs[]:
+      gen_sanation_revanchism_scenario_eligible()
+    if 9 not in global.sandbox_derailed_arcs[]:
+      gen_balkan_dominance_scenario_eligible()
+    if 10 not in global.sandbox_derailed_arcs[]:
+      gen_habsburg_restoration_scenario_eligible()
+    if 11 not in global.sandbox_derailed_arcs[]:
+      gen_pahlavi_imperium_scenario_eligible()
+    if 12 not in global.sandbox_derailed_arcs[]:
+      gen_communist_america_scenario_eligible()
+    if 13 not in global.sandbox_derailed_arcs[]:
+      gen_ottoman_restoration_scenario_eligible()
+    if 14 not in global.sandbox_derailed_arcs[]:
+      gen_estado_novo_scenario_eligible()
+    if 15 not in global.sandbox_derailed_arcs[]:
+      gen_nationalist_china_scenario_eligible()
+    if 16 not in global.sandbox_derailed_arcs[]:
+      gen_kaiser_germany_scenario_eligible()
+    if 17 not in global.sandbox_derailed_arcs[]:
+      gen_romanov_russia_scenario_eligible()
+    if 18 not in global.sandbox_derailed_arcs[]:
+      gen_communist_france_scenario_eligible()
+    if 19 not in global.sandbox_derailed_arcs[]:
+      gen_communist_britain_scenario_eligible()
     if country_exists(USA) and USA->is_ai(yes) and 7 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(CAN) and not USA->has_war_with(MEX):
       eligible[].add(7)
     if eligible[].size() == 0:
@@ -421,7 +421,12 @@ sandbox_scenario_tick():
     phase_at_tick_start = global.sandbox_scenario_phase
     sandbox_scenario_check_ignite_by_war()
     sandbox_scenario_check_appeasement()
+    phase_before_derail = global.sandbox_scenario_phase
     sandbox_scenario_check_derail()
+    # A derail takes back a flag the pick granted to an aggressor that never
+    # started the path it unlocks; ignition and appeasement keep it.
+    if phase_before_derail < 3 and global.sandbox_scenario_phase == 3:
+      gen_scenario_release_grants()
     # Two ways an arc can be over on entry: it ended during this tick (both
     # paths, derail or ignition), or it ignited from on_declare_war an hour
     # earlier and left the pending flag behind. A pinned session is handled by
