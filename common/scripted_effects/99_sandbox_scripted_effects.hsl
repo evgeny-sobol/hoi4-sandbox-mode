@@ -804,20 +804,22 @@ sandbox_civil_war_cooldown_tick():
     global.&sandbox_civil_war_cooldown -= 1
 
 
-# Distinct original_tags with has_civil_war. seen[] is rebuilt from scratch
-# every call (docs/gdd/Civil Wars.md). every_country_with_original_tag uses the
-# candidate's original_tag, so SPR/SPA/SPB count as one slot.
+# Distinct original_tags with has_civil_war, except SPR: the Spanish Civil War
+# takes no slot (ADR-0015), and every side of it has that original_tag. seen[]
+# is rebuilt from scratch every call (docs/gdd/Civil Wars.md).
+# every_country_with_original_tag uses the candidate's original_tag, so a
+# government and its rebels count as one slot.
 #
 # Do not bind a loop variable on every_country_with_original_tag: that
 # parameter is evaluated in THIS (the civil-war country). Binding `sib`
-# would compile `cty` to PREV — the on_weekly/on_civil_war_end ROOT —
-# and Spain's rebel tags would each take a slot.
+# would compile `cty` to PREV - the on_weekly/on_civil_war_end ROOT -
+# and the rebel tags of one war would each take a slot.
 update_sandbox_civil_war_count():
   sandbox_cw_old = global.sandbox_civil_war_count
   global.&sandbox_civil_war_count = 0
   global.&sandbox_civil_war_seen[].clear()
   for cty in every_country():
-    if has_civil_war():
+    if has_civil_war() and not original_tag($SPR):
       already = 0
       for every_country_with_original_tag():
         raw original_tag_to_check = cty

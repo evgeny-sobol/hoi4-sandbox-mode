@@ -17,7 +17,7 @@ Sandbox-only: every rule below runs under `is_sandbox_mode_on()`. Historical mod
 
 The first pass zeroed `ai_will_do` on ignition **focuses** once three distinct `original_tag`s were at war. That did not stop the pile-up. Observed sandbox observer game (v0.1.1, `historical=0`, through Feb 1938): `cw` reached **8**. After `cap=1` / `ignition_base=0` the extra wars were still `cw_declare` from rebels (AST, GRE, then MEX, LIT, PER, POL, ITA) - missions, MTTH/plot events, BoP, `on_daily` - not tagged focuses (`cw_ignition` never fired). The counter was honest; the fuse was not on a focus.
 
-Spain is the scripted 1936 war: it is exempt from the cap and cooldown and fires on its vanilla schedule (ADR-0012). The others are alt-history fuses that vanilla fires without asking the focus AI.
+Spain is the scripted 1936 war: it is exempt from the cap and cooldown and fires on its vanilla schedule (ADR-0012), and it takes no slot (ADR-0015). The others are alt-history fuses that vanilla fires without asking the focus AI.
 
 What does **not** cause this pile-up (leave it alone in this iteration):
 - Generic `prepare_for_*_civil_war` decisions: `ai_will_do = 0`.
@@ -26,7 +26,7 @@ What does **not** cause this pile-up (leave it alone in this iteration):
 
 ## Design goals
 
-1. At most one event/mission civil war runs for the AI at a time. A focus ignition or the Spanish Civil War may overlap it, so the map can still show two wars; a new event/mission ignition waits until the slot frees and its cooldown ends.
+1. At most one event/mission civil war runs for the AI at a time. A focus ignition or the Spanish Civil War may run beside it, so the map can still show two or more wars; a new event/mission ignition waits until the slot frees and its cooldown ends.
 2. A civil-war focus is a rare political beat, not a peer of "build civilian factories". The AI may still take it, especially a high-Tyranny ruler on an ideological branch.
 3. Weight the **root** of a civil-war branch, not only the last focus. The cooldown, not the root weight, now stops the AI from detonating the moment a slot frees.
 4. Do not cancel or rewrite vanilla `start_civil_war` payloads (states, ideology, OOBs, character splits). The cap applies to *new* AI-started wars from **any** script that lights the fuse - focus, event, mission, decision, BoP range, `on_action`. Wars already running continue.
@@ -36,9 +36,9 @@ What does **not** cause this pile-up (leave it alone in this iteration):
 
 ### Active-war counter
 
-Country-agnostic global `sandbox_civil_war_count`: number of **distinct `original_tag`** that currently have `has_civil_war = yes`.
+Country-agnostic global `sandbox_civil_war_count`: number of **distinct `original_tag`** that currently have `has_civil_war = yes`, without `SPR` (the Spanish Civil War takes no slot, ADR-0015).
 
-Both sides of one war share an `original_tag` (SPR and SPA, USA and CSA, a Baltic government and its rebel). Counting tags, not countries, means Spain is 1, not 2-4.
+Both sides of one war share an `original_tag` (USA and CSA, a Baltic government and its rebel). Counting tags, not countries, means one war is 1, not 2-4.
 
 Rebuild every `on_weekly` (and on `on_civil_war_end` so a slot frees without waiting a week). Also rebuild on `on_declare_war` when **both** ROOT and FROM have `has_civil_war` (so a new slot is visible the same day, without treating Italy intervening in Spain as a new civil war):
 
@@ -46,7 +46,7 @@ Rebuild every `on_weekly` (and on `on_civil_war_end` so a slot frees without wai
 sandbox_civil_war_count = 0
 seen[] cleared
 every_country:
-  if has_civil_war:
+  if has_civil_war and original_tag != SPR:
     t = original_tag
     if t not in seen[]:
       seen[].add(t)
@@ -75,7 +75,7 @@ A war that starts from a national-focus completion reward, directly or through a
 
 ### Spanish Civil War exemption
 
-The Spanish Civil War is exempt from the cap and the cooldown (ADR-0012), whichever route starts it: no-LaR `spain.1` / `spain.10`; with LaR, `lar_spain.2` from the military-plot missions `SPA_military_plot_nationalists` / `SPR_military_plot_republicans`, from `SPR_disband_the_army_mission` or from the `SPR_disband_the_army` focus. It is the scripted 1936 anchor that the late-1930s content reacts to, not an alt-history fuse, so the AI never holds it back. Like a focus ignition it still counts in `sandbox_civil_war_count` once it starts: it occupies the slot, AI event/mission ignitions wait while it runs, and the cooldown follows its end. The overlays on `spain.1` / `spain.10` / `lar_spain.2` only log `cw_event`; nothing delays the plot missions, and there is no `cw_defer spain`.
+The Spanish Civil War is exempt from the cap and the cooldown (ADR-0012), whichever route starts it: no-LaR `spain.1` / `spain.10`; with LaR, `lar_spain.2` from the military-plot missions `SPA_military_plot_nationalists` / `SPR_military_plot_republicans`, from `SPR_disband_the_army_mission` or from the `SPR_disband_the_army` focus. It is the scripted 1936 anchor that the late-1930s content reacts to, not an alt-history fuse, so the AI never holds it back. It takes no slot either (ADR-0015): `update_sandbox_civil_war_count()` skips every country whose `original_tag` is `SPR`, which covers both sides, every rebel tag (`SPA` to `SPD` are aliases of it) and a later civil war in Spain, run by the AI or a human. So one AI event/mission war may run beside it, and its end rolls no cooldown. Majors still back its sides. The overlays on `spain.1` / `spain.10` / `lar_spain.2` only log `cw_event`; nothing delays the plot missions, and there is no `cw_defer spain`. In `game.log`, `cw_event` is the start marker: the count does not move, so no `cw_count` line follows, and the first outbreak may write no `cw_declare` either. The `cw_declare` of a later side and `cw_end` carry the same number on both sides of the arrow.
 
 ### Live-arc exemption
 
@@ -83,7 +83,7 @@ A civil war that the live arc cannot advance without is exempt from the cap and 
 
 ### Cooldown
 
-After a capped civil war ends, the slot is not free at once. A global `sandbox_civil_war_cooldown` holds the months left: it is set to `randi(0, 12)` at session start and every time `sandbox_civil_war_count` drops to 0, and decremented once a month. `sandbox_civil_war_cooldown_active` is `sandbox_civil_war_cooldown > 0`. The cooldown gates event/mission and decision ignitions; a focus ignition, the Spanish Civil War and a war the live arc requires ignore it.
+After a capped civil war ends, the slot is not free at once. A global `sandbox_civil_war_cooldown` holds the months left: it is set to `randi(0, 12)` at session start and every time `sandbox_civil_war_count` drops to 0, and decremented once a month. `sandbox_civil_war_cooldown_active` is `sandbox_civil_war_cooldown > 0`. The cooldown gates event/mission and decision ignitions; a focus ignition, the Spanish Civil War and a war the live arc requires ignore it. Spain is not counted, so the end of its war rolls no cooldown, and the end of the last counted war rolls one even while Spain fights on.
 
 ### Civil-war backing
 
@@ -169,7 +169,7 @@ Not ignition (do not overlay):
 - Character/OOB follow-ups that run **after** `has_civil_war` is already true.
 - `political.21/22/23` (AI civil-war options already have `ai_chance = 0`).
 
-Spain's 1936 war is an event/mission ignition by surface (no-LaR: `spain.1`; LaR: election `lar_spain.1` then military-plot **missions**), but it is **exempt** from the cap and cooldown (ADR-0012, "Spanish Civil War exemption"). It fires as vanilla for the AI and a human alike, and it still occupies a slot once the war starts.
+Spain's 1936 war is an event/mission ignition by surface (no-LaR: `spain.1`; LaR: election `lar_spain.1` then military-plot **missions**), but it is **exempt** from the cap and cooldown (ADR-0012, "Spanish Civil War exemption"). It fires as vanilla for the AI and a human alike, and it takes no slot once the war starts (ADR-0015).
 
 A war started **by another tag** (ENG decision lighting AST, LIT event lighting POL) is still an ignition for the **target**'s `original_tag`. Gate the AI actor. The player taking that decision is unrestricted.
 
@@ -258,7 +258,7 @@ Do not tag intervention / "lessons from the Spanish Civil War" / volunteer focus
 
 Walk vanilla `start_civil_war` outside `common/national_focus/`. Overlay every ignition. Known holes from the v0.1.1 playtest, plus the same-family scripts:
 
-- **Spain**: exempt (ADR-0012). `spain.1` / `spain.10` / `lar_spain.2` carry only the `cw_event` log; no plot mission is delayed.
+- **Spain**: exempt (ADR-0012) and not counted (ADR-0015). `spain.1` / `spain.10` / `lar_spain.2` carry only the `cw_event` log; no plot mission is delayed.
 - **Mexico**: `MEX_mission_cedillos_rebellion` timeout -> `mexico.1`; Cristiada / second-revolution missions -> `mexico.28` / `mexico.30`.
 - **Australia**: `on_daily_AST` veterans revolt; `AST_veterans_revolt` mission timeout; TAOG paths that call `AST_instigate_civil_war_in_target` on AST itself.
 - **Greece**: BFTB events that `start_civil_war` (`bftb_greece.105` via `bftb_greece.100` else_if + weekly retry, `.218` from `.207.b` Pattern B - not the "start a war in Turkey" options unless TUR is the target slot).
@@ -305,9 +305,9 @@ Rivals: `on_civil_war_end` already re-rolls the winner's personal rival. No extr
 - `sandbox_civil_war_cap_reached` is a scripted trigger so focus files do not read the variable with a raw `compare`. Vanilla overlay `limit` / `trigger` blocks use `sandbox_civil_war_ai_allowed()` (`NOT` of `sandbox_civil_war_ai_blocked`). Do not write `sandbox_civil_war_ai_blocked = no`: custom `scripted_trigger = no` does not reliably invert.
 - `$ai_civil_war_ignition_modifier` is `factor(0.25)` alone. Do not add a `factor(0)` cap block: a focus ignition is exempt from the cap and cooldown.
 - `$ai_sandbox_modifier()` stays on those focuses. Order: sandbox 40, then 0.25, then party/Tyranny as today.
-- Rebuild the counter on `on_weekly`, `on_civil_war_end`, and civil-war `on_declare_war`. Do not wait a week after Spain ends to open a slot.
+- Rebuild the counter on `on_weekly`, `on_civil_war_end`, and civil-war `on_declare_war`. Do not wait a week after a counted war ends to open a slot.
 - `original_tag` of a rebel is usually the parent's. If a dynamic `Dxx` tag ever shows `has_civil_war` with its own original_tag, it counts as its own slot; accept that.
-- Empty `t*` in `#sandbox` pulses often print the pulse ROOT (HAI) when the array slot is empty. Trust `cw=`, not unique `t*` tags.
+- Empty `t*` slots in `#sandbox` lines often print the logging country (HAI on a pulse, SPR on a Spanish line), because the array slot is empty. Trust `cw=`, not `t*` tags.
 - Compile after tagging `.include` files (`compile-after-hsl` rule), including `events/` and `common/decisions/` overlays.
 - The cooldown is global (`sandbox_civil_war_cooldown`), rolled by `sandbox_civil_war_roll_cooldown()` at session start and again inside `update_sandbox_civil_war_count()` whenever the count drops to 0, and decremented monthly by `sandbox_civil_war_cooldown_tick()` from the HAI host.
 - The delay helper is `$sandbox_delay_mission_if_capped(_mission_)`: it adds 8 days to an **active** mission's timeout and logs `cw_defer`. The loop lives in `sandbox_delay_capped_cw_missions()` in core, which holds only vanilla ids; `sandbox_delay_capped_cw_missions_mod()` in each mod's per-mod catalog appends the ids that are not portable (vanilla adds `POL_sanation_left_irritation` / `POL_sanation_right_irritation`; the Rt56 catalog has its own tail). `on_weekly` calls the pair once per country, so every country's own active missions get the extension.
@@ -323,8 +323,8 @@ First line is the version (`#sandbox Mode Overhaul v0.6.0`, matching `descriptor
 | --- | --- | --- |
 | `cw_pulse` | weekly, HAI | Census. Use `cw=` and `cap=`. The `N->N` arrow is the post-rebuild snapshot, not a weekly delta. Ignore `t*` for identity. |
 | `cw_count` | counter actually changed | Same fields; the arrow *is* the delta. |
-| `cw_declare` | civil-war `on_declare_war` | Slot taken. Arrow should be `N->N+1` (Spain is 1, not SPR+SPA). `ai=0` if **either** ROOT or FROM is human (ROOT is often a Dxx rebel). `other=` is the other side - use that, not Dxx, to name the war. |
-| `cw_end` | `on_civil_war_end` | Slot freed the same day. Then a waiting fuse may fire that day or within a week. |
+| `cw_declare` | civil-war `on_declare_war` | A civil war started. Arrow should be `N->N+1` (one war is 1, not one per side); Spain takes no slot, so its lines read `N->N`. `ai=0` if **either** ROOT or FROM is human (ROOT is often a Dxx rebel). `other=` is the other side - use that, not Dxx, to name the war. |
+| `cw_end` | `on_civil_war_end` | A civil war ended. A counted war frees the slot the same day, and then a waiting fuse may fire that day or within a week; Spain's keeps the count. |
 | `cw_ignition` / `cw_root` | focus `completion_reward` | `ai=0` is the player. Neither root nor ignition is capped; a focus ignition is exempt. |
 | `cw_defer` | Pattern C skip this week | Tag + fuse id (mission id, `BBA_italy_civil_war.1`, `on_daily_AST`). Proves the AI is waiting, not that vanilla has not rolled yet. |
 | `cw_event` | fuse actually fired | `spain.1` / `spain.10`, `election.11.b` / `12.b`, ITA retry. `ai=` is THIS (the country running the event), not a rebel. |
@@ -333,7 +333,7 @@ First line is the version (`#sandbox Mode Overhaul v0.6.0`, matching `descriptor
 | `statecraft_back_kin` | `Back Kin Side` | Human major enrolled in a civil war: `cost=25`, `other=` is the kin side. Paired with the `cw_support` line the same click writes. |
 | `statecraft_withdraw_backing` | `Withdraw Backing` | Human major ended a backing: `cost=0`. Paired with `cw_withdraw`. |
 
-**Fail the cap** if an event/mission ignition starts while `cap=1` or `cool>0`, or if `cw=` rises without a focus ignition behind it. `cool=` is months left in the cooldown (0 = inactive). A player (`ai=0`) is unrestricted.
+**Fail the cap** if an event/mission ignition other than Spain's starts while `cap=1` or `cool>0`, or if `cw=` rises without a focus ignition behind it. `cool=` is months left in the cooldown (0 = inactive). A player (`ai=0`) is unrestricted.
 
 **Name an ungated fuse:** an AI `cw_declare` that raises the count with no `cw_ignition`, `cw_event`, or `cw_defer` for that original_tag in the days before it. v0.1.1 playtest extras (AST, GRE, MEX, LIT, PER, POL, ITA) must now show `cw_defer` or `cw_event` first. A new extra without those tokens is a hole (NSB events, `bftb_greece.105` from `.100`, `bftb_greece.218`).
 
@@ -346,12 +346,15 @@ Historical: after `sandbox_start historical=1` the rest of the log must not cont
 Log-first. Observer sandbox unless the item says human or aiview. Tick only when the grep holds (compound items split so a partial pass is visible).
 
 - [x] First `#sandbox` line is the current version; next is `sandbox_start historical=0`.
-- [ ] Spain 1936 on its vanilla schedule, whatever `cw=` and `cool=` say: `cw_event spain.1` / `spain.10` / `lar_spain.2`, then `cw_count` whose arrow is `N->N+1` (not +2 for SPA/SPB). With another war already running, `cw` above `cap` right after that `cw_event` is expected (ADR-0012).
-- [ ] No `cw_defer spain`, `cw_defer SPA_military_plot_nationalists` or `cw_defer SPR_military_plot_republicans` anywhere. While the Spanish war runs, AI event/mission ignitions wait (`cw_defer` with `cw>=1`).
+- [ ] Spain 1936 on its vanilla schedule, whatever `cw=` and `cool=` say: `cw_event spain.1` / `spain.10` / `lar_spain.2`. Its war takes no slot (ADR-0015): no `cw_count` line follows, and any `cw_declare` for a later side has the same number on both sides of the arrow.
+- [ ] No `cw_defer spain`, `cw_defer SPA_military_plot_nationalists` or `cw_defer SPR_military_plot_republicans` anywhere. With only the Spanish war running, `cw_pulse` shows `cw=0 cap=0`.
 - [ ] USA fascist branch while capped: `cw_event mtg_usa_civil_war_democrats.20` 180 or 280 days after `.2`.
-- [ ] Human SPR: `cw_event spain.1` (or `lar_spain.2`) with `ai=0`; `cw_declare` `ai=0`.
-- [x] After Spain, one more event/mission war may start (`cw=` 1) from event (`cw_event`) or mission (`cw_defer` then `cw_declare`); a focus ignition (`cw_ignition`) may overlap it.
-- [x] No AI event/mission `cw_declare` while `cap=1` or `cool>0`, except a spy coup. v0.1.1 hit 8 via event/mission after `cap=1`; that must not recur through 1938.
+- [ ] Human SPR: `cw_event spain.1` (or `lar_spain.2`) with `ai=0`; any `cw_declare` has `ai=0` and an unchanged count.
+- [ ] While the Spanish war runs, one event/mission war may start beside it: `cw_event`, or `cw_defer` and later `cw_declare`, with the arrow `0->1`; a focus ignition (`cw_ignition`) may overlap it.
+- [ ] The Spanish war ends: `cw_end` with an unchanged count, and `cool=` does not rise.
+- [ ] The other war ends while Spain fights on: `cw_end` with `1->0`, then `cool=` shows the rolled months (the roll can be 0).
+- [ ] Majors still back the Spanish sides: `cw_support` for the Spanish war, even at `cw=0`.
+- [ ] No AI event/mission `cw_declare` that raises the count while `cap=1` or `cool>0`, except a spy coup. v0.1.1 hit 8 via event/mission after `cap=1`; that must not recur through 1938.
 - [ ] Capped ITA BoP: `cw_defer BBA_italy_civil_war.1` weekly while the range is active; after `cw_end`, `cw_event BBA_italy_civil_war.1` (same week or next).
 - [x] Capped Cedillo / peasants / veterans with the mission already ticking: `cw_defer MEX_mission_cedillos_rebellion` (or `POL_peasants_strike` / `AST_veterans_revolt` / `on_daily_AST`); after `cw_end`, the timeout may fire within a week (no more defer, then `cw_declare`). `POL_peasants_strike` is gated in its own decision file (`common/decisions/POL.include` puts `sandbox_civil_war_ai_allowed()` on the decision's `activation`), not through the weekly mission-delay loop.
 - [ ] `cw_root USA_america_first` may appear while `cap=1`. A focus ignition (`cw_ignition USA_ally_with_the_silver_shirts` / `USA_union_representation_act`) is exempt, so it may appear at `cap=1`; only event/mission ignitions must wait.
@@ -376,6 +379,6 @@ Log-first. Observer sandbox unless the item says human or aiview. Tick only when
 
 - **Human `Civil-war backing` via Statecraft** (ADR-0010) is shipped, see "Human backing" above: `Back Kin Side` / `Withdraw Backing` in `sandbox_statecraft`, sharing the AI enrolment helper, the monthly grant and the weekly prune while auto-enrolment stays AI-only.
 - If the 1936 cluster is still too hot because many AIs *finish* the branch the week Spain starts: lower root 0.25, or delay ignition with `days = 30` only when the cap is reached (hidden event) - that second option is a content change, not a weight change, and needs a separate pass.
-- Reserving a slot for Spain: closed by ADR-0012 (Spain is exempt from the cap instead, and still occupies the slot).
-- Count "player's civil war" toward the cap or not (currently it does, which is what we want: the player's Spanish playthrough still occupies a slot for the AI).
+- Reserving a slot for Spain: closed by ADR-0012 and ADR-0015 (Spain is exempt from the cap and takes no slot).
+- Count "player's civil war" toward the cap or not (currently it does, which is what we want; a Spanish war is the exception, whoever plays it, ADR-0015).
 - `stability.3` is now gated (see Coverage); revisit if the mission delay proves too weak.

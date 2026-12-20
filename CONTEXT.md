@@ -214,7 +214,8 @@ _Avoid_: great power, big country (a major is not a world power)
 **Civil-war cap**:
 The limit of one concurrent civil war for the AI: while one war runs, the AI
 starts no new event/mission ignition. A focus ignition is exempt, and so is a
-war the live arc requires, but either one still occupies the slot.
+war the live arc requires, but either one still occupies the slot. The Spanish
+Civil War is exempt and takes no slot.
 _Avoid_: limit, threshold
 
 **Focus ignition**:
@@ -232,7 +233,7 @@ _Avoid_: scripted war, event war
 **Civil-war cooldown**:
 The random wait of 0 to 12 months after a capped civil war ends, before the
 AI may start another event/mission ignition. A focus ignition and a war the
-live arc requires ignore it.
+live arc requires ignore it. The end of the Spanish Civil War starts none.
 _Avoid_: delay, pause
 
 **Civil-war fuse**:

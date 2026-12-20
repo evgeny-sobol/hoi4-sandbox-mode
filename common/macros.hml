@@ -442,12 +442,13 @@ macro ai_civil_war_root_modifier():
   is_sandbox_mode_on()
 
 # game.log (`#sandbox`, grep `cw_`) for docs/gdd/Civil Wars.md acceptance:
-#   cw_pulse / cw_count  — census; pulse `N->N` is not a weekly delta, use `cw=`
-#   cw_declare / cw_end  — a slot occupied or freed; ai=0 if either side is the player
-#   cw_ignition / cw_root — focus complete; ai=0 is the player (cap does not block)
+#   cw_pulse / cw_count  - census; pulse `N->N` is not a weekly delta, use `cw=`
+#   cw_declare / cw_end  - a civil war started or ended; ai=0 if either side is
+#   the player. Spain takes no slot, so its lines keep the count (ADR-0015)
+#   cw_ignition / cw_root - focus complete; ai=0 is the player (cap does not block)
 #   cw_defer - Pattern C skip this tick (mission +8, BoP, AST daily)
 #   cw_event - the fuse actually fired (election option, ITA retry; Spain logs it
-#   too, though it is exempt from the cap, ADR-0012)
+#   too, though it is exempt from the cap, ADR-0012, and takes no slot, ADR-0015)
 #   cw_drop - a deferred fuse was dropped without firing (BoP range ended, or the BoP state is gone once the cap cleared)
 # Months left in the civil-war cooldown (0 = inactive), for the cool= field.
 macro sandbox_cw_set_cool():

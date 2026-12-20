@@ -1,6 +1,6 @@
 # 17 - The Spanish Civil War does not take the slot (both mods)
 
-Status: ready-for-agent
+Status: resolved
 Type: task
 Blocked by: none
 
@@ -30,11 +30,35 @@ Scope of the rule:
 
 ## Acceptance criteria
 
-- [ ] With only a Spanish civil war running, the count is 0 and the cap is not reached.
-- [ ] With Spain and one other civil war running, the count is 1 and the cap is reached.
-- [ ] The end of the Spanish war rolls no cooldown. The end of the last counted war still does, even while Spain fights on.
-- [ ] The start and end of the Spanish war stay readable in `game.log` (`cw_event`, `cw_declare`, `cw_end`), with an unchanged count in the arrow.
-- [ ] Majors still back the Spanish sides.
-- [ ] A new ADR in each mod records the decision and its reason, and ADR-0012 points to it as superseded in part.
-- [ ] `CONTEXT.md` and `docs/gdd/Civil Wars.md` of both mods no longer say that Spain occupies the slot, and the acceptance items match the new count.
-- [ ] Core is in sync in both mods, and both compile with zero errors.
+- [x] With only a Spanish civil war running, the count is 0 and the cap is not reached.
+- [x] With Spain and one other civil war running, the count is 1 and the cap is reached.
+- [x] The end of the Spanish war rolls no cooldown. The end of the last counted war still does, even while Spain fights on.
+- [x] The start and end of the Spanish war stay readable in `game.log` (`cw_event`, `cw_declare`, `cw_end`), with an unchanged count in the arrow.
+- [x] Majors still back the Spanish sides.
+- [x] A new ADR in each mod records the decision and its reason, and ADR-0012 points to it as superseded in part.
+- [x] `CONTEXT.md` and `docs/gdd/Civil Wars.md` of both mods no longer say that Spain occupies the slot, and the acceptance items match the new count.
+- [x] Core is in sync in both mods, and both compile with zero errors.
+
+## Answer
+
+Resolved in both mods (ADR-0015).
+
+- Core: `update_sandbox_civil_war_count()` skips `original_tag = SPR`. The
+  cooldown follows from the count; no second condition was needed.
+- Docs: new ADR-0015, ADR-0012 marked superseded in part, `CONTEXT.md` and
+  `docs/gdd/Civil Wars.md` updated, `National Focuses.md` (shared) and its RU
+  copy no longer justify the uncapped roots by Spain holding the slot.
+- Acceptance items: "After Spain, one more war may start" was rewritten and
+  unticked; vanilla's ticked "no `cw_declare` while capped" item was unticked,
+  because `cap` now leaves Spain out.
+
+Checked on the compiled scripts: only the count function differs, both mods
+compile with zero errors and are in sync with core. Every side of the Spanish
+war has original tag `SPR` (`SPA` to `SPD` are tag aliases of it). Backing
+walks `has_civil_war()` and reads neither the count nor `seen[]`.
+
+Not seen in game: the criteria are ticked as far as the compiled script shows.
+
+A save made while Spain held the slot: the first recount after loading leaves
+Spain out, so a count of 1 drops to 0 and one cooldown is rolled. Accepted,
+no code.

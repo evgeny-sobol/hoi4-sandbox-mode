@@ -287,7 +287,7 @@ Alt-history branches that start a civil war are weighted separately (`docs/gdd/C
         $ai_civil_war_ignition_modifier()   # factor 0.25 in sandbox
 ```
 
-**Root** of such a branch (the first exclusive pick that commits to it): `$ai_civil_war_root_modifier()` only (same 0.25, **no** cap - otherwise Spain 1936 freezes every alt-history tree).
+**Root** of such a branch (the first exclusive pick that commits to it): `$ai_civil_war_root_modifier()` only (same 0.25, **no** cap - otherwise one running civil war freezes every alt-history tree).
 
 An ignition focus is **not** capped: a focus ignition is exempt from the civil-war cap and its cooldown (`docs/gdd/Civil Wars.md`, "Focus exemption"). A running focus ignition still occupies the single slot.
 
