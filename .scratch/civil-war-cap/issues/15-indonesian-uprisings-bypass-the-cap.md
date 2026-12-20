@@ -1,6 +1,6 @@
 # 15 - Indonesian uprisings bypass the cap (both mods)
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -40,9 +40,37 @@ stay free, because they start no war.
 
 ## Acceptance criteria
 
-- [ ] In both mods an AI Indonesia does not launch a revolution while capped, and does so after the slot frees.
-- [ ] `INS_communist_events.4` is no longer gated.
-- [ ] The war writes a `cw_event INS_communist_events.1` line.
-- [ ] A human Indonesia can launch a revolution at any time.
-- [ ] Both `docs/gdd/Civil Wars.md` name the decision as the gated fuse, not `.4`.
-- [ ] Both mods compile with zero errors, and the civil-war fuse guard reports nothing new.
+- [x] In both mods an AI Indonesia does not launch a revolution while capped, and does so after the slot frees.
+- [x] `INS_communist_events.4` is no longer gated.
+- [x] The war writes a `cw_event INS_communist_events.1` line.
+- [x] A human Indonesia can launch a revolution at any time.
+- [x] Both `docs/gdd/Civil Wars.md` name the decision as the gated fuse, not `.4`.
+- [x] Both mods compile with zero errors, and the civil-war fuse guard reports nothing new.
+
+## Answer
+
+Resolved in both mods.
+
+- New `common/decisions/INS.include` puts `$ai_civil_war_decision_cap()` on
+  `INS_launch_revolution`.
+- `events/TAOG_Indonesia.include` no longer gates `INS_communist_events.4`. It
+  logs `cw_event INS_communist_events.1` in option a of `.1`, the option that
+  holds the war. Not in `immediate`: option b ("give up") starts no war and
+  would have logged a fuse that never fired.
+- Both `docs/gdd/Civil Wars.md` name the decision; ticket 09 has a comment.
+
+Checked on the compiled files: against their sources, `INS.txt` adds only the
+zero-weight modifier and `TAOG_Indonesia.txt` adds only the log block (apart
+from the compiler header, line endings and three one-line `country_event` calls
+it re-wraps, as it did before this ticket). Both mods compile with zero errors;
+the fuse guard reports no new fuses.
+
+Not seen in game: the AI holding back and then launching, the log line, the
+human player's launch. These are ticked as far as the compiled script shows.
+
+Limits:
+
+- The cap is checked at launch. A war that starts in the 12 hours before the
+  target gets `.1` does not stop this one.
+- `INS_abandon_mission` has no `ai_will_do`, so a waiting AI may drop the
+  target and prepare again later. Not tested in game.

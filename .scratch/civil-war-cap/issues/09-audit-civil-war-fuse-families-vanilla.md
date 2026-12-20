@@ -38,6 +38,10 @@ Notes from the ticket 08 pass:
 
 ## Comments
 
+- 2026-12-20 (ticket 15): `INS_communist_events.4` is named below as a fuse by
+  mistake; it only notifies the target's overlord. The fuse is the decision
+  `INS_launch_revolution`.
+
 Partial (branch feat/civil-wars). Gated this pass:
 - SIA khana-ratsadon: activation gate on
   `SIA_khana_ratsadon_military_coup_mission` /
