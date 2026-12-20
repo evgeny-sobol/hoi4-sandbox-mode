@@ -61,11 +61,10 @@ unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
 - **USA fascist draft only**: the fascist-America arc is authored as a spec
   (`draft`, no `number`) and is parked. Removing it from the code (commit
   `3a48253`) deleted its events file, its pin game-rule option and its pin
-  trigger, so arc id 7 is no longer dispatchable; `sandbox_scenario_maybe_repick()`
-  still tests `country_exists(USA) and 7 not in ...`, which is harmless
-  because `sandbox_set_targets()`, `sandbox_seed_actors()` and the tick
-  dispatcher have no id-7 branch. The spec stays for when the regime-flip
-  design is reworked. The shipped USA arc is Arc 12 (communist America),
+  trigger, so arc id 7 is not dispatchable, and neither the pick nor the
+  repick may offer it: an id with no targets, ladder or derail would hold the
+  director in `smolder` for the rest of the session. The spec stays for when
+  the regime-flip design is reworked. The shipped USA arc is Arc 12 (communist America),
   and HUN ships as Arc 10, so no aggressor is excluded from the pool any
   more; a country may carry more than one arc (ADR-0014).
 
@@ -98,6 +97,8 @@ compares each spec's mtime against its aggressor's focus-graph snapshot
 (`docs/gdd/National Focuses/<stem>.md`), so running it without first
 re-exporting the graphs via `.scratch/scripts/export_focus_graphs.py` fails
 with `stale focus graph` rather than reading a stale prerequisite map.
+Both `build` and `--check` also fail when the hand catalog offers an id
+(`eligible[].add(N)`) that no spec with a `number` declares.
 
 ```toml
 id = "nazi_germany_scenario" # slug; identity (matches <id>.toml or <aggressor>_<id>.toml)
@@ -456,8 +457,8 @@ which the next tick consumes for the same repick.
 On a random session the repick appends the arc to `global.sandbox_derailed_arcs[]`,
 clears every country's `scenario_enemies[]`, and rolls a fresh arc over the
 eligible, never-derailed wired ids (equal weights, like the initial pick;
-ids 1-6 and 8-19 ship, 7 is the parked USA draft with no dispatchable
-branches). Nothing eligible
+ids 1-6 and 8-19 ship, 7 is the parked USA draft and is never offered).
+Nothing eligible
 logs `sc_repick none_eligible` plus a `sc_repick_detail` line naming the
 `country_exists` flags. Pinned sessions (`sandbox_scenario_pin == 1`) go quiet:
 the phase stays 3 and nothing is repicked.

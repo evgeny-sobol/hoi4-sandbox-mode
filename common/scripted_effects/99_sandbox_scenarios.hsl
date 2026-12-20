@@ -244,8 +244,6 @@ sandbox_scenario_maybe_repick():
       gen_communist_france_scenario_eligible()
     if 19 not in global.sandbox_derailed_arcs[]:
       gen_communist_britain_scenario_eligible()
-    if country_exists(USA) and USA->is_ai(yes) and 7 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(CAN) and not USA->has_war_with(MEX):
-      eligible[].add(7)
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next

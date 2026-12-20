@@ -1,6 +1,6 @@
 # 50 - The repick offers the parked arc 7
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -27,8 +27,49 @@ A repick offers only arcs that are wired, in both mods. The draft spec stays.
 
 ## Acceptance criteria
 
-- [ ] The repick of both mods cannot draw id 7.
-- [ ] The other leftover id-7 branches (the goal-expired telemetry hook) are gone, or the ticket answer says why one stays.
-- [ ] A static check fails when the pick or the repick offers an id that no spec with a `number` declares.
-- [ ] `docs/gdd/Scenarios.md` no longer calls the leftover harmless; both mods agree.
-- [ ] Both mods compile with zero errors and `build_scenario_catalog.py --check` is in sync.
+- [x] The repick of both mods cannot draw id 7.
+- [x] The other leftover id-7 branches (the goal-expired telemetry hook) are gone, or the ticket answer says why one stays.
+- [x] A static check fails when the pick or the repick offers an id that no spec with a `number` declares.
+- [x] `docs/gdd/Scenarios.md` no longer calls the leftover harmless; both mods agree.
+- [x] Both mods compile with zero errors and `build_scenario_catalog.py --check` is in sync.
+
+## Answer
+
+Changes:
+
+- Both mods: the hand-written `eligible[].add(7)` arm is removed from
+  `sandbox_scenario_maybe_repick()`.
+- The vanilla goal-expired id-7 branch was not produced from any source:
+  `tools/extract_arc_hooks.py` copied it over from the previous output file
+  (`preserve_unnumbered_arcs`), only so that a drawable draft arc kept its
+  telemetry. That function is deleted from the core generator and both hook files
+  are regenerated. No id-7 branch is left. Rt56 had none.
+- Side effect in vanilla: `99_sandbox_arc_hooks.hsl` had not been regenerated
+  since commit `5f19417` and stopped at arc 7, so it now also carries the
+  `sc_goal_end` gates for arcs 8-19. These are log lines only. The Rt56 file is
+  unchanged by the regeneration.
+- `build_scenario_catalog.py` (`build` and `--check`) fails on an
+  `eligible[].add(N)` in the hand catalog when no spec with a `number` declares
+  N. Unit test: `test_offered_id_without_numbered_spec_fails`.
+- `docs/gdd/Scenarios.md` in both mods says the draft is never offered and why.
+
+Checked:
+
+- Both mods compile with exit 0 and no errors; the compiled scenario effects
+  hold no id-7 offer and the compiled hooks no id-7 branch.
+- Builder tests 100/100; `--check` in sync for both mods (19 and 23 specs);
+  sync drift 0 for both.
+- On a temporary copy of each mod with the hand catalog from `HEAD`, `--check`
+  exits 1 with `offers arc 7, which no spec with a number declares` (vanilla
+  line 248, Rt56 line 437); with the new catalog the same copy passes.
+- The `.scratch/scripts/check_*.py` results are the same before and after.
+
+Not seen in a game session: no repick was run in the game, and the new vanilla
+`sc_goal_end` lines for arcs 8-19 have not been seen in a log.
+
+Limits:
+
+- A save that already holds `sandbox_scenario=7` stays parked; this change only
+  stops new draws.
+- The static check reads literal `eligible[].add(N)` lines of the hand catalog.
+  It does not follow a direct `sandbox_scenario = N` assignment (none exists).

@@ -53,7 +53,87 @@ sandbox_arc_wargoal_expire_hook():
     else:
       if tag(ENG | USA | IRE):
         $sandbox_log_sc(sc_goal_end, goal_expired)
-  if global.sandbox_scenario == 7:
+  if global.sandbox_scenario == 8:
     if global.sandbox_target_variant == 0:
-      if tag(USA | CAN | MEX):
+      if tag(POL | LIT | LAT | EST):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(POL | CZE | LIT):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 9:
+    if global.sandbox_target_variant == 0:
+      if tag(ROM | BUL | HUN):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(ROM | BUL | GRE | TUR):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 10:
+    if global.sandbox_target_variant == 0:
+      if tag(HUN | AUS):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(HUN | AUS | CZE):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 11:
+    if global.sandbox_target_variant == 0:
+      if tag(PER | AFG):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(PER | AFG | IRQ):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 12:
+    if global.sandbox_target_variant == 0:
+      if tag(USA | ENG | FRA):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(USA | JAP | GER):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 13:
+    if global.sandbox_target_variant == 0:
+      if tag(TUR | GRE | IRQ):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(TUR | GRE | YUG):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 14:
+    if global.sandbox_target_variant == 0:
+      if tag(BRA | BOL | URG):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(BRA | BOL | CHL):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 15:
+    if global.sandbox_target_variant == 0:
+      if tag(CHI | SIK | XSM | TIB):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(CHI | MAN | JAP):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 16:
+    if global.sandbox_target_variant == 0:
+      if tag(GER | BEL | LUX | FRA):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(GER | POL | SOV):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 17:
+    if global.sandbox_target_variant == 0:
+      if tag(SOV | CAN | USA):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(SOV | MAN | JAP):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 18:
+    if global.sandbox_target_variant == 0:
+      if tag(FRA | ENG | GER):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(FRA | ITA | SPR):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+  if global.sandbox_scenario == 19:
+    if global.sandbox_target_variant == 0:
+      if tag(ENG | GER):
+        $sandbox_log_sc(sc_goal_end, goal_expired)
+    else:
+      if tag(ENG | USA):
         $sandbox_log_sc(sc_goal_end, goal_expired)
