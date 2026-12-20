@@ -464,6 +464,13 @@ logs `sc_repick none_eligible` plus a `sc_repick_detail` line naming the
 `country_exists` flags. Pinned sessions (`sandbox_scenario_pin == 1`) go quiet:
 the phase stays 3 and nothing is repicked.
 
+Decision (2026-12-20): `none_eligible` is final for the session. A repick runs
+only when an arc ends, so once the pool is empty no arc runs again, even if an
+arc becomes eligible later (for example once its aggressor's war with a target
+is over). A vanilla session run to mid-1950 hit `none_eligible` in April 1943
+and ran no arc after it; this was reviewed and kept. Do not add a periodic retry
+without revisiting this decision.
+
 ### Force assessment, buildup, and restraint
 
 While an arc is active (`smolder` through `peak`), `sandbox_update_force_assessment()`
