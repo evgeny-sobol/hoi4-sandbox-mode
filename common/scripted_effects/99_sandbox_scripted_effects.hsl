@@ -1172,8 +1172,6 @@ sandbox_log_waiting_cw_fuses():
     if sandbox_civil_war_ai_blocked():
       if original_tag($AST) and sandbox_ast_veterans_fuse_ready():
         $sandbox_log_cw_defer(on_daily_AST)
-      if sandbox_jap_sfl_fuse_ready():
-        $sandbox_log_cw_defer(sfl.1)
 
 
 reset_tyranny_for_new_ruler():
