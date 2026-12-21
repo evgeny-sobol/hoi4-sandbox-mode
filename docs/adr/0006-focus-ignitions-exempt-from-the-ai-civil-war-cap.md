@@ -9,3 +9,6 @@ plus any focus ignitions. Rejected: keeping focuses under the cap (blocks a
 deliberate AI choice, and the cap never stopped the real pile-up); recording
 each war's origin so focus wars neither count nor block (needs persistent
 origin memory that the state counter deliberately does not keep).
+
+Amended by ADR-0016: a running focus ignition occupies the slot only until
+it becomes a protracted civil war (12 months).

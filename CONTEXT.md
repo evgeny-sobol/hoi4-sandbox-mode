@@ -214,9 +214,16 @@ _Avoid_: great power, big country (a major is not a world power)
 **Civil-war cap**:
 The limit of one concurrent civil war for the AI: while one war runs, the AI
 starts no new event/mission ignition. A focus ignition is exempt, and so is a
-war the live arc requires, but either one still occupies the slot. The Spanish
-Civil War is exempt and takes no slot.
+war the live arc requires, but either one still occupies the slot until it
+becomes a protracted civil war. The Spanish Civil War is exempt and takes no
+slot.
 _Avoid_: limit, threshold
+
+**Protracted civil war**:
+A civil war that has run for 12 months or longer. It no longer occupies the
+slot of the civil-war cap, whatever started it. An arc whose aggressor fights
+one derails; an arc may allow its aggressor a longer war before that.
+_Avoid_: stalled war, long war, frozen war
 
 **Focus ignition**:
 A civil war that starts from a national-focus completion reward, directly or

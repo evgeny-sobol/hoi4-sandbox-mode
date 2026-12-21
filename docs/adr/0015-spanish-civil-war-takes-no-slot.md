@@ -1,6 +1,6 @@
 # The Spanish Civil War does not take the civil-war slot
 
-Status: accepted
+Status: accepted, amended by ADR-0016
 
 ## Context
 
