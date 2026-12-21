@@ -794,6 +794,124 @@ reset_honor_for_new_ruler():
   reroll_leader_rival()
 
 
+# THIS = a subject, on its weekly pass. The flag lives 8 days so that it covers
+# the gap to the next pass; it is never cleared for no longer being a subject,
+# which is exactly what the settle test looks for.
+sandbox_honor_remember_overlord():
+  set_country_flag:
+    flag(sandbox_honor_was_subject)
+    value(1)
+    days(8)
+  OVERLORD:
+    probe_overlord = THIS
+  &sandbox_was_overlord = probe_overlord
+
+
+# A member's walk-out is charged an hour after the call, because what forced it
+# may only show by then (docs/gdd/Honor System.md "Leaving a faction").
+# THIS = the leaver, FROM = the leader; the hook sets probe_overlord (0 when the
+# leaver is nobody's subject).
+sandbox_honor_book_exit():
+  set_country_flag(sandbox_honor_exit_pending)
+  # The charge expires with this flag, which lives a day like the marks the
+  # settle tests read.
+  set_country_flag:
+    flag(sandbox_honor_exit_fresh)
+    value(1)
+    days(1)
+  &sandbox_exit_leader = FROM
+  &sandbox_exit_disbanded = 0
+  &sandbox_exit_overlord = probe_overlord
+  &sandbox_exit_overlord_in = probe_overlord_in
+  &sandbox_exit_war = 0
+  if FROM->has_war():
+    &sandbox_exit_war = 1
+  country_event:
+    id(sandbox_honor_exit.1)
+    hours(1)
+
+
+# THIS = a leader leaving its own faction, which disbands it. A charge booked
+# against it in the last hour was no walk-out. Marking it now, and not reading
+# the leader an hour later, keeps a walk-out from a faction it founds after this
+# one charged (the sandbox_honor_left_faction flag lives a whole day).
+sandbox_honor_excuse_members():
+  for every_other_country():
+    if has_country_flag(sandbox_honor_exit_pending) and sandbox_exit_leader == PREV:
+      &sandbox_exit_disbanded = 1
+
+
+# THIS = the leaver. Drops or charges its pending exit. Nothing if the leader has
+# disbanded the faction since the call: that goes first, like the dissolved
+# branch at the call, so it uses up no mark and the order of the engine's calls
+# does not change the result. Nothing either for a country set free, or for a
+# subject whose overlord has left that faction too. "Has left" is out of it now,
+# and either a member at our call or seen leaving it (the engine may call the
+# overlord first); an overlord that was never a member has not. A country is also
+# free when it stopped being a subject in the last 8 days and the faction it left
+# is its former overlord's: led by it, still holding it, or left by it within a
+# day.
+sandbox_honor_settle_exit():
+  clr_country_flag(sandbox_honor_exit_pending)
+  clr_country_flag(sandbox_honor_exit_fresh)
+  probe_from = sandbox_exit_leader
+  probe_former_subject = 0
+  if not is_subject() and has_country_flag(sandbox_honor_was_subject):
+    probe_ex = sandbox_was_overlord
+    if probe_ex == probe_from:
+      probe_former_subject = 1
+    if country_exists(probe_ex):
+      var:probe_ex:
+        if has_country_flag(sandbox_honor_left_faction) and sandbox_left_leader == probe_from:
+          probe_former_subject = 1
+      if country_exists(probe_from):
+        var:probe_from:
+          var:probe_ex:
+            if is_in_faction_with(PREV):
+              probe_former_subject = 1
+  probe_overlord = sandbox_exit_overlord
+  probe_overlord_left = 0
+  if probe_overlord != 0:
+    if sandbox_exit_overlord_in == 1:
+      probe_overlord_left = 1
+    if country_exists(probe_overlord):
+      var:probe_overlord:
+        if has_country_flag(sandbox_honor_left_faction) and sandbox_left_leader == probe_from:
+          probe_overlord_left = 1
+      if country_exists(probe_from):
+        var:probe_from:
+          var:probe_overlord:
+            if is_in_faction_with(PREV):
+              probe_overlord_left = 0
+  # Either of the freed tests excuses one exit: both flags are used up with it.
+  if sandbox_exit_disbanded == 1:
+    $sandbox_log_leave_skip(honor_leave_skip_dissolved)
+  elif has_country_flag(sandbox_honor_freed):
+    clr_country_flag(sandbox_honor_freed)
+    clr_country_flag(sandbox_honor_was_subject)
+    $sandbox_log_leave_skip(honor_leave_skip_freed)
+  elif probe_former_subject == 1:
+    clr_country_flag(sandbox_honor_was_subject)
+    $sandbox_log_leave_skip(honor_leave_skip_former_subject)
+  elif probe_overlord_left == 1:
+    $sandbox_log_leave_skip(honor_leave_skip_overlord)
+  elif sandbox_exit_war == 1:
+    sandbox_log_other = probe_from
+    $add_honor(-30, honor_leave_faction_war)
+  else:
+    sandbox_log_other = probe_from
+    $add_honor(-10, honor_leave_faction_peace)
+
+
+# THIS = a country whose booked charge outlived sandbox_honor_exit_fresh, so its
+# event did not run. Dropped, not charged: by now the marks that tell a forced
+# exit from a walk-out are gone (docs/gdd/Honor System.md "Leaving a faction").
+sandbox_honor_expire_exit():
+  clr_country_flag(sandbox_honor_exit_pending)
+  probe_from = sandbox_exit_leader
+  $sandbox_log_leave_skip(honor_leave_skip_expired)
+
+
 # Roll the cooldown that holds the slot after a capped civil war ends
 # (docs/gdd/Civil Wars.md "Cooldown"). Global: one slot, one cooldown.
 sandbox_civil_war_roll_cooldown():

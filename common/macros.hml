@@ -24,9 +24,10 @@ macro sandbox_log_honor(_event_):
     $sandbox_log(_event_)
 
 # on_leave_faction (docs/gdd/Honor System.md "Leaving a faction"). A skipped
-# charge changes nothing, so the line is flat and the event name says why.
+# charge changes nothing, so the line is flat and the event name says why. The
+# caller sets probe_from to the faction leader: the delayed event has no FROM.
 macro sandbox_log_leave_skip(_event_):
-  sandbox_log_other = FROM
+  sandbox_log_other = probe_from
   sandbox_log_old = honor
   sandbox_log_new = honor
   sandbox_log_delta = 0
@@ -38,7 +39,7 @@ macro sandbox_log_leave_skip(_event_):
 # hook; FROM goes through a temporary like `other=` in sandbox_log().
 macro sandbox_log_leave_probe(_branch_):
   if has_global_flag(sandbox_log_honor):
-    log("#sandbox [GetDateText] [THIS.GetTag] honor_leave_probe from=[?probe_from.GetTag] from_leads=[?probe_from_leads|.0] from_in=[?probe_from_in|.0] root_in=[?probe_root_in|.0] branch=_branch_ t=[?months_elapsed]")
+    log("#sandbox [GetDateText] [THIS.GetTag] honor_leave_probe from=[?probe_from.GetTag] from_leads=[?probe_from_leads|.0] from_in=[?probe_from_in|.0] root_in=[?probe_root_in|.0] subject=[?probe_subject|.0] overlord_in=[?probe_overlord_in|.0] freed=[?probe_freed|.0] was_subject=[?probe_was_subject|.0] branch=_branch_ t=[?months_elapsed]")
 
 macro sandbox_log_tyranny(_event_):
   if has_global_flag(sandbox_log_tyranny):

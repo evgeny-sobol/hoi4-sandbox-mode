@@ -67,6 +67,13 @@ on_actions:
         # scenario-join events; they must not outlive the week.
         clr_country_flag(sandbox_honor_skip_leave_faction)
         clr_country_flag(sandbox_honor_scenario_exit)
+        # end_puppet fires neither on_subject_free nor on_release_as_free, so a
+        # country set free by it is known only from having been a subject.
+        if is_subject(yes):
+          sandbox_honor_remember_overlord()
+        # A booked charge whose event never ran must not wait for the next exit.
+        if has_country_flag(sandbox_honor_exit_pending) and not has_country_flag(sandbox_honor_exit_fresh):
+          sandbox_honor_expire_exit()
         update_country_leader_traits()
         update_honor_gain_monthly_factor()
         update_tyranny_gain_monthly_factor()
@@ -220,6 +227,23 @@ on_actions:
   on_leave_faction:
     effect:
       if is_sandbox_mode_on():
+        # One pending charge per country: a second exit settles the first before
+        # any of its data is overwritten, or drops it if it has expired.
+        if has_country_flag(sandbox_honor_exit_pending):
+          if has_country_flag(sandbox_honor_exit_fresh):
+            sandbox_honor_settle_exit()
+          else:
+            sandbox_honor_expire_exit()
+        # Read by a subject's booked charge: its overlord left this faction too.
+        set_country_flag:
+          flag(sandbox_honor_left_faction)
+          value(1)
+          days(1)
+        &sandbox_left_leader = FROM
+        # The engine calls the members of a disbanding faction first, while FROM
+        # still leads it, and the leader after them in the same hour.
+        if tag(FROM):
+          sandbox_honor_excuse_members()
         # What the engine shows at this very call, for the diagnostic line
         # (docs/gdd/Honor System.md "Leaving a faction").
         probe_from = FROM
@@ -232,6 +256,21 @@ on_actions:
         probe_root_in = 0
         if is_in_faction(yes):
           probe_root_in = 1
+        probe_subject = 0
+        probe_overlord = 0
+        probe_overlord_in = 0
+        if is_subject(yes):
+          probe_subject = 1
+          OVERLORD:
+            probe_overlord = THIS
+            if is_in_faction_with(FROM):
+              probe_overlord_in = 1
+        probe_freed = 0
+        if has_country_flag(sandbox_honor_freed):
+          probe_freed = 1
+        probe_was_subject = 0
+        if has_country_flag(sandbox_honor_was_subject):
+          probe_was_subject = 1
         if has_country_flag(sandbox_honor_skip_leave_faction):
           clr_country_flag(sandbox_honor_skip_leave_faction)
           $sandbox_log_leave_probe(released)
@@ -261,14 +300,14 @@ on_actions:
           # The faction is gone already, so nobody walked out on it.
           $sandbox_log_leave_probe(dissolved)
           $sandbox_log_leave_skip(honor_leave_skip_dissolved)
-        elif FROM->has_war():
-          $sandbox_log_leave_probe(war)
-          sandbox_log_other = FROM
-          $add_honor(-30, honor_leave_faction_war)
         else:
-          $sandbox_log_leave_probe(peace)
-          sandbox_log_other = FROM
-          $add_honor(-10, honor_leave_faction_peace)
+          # A member walked out, or something made it: book the charge and
+          # decide an hour later.
+          if FROM->has_war():
+            $sandbox_log_leave_probe(booked_war)
+          else:
+            $sandbox_log_leave_probe(booked_peace)
+          sandbox_honor_book_exit()
 
   # ROOT = joining country, FROM = caller / country whose war was joined
   on_join_allies:
@@ -319,6 +358,29 @@ on_actions:
     effect:
       if is_sandbox_mode_on():
         sandbox_feud_war_spirit()
+
+  # ROOT = the freed country, FROM = the previous overlord. Marks it for a day:
+  # a faction exit forced by the same script costs it no Honor. The booked charge
+  # reads the flag, so it does not matter which of the two the engine calls first.
+  on_subject_free:
+    effect:
+      if is_sandbox_mode_on():
+        set_country_flag:
+          flag(sandbox_honor_freed)
+          value(1)
+          days(1)
+
+  # ROOT = subject, FROM = overlord. Diagnostic only, decides nothing: a later run
+  # shows whether end_puppet fires it (the engine exposes no autonomy state name).
+  on_subject_autonomy_level_change:
+    effect:
+      if is_sandbox_mode_on():
+        if has_global_flag(sandbox_log_honor):
+          probe_from = FROM
+          probe_subject = 0
+          if is_subject(yes):
+            probe_subject = 1
+          log("#sandbox [GetDateText] [THIS.GetTag] honor_autonomy_probe from=[?probe_from.GetTag] subject=[?probe_subject|.0] autonomy_ratio=[?autonomy_ratio|.2] t=[?months_elapsed]")
 
   # ROOT = released nation, FROM = releaser
   on_release_as_free:
