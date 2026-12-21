@@ -805,34 +805,77 @@ sandbox_civil_war_cooldown_tick():
 
 
 # Distinct original_tags with has_civil_war, except SPR: the Spanish Civil War
-# takes no slot (ADR-0015), and every side of it has that original_tag. seen[]
-# is rebuilt from scratch every call (docs/gdd/Civil Wars.md).
-# every_country_with_original_tag uses the candidate's original_tag, so a
-# government and its rebels count as one slot.
+# takes no slot (ADR-0015), and every side of it has that original_tag. A war
+# stops counting after 12 months, while it runs on (ADR-0016). seen[] holds the
+# counted tags and is rebuilt from scratch every call (docs/gdd/Civil Wars.md).
 #
-# Do not bind a loop variable on every_country_with_original_tag: that
-# parameter is evaluated in THIS (the civil-war country). Binding `sib`
-# would compile `cty` to PREV - the on_weekly/on_civil_war_end ROOT -
-# and the rebel tags of one war would each take a slot.
+# The only state kept between calls is one entry per running war:
+# sandbox_civil_war_wars[] (the original tag) and, at the same index,
+# sandbox_civil_war_starts[] (month first seen; -1 once protracted and logged).
+# Both are rebuilt here, so a war nobody fights any more drops out. An entry
+# names the static country of the original tag, not the side that happens to
+# fight: the engine hands an annexed Dxx tag to a later war.
+# Hence PREV->original_tag(PREV): the side's original tag against that static
+# country. The other way round would name the side's own tag, a Dxx for a rebel.
+#
+# Months are HAI's, whose pulses also run this recount and the cooldown tick;
+# months_elapsed is per country.
 update_sandbox_civil_war_count():
   sandbox_cw_old = global.sandbox_civil_war_count
   global.&sandbox_civil_war_count = 0
   global.&sandbox_civil_war_seen[].clear()
-  for cty in every_country():
+  sandbox_cw_now = HAI.months_elapsed
+  sandbox_cw_prev_wars[].clear()
+  sandbox_cw_prev_starts[].clear()
+  sandbox_cw_protracted[].clear()
+  # Undefined before the first recount of a session or of an older save.
+  if global.sandbox_civil_war_wars[].size() > 0:
+    for sandbox_cw_war, sandbox_cw_idx in global.sandbox_civil_war_wars[]:
+      sandbox_cw_prev_wars[].add(sandbox_cw_war)
+      sandbox_cw_prev_starts[].add(global.sandbox_civil_war_starts[sandbox_cw_idx])
+  global.&sandbox_civil_war_wars[].clear()
+  global.&sandbox_civil_war_starts[].clear()
+  for every_country():
     if has_civil_war() and not original_tag($SPR):
+      # A government and its rebels share one entry and one slot.
       already = 0
-      for every_country_with_original_tag():
-        raw original_tag_to_check = cty
-        if THIS in global.sandbox_civil_war_seen[]:
-          already = 1
+      for sandbox_cw_war, _ in global.sandbox_civil_war_wars[]:
+        var:sandbox_cw_war:
+          if PREV->original_tag(PREV):
+            already = 1
       if already == 0:
-        global.&sandbox_civil_war_seen[].add(cty)
-        global.&sandbox_civil_war_count += 1
-  if global.sandbox_civil_war_count != sandbox_cw_old:
-    $sandbox_log_cw_snapshot(cw_count)
-  # The slot just freed: hold it behind a fresh random cooldown.
+        sandbox_cw_anchor = THIS
+        if is_dynamic_country():
+          for every_possible_country():
+            if not is_dynamic_country() and PREV->original_tag(PREV):
+              sandbox_cw_anchor = THIS
+        sandbox_cw_start = sandbox_cw_now
+        for sandbox_cw_war, sandbox_cw_idx in sandbox_cw_prev_wars[]:
+          var:sandbox_cw_war:
+            if PREV->original_tag(PREV):
+              sandbox_cw_start = sandbox_cw_prev_starts[sandbox_cw_idx]
+        if sandbox_cw_start >= 0:
+          # Subtract into a temp first: the game rejects MATH in check_variable.
+          sandbox_cw_age = sandbox_cw_now - sandbox_cw_start
+          if sandbox_cw_age >= 12:
+            sandbox_cw_start = -1
+            sandbox_cw_protracted[].add(sandbox_cw_anchor)
+          else:
+            global.&sandbox_civil_war_seen[].add(THIS)
+            global.&sandbox_civil_war_count += 1
+        global.&sandbox_civil_war_wars[].add(sandbox_cw_anchor)
+        global.&sandbox_civil_war_starts[].add(sandbox_cw_start)
+  # The slot just freed: hold it behind a fresh random cooldown. Rolled before
+  # the log lines so their cool= shows it.
   if sandbox_cw_old > 0 and global.sandbox_civil_war_count == 0:
     sandbox_civil_war_roll_cooldown()
+  for sandbox_cw_war, _ in sandbox_cw_protracted[]:
+    var:sandbox_cw_war:
+      $sandbox_log_cw_protracted()
+  # A war that turned protracted gets its cw_count even when another war
+  # started in the same recount and the number did not move.
+  if global.sandbox_civil_war_count != sandbox_cw_old or sandbox_cw_protracted[].size() > 0:
+    $sandbox_log_cw_snapshot(cw_count)
 
 
 # ---------------------------------------------------------------------------

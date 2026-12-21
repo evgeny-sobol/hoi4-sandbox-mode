@@ -445,6 +445,7 @@ macro ai_civil_war_root_modifier():
 #   cw_pulse / cw_count  - census; pulse `N->N` is not a weekly delta, use `cw=`
 #   cw_declare / cw_end  - a civil war started or ended; ai=0 if either side is
 #   the player. Spain takes no slot, so its lines keep the count (ADR-0015)
+#   cw_protracted - a war reached 12 months and stopped counting (ADR-0016)
 #   cw_ignition / cw_root - focus complete; ai=0 is the player (cap does not block)
 #   cw_defer - Pattern C skip this tick (mission +8, BoP, AST daily)
 #   cw_event - the fuse actually fired (election option, ITA retry; Spain logs it
@@ -463,6 +464,16 @@ macro sandbox_log_cw_snapshot(_event_):
       sandbox_cw_base = 0
     $sandbox_cw_set_cool()
     log("#sandbox [GetDateText] [THIS.GetTag] _event_ [?sandbox_cw_old|.0]->[?global.sandbox_civil_war_count|.0] cw=[?global.sandbox_civil_war_count|.0] cap=[?sandbox_cw_cap|.0] ignition_base=[?sandbox_cw_base|.0] cool=[?sandbox_cw_cool|.0] t0=[?global.sandbox_civil_war_seen^0.GetTag] t1=[?global.sandbox_civil_war_seen^1.GetTag] t2=[?global.sandbox_civil_war_seen^2.GetTag] t3=[?global.sandbox_civil_war_seen^3.GetTag] t=[?months_elapsed] home=[?tyranny_home|.1]")
+
+# Runs in the static country of the war's original tag, which may be annexed;
+# t= is the recount's month.
+macro sandbox_log_cw_protracted():
+  if is_sandbox_mode_on() and has_global_flag(sandbox_log_civil_wars):
+    sandbox_cw_cap = 0
+    if sandbox_civil_war_cap_reached():
+      sandbox_cw_cap = 1
+    $sandbox_cw_set_cool()
+    log("#sandbox [GetDateText] [THIS.GetTag] cw_protracted cw=[?global.sandbox_civil_war_count|.0] cap=[?sandbox_cw_cap|.0] cool=[?sandbox_cw_cool|.0] t=[?sandbox_cw_now] home=[?tyranny_home|.1]")
 
 macro sandbox_log_cw_focus(_kind_, _focus_):
   hidden_effect:
