@@ -84,11 +84,13 @@ initialize_new_country_leader():
   else:
     &honor = randi(-100, 100)
   &prev_honor = 999
+  # The parent is the static country of this country's original tag. Inside
+  # PREV (this country), PREV is the candidate; THIS would be this country
+  # itself, and every static country would then match.
   sandbox_parent = 0
-  for cty in every_other_country():
-    if PREV->original_tag(THIS):
-      PREV:
-        sandbox_parent = PREV
+  for every_other_country():
+    if PREV->original_tag(PREV):
+      sandbox_parent = THIS
   sandbox_log_slot = -1
   sandbox_log_other = sandbox_parent
   sandbox_log_old = 0
