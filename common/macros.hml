@@ -1240,7 +1240,7 @@ macro sandbox_submit_drop_guarantees(_agg_):
 macro sandbox_submit_record():
   if THIS not in global.sandbox_submitted_targets[]:
     global.&sandbox_submitted_targets[].add(THIS)
-    $sandbox_log_sc(sc_submit, THIS.GetTag)
+    $sandbox_log_sc(sc_submit, yielded)
   sandbox_scenario_check_appeasement()
 
 # Every live declared target has yielded: the `Appeasement` condition. A target
