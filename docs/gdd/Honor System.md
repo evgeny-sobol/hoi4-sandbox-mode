@@ -176,9 +176,32 @@ Same hook, with the member as ROOT and the leader as FROM, charged through `FROM
 
 ### Withdrawing a guarantee without war: -10
 
-Detected in the weekly update by diffing `guaranting[]` against last week's snapshot (`apply_honor_for_dropped_obligations()`, event `honor_withdraw_guarantee`); only the guarantor can withdraw a guarantee, so the penalty is attributable. Skip it if the partner disappeared for reasons outside our control: it was annexed, capitulated, became our subject, joined our faction, or we are already at war with it (that case is the -40 above). Every drop that is charged is also recorded in the 6-month window, which is where the later -30 comes from.
+Detected in the weekly update by diffing `guaranting[]` against last week's snapshot (`apply_honor_for_dropped_obligations()`, event `honor_withdraw_guarantee`); the penalty is charged to the guarantor, which is right for a drop made in diplomacy but not always for one made by a script (see "Guarantees ended by a script" below). Skip it if the partner disappeared for reasons outside our control: it was annexed, capitulated, became our subject, joined our faction, or we are already at war with it (that case is the -40 above). Every drop that is charged is also recorded in the 6-month window, which is where the later -30 comes from.
 
 Cancelling a non-aggression pact carries **no immediate penalty**: either side may have cancelled it and the game does not report who. The drop is still recorded in the 6-month window, so a war that follows is charged the full -50. Known limitation: a pact partner who cancels and attacks *us* is charged by their own `on_declare_war`; we are not charged anything.
+
+### Guarantees ended by a script (known gap, ticket 57)
+
+The weekly diff sees that a guarantee is gone, not who ended it, and charges the guarantor in every case. Scripts end guarantees too (`diplomatic_relation = { country = X relation = guarantee active = no }`), and the choice is not always the guarantor's. What the sources establish (ticket `scenario-engine-regressions/57-guarantee-dropped-by-the-other-side-costs-honor`; the list of every site is in `.scratch/scenario-engine-regressions/57-guarantee-drop-sites.md`):
+
+- The block ends the guarantee that the **scope country gives to `country =`**. Seen in `india.421.a` (the block runs in ENG with `country = RAJ`, and the log charges ENG with `other=RAJ`) and in a vanilla focus that tests `BEL = { has_guaranteed = FRA }` before dropping `country = FRA` in the BEL scope. Whether a call from the other side would end the same guarantee is not established.
+- The engine gives no way to read who took the step. The on_action documentation lists no event for a guarantee or a diplomatic relation; `has_guaranteed` and `is_guaranteed_by` read the state only; the decision `AFG_rescind_the_turkish_afghan_defense_treaty` leaves no flag or event behind.
+- The only mark of a betrayed side is the opinion modifier `betrayed_guarantee` (-100 for 36 months). No game script adds it; one Rt56 decision, `AFG_rescind_the_turkish_afghan_defense_treaty`, adds it to the country that did not take the decision (`hoi4.exe` also names it, what the engine does with it is not known). `has_opinion_modifier` is documented as "check if a country has the opinion modifier", and every script in the game and in Rt56 uses it as `has_opinion_modifier = NAME`, with no target.
+- Who chooses, over the 181 active sites of the game and Rt56 together (the scan reads literal `diplomatic_relation` blocks only):
+
+| Who chooses                      | Sites | Examples                                                                                                                                          |
+|----------------------------------|-------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| the guarantor                    |    50 | a focus of the guarantor; `india.421.a` (ENG drops RAJ, PAK, BRM)                                                                                 |
+| the guaranteed country           |    21 | `BEL_repudiate_treaty_with_france`; `TUR_the_anglo_turkish_agreement`                                                                             |
+| both, one drop each              |     2 | `AFG_rescind_the_turkish_afghan_defense_treaty` (the taker's own, the other side's)                                                               |
+| a third country                  |    16 | Rt56 focuses of Honduras, Peru, Venezuela and Brazil end USA's guarantees                                                                         |
+| no one                           |    10 | `on_capitulation` (France revokes its guarantees); Rt56 `on_government_change` and `on_startup` for TUR/AFG; the 1939.1.1 blocks of BEL, ENG, FRA |
+| an event recipient, not resolved |    81 | read each event: the recipient may be the guarantor, the guaranteed or a third country                                                            |
+| a variable scope, not resolved   |     1 | `bra_mercosul_expansao_focus`                                                                                                                     |
+
+- The Rt56 run to 1941-01-13 shows two of these: `TUR honor_withdraw_guarantee other=AFG` and `AFG honor_withdraw_guarantee other=TUR` in the same hour on 1940-11-04 (the decision took both guarantees; the log does not name the taker, so that AFG took it is an inference from `allowed = { original_tag = AFG }`), and `ENG honor_withdraw_guarantee` for RAJ, PAK and BRM on 1939-08-27 (`india.421.a`, a choice of the guarantor).
+
+Until the user picks a rule, every one of these is charged -10 to the guarantor and recorded in the 6-month window, as a drop in diplomacy is.
 
 ### Justifying a wargoal on a friend: -10 to start, then -5 per 30 pulses
 
