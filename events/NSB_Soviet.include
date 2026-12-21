@@ -1,4 +1,17 @@
-# No overlay. The SOV ignition focuses (SOV_left_opposition_coup /
+# No gate. The SOV ignition focuses (SOV_left_opposition_coup /
 # SOV_coup_detat / SOV_the_hands_do) queue these events, and their only AI path
 # is the focus, so they are exempt from the cap (docs/gdd/Civil Wars.md "Focus
-# exemption"). The vanilla on_daily_SOV fuse is player-only.
+# exemption"). The vanilla on_daily_SOV fuse is player-only. Each event logs
+# its own `cw_event`, so the line appears once whether the focus or the weekly
+# sandbox_retry_sov_civil_war_fuse fires it.
+country_event[id = NSB_soviet_communist_civil_war.001]:
+  immediate:
+    $sandbox_log_cw_event(NSB_soviet_communist_civil_war.001)
+
+country_event[id = NSB_soviet_communist_civil_war.003]:
+  immediate:
+    $sandbox_log_cw_event(NSB_soviet_communist_civil_war.003)
+
+country_event[id = NSB_Soviet_fascist_civil_war.001]:
+  immediate:
+    $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)

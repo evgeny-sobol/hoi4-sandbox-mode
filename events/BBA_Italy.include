@@ -3,3 +3,5 @@
 country_event[id = BBA_italy_civil_war.1]:
   +trigger:
     sandbox_civil_war_ai_allowed()
+  immediate:
+    $sandbox_log_cw_event(BBA_italy_civil_war.1)

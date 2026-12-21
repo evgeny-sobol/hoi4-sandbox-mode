@@ -1,3 +1,8 @@
-# No overlay. PER_revolution_events.1 is a focus ignition (PER_revive_old_ways)
+# No gate. PER_revolution_events.1 is a focus ignition (PER_revive_old_ways)
 # and is exempt from the cap and cooldown (docs/gdd/Civil Wars.md "Focus
-# exemption"). The event trigger is left as vanilla.
+# exemption"). The event trigger is left as vanilla. The event logs its own
+# `cw_event`, so the line appears once whether the mission timeout or the
+# weekly sandbox_retry_per_civil_war_fuse fires it.
+country_event[id = PER_revolution_events.1]:
+  +immediate:
+    $sandbox_log_cw_event(PER_revolution_events.1)

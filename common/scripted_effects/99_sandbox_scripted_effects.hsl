@@ -1134,13 +1134,18 @@ sandbox_delay_capped_cw_missions():
     sandbox_delay_capped_cw_missions_mod()
 
 
+# The weekly retries below log `cw_event` only for an event that does not log
+# itself. The ITA, ETH, SOV and PER events carry the line in their own
+# `immediate` (each mod's event overlay), so it is written once
+# whichever path fires them - the focus, the mission, the BoP range, or this
+# retry. The GRE and EST events do not, so their retries keep the line.
+
 # BoP on_activate fires once. If the cap skipped it, retry when a slot opens.
 sandbox_retry_ita_civil_war_fuse():
   if original_tag($ITA) and not has_civil_war() and not has_completed_focus(ITA_crush_opposition) and not has_country_flag(ITA_fascist_side_for_character_split_flag) and sandbox_ita_grand_council_total_control():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(BBA_italy_civil_war.1)
     else:
-      $sandbox_log_cw_event(BBA_italy_civil_war.1)
       country_event(BBA_italy_civil_war.1)
 
 
@@ -1149,7 +1154,6 @@ sandbox_retry_eth_civil_war_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(BBA_ethiopia_balance_of_power_events.01)
     else:
-      $sandbox_log_cw_event(BBA_ethiopia_balance_of_power_events.01)
       set_country_flag(ETH_rebellion_happened_flag)
       country_event:
         id(BBA_ethiopia_balance_of_power_events.01)
@@ -1170,13 +1174,10 @@ sandbox_retry_eth_civil_war_fuse():
 sandbox_retry_sov_civil_war_fuse():
   if original_tag($SOV) and is_ai(yes) and not has_civil_war() and not has_global_flag(SOV_soviet_civil_war) and not has_global_flag(SOV_soviet_civil_war_over):
     if has_completed_focus(SOV_left_opposition_coup):
-      $sandbox_log_cw_event(NSB_soviet_communist_civil_war.001)
       country_event(NSB_soviet_communist_civil_war.001)
     elif has_completed_focus(SOV_coup_detat):
-      $sandbox_log_cw_event(NSB_soviet_communist_civil_war.003)
       country_event(NSB_soviet_communist_civil_war.003)
     elif has_completed_focus(SOV_the_hands_do):
-      $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)
       country_event(NSB_Soviet_fascist_civil_war.001)
     elif has_country_flag(SOV_civil_war_triggered_flag):
       if sandbox_civil_war_ai_blocked() and not sandbox_arc_requires_soviet_war():
@@ -1199,7 +1200,6 @@ sandbox_retry_per_civil_war_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(PER_revolution_events.1)
     else:
-      $sandbox_log_cw_event(PER_revolution_events.1)
       country_event(PER_revolution_events.1)
 
 
