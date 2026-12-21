@@ -744,3 +744,10 @@ and surfaced as a raw key in the diplomacy tooltip. Game-rule
   ids 1-6 and 8-19, plus the parked USA draft).
 - Concurrent arcs.
 - Scenario behaviour in historical mode: sandbox-only.
+- A push that makes the Aggressor declare war at peak, for example an
+  `ai_strategy` `declare_war` toward the declared targets while restraint is
+  off. Deferred by the user on 2026-12-21. Without it, an arc whose focus tree
+  has no focus that declares the war relies on the AI using the arc's wargoal on
+  its own. Rt56 session of 2026-12-21: arc 16 `ottoman_restoration` held
+  `sc_goal tur_on_gre` from 1939-12 to 1940-10 at `ratio` 9.4-10.9 with
+  `hold=0`, TUR never declared, and the arc ended on `peak_timeout`.
