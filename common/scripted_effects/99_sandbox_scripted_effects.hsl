@@ -1100,8 +1100,13 @@ sandbox_cw_back_enrol():
     PREV.&cw_back_kin[].add(THIS)
     PREV.&sandbox_cw_kin = THIS
     PREV.&sandbox_cw_rival = 0
-    # The rival is a side of this war that fights the kin side. The second walk
-    # overrides the first, so a side of another government group wins.
+    # The rival is a side of this war that fights the kin side. A side of a
+    # listed pair takes its partner first (docs/adr/0018); the walks by original
+    # tag then override it, and the last of them overrides the first, so a side
+    # of another government group wins.
+    for every_country():
+      if sandbox_cw_pair_partner():
+        PREV.PREV.&sandbox_cw_rival = THIS
     for every_country_with_original_tag():
       raw original_tag_to_check = THIS
       if has_civil_war() and has_war_with(PREV):

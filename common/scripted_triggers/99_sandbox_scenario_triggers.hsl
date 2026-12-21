@@ -51,3 +51,11 @@ sandbox_arc_requires_soviet_war:
 # Vanilla has no extra host.
 sandbox_arc_tick_hosts:
   always(no)
+
+# The other side of a listed pair war (docs/adr/0018). THIS = the other side,
+# PREV = the side asked about. The shared backing code reads it in
+# sandbox_cw_kin_candidate and sandbox_cw_back_enrol. Vanilla has no war between
+# two static tags that read has_civil_war(): Spain and Romania keep one original
+# tag on both sides, so the list is empty.
+sandbox_cw_pair_partner:
+  always(no)

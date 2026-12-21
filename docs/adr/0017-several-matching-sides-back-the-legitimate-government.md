@@ -1,6 +1,6 @@
 # Several matching sides: back the legitimate government
 
-Status: accepted
+Status: accepted, amended by ADR-0018
 
 ## Context
 

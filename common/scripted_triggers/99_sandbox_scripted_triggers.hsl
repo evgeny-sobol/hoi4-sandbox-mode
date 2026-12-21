@@ -339,11 +339,21 @@ sandbox_cw_human_backer_eligible:
 # It must also not be at war with the major, and the ledger must hold no side of
 # that war yet: the choice is frozen, one side per war.
 #
+# A side of a listed pair war has no legitimate government to tell it from its
+# partner (docs/adr/0018): some scripts make a civil war between two static tags
+# with add_civil_war_target, so the sides have different original tags. Each mod
+# lists its pairs in `sandbox_cw_pair_partner` (THIS = the other side, PREV = the
+# side asked about; common/scripted_triggers/99_sandbox_scenario_triggers.hsl,
+# empty in vanilla). Such a side qualifies only when its partner does not rule
+# the major's government group and the ledger holds no side of the partner: a
+# major that matches both sides backs neither.
+#
 # THIS/PREV, not THIS/ROOT: the same body serves a walk (an `every_country()`
 # entered in the major's scope, where PREV is the major and ROOT may be HAI) and
 # a decision's `target_trigger`, reached as
 # `FROM->sandbox_cw_kin_candidate()` - there THIS becomes FROM and PREV stays
-# the human, so one body covers every call shape.
+# the human, so one body covers every call shape. Inside the nested walks THIS
+# is the other side, PREV the candidate and PREV.PREV the major.
 sandbox_cw_kin_candidate:
   has_civil_war()
   not tag(PREV)
@@ -361,6 +371,12 @@ sandbox_cw_kin_candidate:
     any_country_with_original_tag:
       raw original_tag_to_check = THIS
       THIS in PREV.PREV.cw_back_kin[]
+  NOT:
+    any_country:
+      sandbox_cw_pair_partner()
+      OR:
+        has_same_ideology_as_PREV()
+        THIS in PREV.PREV.cw_back_kin[]
 
 # Arc eligibility, named by a spec's `skip_if`: true = the director does not
 # pick the arc. Evaluated in the aggressor's scope.

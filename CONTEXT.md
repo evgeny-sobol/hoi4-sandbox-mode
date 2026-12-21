@@ -200,8 +200,8 @@ _Avoid_: patron, sponsor
 **Kin side**:
 The one side of a civil war a backer supports: the only side whose ruling
 government matches the backer's, or the legitimate government when several
-match. When several match and the legitimate government is not one of them, the
-backer has no kin side in that war. The kin side gets opinion, military access,
+match. When several match and the legitimate government is not one of them
+(or the war is a pair war), the backer has no kin side in that war. The kin side gets opinion, military access,
 equipment and AI pressure, and the choice is frozen.
 _Avoid_: ally side, friendly side
 
@@ -213,9 +213,17 @@ _Avoid_: loyalist side, original side, incumbent
 
 **Rival side**:
 A side of the same civil war that fights the kin side, one of another
-government when there is a choice. The backer gives it a negative opinion
-modifier.
+government when there is a choice (for a side of a listed pair, its partner). The
+backer gives it a negative opinion modifier.
 _Avoid_: enemy side, opposing side
+
+**Pair war**:
+A civil war made between two static tags with `add_civil_war_target` and listed
+in the mod's `sandbox_cw_pair_partner` (Rt56: PAL / ISR, EGY / SUD, VEN / VCW;
+vanilla has none). Its sides have different original tags, so it takes two slots
+and has no legitimate government; backing treats the sides as one war and a
+major that matches both sides backs neither.
+_Avoid_: two-tag war, static civil war
 
 **Major power**:
 Any country where the engine's `is_major = yes` holds, so Rt56 `set_major`
