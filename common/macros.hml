@@ -519,13 +519,19 @@ macro sandbox_log_cw_event(_id_):
 # cw_support - a major backs the kin side of an ongoing civil war (feature:
 # civil-war backing). Caller (the backer) sets the temps sandbox_cw_kin /
 # sandbox_cw_rival to the two sides' tags. Emitted once per (backer, war).
+# An unresolved rival holds 0, and `[?sandbox_cw_rival.GetTag]` on 0 prints the
+# backer's own tag, so that case prints a bare `0` (as the census line does).
+# The two lines differ only in the rival field.
 macro sandbox_log_cw_support():
   hidden_effect:
     if is_sandbox_mode_on() and has_global_flag(sandbox_log_civil_wars):
       sandbox_cw_ai = 0
       if is_ai(yes):
         sandbox_cw_ai = 1
-      log("#sandbox [GetDateText] [THIS.GetTag] cw_support kin=[?sandbox_cw_kin.GetTag] rival=[?sandbox_cw_rival.GetTag] ai=[?sandbox_cw_ai|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      if sandbox_cw_rival != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] cw_support kin=[?sandbox_cw_kin.GetTag] rival=[?sandbox_cw_rival.GetTag] ai=[?sandbox_cw_ai|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] cw_support kin=[?sandbox_cw_kin.GetTag] rival=0 ai=[?sandbox_cw_ai|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
 
 # cw_withdraw - a backer drops a kin side it no longer matches after a
 # government change (feature: civil-war backing, issue 04). Caller (the

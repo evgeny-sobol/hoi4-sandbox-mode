@@ -329,21 +329,38 @@ sandbox_cw_human_backer_eligible:
   not has_civil_war()
   $has_stability(0.2)
 
-# One civil-war side a human major may back: in a civil war, ruling the same
-# government group, not at war with the human, and not already in the ledger.
-# THIS = the candidate, PREV = the human.
+# The civil-war side a major may back. The AI sweep and `Back Kin Side` both
+# read it. THIS = the candidate, PREV = the major.
 #
-# THIS/PREV, not THIS/ROOT: the same body serves the pool walk (an
-# `every_country()` entered in the human's scope, where PREV is the human and
-# ROOT may be HAI) and a decision's `target_trigger`, reached as
+# The sides of one war share an original tag. A side qualifies when it rules the
+# major's government group and either it is the legitimate government (its tag
+# is that original tag, so it is not a dynamic country) or no other side of the
+# war rules that group. So at most one side per war qualifies (docs/adr/0017).
+# It must also not be at war with the major, and the ledger must hold no side of
+# that war yet: the choice is frozen, one side per war.
+#
+# THIS/PREV, not THIS/ROOT: the same body serves a walk (an `every_country()`
+# entered in the major's scope, where PREV is the major and ROOT may be HAI) and
+# a decision's `target_trigger`, reached as
 # `FROM->sandbox_cw_kin_candidate()` - there THIS becomes FROM and PREV stays
-# the human, so one body covers both call shapes.
+# the human, so one body covers every call shape.
 sandbox_cw_kin_candidate:
   has_civil_war()
   not tag(PREV)
   has_same_ideology_as_PREV()
   not has_war_with(PREV)
-  THIS not in PREV.cw_back_kin[]
+  OR:
+    is_dynamic_country(no)
+    NOT:
+      any_country_with_original_tag:
+        raw original_tag_to_check = THIS
+        not tag(PREV)
+        has_civil_war()
+        has_same_ideology_as_PREV()
+  NOT:
+    any_country_with_original_tag:
+      raw original_tag_to_check = THIS
+      THIS in PREV.PREV.cw_back_kin[]
 
 # Arc eligibility, named by a spec's `skip_if`: true = the director does not
 # pick the arc. Evaluated in the aggressor's scope.

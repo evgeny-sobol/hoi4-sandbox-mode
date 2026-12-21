@@ -883,10 +883,10 @@ update_sandbox_civil_war_count():
 
 # ---------------------------------------------------------------------------
 # Civil-war backing (spec .scratch/civil-war-backing, issues 01-04).
-# A major backs the side of every ongoing civil war whose ruling government
-# matches its own (the "kin side") and opposes the other side (the "rival
-# side"). The choice is recorded once, per major, in that major's own ledger
-# and cleared when the war ends. Runs weekly from the host country; the
+# A major backs one side of an ongoing civil war whose ruling government matches
+# its own (the "kin side") and opposes the side that fights it (the "rival
+# side"). sandbox_cw_kin_candidate picks the side. The choice is recorded once,
+# per major, in that major's own ledger and cleared when the war ends. Runs weekly from the host country; the
 # sweep leaves original_tag_to_check unbound (see update_sandbox_civil_war_count).
 # ---------------------------------------------------------------------------
 
@@ -909,7 +909,7 @@ sandbox_cw_backing_sweep():
 
 
 # THIS = a major. Drop backings whose war ended (and their opinion), then back
-# each newly matching side once. Ledger (per major): &cw_back_kin[] /
+# one side of each war not backed yet. Ledger (per major): &cw_back_kin[] /
 # &cw_back_rival[] hold the two sides of each backed war. Normally the choice
 # is frozen: only a war end drops it. The government-change path sets
 # sandbox_cw_strict, which additionally drops a kin side the major no longer
@@ -920,14 +920,11 @@ sandbox_cw_backing_sweep():
 # leaves enrolment to the `Back Kin Side` decision.
 sandbox_cw_backing_for_major():
   sandbox_cw_backing_prune()
-  # A civil-war side matching THIS major's government, not its own war, not
-  # already backed: back it. `sandbox_cw_back_enrol` holds the body, so the
-  # human decision and this loop cannot drift apart.
+  # The same trigger `Back Kin Side` offers from and the same
+  # `sandbox_cw_back_enrol` body, so the human and this loop cannot drift apart.
   for s in every_country().which(has_civil_war()):
-    if has_same_ideology_as_PREV():
-      if not PREV->has_war_with(THIS):
-        if THIS not in PREV.&cw_back_kin[]:
-          sandbox_cw_back_enrol()
+    if sandbox_cw_kin_candidate():
+      sandbox_cw_back_enrol()
 
 
 # THIS = a major. Keep the backings that are still live, drop the rest with
@@ -985,11 +982,16 @@ sandbox_cw_back_enrol():
     PREV.&cw_back_kin[].add(THIS)
     PREV.&sandbox_cw_kin = THIS
     PREV.&sandbox_cw_rival = 0
+    # The rival is a side of this war that fights the kin side. The second walk
+    # overrides the first, so a side of another government group wins.
     for every_country_with_original_tag():
       raw original_tag_to_check = THIS
-      if has_civil_war():
-        if not has_same_ideology_as_PREV():
-          PREV.PREV.&sandbox_cw_rival = THIS
+      if has_civil_war() and has_war_with(PREV):
+        PREV.PREV.&sandbox_cw_rival = THIS
+    for every_country_with_original_tag():
+      raw original_tag_to_check = THIS
+      if has_civil_war() and has_war_with(PREV) and not has_same_ideology_as_PREV():
+        PREV.PREV.&sandbox_cw_rival = THIS
     PREV:
       $add_opinion_modifier(PREV, cw_back_kin)
       give_military_access(PREV)

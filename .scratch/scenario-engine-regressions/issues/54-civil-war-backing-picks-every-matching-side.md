@@ -1,6 +1,6 @@
 # 54 - Civil-war backing picks every matching side
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
 Blocked by: none
 
@@ -66,20 +66,43 @@ picks up the rule with no separate change; confirm that it does.
 
 ## Acceptance criteria
 
-- [ ] In a war whose sides share one group (POL vs D08, TUR vs D09), a matching
+- [x] In a war whose sides share one group (POL vs D08, TUR vs D09), a matching
       major has one `cw_support` line, with `kin=` the legitimate government
-      and `rival=` the other side.
-- [ ] In Spain, a major whose group matches SPR and other sides backs SPR only,
-      and its rival is a side at war with SPR.
-- [ ] A major whose group matches only rebel sides of a multi-side war backs no
-      side of that war.
-- [ ] A war with exactly one matching side is backed as before.
-- [ ] No `cw_support` line prints the backer's own tag as `rival=`; an
-      unresolved rival prints `rival=0`.
-- [ ] `Back Kin Side` offers a human the same sides the AI would back.
-- [ ] ADR-0017, `CONTEXT.md` and `docs/gdd/Civil Wars.md` are updated in both
+      and `rival=` the other side. (compiled script; not seen in game)
+- [x] In Spain, a major whose group matches SPR and other sides backs SPR only,
+      and its rival is a side at war with SPR. (compiled script; not seen in game)
+- [x] A major whose group matches only rebel sides of a multi-side war backs no
+      side of that war. (compiled script; not seen in game)
+- [x] A war with exactly one matching side is backed as before. (compiled script; not seen in game)
+- [x] No `cw_support` line prints the backer's own tag as `rival=`; an
+      unresolved rival prints `rival=0`. (compiled script; not seen in game)
+- [x] `Back Kin Side` offers a human the same sides the AI would back. (compiled script; not seen in game)
+- [x] ADR-0017, `CONTEXT.md` and `docs/gdd/Civil Wars.md` are updated in both
       mods.
-- [ ] Both mods compile with zero errors, `sync_core.py --check` reports no
+- [x] Both mods compile with zero errors, `sync_core.py --check` reports no
       drift, and `check_acceptance_static.py` reports 0 problems.
 
 ## Answer
+
+Implemented in the core and synced into both mods; nothing is committed.
+
+- `sandbox_cw_kin_candidate` now carries the rule, and the AI sweep calls it, so
+  the sweep and `Back Kin Side` cannot differ.
+- "Legitimate government" is tested with `is_dynamic_country = no`: the engine
+  docs define a dynamic country as tag `D01`-`D50`, vanilla pairs it with a tag
+  test (`events/GOE_Raj.txt:1213`), and the sides of one war share an original
+  tag, so the one side that is not dynamic is the side whose tag is that tag.
+- The rival is a side at war with the kin side, one of another government group
+  when there is one. An unresolved rival prints `rival=0`.
+- One condition goes beyond the text of "What to build": a major that holds a
+  side of a war takes no other side of it. Without it the frozen choice lets a
+  side that changes government mid-war give a major two sides of one war, for
+  example a rebel backed as the only match plus the government once it matches.
+- The strict pass needs no change of its own: it prunes, then runs the same
+  per-major pass.
+- A war whose original government is gone has no legitimate government, so two
+  matching sides there give no backing.
+
+The criteria marked "not seen in game" were walked through by interpreting the
+compiled script over a mock world, for both mods, with the old output as a
+control that reproduces the logged defect.

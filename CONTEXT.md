@@ -187,8 +187,9 @@ contracts), which posture biases. Not a diplomatic action of our own.
 _Avoid_: trade deal, pact (that is a non-aggression pact)
 
 **Civil-war backing**:
-The rule that a major power backs one side of every ongoing civil war: the
-side whose ruling government matches the major's own.
+The rule that a major power backs at most one side of every ongoing civil war:
+the side whose ruling government matches the major's own, or the legitimate
+government when several sides match.
 _Avoid_: support (the scenario join lever), intervention
 
 **Backer**:
@@ -197,12 +198,22 @@ for AI majors and by statecraft decision for a human major.
 _Avoid_: patron, sponsor
 
 **Kin side**:
-The civil-war side whose ruling government matches the backer's. The backer
-gives it opinion, military access, equipment and AI pressure.
+The one side of a civil war a backer supports: the only side whose ruling
+government matches the backer's, or the legitimate government when several
+match. When several match and the legitimate government is not one of them, the
+backer has no kin side in that war. The kin side gets opinion, military access,
+equipment and AI pressure, and the choice is frozen.
 _Avoid_: ally side, friendly side
 
+**Legitimate government**:
+The side of a civil war whose tag is the war's original tag; every other side is
+a breakaway with a dynamic tag. A war has none when the original government is
+gone.
+_Avoid_: loyalist side, original side, incumbent
+
 **Rival side**:
-The other side of the same civil war; the backer gives it a negative opinion
+A side of the same civil war that fights the kin side, one of another
+government when there is a choice. The backer gives it a negative opinion
 modifier.
 _Avoid_: enemy side, opposing side
 
