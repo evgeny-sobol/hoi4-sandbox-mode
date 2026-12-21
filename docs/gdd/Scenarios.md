@@ -316,7 +316,7 @@ filters. It scores divisions, industry (`scenario_join_industry`, snapshotted by
 of the aggressor in three staircases, maxima 60/60/60. Accepting the invitation
 gives mutual military access and the `scenario_ally` opinion modifier
 (+40 vanilla / +80 Rt56) and logs `sc_join`; a joiner leaves its old faction
-first with `sandbox_honor_skip_leave_faction` set, so the exit is Honor-free.
+first with `sandbox_honor_scenario_exit` set, so the exit is Honor-free.
 No faction is formed.
 
 **Ultimatum casus belli**: a refused peak ultimatum must give the aggressor a
@@ -548,7 +548,7 @@ and checked by `build_scenario_catalog.py --check`, so `sc_goal` and
 ### Join lever
 
 The lever sends `sc_offer` to the top-N pool candidates (`joiners.n`, default 2). Accepting is
-Honor-free (`sandbox_honor_skip_leave_faction`), grants **mutual military
+Honor-free (`sandbox_honor_scenario_exit`), grants **mutual military
 access** with the aggressor and the `scenario_ally` opinion modifier (+40
 vanilla / +80 Rt56), and logs `sc_join`. **No faction is formed.** Making the
 aggressor a faction leader locks it out of its own war focuses, several of which

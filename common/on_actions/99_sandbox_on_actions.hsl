@@ -63,8 +63,10 @@ on_actions:
         # never went through on_startup: initialise them on their first week.
         if not has_country_flag(sandbox_initialized):
           initialize_country_for_sandbox_mode()
-        # One-shot guard set by on_release_as_free; must not outlive the week.
+        # Guards for one faction exit, set by on_release_as_free and by the
+        # scenario-join events; they must not outlive the week.
         clr_country_flag(sandbox_honor_skip_leave_faction)
+        clr_country_flag(sandbox_honor_scenario_exit)
         update_country_leader_traits()
         update_honor_gain_monthly_factor()
         update_tyranny_gain_monthly_factor()
@@ -218,19 +220,53 @@ on_actions:
   on_leave_faction:
     effect:
       if is_sandbox_mode_on():
+        # What the engine shows at this very call, for the diagnostic line
+        # (docs/gdd/Honor System.md "Leaving a faction").
+        probe_from = FROM
+        probe_from_leads = 0
+        if FROM->is_faction_leader(yes):
+          probe_from_leads = 1
+        probe_from_in = 0
+        if FROM->is_in_faction(yes):
+          probe_from_in = 1
+        probe_root_in = 0
+        if is_in_faction(yes):
+          probe_root_in = 1
         if has_country_flag(sandbox_honor_skip_leave_faction):
           clr_country_flag(sandbox_honor_skip_leave_faction)
-        elif is_subject_of(FROM) or FROM->has_capitulated():
-          pass
+          $sandbox_log_leave_probe(released)
+        elif has_country_flag(sandbox_honor_scenario_exit) or FROM->has_country_flag(sandbox_honor_scenario_exit):
+          # ROOT joins a scenario aggressor, or FROM does and takes its own
+          # faction down. A leading joiner keeps the flag for the calls of its
+          # members; the weekly clear removes it.
+          if not tag(FROM):
+            clr_country_flag(sandbox_honor_scenario_exit)
+          $sandbox_log_leave_probe(scenario_join)
+          $sandbox_log_leave_skip(honor_leave_skip_join)
+        elif is_subject_of(FROM):
+          $sandbox_log_leave_probe(subject)
+        elif FROM->has_capitulated():
+          $sandbox_log_leave_probe(capitulated)
+        elif tag(FROM):
+          # A leader leaving its own faction disbands it.
+          $sandbox_log_leave_probe(leader)
+          $sandbox_log_leave_skip(honor_leave_skip_leader)
         elif has_country_flag(expelled_by_leader):
           clr_country_flag(expelled_by_leader)
+          $sandbox_log_leave_probe(expelled)
           FROM:
             sandbox_log_other = ROOT
             $add_honor(-15, honor_expel_member)
+        elif FROM->is_faction_leader(no):
+          # The faction is gone already, so nobody walked out on it.
+          $sandbox_log_leave_probe(dissolved)
+          $sandbox_log_leave_skip(honor_leave_skip_dissolved)
         elif FROM->has_war():
+          $sandbox_log_leave_probe(war)
           sandbox_log_other = FROM
           $add_honor(-30, honor_leave_faction_war)
         else:
+          $sandbox_log_leave_probe(peace)
           sandbox_log_other = FROM
           $add_honor(-10, honor_leave_faction_peace)
 

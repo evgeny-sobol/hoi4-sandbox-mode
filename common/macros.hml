@@ -23,6 +23,23 @@ macro sandbox_log_honor(_event_):
   if has_global_flag(sandbox_log_honor):
     $sandbox_log(_event_)
 
+# on_leave_faction (docs/gdd/Honor System.md "Leaving a faction"). A skipped
+# charge changes nothing, so the line is flat and the event name says why.
+macro sandbox_log_leave_skip(_event_):
+  sandbox_log_other = FROM
+  sandbox_log_old = honor
+  sandbox_log_new = honor
+  sandbox_log_delta = 0
+  sandbox_log_slot = -1
+  $sandbox_log_honor(_event_)
+
+# Diagnostic for every on_leave_faction call, until a run settles what the
+# engine shows while a faction is dissolved. The probe_* values are set by the
+# hook; FROM goes through a temporary like `other=` in sandbox_log().
+macro sandbox_log_leave_probe(_branch_):
+  if has_global_flag(sandbox_log_honor):
+    log("#sandbox [GetDateText] [THIS.GetTag] honor_leave_probe from=[?probe_from.GetTag] from_leads=[?probe_from_leads|.0] from_in=[?probe_from_in|.0] root_in=[?probe_root_in|.0] branch=_branch_ t=[?months_elapsed]")
+
 macro sandbox_log_tyranny(_event_):
   if has_global_flag(sandbox_log_tyranny):
     $sandbox_log(_event_)

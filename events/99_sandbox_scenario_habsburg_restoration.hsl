@@ -110,7 +110,7 @@ country_event:
     ai_chance:
       factor(90)
     if is_in_faction(yes):
-      set_country_flag(sandbox_honor_skip_leave_faction)
+      set_country_flag(sandbox_honor_scenario_exit)
       leave_faction(yes)
     $sandbox_joiner_enroll(HUN)
     $sandbox_log_sc(sc_join, habsburg_restoration_joined)

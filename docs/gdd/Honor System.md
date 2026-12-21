@@ -67,9 +67,47 @@ A withdrawn guarantee is charged -10 **and** recorded in `dropped_guarantees[]`;
 
 ### Leaving a faction: -30 at war, -10 in peace
 
-`on_leave_faction` (ROOT = leaving country, FROM = faction leader; events `honor_leave_faction_war` / `honor_leave_faction_peace`). "At war" means the faction leader `has_war()` at the moment of leaving.
+`on_leave_faction` (ROOT = leaving country, FROM = faction leader; events `honor_leave_faction_war` / `honor_leave_faction_peace`). "At war" means the faction leader `has_war()` at the moment of leaving. The charge is for walking out on a faction that goes on existing.
 
-Exception: no penalty if the leaving country is a subject of the leader (`is_subject_of(FROM)`), or if the faction is dissolving because the leader capitulated (`FROM->has_capitulated()`). Both skip the charge entirely. A released nation's automatic exit is caught one step earlier by the `sandbox_honor_skip_leave_faction` one-shot flag, which the hook consumes on first read.
+The branches are tested in this order, and the first match ends the hook:
+
+| Case                               | How the hook tells it                                              | Charge and line                         | `branch=`       |
+|------------------------------------|--------------------------------------------------------------------|-----------------------------------------|-----------------|
+| A released nation's automatic exit | ROOT has `sandbox_honor_skip_leave_faction` (`on_release_as_free`) | none                                    | `released`      |
+| An exit made by a scenario join    | ROOT or FROM has `sandbox_honor_scenario_exit` (join events)       | none, `honor_leave_skip_join`           | `scenario_join` |
+| A subject of the leader            | `is_subject_of(FROM)`                                              | none                                    | `subject`       |
+| The leader has capitulated         | `FROM->has_capitulated()`                                          | none                                    | `capitulated`   |
+| A leader leaves its own faction    | ROOT is FROM (`tag(FROM)`)                                         | none, `honor_leave_skip_leader`         | `leader`        |
+| An expelled member                 | ROOT has `expelled_by_leader`                                      | -15 to the leader, `honor_expel_member` | `expelled`      |
+| The faction is dissolved           | FROM no longer leads a faction (`FROM->is_faction_leader(no)`)     | none, `honor_leave_skip_dissolved`      | `dissolved`     |
+| A walk-out, leader at war          | `FROM->has_war()`                                                  | -30, `honor_leave_faction_war`          | `war`           |
+| A walk-out, leader at peace        | anything else                                                      | -10, `honor_leave_faction_peace`        | `peace`         |
+
+`sandbox_honor_scenario_exit` is set on every country that leaves its faction to join a scenario aggressor, just before `leave_faction`. It covers the joiner and, when the joiner leads a faction, the members that the same `leave_faction` takes out with it. A member's call clears the flag on itself; a leading joiner keeps it so that each member's call can read it, and the weekly clear in `on_weekly` removes it together with `sandbox_honor_skip_leave_faction`.
+
+**What the engine does at a dissolution.** Established from the game files and an Rt56 session:
+- `on_leave_faction` fires for each member, with FROM = the leader. `SOV_start_civil_war` calls `dismantle_faction`; the session logged NGA, TAN, COL and then SOV itself in one tick (one sample of the order).
+- A leader's `leave_faction` takes its members out the same way: SWE joining a scenario charged FIN, DEN and NOR.
+
+Not established:
+- Whether FROM still leads a faction at the moment of a member's call. The `dissolved` branch works only if it does not. If it does, the member is charged as before; the branch cannot skip a walk-out from a faction that goes on existing.
+- Whether `dismantle_faction` always calls the leader. In the same session 36 members of ENG's faction were charged in one tick with no line for ENG, and the log does not show what removed the faction.
+
+**Log lines of the hook** (gate `sandbox_log_honor`):
+
+| Event                        | Written when                                     |
+|------------------------------|--------------------------------------------------|
+| `honor_leave_faction_war`    | a member is charged -30                          |
+| `honor_leave_faction_peace`  | a member is charged -10                          |
+| `honor_expel_member`         | the leader is charged -15 for expelling a member |
+| `honor_leave_skip_join`      | no charge: the exit comes from a scenario join   |
+| `honor_leave_skip_leader`    | no charge: a leader leaves its own faction       |
+| `honor_leave_skip_dissolved` | no charge: FROM no longer leads a faction        |
+| `honor_leave_probe`          | diagnostic, every call of the hook (below)       |
+
+`honor_leave_probe` carries `from=`, `from_leads=`, `from_in=`, `root_in=` (1 or 0: does FROM lead a faction, is FROM in one, is ROOT in one, as the engine shows them at the call) and `branch=` (the last column of the first table). It is a diagnostic: once a run shows what `from_leads` reads while a faction is dissolved, remove it or keep it as the record of which path fired.
+
+A subject that follows its overlord out of a faction is a member like any other and is charged unless the faction leader is its overlord. This is a known gap.
 
 ### Faction leader expels a member at war: -15 to the leader
 
@@ -171,7 +209,7 @@ No caller reads `&honor` directly. Everything goes through these entry points, a
 - `apply_honor_on_declare_war()`, `apply_honor_for_dropped_obligations()`, `apply_honor_for_unmet_obligations()`, `expire_dropped_obligations()`, `forget_dropped_pact_with_FROM()`, `forget_dropped_guarantee_of_FROM()`: the on_action and monthly bodies.
 - `inherit_honor_on_ruling_party_change()`, `reset_honor_for_new_ruler()`: the leader-change rules.
 
-The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
+The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_leave_skip_join`, `honor_leave_skip_leader`, `honor_leave_skip_dissolved`, `honor_leave_probe`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
 
 ## Tooltips
 
@@ -226,7 +264,7 @@ Diplomatic actions without hooks (cancel guarantee, cancel pact, decline call to
 
 Late-created countries: `on_weekly` initialises any country without `sandbox_initialized` (flag set inside `initialize_country_for_sandbox_mode()`).
 
-One-shot flags: `sandbox_honor_skip_leave_faction` (set by `on_release_as_free` so the released nation's automatic faction exit is not a betrayal) is cleared every week so it cannot swallow a later, genuine exit. `expelled_by_leader` is **read by `on_leave_faction` and cleared by it**, but nothing in the mod sets it: no focus or decision calls `set_country_flag(expelled_by_leader)` today. The -15 expulsion penalty is therefore unreachable until an expelling focus or decision sets the flag immediately before the removal.
+One-shot flags: `sandbox_honor_skip_leave_faction` (set by `on_release_as_free` so the released nation's automatic faction exit is not a betrayal) is cleared every week so it cannot swallow a later, genuine exit; `sandbox_honor_scenario_exit` (set by the scenario-join events) is cleared the same way. `expelled_by_leader` is **read by `on_leave_faction` and cleared by it**, but nothing in the mod sets it: no focus or decision calls `set_country_flag(expelled_by_leader)` today. The -15 expulsion penalty is therefore unreachable until an expelling focus or decision sets the flag immediately before the removal.
 
 Macros with a `_country_` parameter that build a tooltip key (`$is_friend_of(FROM)` -> `LocKey_is_friend_of_FROM_tt`) need that key in localisation even when used inside a hidden effect.
 

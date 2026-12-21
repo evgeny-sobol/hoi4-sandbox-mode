@@ -1,6 +1,6 @@
 # 53 - Forced faction exits cost Honor
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
 Blocked by: none
 
@@ -24,7 +24,7 @@ Evidence, Rt56 session of 2026-12-21 (run to 1943-01-11):
 
 | Date       | Who                         | Charge   | `other=` | What the log shows                                                                                            |
 |------------|-----------------------------|----------|----------|---------------------------------------------------------------------------------------------------------------|
-| 1938-05-25 | 40 members of ENG's faction | -10 each | ENG      | All in the same tick. ENG census `ob=` falls from 1.00 (1 May) to 0.30 (1 June). The cause is not in the log. |
+| 1938-05-25 | 36 members of ENG's faction | -10 each | ENG      | All in the same tick. ENG census `ob=` falls from 1.00 (1 May) to 0.30 (1 June). The cause is not in the log. |
 | 1941-05-12 | NGA, TAN, COL               | -10 each | SOV      | Same tick as the Soviet civil war start (`SOV_the_hands_do`, then `NSB_Soviet_fascist_civil_war.001`).        |
 | 1941-05-12 | SOV                         | -10      | SOV      | Same tick; the leader leaves its own faction.                                                                 |
 | 1940-04-27 | AFG                         | -10      | AFG      | Leader leaves its own faction.                                                                                |
@@ -52,9 +52,46 @@ a voluntary exit by what it can read then. Record what you find in the GDD.
 
 ## Acceptance criteria
 
-- [ ] No `honor_leave_faction_peace` or `honor_leave_faction_war` line names the country itself as `other=`.
-- [ ] When a faction is dissolved, no member gets a `honor_leave_faction_*` line.
-- [ ] A start of a civil war in a faction leader charges no member.
-- [ ] A voluntary exit from a faction that goes on existing still logs `honor_leave_faction_peace` (-10) or `honor_leave_faction_war` (-30).
-- [ ] `docs/gdd/Honor System.md` in both mods lists the new exemptions and how the hook detects them.
-- [ ] Both mods compile with zero errors, `sync_core.py --check` reports no drift, and `check_acceptance_static.py` reports 0 problems.
+- [x] No `honor_leave_faction_peace` or `honor_leave_faction_war` line names the country itself as `other=`. (compiled script; not seen in game)
+- [ ] When a faction is dissolved, no member gets a `honor_leave_faction_*` line. (scripted for our scenario joins; any other dissolution needs a game run)
+- [ ] A start of a civil war in a faction leader charges no member. (needs a game run: the Soviet one is a `dismantle_faction`)
+- [x] A voluntary exit from a faction that goes on existing still logs `honor_leave_faction_peace` (-10) or `honor_leave_faction_war` (-30). (compiled script; not seen in game)
+- [x] `docs/gdd/Honor System.md` in both mods lists the new exemptions and how the hook detects them.
+- [x] Both mods compile with zero errors, `sync_core.py --check` reports no drift, and `check_acceptance_static.py` reports 0 problems.
+
+## Answer
+
+Built (core `on_leave_faction`, both mods), as agreed with the coordinator:
+
+- A leader leaving its own faction (ROOT is FROM) is not charged.
+- A member is not charged when FROM no longer leads a faction at the call
+  (`FROM->is_faction_leader(no)`). This works only if the engine has taken the
+  faction down before it calls the members, which is not known. If it has not,
+  members are charged as before. It cannot skip a walk-out from a faction that
+  goes on existing.
+- Exits made by a scenario join are not charged: the 18 vanilla and 22 Rt56
+  join events now set `sandbox_honor_scenario_exit`, which the hook reads on
+  ROOT and on FROM. Before this, a joiner that led a faction left its members
+  charged (SWE joining Turkey charged FIN, DEN and NOR on 1939-11-01).
+- Each of the three skips logs its own line (`honor_leave_skip_leader`,
+  `_dissolved`, `_join`), and `honor_leave_probe` records, for every call, what
+  the engine shows and which branch ran.
+
+Open:
+
+- **Dissolutions from game content** (the Soviet civil war calls
+  `dismantle_faction`, as do the Nordic decisions and several focuses): the next
+  run must show `from_leads`. `from_leads=0 branch=dissolved` settles the two
+  unticked criteria; `from_leads=1 branch=peace` or `war` means the hook-time
+  test cannot work and a deferred charge is needed.
+- **1938-05-25, 36 members of ENG's faction**: ENG got no line and the log
+  does not show what removed the faction. The next run must show it.
+- **A subject that follows its overlord out of a faction is charged** unless
+  the faction leader is its overlord (PHI, 1939-11-01, inferred from the tick
+  order). Not changed.
+
+In game: run until a faction is dissolved or a scenario join takes a leader out
+of its own faction, then read `honor_leave_probe` in `game.log`, or dissolve a
+faction you lead. Members should show `honor_leave_skip_join` or
+`honor_leave_skip_dissolved` and no `honor_leave_faction_*`; a member that walks
+out of a surviving faction still shows the charge.
