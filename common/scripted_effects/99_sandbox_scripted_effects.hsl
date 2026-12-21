@@ -1643,17 +1643,44 @@ sandbox_log_census():
   if is_sandbox_mode_on():
     if has_global_flag(sandbox_log_honor) or has_global_flag(sandbox_log_tyranny) or has_global_flag(sandbox_log_rivals):
       if is_sandbox_census_country():
-        # Issue 06 cosmetic: an empty slot prints `0` rather than `TAG:0`. The
-        # cached-string form was tried and does NOT work - the game substitutes
-        # the temporary's VALUE, not the text it holds, so `[?r0_text]` printed a
-        # float and broke all 524 census rows in the 1941 session. Keep the
-        # conditional inline.
-        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+        sandbox_log_census_line()
         if original_tag(GER):
           GER_sandbox_count_inner_circle_foci()
           # A reading of the count, not a change: the census has no before-value
           # to compare against, so it reports was == became and d=0.
           $sandbox_log_ger_inner_circle_reading(GER_inner_circle_census)
+
+
+# The census line itself. An empty rival slot holds 0, and `[?rivals^N.GetTag]`
+# on 0 prints the country's own tag, so an empty slot would read `SOV:0`. The
+# line therefore branches on each slot and prints a bare `0` for an empty one,
+# the form `.scratch/scripts/check_rival_slot_uniqueness.py` expects. The eight
+# lines differ only in the r0..r2 fields; a new census field goes into all of
+# them. A cached string cannot replace the branches: the game substitutes a
+# temporary's value, not its text, so `[?r0_text]` prints a float.
+sandbox_log_census_line():
+  if rivals[0] != 0:
+    if rivals[1] != 0:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+    else:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=0 r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=0 r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+  else:
+    if rivals[1] != 0:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+    else:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=0 r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=0 r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
 
 
 # ---------------------------------------------------------------------------
