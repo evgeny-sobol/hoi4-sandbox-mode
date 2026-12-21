@@ -4,7 +4,6 @@
 # catalog (common/scripted_effects/99_sandbox_scenarios.hsl).
 # Do not edit by hand; hand-written hooks live in the catalog:
 #   sandbox_arc_on_weekly()  - extra weekly fuse retries
-#   sandbox_arc_tick_hosts() - extra monthly tick hosts past USA
 
 # sc_goal_end per-arc tag gates (runs under phase < 3).
 sandbox_arc_wargoal_expire_hook():

@@ -371,3 +371,54 @@ sandbox_eng_refused_to_abdicate:
   not has_completed_focus(ENG_concessions_to_the_trade_unions)
   has_country_flag(edward_viii_refused_to_abdicate_flag)
   not has_country_flag(ENG_abdication_crisis_changed_mind)
+
+
+# The one country that runs the global upkeep (docs/gdd/Scenarios.md "Monthly
+# host chain"): HAI while it exists, else the next existing country of the
+# chain, else the mod's tail. on_weekly / on_monthly fire only for countries
+# that exist, so a fixed host stops for good when it is annexed.
+sandbox_is_host:
+  OR:
+    tag(HAI)
+    AND:
+      not country_exists(HAI)
+      tag(GER)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      tag(SOV)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      tag(JAP)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      tag(ITA)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      not country_exists(ITA)
+      tag(ENG)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      not country_exists(ITA)
+      not country_exists(ENG)
+      tag(USA)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      not country_exists(ITA)
+      not country_exists(ENG)
+      not country_exists(USA)
+      sandbox_arc_tick_hosts()

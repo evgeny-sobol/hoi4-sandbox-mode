@@ -54,13 +54,9 @@ sandbox_set_targets():
 
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
-# common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all
-# four unconditionally, so both must exist even when empty.
+# common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all of
+# them unconditionally, so each must exist even when empty.
 sandbox_arc_on_weekly():
-  pass
-
-# The vanilla tick chain ends at USA; this mod has no extra host.
-sandbox_arc_tick_hosts():
   pass
 
 # Mod-specific mission ids for the shared weekly cap delay. The core loop

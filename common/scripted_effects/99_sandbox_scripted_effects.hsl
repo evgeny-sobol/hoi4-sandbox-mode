@@ -820,13 +820,14 @@ sandbox_civil_war_cooldown_tick():
 # Hence PREV->original_tag(PREV): the side's original tag against that static
 # country. The other way round would name the side's own tag, a Dxx for a rebel.
 #
-# Months are HAI's, whose pulses also run this recount and the cooldown tick;
-# months_elapsed is per country.
+# Months are the host's global counter: months_elapsed is per country and stops
+# for an annexed one.
 update_sandbox_civil_war_count():
   sandbox_cw_old = global.sandbox_civil_war_count
   global.&sandbox_civil_war_count = 0
   global.&sandbox_civil_war_seen[].clear()
-  sandbox_cw_now = HAI.months_elapsed
+  sandbox_seed_host_months()
+  sandbox_cw_now = global.sandbox_host_months
   sandbox_cw_prev_wars[].clear()
   sandbox_cw_prev_starts[].clear()
   sandbox_cw_protracted[].clear()
@@ -885,12 +886,12 @@ update_sandbox_civil_war_count():
 # A major backs the side of every ongoing civil war whose ruling government
 # matches its own (the "kin side") and opposes the other side (the "rival
 # side"). The choice is recorded once, per major, in that major's own ledger
-# and cleared when the war ends. Runs weekly from the HAI census host; the
+# and cleared when the war ends. Runs weekly from the host country; the
 # sweep leaves original_tag_to_check unbound (see update_sandbox_civil_war_count).
 # ---------------------------------------------------------------------------
 
 
-# THIS = HAI. Fan out to every eligible AI major; each runs its own pass in
+# THIS = the host. Fan out to every eligible AI major; each runs its own pass in
 # its scope. The sweep is the frozen-choice prune: it only drops a backing
 # whose war ended (see sandbox_cw_backing_for_major).
 #
@@ -1038,7 +1039,7 @@ sandbox_cw_back_withdraw():
           $remove_opinion_modifier(PREV, cw_back_rival)
 
 
-# THIS = HAI (on_monthly host). Fan out to eligible AI majors; each supplies
+# THIS = the host (on_monthly). Fan out to eligible AI majors; each supplies
 # its active backings. Monthly so the grant repeats while the war runs and
 # stops once the prune drops the ended war. Human majors with a ledger get the
 # same grant (issue 06) - a human backer's stockpile feeds the war it chose.

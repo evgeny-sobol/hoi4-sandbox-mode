@@ -45,3 +45,9 @@ sandbox_scenario_pin_is_communist_britain:
 sandbox_arc_requires_soviet_war:
   is_live_scenario_driving_aggressor()
   global.sandbox_scenario == 17
+
+# The mod's tail of the upkeep host chain (core sandbox_is_host), asked only
+# once HAI, GER, SOV, JAP, ITA, ENG and USA are gone.
+# Vanilla has no extra host.
+sandbox_arc_tick_hosts:
+  always(no)

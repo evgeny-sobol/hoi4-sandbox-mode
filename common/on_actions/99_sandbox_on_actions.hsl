@@ -1,10 +1,14 @@
 # Shared on_actions skeleton (docs/gdd/Scenarios.md "Hooks and telemetry").
 # Per-mod arc hooks (generated into common/scripted_effects/99_sandbox_arc_hooks.hsl,
-# with the hand-written parts in each mod's 99_sandbox_scenarios.hsl):
+# with the hand-written parts in each mod's 99_sandbox_scenarios.hsl and
+# 99_sandbox_scenario_triggers.hsl):
 #   sandbox_arc_on_weekly()              - mod-owned extra weekly fuse retries (may be empty)
 #   sandbox_arc_wargoal_expire_hook()    - sc_goal_end per-arc tag gates
-#   sandbox_arc_tick_hosts()             - extra monthly tick hosts past USA
-#     (vanilla chain ends at USA; Rt56 appends FRA then HUN)
+#   sandbox_arc_tick_hosts (trigger)     - the mod's tail of the upkeep host
+#     chain past USA (vanilla has none; Rt56 appends FRA then HUN)
+#
+# Global upkeep runs in one host country (sandbox_is_host): HAI, else the next
+# existing one of GER, SOV, JAP, ITA, ENG, USA and the mod's tail.
 on_actions:
   on_startup:
     effect:
@@ -73,12 +77,9 @@ on_actions:
         sandbox_retry_est_civil_war_fuse()
         sandbox_arc_on_weekly()
         sandbox_log_waiting_cw_fuses()
-        # One rebuild + pulse per week (HAI is the sandbox flag holder).
-        if tag(HAI):
-          update_sandbox_civil_war_count()
-          sandbox_cw_backing_sweep()
-          sandbox_cw_old = global.sandbox_civil_war_count
-          $sandbox_log_cw_snapshot(cw_pulse)
+        # One civil-war rebuild, backing sweep and pulse per week, in the host.
+        if sandbox_is_host():
+          sandbox_host_weekly()
         # Human civil-war backing menu (issue 06): rebuilt weekly in the human's
         # own scope, so a war that started since the last rebuild is offerable.
         # The pool builder walks every country, so this is the expensive half;
@@ -120,27 +121,10 @@ on_actions:
           # and the same reason: it is a panel input, not a game state.
           sandbox_refresh_rival_candidates()
         sandbox_log_census()
-        # Scenario ladder tick (docs/gdd/Scenarios.md "Lifecycle"). on_monthly
-        # runs per country, so the tick fires in exactly one host per month:
-        # HAI is the primary host with a fallback chain through the majors.
-        if tag(HAI):
-          sandbox_civil_war_cooldown_tick()
-          sandbox_cw_backing_monthly()
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and tag(GER):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and tag(SOV):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and tag(JAP):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and tag(ITA):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and tag(ENG):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and not country_exists(ENG) and tag(USA):
-          sandbox_monthly_host_tick()
-        else:
-          sandbox_arc_tick_hosts()
+        # Cooldown, backing grant and scenario ladder tick (docs/gdd/Scenarios.md
+        # "Lifecycle"). on_monthly runs per country, so they run in the host only.
+        if sandbox_is_host():
+          sandbox_host_monthly()
 
   on_ruling_party_change:
     effect:
