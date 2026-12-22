@@ -467,7 +467,7 @@ apply_honor_for_dropped_obligations():
   for v, _ in &prev_guaranting[]:
     if v not in &guaranting[] and v != 0:
       var:v:
-        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not ROOT->has_war_with(THIS):
+        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not has_war_with(ROOT):
           ROOT:
             sandbox_log_other = PREV
             $add_honor(-10, honor_withdraw_guarantee)
@@ -476,7 +476,7 @@ apply_honor_for_dropped_obligations():
   for v, _ in &prev_na_pacts[]:
     if v not in &na_pacts[] and v != 0:
       var:v:
-        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not ROOT->has_war_with(THIS):
+        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not has_war_with(ROOT):
           ROOT:
             sandbox_log_old = honor
             sandbox_log_new = honor

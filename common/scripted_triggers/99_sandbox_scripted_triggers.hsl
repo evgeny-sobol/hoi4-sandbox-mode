@@ -199,7 +199,7 @@ sandbox_is_rival_candidate:
   # next monthly pass, so offering them would create a slot that deletes itself.
   not is_in_faction_with(PREV)
   not is_subject_of(PREV)
-  PREV->NOT->is_subject_of(THIS)
+  PREV->NOT->is_subject_of(PREV)
 
 # The slot `Declare National Rival` would fill: a free national slot 1 or 2, or
 # - when both are held - the LOWER of them provided that one is at

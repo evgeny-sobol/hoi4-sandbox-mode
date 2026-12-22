@@ -21,7 +21,7 @@ major_rivals_scorer:
         factor(2)
         OR:
           any_owned_state->is_core_of(FROM)
-          FROM->any_owned_state->is_core_of(THIS)
+          FROM->any_owned_state->is_core_of(PREV.PREV)
       modifier:
         factor(2)
         FROM in rivals[]
@@ -44,7 +44,7 @@ major_rivals_scorer:
         is_subject_of(FROM)
       modifier:
         factor(0)
-        FROM->is_subject_of(THIS)
+        FROM->is_subject_of(PREV)
       modifier:
         factor(0)
         # Issue 06: never offer a country that already holds one of our slots.
@@ -79,7 +79,7 @@ minor_rivals_scorer:
         factor(2)
         OR:
           any_owned_state->is_core_of(FROM)
-          FROM->any_owned_state->is_core_of(THIS)
+          FROM->any_owned_state->is_core_of(PREV.PREV)
       modifier:
         factor(2)
         FROM in rivals[]
@@ -129,7 +129,7 @@ minor_rivals_scorer:
         is_subject_of(FROM)
       modifier:
         factor(0)
-        FROM->is_subject_of(THIS)
+        FROM->is_subject_of(PREV)
       modifier:
         factor(0)
         # Issue 06: never offer a country that already holds one of our slots.
@@ -229,7 +229,7 @@ scenario_join_scorer:
         is_subject_of(FROM)
       modifier:
         factor(0)
-        FROM->is_subject_of(THIS)
+        FROM->is_subject_of(PREV)
       modifier:
         factor(0)
         has_enemy_ideology_with_FROM()
