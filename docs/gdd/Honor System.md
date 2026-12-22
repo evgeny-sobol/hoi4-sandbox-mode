@@ -63,7 +63,7 @@ Declared in `apply_honor_on_declare_war()` when `FROM` is in the current or prev
 
 The AI typically removes a pact or guarantee, *then* justifies a wargoal for weeks, *then* declares war. A one-week snapshot would miss that. Every dropped pact/guarantee is therefore remembered with the month it was dropped (`dropped_pacts[]` / `dropped_guarantees[]` plus parallel `*_month[]` arrays, `months_elapsed` counter). A war declared on that country within **6 months** is charged as a betrayal; `expire_dropped_obligations()` purges older entries monthly and logs `honor_window_expire` with the age. A hit logs `honor_window_hit` with the age and then forgets the entry (`forget_dropped_pact_with_FROM()` / `forget_dropped_guarantee_of_FROM()`), so the same window cannot be charged twice. A release by a mark ("Obligations ended by a script") removes the entry at once.
 
-A withdrawn guarantee is charged -10 **and** recorded in `dropped_guarantees[]`; a cancelled pact is recorded in `dropped_pacts[]` with the `honor_pact_dropped` line and no immediate charge. The drop is skipped when the partner vanished for a reason outside our control: it does not exist, capitulated, became our subject, joined our faction, or we are already at war with it (`apply_honor_for_dropped_obligations()` tests all five before recording).
+A withdrawn guarantee is charged -10 **and** recorded in `dropped_guarantees[]`; a cancelled pact is recorded in `dropped_pacts[]` with the `honor_pact_dropped` line and no immediate charge. The drop is skipped when the partner vanished for a reason outside our control: it does not exist, capitulated, became our subject, joined our faction, or we are already at war with it (`apply_honor_for_dropped_obligations()` tests all five before recording). A treaty ended by a status change is skipped too ("Obligations ended by a change of status").
 
 ### Leaving a faction: -30 at war, -10 in peace
 
@@ -227,6 +227,22 @@ A government that loses a civil war takes its guarantees and pacts with it. A st
 A victory of the original government runs nothing new. The loser of any civil war is named by the `cw_loser` line, written by `on_civil_war_end_before_annexation`; after a rebel victory the `other=` of `cw_end` can name the winner.
 
 Seen in the game for pacts (2026-12-22). Not seen yet: a guarantee ended this way, and whether the winner ever takes over a treaty of the loser.
+
+### Obligations ended by a change of status
+
+Nobody pays, now or later, for a treaty that ends because a side became a subject or changed faction: neither side decided to end it (ADR-0020). That the game ends these treaties is inferred from the dates and states of two runs, not from a controlled test.
+
+| Treaty    | Excused when, since the last weekly pass                                                   | Release line                              |
+|-----------|--------------------------------------------------------------------------------------------|-------------------------------------------|
+| Guarantee | either side became a subject or got another overlord                                       | `honor_guarantee_lapsed`, `cause=subject` |
+| Guarantee | either side joined or founded a faction, and the two are now members of different factions | `honor_guarantee_lapsed`, `cause=faction` |
+| Pact      | either side became a subject or got another overlord                                       | `honor_pact_released`, `cause=subject`    |
+
+A release records no dropped-obligation window. A withdrawal with no such change in that week still costs -10, also between members of different factions. A change of faction alone does not excuse a pact, and ceasing to be a subject excuses nothing.
+
+The change is judged from the snapshot the charged country took at its own last pass (`sandbox_snapshot_treaty_sides()`): its overlord and faction, and those of every partner. The result therefore does not depend on which country has its weekly pass first, nor on `on_puppet`. A faction is identified by its members, not by its leader alone: up to two other members are stored, the leader first, and a side has changed faction when it is with none of them. A change of leader moves nobody. The first pass after the snapshot is introduced (an older save) has nothing to compare with and excuses nothing.
+
+Between the moment a treaty ends and the next weekly pass the stored lists still hold it, so a war declared on the former partner in those days is charged as before.
 
 ### Justifying a wargoal on a friend: -10 to start, then -5 per 30 pulses
 

@@ -466,26 +466,160 @@ sandbox_log_tyranny_band_if_changed():
 apply_honor_for_dropped_obligations():
   for v, _ in &prev_guaranting[]:
     if v not in &guaranting[] and v != 0:
+      sandbox_judged = v
+      sandbox_judge_treaty_sides()
       var:v:
         if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not has_war_with(ROOT):
-          ROOT:
-            sandbox_log_other = PREV
-            $add_honor(-10, honor_withdraw_guarantee)
-          ROOT.&dropped_guarantees[].add(THIS)
-          ROOT.&dropped_guarantees_month[].add(ROOT.months_elapsed)
+          # A guarantee ends with a new overlord, and with a faction change that
+          # leaves the two sides in different factions. Nobody decided to end
+          # it: no charge and no window (ADR-0020).
+          if sandbox_new_overlord == 1:
+            sandbox_mark_release()
+            $sandbox_log_release(honor_guarantee_lapsed, subject)
+          elif sandbox_new_faction == 1 and is_in_faction(yes) and ROOT->is_in_faction(yes):
+            sandbox_mark_release()
+            $sandbox_log_release(honor_guarantee_lapsed, faction)
+          else:
+            ROOT:
+              sandbox_log_other = PREV
+              $add_honor(-10, honor_withdraw_guarantee)
+            ROOT.&dropped_guarantees[].add(THIS)
+            ROOT.&dropped_guarantees_month[].add(ROOT.months_elapsed)
   for v, _ in &prev_na_pacts[]:
     if v not in &na_pacts[] and v != 0:
+      sandbox_judged = v
+      sandbox_judge_treaty_sides()
       var:v:
         if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not has_war_with(ROOT):
-          ROOT:
-            sandbox_log_old = honor
-            sandbox_log_new = honor
-            sandbox_log_delta = 0
-            sandbox_log_other = PREV
-            sandbox_log_slot = -1
-            $sandbox_log_honor(honor_pact_dropped)
-          ROOT.&dropped_pacts[].add(THIS)
-          ROOT.&dropped_pacts_month[].add(ROOT.months_elapsed)
+          # Pacts survive between factions, so only a new overlord excuses.
+          if sandbox_new_overlord == 1:
+            sandbox_mark_release()
+            $sandbox_log_release(honor_pact_released, subject)
+          else:
+            ROOT:
+              sandbox_log_old = honor
+              sandbox_log_new = honor
+              sandbox_log_delta = 0
+              sandbox_log_other = PREV
+              sandbox_log_slot = -1
+              $sandbox_log_honor(honor_pact_dropped)
+            ROOT.&dropped_pacts[].add(THIS)
+            ROOT.&dropped_pacts_month[].add(ROOT.months_elapsed)
+
+
+# The values the release log line reads; ROOT's treaty with sandbox_judged.
+sandbox_mark_release():
+  sandbox_mark_hit = 1
+  sandbox_mark_other = sandbox_judged
+  ROOT:
+    sandbox_mark_side = THIS
+    sandbox_mark_honor = honor
+    sandbox_mark_t = months_elapsed
+
+
+# Where THIS stands: overlord (0 = none), faction (0 = none, 1 = member, 2 =
+# leader) and up to two other members, the leader first. The members identify
+# the faction: its leader can change while nobody moves.
+sandbox_read_side():
+  sandbox_side_overlord = 0
+  sandbox_side_faction = 0
+  sandbox_side_mate_a = 0
+  sandbox_side_mate_b = 0
+  if is_subject():
+    OVERLORD:
+      sandbox_side_overlord = THIS
+  if is_in_faction(yes):
+    sandbox_side_faction = 1
+    if is_faction_leader(yes):
+      sandbox_side_faction = 2
+    else:
+      faction_leader:
+        sandbox_side_mate_a = THIS
+    for mate in every_allied_country():
+      if sandbox_side_mate_a == 0:
+        sandbox_side_mate_a = mate
+      elif sandbox_side_mate_b == 0 and mate != sandbox_side_mate_a:
+        sandbox_side_mate_b = mate
+
+
+# THIS = one side of a lost treaty, sandbox_was_* = where it stood at ROOT's
+# last weekly pass. Only raises the two sandbox_new_* results.
+sandbox_judge_side():
+  sandbox_read_side()
+  if sandbox_side_overlord != 0 and sandbox_side_overlord != sandbox_was_overlord:
+    sandbox_new_overlord = 1
+  if sandbox_side_faction != 0:
+    if sandbox_was_faction == 0:
+      sandbox_new_faction = 1
+    elif sandbox_was_mate_a == 0:
+      # It was alone in its own faction; a move makes it somebody's member.
+      if sandbox_side_faction == 1:
+        sandbox_new_faction = 1
+    else:
+      sandbox_kept_mate = 0
+      if is_in_faction_with(var:sandbox_was_mate_a):
+        sandbox_kept_mate = 1
+      if sandbox_was_mate_b != 0:
+        if is_in_faction_with(var:sandbox_was_mate_b):
+          sandbox_kept_mate = 1
+      if sandbox_kept_mate == 0:
+        sandbox_new_faction = 1
+
+
+# ROOT's weekly pass: did either side of the treaty with sandbox_judged get a new
+# overlord or faction since ROOT's last pass? Both old states are ROOT's own
+# snapshot, so the answer does not depend on whose pass ran first. Without a
+# snapshot nothing is excused.
+sandbox_judge_treaty_sides():
+  sandbox_new_overlord = 0
+  sandbox_new_faction = 0
+  sandbox_found = 0
+  for s, i in &sandbox_snap_partners[]:
+    if s == sandbox_judged:
+      sandbox_found = 1
+      sandbox_was_overlord = sandbox_snap_overlords[i]
+      sandbox_was_faction = sandbox_snap_factions[i]
+      sandbox_was_mate_a = sandbox_snap_mates_a[i]
+      sandbox_was_mate_b = sandbox_snap_mates_b[i]
+  if sandbox_found == 1:
+    var:sandbox_judged:
+      sandbox_judge_side()
+    sandbox_was_overlord = sandbox_own_overlord
+    sandbox_was_faction = sandbox_own_faction
+    sandbox_was_mate_a = sandbox_own_mate_a
+    sandbox_was_mate_b = sandbox_own_mate_b
+    sandbox_judge_side()
+
+
+sandbox_snapshot_partner():
+  if sandbox_judged != 0 and sandbox_judged not in &sandbox_snap_partners[]:
+    var:sandbox_judged:
+      sandbox_read_side()
+    &sandbox_snap_partners[].add(sandbox_judged)
+    &sandbox_snap_overlords[].add(sandbox_side_overlord)
+    &sandbox_snap_factions[].add(sandbox_side_faction)
+    &sandbox_snap_mates_a[].add(sandbox_side_mate_a)
+    &sandbox_snap_mates_b[].add(sandbox_side_mate_b)
+
+
+# End of ROOT's weekly pass: where ROOT and every treaty partner stand now.
+sandbox_snapshot_treaty_sides():
+  &sandbox_snap_partners[].clear()
+  &sandbox_snap_overlords[].clear()
+  &sandbox_snap_factions[].clear()
+  &sandbox_snap_mates_a[].clear()
+  &sandbox_snap_mates_b[].clear()
+  sandbox_read_side()
+  &sandbox_own_overlord = sandbox_side_overlord
+  &sandbox_own_faction = sandbox_side_faction
+  &sandbox_own_mate_a = sandbox_side_mate_a
+  &sandbox_own_mate_b = sandbox_side_mate_b
+  for v, _ in &guaranting[]:
+    sandbox_judged = v
+    sandbox_snapshot_partner()
+  for v, _ in &na_pacts[]:
+    sandbox_judged = v
+    sandbox_snapshot_partner()
 
 
 # Forget drops older than the betrayal window (6 months). Runs monthly.
@@ -669,6 +803,7 @@ update_honor_gain_monthly_factor():
   &prev_na_pacts[].clear()
   for v, _ in &na_pacts[]:
     ROOT.&prev_na_pacts[].add(v)
+  sandbox_snapshot_treaty_sides()
 
   obligation = 0.20 * &guaranting[].size() + 0.05 * &na_pacts[].size() + 0.05 * allies
   obligation = clamp(obligation, 0, 1.0)

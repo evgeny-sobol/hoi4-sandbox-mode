@@ -1,7 +1,7 @@
 # 62 - Treaties lost after a government change cost Honor
 
-Status: needs-info
-Type: research
+Status: ready-for-human
+Type: task
 Blocked by: none
 
 ## Problem
@@ -156,3 +156,76 @@ another faction, nobody pays, as when a country is made a subject.
 
 Next: the test in the game also covers factions (two countries with a mutual
 guarantee join different factions). No fix before the causes are confirmed.
+
+### 2026-12-22: second Rt56 run to 1941-01-01, causes accepted, ready to fix
+
+The console test was not done: `effect` only runs a scripted effect by name. It
+is no longer needed. The game log holds 7 `honor_withdraw_guarantee` charges of
+-10, and all 7 fall under the two causes the user decided nobody pays for:
+
+| Date       | Charged | For | What happened                                             |
+|------------|---------|-----|-----------------------------------------------------------|
+| 1936-05-24 | SOV     | SIK | SIK is in the faction of PRC, leader date 1936-05-22      |
+| 1938-05-29 | FRA     | CZE | CZE became a subject of GER in the same week              |
+| 1938-12-18 | ENG     | LAT | LAT was in the faction of SWE later; join date not seen   |
+| 1939-10-15 | POL     | FRA | POL joined the faction of ENG, FRA is in the one of SOV   |
+| 1940-04-29 | ENG     | HOL | HOL leads the Benelux faction, leader date 1940-04-25     |
+| 1940-04-29 | BEL     | ENG | BEL is in the Benelux faction                             |
+| 1940-04-29 | BEL     | FRA | the same                                                  |
+
+- **Subjects.** 18 countries became subjects. No subject kept an older treaty
+  with a third country. BUL and FIN logged `source=on_puppet` with one stored
+  pact and none left in that hour. `on_puppet` fired for 2 of 18.
+- **Factions.** A guarantee ends when the sides come to be in different
+  factions. If only one side is in a faction it stays: AFG and TUR still
+  guarantee each other, TUR in the faction of ENG, AFG in none.
+- **Exception.** CHI and GER guarantee each other since 1938-04-20 although they
+  are in different factions. The reason is not known. So being in different
+  factions does not by itself end a guarantee.
+- **Pacts** can survive between factions: the save lists 16 such pacts, among
+  them FRA with POL (1939-07-01), older than POL joining ENG.
+
+These are matches of dates and states over two runs, not a controlled test.
+
+**Decided by the user, 2026-12-22:** go on with the fix, without the test.
+
+- [ ] A guarantee that ends because either side became a subject or got another
+      overlord charges nobody, in either direction.
+- [ ] A guarantee that ends because a side joined or founded a faction, so that
+      the two are in different factions, charges nobody, in either direction.
+- [ ] Nobody pays later either: a pact or guarantee that ended with subject
+      status, and a guarantee that ended by a faction change, leaves no
+      betrayal window (as `$lapse_guarantee` and `$release_pact` do).
+- [ ] A withdrawal with no such change in that week still costs -10, also
+      between members of different factions.
+- [ ] The result does not depend on which country has its weekly pass first, nor
+      on `on_puppet` alone.
+- [ ] Each release writes a log line that names the cause.
+- [ ] The GDD and the v0.6.1 changelog of both mods describe the rule; both mods
+      compile; the static checks report no problems.
+
+### 2026-12-22: the fix (not committed)
+
+`apply_honor_for_dropped_obligations()` excuses the two accepted causes; the rule is in `docs/gdd/Honor System.md`
+("Obligations ended by a change of status"). Release lines: `honor_guarantee_lapsed` with `cause=subject` or
+`cause=faction`, `honor_pact_released` with `cause=subject`. `$lapse_guarantee` / `$release_pact` themselves are not
+used, because they edit the lists the pass is walking; only their log macro is.
+
+How it works: at the end of its weekly pass each country stores its own overlord and faction and those of every
+treaty partner (`sandbox_snapshot_treaty_sides()`). A lost treaty is judged against that snapshot, so pass order and
+`on_puppet` do not matter. A faction is identified by up to two other members, the leader first.
+
+Limits:
+
+- A save made before the change has no snapshot: the first weekly pass charges as before.
+- A war declared on the former partner between the loss and the weekly pass is still charged.
+- If the engine removed a guarantee days after the faction change, with a weekly pass in between, the loss would be
+  charged. Both runs suggest the removal is immediate; it is not proven.
+- A faction of two whose leader walks out reads as a change for the member left behind. Likewise a faction whose two
+  stored members both leave in one week.
+
+Checks: both mods compile; `check_if_else` reports no problems; `check_acceptance_static` reports only `[sync]`
+drift against the core submodule pin, expected while core is uncommitted.
+
+Needs a game session: the release lines appear for new subjects and faction joins and no -10 follows; an ordinary
+withdrawal, also across factions, still costs -10; no script errors from the snapshot.
