@@ -135,3 +135,58 @@ Three rebel victories, all in Spain (1938-05-22, 1939-06-22, 1939-07-29). Each
 has its `cw_loser` line and none is followed by a dropped pact or guarantee.
 No treaty was released either, so this run adds no proof for treaties: a
 guarantee ended by a rebel victory is still not seen.
+
+### Third game check (2026-12-22, Rt56 run to 1941-01-01), reopened
+
+D09, the rebels of the Polish civil war, outlived POL on 1940-08-26, when a peace
+conference removed POL. Nothing was released:
+
+- There is no `cw_loser` line, so `on_civil_war_end_before_annexation` did not
+  run and no loser was stored. `cw_end` reads `D09 ... other=D09`.
+- `on_civil_war_end` did run (`honor_civil_war` and `cw_end` for D09).
+- In the same hour GER, POR, COS, JAP, MON, CUB, INS and MAN logged
+  `honor_pact_dropped other=D09`. No line `cause=civil_war_end` was written.
+- The save of 1941-01-01 lists no pact between any of them and D09.
+
+Likely cause (inference): only the branch for the stored loser finds these
+entries. They print as D09 but do not match D09 in the array test, and without
+`cw_loser` that branch is skipped.
+
+Effect: each of the eight holds a betrayal window of 6 months against D09, so an
+attack on it would cost 50 for a pact that POL took with it. A guarantee lost
+this way would be charged 10 at once. No charge happened in this run.
+
+The five other civil war ends that logged `cw_loser` in this run (PRU, GER, SPR
+three times, AUS) show no false drop.
+
+- [ ] When the government of a civil war disappears without `cw_loser` (peace
+      conference), its treaties are released as after a normal rebel victory: no
+      charge, no window, a log line with the cause.
+- [ ] A real treaty with the winner stays, and a real withdrawal from the winner
+      is still charged.
+- [ ] The normal path (`cw_loser` present) behaves as before.
+- [ ] The GDD describes the case; both mods compile; the static checks report no
+      problems.
+
+### 2026-12-22: release for a government removed by a peace conference (not committed)
+
+The cause checked against the code. `sandbox_release_treaties_after_rebel_victory()` releases entries that are equal
+to the winner or to the stored loser. With no `cw_loser` the second branch is off, and the run shows that the first one
+found nothing (no `cause=civil_war_end` line) while the weekly pass of the same hour entered the same entries as D09.
+So the entries resolve to the winner but are not equal to it in the array test. That stays an inference, as does that
+they already resolve to the winner at `on_civil_war_end` (supported by `cw_end`, whose `FROM` printed D09, and by the
+earlier D08 run).
+
+Fix: `sandbox_release_entries_reading_as_winner()`, run for every country after the existing branches, enters each
+`prev_guaranting[]` / `prev_na_pacts[]` entry as a scope (`var:w = { tag = ROOT }`) and releases it under its stored
+value when no real guarantee or pact with the winner exists. Same log lines (`cause=civil_war_end`), no window. The
+normal path is unchanged: what the existing branches erase is no longer there to collect.
+
+Limits: a real withdrawal from the winner made in the week before the victory is released, as before. If the entries do
+not yet resolve to the winner at `on_civil_war_end`, this finds nothing.
+
+Checks: both mods compile; `check_if_else` reports no problems; `check_acceptance_static` reports only `[sync]` drift
+against the core submodule pin, expected while core is uncommitted.
+
+Needs a game session: a peace conference that removes a government writes release lines and no `honor_pact_dropped`
+for the winner; a real treaty with the winner survives.

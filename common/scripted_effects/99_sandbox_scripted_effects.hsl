@@ -757,7 +757,37 @@ sandbox_release_treaties_after_rebel_victory():
         if sandbox_cw_gone != 0 and sandbox_cw_gone != ROOT:
           $lapse_guarantee(THIS, sandbox_cw_gone, civil_war_end)
           $release_pact(THIS, sandbox_cw_gone, civil_war_end)
+        sandbox_release_entries_reading_as_winner()
       sandbox_mark_keeps_window = 0
+
+
+# THIS = a country, ROOT = the winner of a civil war. A government removed by a
+# peace conference leaves no stored loser (on_civil_war_end_before_annexation
+# does not run), and its entries in other countries' lists read as the winner
+# without matching it in an array test. So each entry is entered as a scope: one
+# that reads as the winner, with no treaty behind it, is released as it is
+# stored. Collected first, because a release edits the list being walked.
+sandbox_release_entries_reading_as_winner():
+  sandbox_stale_guaranteed[].clear()
+  sandbox_stale_pacts[].clear()
+  if not ROOT->is_guaranteed_by(PREV):
+    for w, _ in &prev_guaranting[]:
+      if w != 0:
+        var:w:
+          if tag(ROOT):
+            sandbox_stale_guaranteed[].add(w)
+  if not has_non_aggression_pact_with(ROOT):
+    for w, _ in &prev_na_pacts[]:
+      if w != 0:
+        var:w:
+          if tag(ROOT):
+            sandbox_stale_pacts[].add(w)
+  for w, _ in sandbox_stale_guaranteed[]:
+    sandbox_stale_entry = w
+    $lapse_guarantee(THIS, sandbox_stale_entry, civil_war_end)
+  for w, _ in sandbox_stale_pacts[]:
+    sandbox_stale_entry = w
+    $release_pact(THIS, sandbox_stale_entry, civil_war_end)
 
 
 # Friend-justification shock ledger (docs/gdd/Honor System.md, "Justifying a

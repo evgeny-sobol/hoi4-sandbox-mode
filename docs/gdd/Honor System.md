@@ -221,12 +221,13 @@ A government that loses a civil war takes its guarantees and pacts with it. A st
 
 - Every snapshot entry for the winner that no real guarantee or pact backs is released, and so is every such entry in the winner's own lists. A real treaty with the winner stays, and dropping it later is charged.
 - Entries for the loser are released too, in case the engine rewrites the references only after `on_civil_war_end`.
+- A government can also disappear without losing the war on the engine's own path: a peace conference removes it, `on_civil_war_end_before_annexation` does not run and no loser is stored (seen once, POL, 2026-12-22). Its entries read as the winner but did not match the winner in the array test (inferred from that run). So every stored entry of every country is also entered as a scope (`sandbox_release_entries_reading_as_winner()`): one that reads as the winner, with no real guarantee or pact behind it, is released as it is stored.
 - Each release writes `honor_guarantee_lapsed` / `honor_pact_released` with `cause=civil_war_end`.
 - The `dropped_*` windows are left alone: an obligation a country really dropped before the victory was its decision. What its entry reads as after the victory is not settled.
 
 A victory of the original government runs nothing new. The loser of any civil war is named by the `cw_loser` line, written by `on_civil_war_end_before_annexation`; after a rebel victory the `other=` of `cw_end` can name the winner.
 
-Seen in the game for pacts (2026-12-22). Not seen yet: a guarantee ended this way, and whether the winner ever takes over a treaty of the loser.
+Seen in the game for pacts (2026-12-22). Not seen yet: the release after a peace conference, a guarantee ended this way, and whether the winner ever takes over a treaty of the loser.
 
 ### Obligations ended by a change of status
 
