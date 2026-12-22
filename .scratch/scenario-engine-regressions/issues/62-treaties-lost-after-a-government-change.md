@@ -1,6 +1,6 @@
 # 62 - Treaties lost after a government change cost Honor
 
-Status: needs-triage
+Status: needs-info
 Type: research
 Blocked by: none
 
@@ -50,3 +50,69 @@ country that decided; a new government that cancels the treaties of the old one
 is a decision only if it was a choice.
 
 ## Comments
+
+### 2026-12-22: the likely cause is becoming a subject, not the government change
+
+The same log was read again. In most cases the country became a subject, or got
+another overlord, at the time of the loss. The new overlord usually changes the
+government too, so the government change is a side effect.
+
+| What happened                         | Cases | Countries                                                       |
+|---------------------------------------|-------|-----------------------------------------------------------------|
+| Became a subject or changed overlord  | 12    | TUR (twice), MON, SIC, IRQ, NXM, XSM, KAR, KYR, CRI, CIN, UZB   |
+| A civil war began on the same day     | 2     | TIB, AUS                                                        |
+| Not explained, one or two pacts each  | 4     | MAL, ZIM, BOT, CRO                                              |
+
+How it was seen: the log has no line for the start of subject status. It was
+inferred from `honor_ignore_skip_subject` (written monthly, only while the
+overlord is at war) and, for IRQ, from `rivals_clear_subject` with SAU. NXM was
+an overlord itself on 1940-12-01 and a subject of CHI on 1941-01-01; it lost its
+pacts by 1940-12-30.
+
+This is a match of dates, not a proof:
+
+- SHX became a subject of CHI in April 1938 and logged no loss. Whether it had
+  treaties to lose was not checked.
+- For MON, SIC, KAR, KYR, CRI, CIN and UZB the first subject line comes up to
+  three weeks after the loss, because the line is monthly.
+- MAL and CRO were subjects before their loss. ZIM and BOT left the faction of
+  CAN in the same week.
+
+Separately, `NAP_EXPIRY_MONTHS = 48` in the vanilla defines: pacts end by
+themselves after four years. This may explain pacts that end with no event near
+them; it was not checked against the log.
+
+### Next steps
+
+1. A diagnostic log line for the start of subject status (given to the worker).
+2. A test in the game by the user, in a new paused game: give ARG and PRU a pact
+   with BRA and a guarantee from CHL, make ARG a subject of SOV with `puppet`,
+   change the ruling party of PRU with `set_politics`, and compare their
+   treaties a day later. The cause is confirmed if only ARG loses them.
+3. Decided by the user, 2026-12-22: when a country is made a subject, nobody
+   pays for the treaties that end with it, neither the new subject nor its
+   partners. The fix waits for the cause to be confirmed (steps 1 and 2).
+
+### 2026-12-22: step 1, the diagnostic line (not committed)
+
+Event `honor_subject_start`, gated by `sandbox_log_honor` in sandbox mode. Logging only.
+
+| Field               | Meaning                                                                           |
+|---------------------|-----------------------------------------------------------------------------------|
+| `overlord`          | the new overlord                                                                  |
+| `old`               | `source=weekly` only: the overlord stored a week ago, or `none`                   |
+| `source`            | `on_puppet` (that hour) or `weekly` (before the dropped obligations of that pass) |
+| `guarantees`        | guarantees the country gives now, read from the game                              |
+| `guaranteed_by`     | guarantees it receives now (added: a lost incoming guarantee charges the giver)   |
+| `pacts`             | non-aggression pacts now                                                          |
+| `stored_guarantees` | size of `guaranting[]` from the last weekly pass                                  |
+| `stored_pacts`      | size of `na_pacts[]` from the last weekly pass                                    |
+
+Example (made-up values):
+
+```
+#sandbox 09:00, 1 April, 1938 TUR honor_subject_start overlord=SOV old=none source=weekly guarantees=0 guaranteed_by=0 pacts=0 stored_guarantees=1 stored_pacts=2 t=27
+```
+
+The stored overlord (`sandbox_subject_overlord`) is updated weekly in sandbox mode even with the log flag off, so a
+flag set mid-game reports no stale change.

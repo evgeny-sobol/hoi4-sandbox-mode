@@ -75,6 +75,8 @@ on_actions:
         if has_country_flag(sandbox_honor_exit_pending) and not has_country_flag(sandbox_honor_exit_fresh):
           sandbox_honor_expire_exit()
         update_country_leader_traits()
+        # Ahead of the dropped obligations that the next call logs.
+        sandbox_log_subject_change()
         update_honor_gain_monthly_factor()
         update_tyranny_gain_monthly_factor()
         sandbox_delay_capped_cw_missions()
@@ -352,6 +354,7 @@ on_actions:
   on_puppet:
     effect:
       if is_sandbox_mode_on():
+        sandbox_log_subject_start_on_puppet()
         review_rivals()
         FROM->review_rivals()
 

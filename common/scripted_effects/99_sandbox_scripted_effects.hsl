@@ -880,6 +880,51 @@ reset_honor_for_new_ruler():
   reroll_leader_rival()
 
 
+# Diagnostic for the treaties a country loses on becoming a subject: decides
+# nothing. ROOT = the country. Guarantees given and received and pacts are read
+# from the game; the stored sizes are what the last weekly pass recorded.
+sandbox_count_treaties():
+  subj_given = 0
+  subj_received = 0
+  subj_pacts = 0
+  for other in every_other_country():
+    if is_guaranteed_by(ROOT):
+      subj_given += 1
+    if ROOT->is_guaranteed_by(PREV):
+      subj_received += 1
+    if has_non_aggression_pact_with(ROOT):
+      subj_pacts += 1
+  subj_stored_guarantees = &guaranting[].size()
+  subj_stored_pacts = &na_pacts[].size()
+
+
+# ROOT = the new subject, FROM = the overlord. From on_puppet.
+sandbox_log_subject_start_on_puppet():
+  if has_global_flag(sandbox_log_honor):
+    sandbox_count_treaties()
+    subj_overlord = FROM
+    log("#sandbox [GetDateText] [THIS.GetTag] honor_subject_start overlord=[?subj_overlord.GetTag] source=on_puppet guarantees=[?subj_given|.0] guaranteed_by=[?subj_received|.0] pacts=[?subj_pacts|.0] stored_guarantees=[?subj_stored_guarantees|.0] stored_pacts=[?subj_stored_pacts|.0] t=[?months_elapsed]")
+
+
+# Weekly, before the dropped obligations are judged: on_puppet may not fire on
+# every route. Stored 0 = not a subject; the first pass only stores. The value
+# is kept without the log gate, so a flag set mid-game reports no stale change.
+sandbox_log_subject_change():
+  subj_overlord = 0
+  if is_subject():
+    OVERLORD:
+      subj_overlord = THIS
+  if has_variable(sandbox_subject_overlord) and subj_overlord != 0 and subj_overlord != sandbox_subject_overlord:
+    if has_global_flag(sandbox_log_honor):
+      sandbox_count_treaties()
+      subj_old = sandbox_subject_overlord
+      if subj_old != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_subject_start overlord=[?subj_overlord.GetTag] old=[?subj_old.GetTag] source=weekly guarantees=[?subj_given|.0] guaranteed_by=[?subj_received|.0] pacts=[?subj_pacts|.0] stored_guarantees=[?subj_stored_guarantees|.0] stored_pacts=[?subj_stored_pacts|.0] t=[?months_elapsed]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_subject_start overlord=[?subj_overlord.GetTag] old=none source=weekly guarantees=[?subj_given|.0] guaranteed_by=[?subj_received|.0] pacts=[?subj_pacts|.0] stored_guarantees=[?subj_stored_guarantees|.0] stored_pacts=[?subj_stored_pacts|.0] t=[?months_elapsed]")
+  &sandbox_subject_overlord = subj_overlord
+
+
 # THIS = a subject, on its weekly pass. The flag lives 8 days so that it covers
 # the gap to the next pass; it is never cleared for no longer being a subject,
 # which is exactly what the settle test looks for.
