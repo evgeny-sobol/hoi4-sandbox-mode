@@ -32,6 +32,11 @@ initialize_country_for_sandbox_mode():
   # pool is a temp array and is filled by the same refresh as the rival menu.
   &cw_back_kin[].clear()
   &cw_back_rival[].clear()
+  # The kin sides whose backing gave access or the volunteer strategy, so that
+  # the teardown takes back only that (sandbox_cw_back_teardown). Lend-lease is
+  # given by every backing and needs no record.
+  &cw_back_gave_access[].clear()
+  &cw_back_gave_volunteers[].clear()
   # Block 1 of the Statecraft header prints both drift terms on their own; the
   # weekly factor passes only write them after the first tick.
   &honor_zero_drift = 0
@@ -1013,15 +1018,17 @@ update_sandbox_civil_war_count():
 # its scope. The sweep is the frozen-choice prune: it only drops a backing
 # whose war ended (see sandbox_cw_backing_for_major).
 #
-# Human majors run the prune half only (issue 06): they enrol through the
-# `Back Kin Side` decision, so an auto-enrol here would hand them a backing
-# nobody asked for. The prune is what stops a human ledger from outliving its
-# war, so it must run for them even though the enrol must not.
+# Every other country with a ledger runs the prune half only
+# (sandbox_cw_prune_only_backer): a human, who enrols through the `Back Kin
+# Side` decision (issue 06), and an AI that is not eligible to take a side. The
+# prune is what stops a ledger from outliving its war, so it must run for them
+# even though the enrol must not. The two filters exclude each other, so no
+# country is pruned twice.
 sandbox_cw_backing_sweep():
   for m in every_country().which(sandbox_cw_backer_eligible()):
     sandbox_cw_strict = 0
     sandbox_cw_backing_for_major()
-  for m in every_country().which(sandbox_cw_human_backer()):
+  for m in every_country().which(sandbox_cw_prune_only_backer()):
     sandbox_cw_strict = 0
     sandbox_cw_backing_prune()
 
@@ -1034,8 +1041,8 @@ sandbox_cw_backing_sweep():
 # matches and logs cw_withdraw.
 #
 # AI-only: the enrol half is what hands a country a backing nobody asked for,
-# so issue 06 routes human majors to sandbox_cw_backing_prune() instead and
-# leaves enrolment to the `Back Kin Side` decision.
+# so issue 06 routes humans to sandbox_cw_backing_prune() instead and leaves
+# enrolment to the `Back Kin Side` decision.
 sandbox_cw_backing_for_major():
   sandbox_cw_backing_prune()
   # The same trigger `Back Kin Side` offers from and the same
@@ -1046,10 +1053,10 @@ sandbox_cw_backing_for_major():
 
 
 # THIS = a major. Keep the backings that are still live, drop the rest with
-# their two opinion modifiers. `sandbox_cw_strict` additionally drops a kin side
+# everything the enrolment gave. `sandbox_cw_strict` additionally drops a kin side
 # the major no longer matches and logs cw_withdraw - the government-change rule.
-# Human backers run this half only (issue 06): the ledger must not outlive its
-# war, but nothing here enrols a new one.
+# Humans and ineligible AI countries run this half only: the ledger must not
+# outlive its war, but nothing here enrols a new one.
 sandbox_cw_backing_prune():
   sandbox_cwb_keep[].clear()
   sandbox_cwb_keep_rival[].clear()
@@ -1069,17 +1076,12 @@ sandbox_cw_backing_prune():
       sandbox_cwb_keep[].add(w)
       sandbox_cwb_keep_rival[].add(r)
     else:
-      if country_exists(w):
-        var:w:
-          PREV:
-            $remove_opinion_modifier(PREV, cw_back_kin)
-            if sandbox_cw_strict == 1:
-              &sandbox_cw_kin = w
-              $sandbox_log_cw_withdraw()
-      if country_exists(r):
-        var:r:
-          PREV:
-            $remove_opinion_modifier(PREV, cw_back_rival)
+      if sandbox_cw_strict == 1 and country_exists(w):
+        &sandbox_cw_kin = w
+        $sandbox_log_cw_withdraw()
+      sandbox_cw_end_kin = w
+      sandbox_cw_end_rival = r
+      sandbox_cw_back_teardown()
   &cw_back_kin[].clear()
   &cw_back_rival[].clear()
   for v, _ in sandbox_cwb_keep[]:
@@ -1117,10 +1119,15 @@ sandbox_cw_back_enrol():
         PREV.PREV.&sandbox_cw_rival = THIS
     PREV:
       $add_opinion_modifier(PREV, cw_back_kin)
-      give_military_access(PREV)
+      # Record only what this backing gives: access that is already there
+      # belongs to someone else and must survive the teardown.
+      if not gives_military_access_to(PREV):
+        give_military_access(PREV)
+        &cw_back_gave_access[].add(PREV)
       $add_ai_strategy(send_lend_lease_desire, PREV, 200)
       if has_government(fascism) or has_government(communism):
         $add_ai_strategy(send_volunteers_desire, PREV, 200)
+        &cw_back_gave_volunteers[].add(PREV)
       if country_exists(sandbox_cw_rival):
         &cw_back_rival[].add(sandbox_cw_rival)
         var:sandbox_cw_rival:
@@ -1131,16 +1138,9 @@ sandbox_cw_back_enrol():
       $sandbox_log_cw_support()
 
 
-# THIS = the backer, FROM = the kin side to drop. The exact inverse of
-# sandbox_cw_back_enrol(): both ledger slots, both opinion modifiers and the
-# cw_withdraw line, found by walking the paired arrays at the same index.
-#
-# Calling convention differs from the enrol on purpose: this one runs in the
-# scope the decision's `complete_effect` already gives us (THIS = backer,
-# FROM = the picked side), while enrolment has to sit in the side's scope to
-# resolve the rival pair. The strict government-change drop in
-# sandbox_cw_backing_prune() keeps its own inline copy because it already holds
-# the index; keep the two in step.
+# THIS = the backer, FROM = the kin side to drop. Both ledger slots and the
+# cw_withdraw line, found by walking the paired arrays at the same index; the
+# rest is sandbox_cw_back_teardown().
 sandbox_cw_back_withdraw():
   sandbox_cw_pair_idx = -1
   sandbox_cw_pair_rival = 0
@@ -1154,14 +1154,47 @@ sandbox_cw_back_withdraw():
     &cw_back_rival[].remove_at(sandbox_cw_pair_idx)
     &sandbox_cw_kin = FROM
     $sandbox_log_cw_withdraw()
-    $remove_opinion_modifier(FROM, cw_back_kin)
-    if country_exists(sandbox_cw_pair_rival):
-      # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
-      # and PREV is the backer, so the modifier is removed from the backer
-      # against the rival.
-      var:sandbox_cw_pair_rival:
-        PREV:
-          $remove_opinion_modifier(PREV, cw_back_rival)
+    sandbox_cw_end_kin = FROM
+    sandbox_cw_end_rival = sandbox_cw_pair_rival
+    sandbox_cw_back_teardown()
+
+
+# THIS = the backer; sandbox_cw_end_kin / sandbox_cw_end_rival = the sides of
+# the backing that ends (rival 0 if it has none). The inverse of what
+# sandbox_cw_back_enrol() gives, shared by the prune and `Withdraw Backing` so
+# the two cannot drift apart; each caller drops the ledger entry and logs.
+#
+# A strategy is cancelled by adding the opposite value. Lend-lease is given by
+# every enrolment, so it is always cancelled. Access and volunteers follow the
+# records written at enrolment, never the backer's present government, and each
+# record is erased as it is used; a backing from a save older than the records
+# keeps those two.
+#
+# A kin side that no longer exists gets nothing reversed, and its records are
+# dropped: no source says whether the engine keeps a strategy aimed at an
+# annexed country.
+sandbox_cw_back_teardown():
+  if country_exists(sandbox_cw_end_kin):
+    var:sandbox_cw_end_kin:
+      PREV:
+        $remove_opinion_modifier(PREV, cw_back_kin)
+        if PREV in &cw_back_gave_access[]:
+          $diplomatic_relation(PREV, military_access, no)
+          &cw_back_gave_access[].erase(PREV)
+        $add_ai_strategy(send_lend_lease_desire, PREV, -200)
+        if PREV in &cw_back_gave_volunteers[]:
+          $add_ai_strategy(send_volunteers_desire, PREV, -200)
+          &cw_back_gave_volunteers[].erase(PREV)
+  else:
+    &cw_back_gave_access[].erase(sandbox_cw_end_kin)
+    &cw_back_gave_volunteers[].erase(sandbox_cw_end_kin)
+  if country_exists(sandbox_cw_end_rival):
+    # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
+    # and PREV is the backer, so the modifier is removed from the backer
+    # against the rival.
+    var:sandbox_cw_end_rival:
+      PREV:
+        $remove_opinion_modifier(PREV, cw_back_rival)
 
 
 # THIS = the host (on_monthly). Fan out to eligible AI majors; each supplies
@@ -1196,13 +1229,15 @@ sandbox_cw_backing_monthly_for_major():
 # THIS = a country whose government changed (on_government_change). A major
 # re-evaluates at once: the strict prune drops backings that no longer match
 # its new government (logging cw_withdraw), and the same pass picks up the
-# newly matching side without waiting for the weekly sweep - for an AI only.
-# A human's ledger is pruned strictly but never auto-enrolled (issue 06).
+# newly matching side without waiting for the weekly sweep - for an eligible AI
+# only. Any other ledger (a human's, issue 06, or an ineligible AI's) is pruned
+# strictly and gets no new side. Strict here even while ineligible: the later
+# weekly sweep is not, so a side that stopped matching would otherwise stay.
 sandbox_cw_backing_on_gov_change():
   if sandbox_cw_backer_eligible():
     sandbox_cw_strict = 1
     sandbox_cw_backing_for_major()
-  elif sandbox_cw_human_backer():
+  elif sandbox_cw_prune_only_backer():
     sandbox_cw_strict = 1
     sandbox_cw_backing_prune()
 

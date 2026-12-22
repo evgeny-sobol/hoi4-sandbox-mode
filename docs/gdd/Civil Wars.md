@@ -139,9 +139,45 @@ Per backed war, from the major's scope:
 - **Opinion**: `cw_back_kin` (+20 in vanilla, +40 in Rt56) toward the kin side, and `cw_back_rival` (-20 in vanilla, -40 in Rt56) toward the **rival side**: a side of the same war that is at war with the kin side, one of another government group when there is such a side (found by walking `every_country_with_original_tag`, and for a listed side its pair partner first). The ledger is per major: `cw_back_kin[]` / `cw_back_rival[]` hold the two sides of each backed war, index-aligned, with `0` in `cw_back_rival[]` when no side of the war fights the kin side; `cw_support` then prints `rival=0`.
 - **Access and AI pressure**: `give_military_access` to the kin side, `send_lend_lease_desire` (`value = 200`), and `send_volunteers_desire` (`value = 200` when the backer is fascist or communist).
 - **Material aid**: `sandbox_cw_backing_monthly()` sends `infantry_equipment` monthly to each backed kin side, `clamp(5 * num_of_military_factories, 100, 2000)` with a floor of 100 when the backer has no military factories. It runs monthly in the host country, so the grant repeats while the war runs and stops once the prune drops the ended war.
-- **Lifecycle**: backing is logged once per (backer, war) as `cw_support`, and a war the pick skips writes no line; the weekly sweep is the prune and drops a backing (plus its two opinion modifiers) once the kin side no longer has `has_civil_war()`.
+- **Lifecycle**: backing is logged once per (backer, war) as `cw_support`, and a war the pick skips writes no line; the weekly sweep is the prune and drops a backing (with everything it gave, see "What ends with a backing") once the kin side no longer has `has_civil_war()`.
 
 Gaps to know about: an ally-of-the-war check exists only in the sense above (backer vs the kin side); and a backer that is at war with the *rival* side is unaffected, since the shield reads the kin side.
+
+#### Lifecycle of a backing for an ineligible AI country
+
+Eligibility gates taking a new side and the monthly equipment, not the upkeep of the ledger. An AI country that holds a ledger and fails `sandbox_cw_backer_eligible` (no longer a major, a civil war of its own, or stability below 20%) runs the prune alone. `sandbox_cw_prune_only_backer` (ledger not empty, not eligible) selects it, and selects a human backer too; the ledger is tested first.
+
+| Pass              | Eligible AI                   | Ineligible AI with a ledger |
+|-------------------|-------------------------------|-----------------------------|
+| Weekly sweep      | prune (not strict), then take | prune (not strict)          |
+| Government change | prune (strict), then take     | prune (strict)              |
+| Monthly equipment | sent for each live backing    | none                        |
+
+- A war's end drops the entry at the next weekly sweep, with everything the backing gave.
+- A government change drops a kin side the country no longer matches, with `cw_withdraw`. It is strict while the country is still ineligible, because the later weekly sweep is not strict.
+- A live, matching backing stays in the ledger. Once the country is eligible again it receives the monthly equipment for it.
+
+Not covered:
+
+- An annexed country is in no walk, so its ledger is not pruned while it does not exist. If the tag returns, the next weekly sweep prunes it (not strict).
+
+#### What ends with a backing
+
+A backing ends by the prune (war over, or a government change; eligible or ineligible AI, or human) or by `Withdraw Backing`. Both run `sandbox_cw_back_teardown()`, so what the enrolment gave is taken back the same way.
+
+| Given at enrolment                | Taken back                                                                                  |
+|-----------------------------------|---------------------------------------------------------------------------------------------|
+| `cw_back_kin` / `cw_back_rival`   | removed                                                                                     |
+| Military access to the kin side   | only if the backing gave it (`cw_back_gave_access[]`); access already there is left         |
+| `send_lend_lease_desire` 200      | always, by adding -200                                                                      |
+| `send_volunteers_desire` 200      | only if the backing gave it (`cw_back_gave_volunteers[]`), by adding -200                   |
+
+The current government is not consulted: a backer that stopped being fascist or communist still loses the volunteer strategy it was given.
+
+Two rules are the user's choices (2026-12-22):
+
+- **A kin side that no longer exists: nothing is reversed for it, and its records are dropped.** The rival's opinion modifier is still removed if the rival exists. No source says whether the engine keeps a strategy aimed at an annexed country. If it does, the +200 stays on a returning or reused tag, a new backing stacks to 400, and access that survived is read as someone else's and never removed. A backed side that loses its war is normally annexed, so this is a common path.
+- **A backing from a save older than the records: the opinions and lend-lease are taken back, access and volunteers are not.** They linger, and a new backing of the same side stacks the volunteer strategy to 400.
 
 #### Human backing (Statecraft, issue 06)
 
@@ -174,7 +210,7 @@ Maintenance, unchanged from the AI rules except that nothing enrols for a human:
   `sandbox_cw_human_backer` as well as to `sandbox_cw_backer_eligible`, so a
   human's stockpile feeds the war it chose at the same rate.
 - **Weekly prune**: `sandbox_cw_backing_sweep()` runs `sandbox_cw_backing_prune()`
-  (not the enrol half) for every human backer, so an ended war and its two
+  (not the enrol half) for every human backer (`sandbox_cw_prune_only_backer`), so an ended war and its two
   opinion modifiers are dropped the same week.
 - **Government change**: `sandbox_cw_backing_on_gov_change()` prunes strictly for
   a human backer - a kin side that no longer matches the new government is
@@ -417,6 +453,9 @@ Log-first. Observer sandbox unless the item says human or aiview. Tick only when
 - [ ] Human `Civil-war backing`: as a human major while an AI civil war runs, `Back Kin Side` lists the kin side and nothing else; clicking it writes `statecraft_back_kin cost=25 other=<kin>` plus `cw_support ... ai=0`, and the next monthly tick sends `infantry_equipment` from the player's stockpile.
 - [ ] `Withdraw Backing` writes `statecraft_withdraw_backing` plus `cw_withdraw kin=<side> ai=0`, the two opinion modifiers are gone and no equipment moves the following month.
 - [ ] Ending that civil war, or a `Back Kin Side` pick whose government group then changes under the player, drops the ledger entry with `cw_withdraw` and stops the grant without a click - and auto-enrols nothing for the human.
+- [ ] An AI backer below 20% stability changes government: `cw_withdraw ... ai=1` for each side it no longer matches, and no `cw_support`.
+- [ ] A backing ends (war over, government change, `Withdraw Backing`) while the kin side exists: the backer's military access to it is gone unless it had it before, and in `aiview` the lend-lease and volunteer strategies toward it are back to their earlier value.
+- [ ] An AI backer that lost major status or has its own civil war: within a week of the backed war ending, both opinion modifiers toward its sides are gone.
 - [ ] A human major with no backing shows `Withdraw Backing` nowhere (`sandbox_cw_human_backer` is false on an empty ledger), and an AI major never writes `statecraft_back_kin`.
 
 ## Out of scope for this iteration

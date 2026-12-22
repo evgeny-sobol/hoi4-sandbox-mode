@@ -320,6 +320,15 @@ sandbox_cw_human_backer:
   is_ai(no)
   cw_back_kin[] != null
 
+# A country whose ledger is pruned without taking a new side: a human backer
+# (never eligible, since eligibility needs an AI), or an AI that holds a backing
+# and has lost major status, entered a civil war of its own or fallen below the
+# stability floor. The ledger is tested first, so a country without one costs
+# one array-size check in the weekly walk.
+sandbox_cw_prune_only_backer:
+  cw_back_kin[] != null
+  not sandbox_cw_backer_eligible()
+
 # A human major that may be offered civil-war sides to back (issue 06): major,
 # human, not in a war of its own, and not near collapse - the same stability
 # floor the AI sweep uses, read here as a condition for enrolling at all.
