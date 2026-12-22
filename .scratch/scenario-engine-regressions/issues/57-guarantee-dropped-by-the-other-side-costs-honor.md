@@ -176,3 +176,35 @@ sources without a list.
 The options went to the user on 2026-12-21 and no pick has come yet, so nothing
 is built and the worker's reading above is not a decision. The rule for each of the
 three points stays open; the second acceptance criterion needs the user's pick.
+
+### Rt56 session of 2026-12-22 (to 1940-07-01): nine more drops
+
+Each line is `honor_withdraw_guarantee`, -10. The check is weekly, so a drop
+happened in the week before its date.
+
+| Date       | Guarantor | Guaranteed |
+|------------|-----------|------------|
+| 1936-06-28 | SIK       | KHM        |
+| 1937-06-20 | SOV       | SIK        |
+| 1938-06-26 | FRA       | ROM        |
+| 1938-06-26 | POL       | ROM        |
+| 1938-07-17 | FRA       | BEL        |
+| 1938-12-25 | BEL       | ENG        |
+| 1938-12-25 | BEL       | FRA        |
+| 1939-04-09 | ENG       | CYP        |
+| 1939-04-09 | FRA       | CZE        |
+
+The log names no script for any of them. What they add to the options:
+
+- FRA and POL lost their guarantees of ROM in the same week. That suggests one
+  common cause, a script of ROM or of a third country (an inference), and none
+  of the options for point 1 covers it: the log has no drop by ROM in return,
+  and only the AFG decision is known to set `betrayed_guarantee`.
+- FRA changed government on 1938-06-15 and was charged for ROM on 1938-06-26.
+  The drop fell between 19 and 26 June, 4 to 11 days after the change, so the
+  one-week flag of option 3b may miss it. FRA's drop of BEL came a month after
+  the change and is outside the window.
+- BEL dropped ENG and FRA in one week, which fits its own focus
+  `BEL_repudiate_treaty_with_france` (an inference): the guarantor's choice, to
+  be charged.
+- The TUR / AFG case did not occur in this run.

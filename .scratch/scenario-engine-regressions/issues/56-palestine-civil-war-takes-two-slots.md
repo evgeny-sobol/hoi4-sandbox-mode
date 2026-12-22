@@ -76,8 +76,8 @@ To be decided with the user once the facts are in. Options to bring:
 - [x] Both mods compile with zero errors, `sync_core.py --check` reports no
       drift (88 core files), and `check_acceptance_static.py` reports 0
       problems.
-- [ ] A game run shows a major backing one side of PAL / ISR with `rival=` set,
-      or neither. Not run.
+- [x] A game run shows a major backing one side of PAL / ISR with `rival=` set,
+      or neither. Seen in the Rt56 session of 2026-12-22.
 
 ## Answer
 
@@ -216,3 +216,26 @@ in the worker scratch: both match, one matches, neither, frozen ledger,
 Spain-shaped war, two listed pairs at war with each other, a pair that is not on
 the list, VEN / VCW, vanilla with an empty list, enemy outside a civil war,
 vanilla war) passes.
+
+### Rt56 session of 2026-12-22 (to 1940-07-01): confirmed in game
+
+| Date       | Line                                                                       |
+|------------|----------------------------------------------------------------------------|
+| 1938-06-05 | `MPL cw_event mandate_palestine.510 cw=0 cap=0`                            |
+| 1938-06-12 | `HAI cw_count 0->2 cw=2 cap=1 t0=PAL t1=ISR`                               |
+| 1938-06-12 | `ENG cw_support kin=ISR rival=PAL`                                         |
+| 1938-06-12 | `IRQ cw_support kin=PAL rival=ISR`, `JAP cw_support kin=PAL rival=ISR`     |
+| 1939-03-25 | `ISR rivals_clear_annex other=PAL`; PAL is gone                            |
+| 1939-03-26 | `HAI cw_count 3->1`; no `cw_end` line for PAL or ISR                       |
+
+- The pair rule works in the engine: each backer took one side and got the other
+  as its rival. The case of a major that matches both sides (B1) did not occur.
+- **How the war ended.** A script ended it, 293 days after `.510`. In the hour
+  PAL disappeared `game.log` has "rise up, gaza fighters?" and "rise up, negev
+  fighters?", which only the Rt56 event `israel.112` prints
+  (`events/israel.txt`). Its branch with these lines runs when EGY and JOR have
+  the flag `MPL_arab_declaring_war`: EGY takes states 949 and 1017 and JOR
+  annexes PAL.
+- This corrects the inference in the research above that a capitulation was more
+  likely. The first run fits the same event (`cw_count 2->0` 293 to 300 days
+  after `.510`), but its log is gone, so that stays an inference.
