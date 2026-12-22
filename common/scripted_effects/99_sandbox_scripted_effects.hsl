@@ -786,16 +786,18 @@ apply_honor_for_unmet_obligations():
           sandbox_log_slot = -1
           $sandbox_log_honor(honor_ignore_skip_subject)
   if not is_subject():
+    # Only a partner's defensive war counts, judged war by war. The loops ask
+    # from x's side: inside ROOT-> or other->, x itself would compile to THIS.
     for other in every_other_country():
       if other->is_guaranteed_by(ROOT) and other->has_defensive_war():
         for x in every_other_country():
-          if other->has_war_with(x) and not ROOT->has_war_with(x) and not ROOT->is_in_faction_with(x):
-            if not x->is_subject_of(ROOT) and other not in ROOT.&unmet_guarantees[]:
+          if other->has_defensive_war_with(PREV) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
+            if not is_subject_of(ROOT) and other not in ROOT.&unmet_guarantees[]:
               ROOT.&unmet_guarantees[].add(other)
-      if other->is_in_faction_with(ROOT) and other->has_war():
+      if other->is_in_faction_with(ROOT) and other->has_defensive_war():
         for x in every_other_country():
-          if other->has_war_with(x) and not ROOT->has_war_with(x) and not ROOT->is_in_faction_with(x):
-            if not x->is_subject_of(ROOT) and other not in ROOT.&unmet_allies[]:
+          if other->has_defensive_war_with(PREV) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
+            if not is_subject_of(ROOT) and other not in ROOT.&unmet_allies[]:
               ROOT.&unmet_allies[].add(other)
 
   n_g = 0
@@ -806,13 +808,18 @@ apply_honor_for_unmet_obligations():
   for v, _ in &unmet_allies[]:
     if v in &prev_unmet_allies[]:
       n_a += 1
-  # Macro arguments must be plain values, not expressions.
-  if n_g > 0:
-    guarantee_penalty = -5 * n_g
-    $add_honor(guarantee_penalty, honor_ignore_guarantee)
-  if n_a > 0:
-    ally_penalty = -3 * n_a
-    $add_honor(ally_penalty, honor_ignore_call)
+  # Both causes together cost at most 10 a month: guarantees are charged first,
+  # allies get what is left. $add_honor() does nothing for 0, and its macro
+  # arguments must be plain values, not expressions.
+  guarantee_penalty = -5 * n_g
+  if guarantee_penalty < -10:
+    guarantee_penalty = -10
+  ally_penalty = -3 * n_a
+  ally_room = -10 - guarantee_penalty
+  if ally_penalty < ally_room:
+    ally_penalty = ally_room
+  $add_honor(guarantee_penalty, honor_ignore_guarantee)
+  $add_honor(ally_penalty, honor_ignore_call)
 
 
 inherit_honor_on_ruling_party_change():

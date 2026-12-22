@@ -236,17 +236,21 @@ Seen in the game for pacts (2026-12-22). Not seen yet: a guarantee ended this wa
 
 Both charges telegraph the coming betrayal: neighbours see the leader slide toward Dishonorable before war starts. Declared scenario enemies are exempt from the shock and the drip (`FROM not in &scenario_enemies[]`).
 
-### Ignoring obligations (monthly): -5 / -3 per case
+### Ignoring obligations (monthly): -5 / -3 per case, at most -10
 
 `apply_honor_for_unmet_obligations()`, from `on_monthly`. Each month it snapshots the previous lists into `prev_unmet_guarantees[]` / `prev_unmet_allies[]`, rebuilds `unmet_guarantees[]` / `unmet_allies[]`, and then charges only the entries present in **both**:
-- A country we guarantee (`other->is_guaranteed_by(ROOT)`) has a defensive war and is at war with some X that we are neither at war with nor in a faction with, and X is not our subject: **-5 per such country per month** (`honor_ignore_guarantee`, an aggregate `-5 * n_g`).
-- A faction ally is at war with some X that we are neither at war with nor in a faction with, and X is not our subject (declined or ignored call to arms): **-3 per such ally per month** (`honor_ignore_call`, an aggregate `-3 * n_a`).
+- A country we guarantee (`other->is_guaranteed_by(ROOT)`) has a defensive war against some X that we are neither at war with nor in a faction with, and X is not our subject: **-5 per such country per month** (`honor_ignore_guarantee`).
+- A faction ally has a defensive war against some X that we are neither at war with nor in a faction with, and X is not our subject (declined or ignored call to arms): **-3 per such ally per month** (`honor_ignore_call`).
+
+Only defensive wars count, for faction allies as for guaranteed countries: a war that the ally started costs nothing. The partner is judged war by war (`other->has_defensive_war_with(x)`), so a partner that is both attacked and an attacker counts only through the wars it is defending.
+
+The two causes together cost at most **10 Honor per month**. Guarantees are charged first and allies get what is left of the 10. The log shows the amounts really charged, and a cause that is left with nothing writes no line.
 
 Grace period: the first full month of the war is free, so a country that simply has not been called yet is not punished; that is exactly what the both-snapshots test buys.
 
 Subjects are exempt: `if is_subject()` skips the whole obligation scan and logs `honor_ignore_skip_subject` when the overlord is at war. They cannot declare war on their own, so their overlord's wars are not their broken promises.
 
-Refusing a call to arms has no on_action, so this monthly check is the only reliable detection. The aggregate is passed through a temp (`guarantee_penalty` / `ally_penalty`) because a macro argument must be a plain value, not an arithmetic expression.
+Refusing a call to arms has no on_action, so this monthly check is the only reliable detection. Each capped aggregate is passed through a temp (`guarantee_penalty` / `ally_penalty`) because a macro argument must be a plain value, not an arithmetic expression.
 
 ## Honor gains
 

@@ -1,6 +1,6 @@
 # 63 - The monthly penalties for ignored obligations never apply
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
 Blocked by: none
 
@@ -64,3 +64,29 @@ if has_war_with(other) and not has_war_with(ROOT) and not is_in_faction_with(ROO
 - [ ] A subject is not charged.
 - [ ] `docs/CHANGELOG.md` of both mods has an entry.
 - [ ] Both mods compile; the static checks report no problems.
+
+## Comments
+
+### 2026-12-22: implemented (not committed)
+
+`apply_honor_for_unmet_obligations()` in core, synced to both mods:
+
+- Both loops now ask from `x`'s side. Compiled in both mods (identical):
+  `PREV = { has_defensive_war_with = PREV }` (scope: the partner, value: `x`),
+  `NOT = { has_war_with = ROOT }`, `NOT = { is_in_faction_with = ROOT }`, `NOT = { is_subject_of = ROOT }`
+  (scope: `x`), `add_to_array = { ROOT.unmet_* = PREV }` (value: the partner).
+- The ally prefilter is `has_defensive_war()` instead of `has_war()`.
+- Cap: `guarantee_penalty = max(-5 * n_g, -10)`, `ally_penalty = max(-3 * n_a, -10 - guarantee_penalty)`.
+  A cause left at 0 is skipped by `$add_honor()` and writes no line. Possible ally amounts are 0, 3, 5, 6, 9 and 10,
+  so none falls under the macro's log threshold of 2.
+- Unchanged: both snapshots (free first month), the subject exemption.
+- `docs/gdd/Honor System.md` ("Ignoring obligations") and both changelogs updated.
+
+Note: at Honor -100 a charge still writes a line with `d=0`; this is how `$add_honor()` treats every clamped change.
+
+Checks: both mods compile; `check_if_else` reports no problems; `check_acceptance_static` reports only `[sync]`
+drift against the core submodule pin, expected while core is uncommitted.
+
+Needs a game session: the two causes never ran before. Check that the first month is free, that both causes appear
+from the second month with the agreed amounts and a total of at most 10, that a war started by an ally and a
+subject are not charged, and how often the penalties fire.
