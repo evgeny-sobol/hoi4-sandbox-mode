@@ -90,3 +90,44 @@ drift against the core submodule pin, expected while core is uncommitted.
 Needs a game session: the two causes never ran before. Check that the first month is free, that both causes appear
 from the second month with the agreed amounts and a total of at most 10, that a war started by an ally and a
 subject are not charged, and how often the penalties fire.
+
+### 2026-12-22: Rt56 run to 1941-01-01, reopened
+
+- `honor_ignore_guarantee` was charged to SWI only: -5 in each of 13 months
+  (1940-01-01 to 1941-01-01), Honor from 4.45 to -53.25.
+- The cap held. The war began on 1939-11-15 and the first charge came on
+  1940-01-01, so the first month was free.
+- `honor_ignore_call` was never charged; whether it works is not shown.
+
+**Defect.** SWI guarantees both LIE and AUS (the save of 1941-01-01 lists both),
+and LIE fights a defensive war against AUS. To help LIE, SWI must attack a
+country it guarantees, which costs more. No choice is free of a penalty.
+
+**Decided by the user, 2026-12-22:** an enemy `x` that we guarantee, or with
+which we have a non-aggression pact, does not count, neither for a guaranteed
+country nor for a faction ally.
+
+- [ ] A partner whose only enemies are countries we guarantee or have a pact
+      with costs nothing.
+- [ ] If the partner also defends itself against another country, that war still
+      counts.
+- [ ] The GDD describes the rule; both mods compile; the static checks report no
+      problems.
+
+### 2026-12-22: treaty enemies no longer count (not committed)
+
+Both loops skip an enemy `x` that we guarantee or have a non-aggression pact with. Compiled in both mods, in the
+scope of `x`: `NOT = { is_guaranteed_by = ROOT }` (we guarantee `x`, not the reverse) and
+`NOT = { has_non_aggression_pact_with = ROOT }`. Both are read from the game, not from the stored lists. The rule is
+per enemy, because the partner is listed if any other enemy passes. In the SWI case AUS no longer counts.
+
+The GDD section and the existing v0.6.1 changelog line of both mods are extended.
+
+One consequence of the existing two-snapshot rule: a partner that starts to count because our treaty with `x` ended is
+free for that first month.
+
+Checks: both mods compile; `check_if_else` reports no problems; `check_acceptance_static` reports only `[sync]` drift
+against the core submodule pin, expected while core is uncommitted.
+
+Needs a game session: a guarantor of both sides (the SWI, LIE, AUS setup) pays nothing; a partner also defending
+against a third country still costs; `honor_ignore_call` has not been seen to fire yet.

@@ -2,7 +2,7 @@ v0.6.1:
 * fix: when rebels win a civil war, the countries that guaranteed the old government or had a non-aggression pact with it no longer lose Honor or stay bound to the new regime, as if they had broken their word themselves
 * fix: going to war with a country you guaranteed or had a non-aggression pact with no longer also counts as withdrawing from it in peacetime
 * fix: a subject's overlord is no longer offered or picked as its rival, nor picked to join its subject's scenario, and a country that holds core land of another now sees that country as a likelier rival
-* fix: staying out of a guaranteed country's or a faction ally's defensive war now costs Honor every month, at most 10 in total; wars the ally started cost nothing
+* fix: staying out of a guaranteed country's or a faction ally's defensive war now costs Honor every month, at most 10 in total; wars the ally started cost nothing, and neither does an enemy you guarantee or have a non-aggression pact with
 
 v0.6.0:
 * feat: AI countries now weigh the combined strength of a target and its allies, subjects, overlord and guarantors (counting both deployed battalions and military factories) before picking war focuses - single-target, multi-target and state-owner focuses alike - avoiding suicidal wars while leaving human players unrestricted

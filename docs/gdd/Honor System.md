@@ -244,6 +244,8 @@ Both charges telegraph the coming betrayal: neighbours see the leader slide towa
 
 Only defensive wars count, for faction allies as for guaranteed countries: a war that the ally started costs nothing. The partner is judged war by war (`other->has_defensive_war_with(x)`), so a partner that is both attacked and an attacker counts only through the wars it is defending.
 
+An enemy X that we guarantee, or have a non-aggression pact with, does not count, for a guaranteed country and for a faction ally alike: helping the partner would mean breaking our other promise. The rule is per enemy, so the partner's defensive war against another country still counts. Both are read from the game at the time of the check (`x->is_guaranteed_by(ROOT)`, `x->has_non_aggression_pact_with(ROOT)`); a guarantee that X gives us does not count.
+
 The two causes together cost at most **10 Honor per month**. Guarantees are charged first and allies get what is left of the 10. The log shows the amounts really charged, and a cause that is left with nothing writes no line.
 
 Grace period: the first full month of the war is free, so a country that simply has not been called yet is not punished; that is exactly what the both-snapshots test buys.

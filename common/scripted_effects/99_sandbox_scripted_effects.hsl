@@ -788,16 +788,17 @@ apply_honor_for_unmet_obligations():
   if not is_subject():
     # Only a partner's defensive war counts, judged war by war. The loops ask
     # from x's side: inside ROOT-> or other->, x itself would compile to THIS.
+    # An x we guarantee or have a pact with is no one we can be asked to fight.
     for other in every_other_country():
       if other->is_guaranteed_by(ROOT) and other->has_defensive_war():
         for x in every_other_country():
           if other->has_defensive_war_with(PREV) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
-            if not is_subject_of(ROOT) and other not in ROOT.&unmet_guarantees[]:
+            if not is_subject_of(ROOT) and not is_guaranteed_by(ROOT) and not has_non_aggression_pact_with(ROOT) and other not in ROOT.&unmet_guarantees[]:
               ROOT.&unmet_guarantees[].add(other)
       if other->is_in_faction_with(ROOT) and other->has_defensive_war():
         for x in every_other_country():
           if other->has_defensive_war_with(PREV) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
-            if not is_subject_of(ROOT) and other not in ROOT.&unmet_allies[]:
+            if not is_subject_of(ROOT) and not is_guaranteed_by(ROOT) and not has_non_aggression_pact_with(ROOT) and other not in ROOT.&unmet_allies[]:
               ROOT.&unmet_allies[].add(other)
 
   n_g = 0
