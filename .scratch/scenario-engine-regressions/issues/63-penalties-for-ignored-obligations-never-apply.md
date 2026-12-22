@@ -1,0 +1,66 @@
+# 63 - The monthly penalties for ignored obligations never apply
+
+Status: ready-for-agent
+Type: bug
+Blocked by: none
+
+## Problem
+
+`apply_honor_for_unmet_obligations()` (core, scripted effects) must charge a
+country each month for a war it leaves to others, as `docs/gdd/Honor System.md`
+("Ignoring obligations") describes:
+
+| Case                                                       | Log cause                | Per month |
+|------------------------------------------------------------|--------------------------|-----------|
+| A country we guarantee fights a defensive war without us   | `honor_ignore_guarantee` | -5 each   |
+| A faction ally is at war with a country we do not fight    | `honor_ignore_call`      | -3 each   |
+
+Neither has ever been charged. The conditions in both loops change scope and
+then name the loop country `x`, which compiles to `THIS`, the new scope: the
+script tests whether a country is at war with itself. This is the mistake of
+ticket 61, found by its search and split off by the user's decision, because the
+fix changes the balance.
+
+## The fix
+
+Ask from the side of `x`, in both loops (it compiled correctly in both mods):
+
+```
+if has_war_with(other) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
+  if not is_subject_of(ROOT) and other not in ROOT.&unmet_guarantees[]:
+```
+
+## Effect on the balance
+
+- There is no cap. A member that stays out of a war of ten allies loses 30
+  Honor a month, from the second month of the war.
+- The ally case does not look at who started the war, so a war of aggression by
+  an ally counts too. The guarantee case needs a defensive war.
+
+## Decisions (user, 2026-12-22)
+
+1. The two penalties together cost a country at most 10 Honor a month.
+2. Only defensive wars count, for faction allies as for guaranteed countries. A
+   war that the ally started costs nothing.
+
+## What to build
+
+1. The scope fix above, in both loops.
+2. An ally or a guaranteed country counts only through a country `x` it fights a
+   defensive war with (`has_defensive_war_with`, asked of the partner about `x`),
+   so a partner that is both attacked and an attacker is judged war by war.
+3. The monthly cap over both causes. Guarantees are charged first; allies get
+   what is left of the 10. The log shows the amounts really charged, and a cause
+   that charges nothing writes no line.
+4. `docs/gdd/Honor System.md` ("Ignoring obligations") describes both rules.
+
+## Acceptance criteria
+
+- [ ] The GDD describes both decisions.
+- [ ] No country is charged more than 10 a month for both causes together.
+- [ ] A war started by an ally is not charged.
+- [ ] From the second month of such a war the two causes appear in the log, with
+      the agreed amounts; the first month stays free.
+- [ ] A subject is not charged.
+- [ ] `docs/CHANGELOG.md` of both mods has an entry.
+- [ ] Both mods compile; the static checks report no problems.
