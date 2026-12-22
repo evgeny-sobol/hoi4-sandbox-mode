@@ -78,9 +78,8 @@ This is a match of dates, not a proof:
 - MAL and CRO were subjects before their loss. ZIM and BOT left the faction of
   CAN in the same week.
 
-Separately, `NAP_EXPIRY_MONTHS = 48` in the vanilla defines: pacts end by
-themselves after four years. This may explain pacts that end with no event near
-them; it was not checked against the log.
+`NAP_EXPIRY_MONTHS = 48` in the vanilla defines was taken for a cause of lost
+pacts. That is wrong, see the correction below.
 
 ### Next steps
 
@@ -116,3 +115,44 @@ Example (made-up values):
 
 The stored overlord (`sandbox_subject_overlord`) is updated weekly in sandbox mode even with the log flag off, so a
 flag set mid-game reports no stale change.
+
+### 2026-12-22: Rt56 run to 1941-01-01, with the new line
+
+**Becoming a subject.** 11 countries logged `honor_subject_start`. Three had
+pacts in the stored list, and at the time of the line none was left:
+
+| Date       | Subject | Overlord | Stored pacts | Pacts now | Dropped lines             |
+|------------|---------|----------|--------------|-----------|---------------------------|
+| 1937-01-31 | SIC     | CHI      | 1            | 0         | with CHI, the overlord    |
+| 1937-11-28 | SYR     | FRA      | 2            | 0         | with IRQ and EGY          |
+| 1938-08-14 | POR     | ITA      | 1            | 0         | none                      |
+
+- The other eight had nothing to lose. No subject kept a treaty.
+- `on_puppet` fired for SYR only; the weekly comparison caught all 11. A fix
+  cannot rest on `on_puppet` alone.
+- SYR is the one clear case with third parties.
+
+**Joining a faction, a second likely cause.** A guarantee seems to end when the
+two sides are members of different factions:
+
+| Date       | Charged, -10 each | What happened                                                      |
+|------------|-------------------|--------------------------------------------------------------------|
+| 1936-11-15 | SOV, for SIK      | SIK is in the faction of PRC, whose leader date is 1936-11-14      |
+| 1940-12-09 | TUR and AFG       | TUR is in the faction of ENG on 1941-01-01; AFG leads its own      |
+
+In the save of 1941-01-01 no guarantee connects two different factions. This is
+a match, not a proof. The date on which TUR joined is not in the save; its wars
+with the enemies of that faction start on 1940-12-03 and 1940-12-04.
+
+The fourth charge of the run, ENG for AUS on 1939-01-08, is correct: ENG yielded
+to the ultimatum of ITA, which drops its guarantees.
+
+**Correction.** The note above that pacts end by themselves after 48 months is
+wrong. The save of 1941-01-01 still lists 14 pacts past their `end_date`, among
+them AFG with TUR (1940-01-01).
+
+**Decided by the user, 2026-12-22:** when a guarantee ends because a side joins
+another faction, nobody pays, as when a country is made a subject.
+
+Next: the test in the game also covers factions (two countries with a mutual
+guarantee join different factions). No fix before the causes are confirmed.

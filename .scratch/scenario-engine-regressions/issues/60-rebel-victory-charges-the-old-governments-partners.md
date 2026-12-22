@@ -128,3 +128,10 @@ D08 beat TIB on 1940-08-30:
 
 Not exercised: a guarantee ended by a rebel victory (TIB had none), and a real
 treaty with the winner that survives.
+
+### Second game check (2026-12-22, Rt56 run to 1941-01-01)
+
+Three rebel victories, all in Spain (1938-05-22, 1939-06-22, 1939-07-29). Each
+has its `cw_loser` line and none is followed by a dropped pact or guarantee.
+No treaty was released either, so this run adds no proof for treaties: a
+guarantee ended by a rebel victory is still not seen.

@@ -167,3 +167,19 @@ Established by the scripts: the compiled scopes above. Inferred: `has_war_with` 
 - A USA that is in an engine civil war during the marked war shares one entry, and one 12-month clock, with it.
 
 ## Comments
+
+### Game check (2026-12-22, Rt56 run to 1941-01-01)
+
+The war happened once and was counted:
+
+| Date       | Line                                                                    |
+|------------|-------------------------------------------------------------------------|
+| 1938-01-04 | `USA cw_event mtg_usa_civil_war_fascists.20`, the slot was free         |
+| 1938-01-06 | `USA cw_count 0->1`, `CSA cw_declare other=USA`                         |
+| 1938-01-09 | `ENG cw_support kin=USA rival=CSA`                                      |
+| 1938-01-30 | `PRC cw_support kin=USA rival=CSA`                                      |
+| 1939-01-08 | `USA cw_protracted`, `cw_count 2->1`: the slot is free after 12 months  |
+| 1939-06-27 | `USA cw_end other=CSA`                                                  |
+
+Not exercised: the wait of `.20` while the cap or the cooldown holds, a major
+that matches both sides, and the derail of arc 12 (that arc was not active).
