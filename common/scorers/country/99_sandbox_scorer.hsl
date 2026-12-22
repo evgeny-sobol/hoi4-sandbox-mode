@@ -217,7 +217,7 @@ scenario_join_scorer:
         is_ai(no)
       modifier:
         factor(0)
-        has_civil_war()
+        sandbox_in_civil_war()
       modifier:
         factor(0)
         has_war_with(FROM)

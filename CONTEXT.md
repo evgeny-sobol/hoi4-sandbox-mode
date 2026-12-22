@@ -186,6 +186,13 @@ The market relationship the engine creates (market access plus purchase
 contracts), which posture biases. Not a diplomatic action of our own.
 _Avoid_: trade deal, pact (that is a non-aggression pact)
 
+**Civil war**:
+A war between sides of one country over who rules the whole of it, whatever kind
+of war the script declares, or any war the game itself marks as a civil war. A
+war of secession, where a new country only wants to leave, is not one unless the
+game marks it.
+_Avoid_: uprising, rebellion, secession
+
 **Civil-war backing**:
 The rule that a major power backs at most one side of every ongoing civil war:
 the side whose ruling government matches the major's own, or the legitimate

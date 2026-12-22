@@ -2205,3 +2205,34 @@ sandbox_scenario_check_derail():
     gen_communist_france_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 19:
     gen_communist_britain_scenario_derail()
+
+# The immediate block of mtg_usa_civil_war_fascists.20 (events/MTG_USA.include),
+# the game's lines behind the civil-war gate (docs/adr/0019). THIS = the
+# USA. While the cap holds it, the AI tries again in a week and nothing is split
+# off. A focus that called .2 directly, and a human, are never held back.
+sandbox_usa_uprising_20():
+  if sandbox_usa_uprising_deferred():
+    $sandbox_log_cw_defer(mtg_usa_civil_war_fascists.20)
+    country_event:
+      id(mtg_usa_civil_war_fascists.20)
+      days(7)
+  else:
+    $sandbox_log_cw_event(mtg_usa_civil_war_fascists.20)
+    CSA:
+      inherit_technology(ROOT)
+    random_owned_state:
+      limit:
+        is_csa_state()
+      CSA:
+        transfer_state(PREV)
+        add_state_core(PREV)
+      save_event_target_as(CSAcapital)
+      USA:
+        remove_state_core(PREV)
+        add_state_claim(PREV)
+        USA_congress_remove_state()
+    country_event:
+      id(mtg_usa_civil_war_fascists.21)
+      days(3)
+    if not has_completed_focus(USA_guarantee_the_american_dream):
+      country_event(mtg_usa_civil_war_fascists.22)

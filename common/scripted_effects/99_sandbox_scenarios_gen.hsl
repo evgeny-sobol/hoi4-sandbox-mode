@@ -1884,7 +1884,7 @@ gen_communist_america_scenario_set_targets():
     global.&sandbox_targets[].add(GER)
 
 gen_communist_america_scenario_seed():
-  global.&sandbox_scenario_civil_war_max_months = 12
+  global.&sandbox_scenario_civil_war_max_months = 18
   USA:
     sandbox_seed_from_targets()
 

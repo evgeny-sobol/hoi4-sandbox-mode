@@ -225,7 +225,8 @@ scripted civil war: the generated seed stamps it into
 (declared value or 12, so a repick never inherits the previous arc's
 cap), and `$sandbox_check_aggressor_civil_war()` compares the
 consecutive civil-war months against the stamped cap, floored at 12.
-Shipped overrides: Arc 16 Kaiser 18, Arc 17 Romanov 24, Arc 18 communist
+Shipped overrides: Arc 12 communist
+America 18 (docs/adr/0019), Arc 16 Kaiser 18, Arc 17 Romanov 24, Arc 18 communist
 France 18; every other arc keeps the standard 12.
 
 The optional `grant` table is for a path focus that waits on story flags the

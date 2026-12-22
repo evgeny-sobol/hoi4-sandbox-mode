@@ -73,6 +73,9 @@ focus_tree[id = usa_focus]:
         is_sandbox_mode_on()
     completion_reward:
       $sandbox_log_cw_ignition(USA_union_representation_act)
+      # The direct .2 call, a focus ignition; the .1 branch is an event route.
+      if[1]:
+        set_country_flag(sandbox_usa_uprising_focus)
 
   focus[id = USA_america_first]:
     ai_will_do:
@@ -289,6 +292,14 @@ focus_tree[id = usa_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_civil_war_ignition_modifier()
+    # .2 called straight from a focus is a focus ignition, exempt from the cap
+    # (docs/adr/0019): the flag is what .20 reads.
+    completion_reward:
+      if[1]:
+        set_country_flag(sandbox_usa_uprising_focus)
+        $sandbox_log_cw_ignition(USA_full_desegregation)
 
   focus[id = USA_democratic_socialism]:
     ai_will_do:

@@ -4,3 +4,21 @@
 country_event[id = mtg_usa_civil_war_democrats.20]:
   immediate:
     $sandbox_log_cw_event(mtg_usa_civil_war_democrats.20)
+
+# The civil war the mod marks itself (docs/adr/0019).
+#
+# .20 starts splitting the country in its immediate block (a state for the CSA),
+# so the cap has to stop the whole block: the game's payload is replaced with
+# sandbox_usa_uprising_20() (common/scripted_effects/99_sandbox_scenarios.hsl),
+# the same lines behind the gate.
+country_event[id = mtg_usa_civil_war_fascists.20]:
+  -immediate:
+  +immediate:
+    hidden_effect:
+      sandbox_usa_uprising_20()
+
+# .21 declares an ordinary war; the mark, the recount and the cw_declare line
+# follow the declaration.
+country_event[id = mtg_usa_civil_war_fascists.21]:
+  immediate:
+    sandbox_marked_civil_war_start()

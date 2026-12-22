@@ -25,6 +25,10 @@ under a democratic government and the gate focuses ask for communist
 support, not a communist government.
 """
 
+# The uprising against a left-leaning USA can outlast a year (docs/adr/0019).
+[gate]
+civil_war_max_months = 18
+
 [ladder]
 crises_at_month = 16
 peak_at_month = 32

@@ -560,12 +560,12 @@ macro sandbox_delay_mission_if_capped(_mission_):
 
 # ROOT vs FROM (declare / civil-war end). Caller sets sandbox_log_other and
 # sandbox_cw_old (the count before the rebuild that just ran).
-macro sandbox_log_cw_war(_event_):
+macro sandbox_log_cw_war(_event_, _peer_=FROM):
   if is_sandbox_mode_on() and has_global_flag(sandbox_log_civil_wars):
     # ROOT is often a Dxx rebel. Player-started wars still count as ai=0
-    # if FROM (the other civil-war tag) is human.
+    # if the other civil-war tag (FROM in the on_actions) is human.
     sandbox_cw_ai = 1
-    if is_ai(no) or FROM->is_ai(no):
+    if is_ai(no) or _peer_->is_ai(no):
       sandbox_cw_ai = 0
     sandbox_cw_cap = 0
     sandbox_cw_base = 10
@@ -1081,7 +1081,7 @@ macro sandbox_check_peak_timeout():
     global.&sandbox_scenario_peak_months = 0
 
 macro sandbox_check_aggressor_civil_war():
-  if has_civil_war():
+  if sandbox_in_civil_war():
     global.&sandbox_scenario_civil_war_months += 1
     # Per-arc cap stamped at pick/seed (gate.civil_war_max_months,
     # ADR-0014); an unstamped or below-floor value falls back to 12.
@@ -1103,7 +1103,7 @@ macro sandbox_check_aggressor_civil_war():
 macro sandbox_log_target_status(_agg_):
   if has_war_with(_agg_):
     $sandbox_log_sc(sc_target, at_war)
-  elif has_civil_war():
+  elif sandbox_in_civil_war():
     $sandbox_log_sc(sc_target, civil_war)
   elif is_subject_of(_agg_):
     $sandbox_log_sc(sc_target, subject)

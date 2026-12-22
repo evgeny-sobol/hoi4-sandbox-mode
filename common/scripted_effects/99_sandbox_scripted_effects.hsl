@@ -929,7 +929,7 @@ sandbox_civil_war_cooldown_tick():
     global.&sandbox_civil_war_cooldown -= 1
 
 
-# Distinct original_tags with has_civil_war, except SPR: the Spanish Civil War
+# Distinct original_tags in a civil war (sandbox_in_civil_war), except SPR: the Spanish Civil War
 # takes no slot (ADR-0015), and every side of it has that original_tag. A war
 # stops counting after 12 months, while it runs on (ADR-0016). seen[] holds the
 # counted tags and is rebuilt from scratch every call (docs/gdd/Civil Wars.md).
@@ -946,6 +946,8 @@ sandbox_civil_war_cooldown_tick():
 # Months are the host's global counter: months_elapsed is per country and stops
 # for an annexed one.
 update_sandbox_civil_war_count():
+  # Before the walk, so every recount agrees on whether the marked war is on.
+  sandbox_marked_civil_war_prune()
   sandbox_cw_old = global.sandbox_civil_war_count
   global.&sandbox_civil_war_count = 0
   global.&sandbox_civil_war_seen[].clear()
@@ -962,7 +964,7 @@ update_sandbox_civil_war_count():
   global.&sandbox_civil_war_wars[].clear()
   global.&sandbox_civil_war_starts[].clear()
   for every_country():
-    if has_civil_war() and not original_tag($SPR):
+    if sandbox_in_civil_war() and not original_tag($SPR) and not sandbox_marked_civil_war_second_side():
       # A government and its rebels share one entry and one slot.
       already = 0
       for sandbox_cw_war, _ in global.sandbox_civil_war_wars[]:
@@ -1002,6 +1004,52 @@ update_sandbox_civil_war_count():
   # started in the same recount and the number did not move.
   if global.sandbox_civil_war_count != sandbox_cw_old or sandbox_cw_protracted[].size() > 0:
     $sandbox_log_cw_snapshot(cw_count)
+  sandbox_marked_civil_war_log_end()
+
+
+# THIS = the USA (mtg_usa_civil_war_fascists.21), after the CSA's declaration.
+# The start of the marked war: the mark, the recount and the cw_declare line,
+# with the attacker first as on_declare_war writes it.
+sandbox_marked_civil_war_start():
+  if is_sandbox_mode_on() and sandbox_marked_civil_war_on():
+    set_global_flag(sandbox_usa_civil_war)
+    update_sandbox_civil_war_count()
+    CSA:
+      sandbox_log_other = $USA
+      $sandbox_log_cw_war(cw_declare, USA)
+
+
+# Remove the mark for good once the sides are at peace or one of them is gone:
+# a later war between them is an ordinary war. Sets sandbox_mcw_ended for
+# sandbox_marked_civil_war_log_end(), which runs after the recount.
+sandbox_marked_civil_war_prune():
+  sandbox_mcw_ended = 0
+  if has_global_flag(sandbox_usa_civil_war) and not sandbox_marked_civil_war_on():
+    clr_global_flag(sandbox_usa_civil_war)
+    sandbox_mcw_ended = 1
+
+
+# The cw_end line, in the scope of the side that is left (the USA when both
+# are). sandbox_log_other belongs to the caller of the recount, so keep it.
+sandbox_marked_civil_war_log_end():
+  if sandbox_mcw_ended == 1:
+    sandbox_mcw_log_other = sandbox_log_other
+    if country_exists($USA):
+      USA:
+        sandbox_log_other = $CSA
+        $sandbox_log_cw_war(cw_end, CSA)
+    elif country_exists($CSA):
+      CSA:
+        sandbox_log_other = $USA
+        $sandbox_log_cw_war(cw_end, USA)
+    sandbox_log_other = sandbox_mcw_log_other
+
+
+# Peace, capitulation and annexation hooks: recount the same day the marked war
+# ends instead of at the next weekly pulse.
+sandbox_marked_civil_war_check():
+  if has_global_flag(sandbox_usa_civil_war) and not sandbox_marked_civil_war_on():
+    update_sandbox_civil_war_count()
 
 
 # ---------------------------------------------------------------------------
@@ -1047,7 +1095,7 @@ sandbox_cw_backing_for_major():
   sandbox_cw_backing_prune()
   # The same trigger `Back Kin Side` offers from and the same
   # `sandbox_cw_back_enrol` body, so the human and this loop cannot drift apart.
-  for s in every_country().which(has_civil_war()):
+  for s in every_country().which(sandbox_in_civil_war()):
     if sandbox_cw_kin_candidate():
       sandbox_cw_back_enrol()
 
@@ -1065,7 +1113,7 @@ sandbox_cw_backing_prune():
     &sandbox_cwb_live = 0
     if country_exists(w):
       var:w:
-        if has_civil_war():
+        if sandbox_in_civil_war():
           PREV:
             if sandbox_cw_strict == 0:
               &sandbox_cwb_live = 1
@@ -1103,11 +1151,12 @@ sandbox_cw_back_enrol():
     PREV.&sandbox_cw_kin = THIS
     PREV.&sandbox_cw_rival = 0
     # The rival is a side of this war that fights the kin side. A side of a
-    # listed pair takes its partner first (docs/adr/0018); the walks by original
+    # listed pair takes its partner first (docs/adr/0018), a side of the marked
+    # war the other one (docs/adr/0019); the walks by original
     # tag then override it, and the last of them overrides the first, so a side
     # of another government group wins.
     for every_country():
-      if sandbox_cw_pair_partner():
+      if sandbox_cw_pair_partner() or sandbox_marked_civil_war_opponent():
         PREV.PREV.&sandbox_cw_rival = THIS
     for every_country_with_original_tag():
       raw original_tag_to_check = THIS
@@ -1221,7 +1270,7 @@ sandbox_cw_backing_monthly_for_major():
   for w, idx in &cw_back_kin[]:
     if country_exists(w):
       var:w:
-        if has_civil_war():
+        if sandbox_in_civil_war():
           PREV:
             $send_equipment(infantry_equipment, sandbox_cwb_amount, PREV)
 

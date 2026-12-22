@@ -298,13 +298,65 @@ sandbox_gre_george_cw_fuse_ready:
   has_country_flag(GRE_monarchist_civil_war_generals_returned)
   has_country_flag(GRE_monarchist_civil_war_riots)
 
+# ---------------------------------------------------------------------------
+# The civil war the mod marks itself (docs/adr/0019). The uprising against the
+# USA (mtg_usa_civil_war_fascists.21) is an ordinary declare_war_on between two
+# static tags, so has_civil_war() is false on both sides. The mark is the global
+# flag sandbox_usa_civil_war; sandbox_marked_civil_war_prune() removes it for
+# good once the war is over. Every mod rule about civil wars asks
+# sandbox_in_civil_war(), never has_civil_war() alone. Reads that guard a
+# vanilla or Rt56 script stay on has_civil_war().
+# ---------------------------------------------------------------------------
+sandbox_in_civil_war:
+  OR:
+    has_civil_war()
+    sandbox_in_marked_civil_war()
+
+# THIS = a side of the marked war. The war test keeps a stale mark from counting
+# between a peace and the next prune.
+sandbox_in_marked_civil_war:
+  has_global_flag(sandbox_usa_civil_war)
+  OR:
+    AND:
+      tag(USA)
+      has_war_with(CSA)
+    AND:
+      tag(CSA)
+      has_war_with(USA)
+
+# The marked war is still on: both sides exist and fight.
+sandbox_marked_civil_war_on:
+  country_exists(USA)
+  country_exists(CSA)
+  USA->has_war_with(CSA)
+
+# THIS = the other side of the marked war, PREV = the side asked about.
+sandbox_marked_civil_war_opponent:
+  sandbox_in_marked_civil_war()
+  has_war_with(PREV)
+  PREV->sandbox_in_marked_civil_war()
+
+# The side the counter skips, so that the marked war takes one slot under the
+# USA. A CSA that is also in an engine civil war of its own counts for that one.
+sandbox_marked_civil_war_second_side:
+  tag(CSA)
+  sandbox_in_marked_civil_war()
+  not has_civil_war()
+
+# THIS = the USA at mtg_usa_civil_war_fascists.20. The cap holds the uprising
+# back for the AI, unless a focus called .2 directly (a focus ignition, which
+# set sandbox_usa_uprising_focus).
+sandbox_usa_uprising_deferred:
+  not has_country_flag(sandbox_usa_uprising_focus)
+  sandbox_civil_war_ai_blocked()
+
 # A major that may take a backing action (spec .scratch/civil-war-backing):
 # major power, AI, not itself in a civil war, and not near collapse. "Near
 # collapse" is the stability floor (no engine collapse read exists).
 sandbox_cw_backer_eligible:
   is_major(yes)
   is_ai(yes)
-  not has_civil_war()
+  not sandbox_in_civil_war()
   $has_stability(0.2)
 
 # A human that holds a civil-war backing and therefore needs the lifecycle
@@ -335,7 +387,7 @@ sandbox_cw_prune_only_backer:
 sandbox_cw_human_backer_eligible:
   is_ai(no)
   is_major(yes)
-  not has_civil_war()
+  not sandbox_in_civil_war()
   $has_stability(0.2)
 
 # The civil-war side a major may back. The AI sweep and `Back Kin Side` both
@@ -364,7 +416,7 @@ sandbox_cw_human_backer_eligible:
 # the human, so one body covers every call shape. Inside the nested walks THIS
 # is the other side, PREV the candidate and PREV.PREV the major.
 sandbox_cw_kin_candidate:
-  has_civil_war()
+  sandbox_in_civil_war()
   not tag(PREV)
   has_same_ideology_as_PREV()
   not has_war_with(PREV)
@@ -386,6 +438,17 @@ sandbox_cw_kin_candidate:
       OR:
         has_same_ideology_as_PREV()
         THIS in PREV.PREV.cw_back_kin[]
+  # The marked war (docs/adr/0019) has a legitimate government, the USA: a
+  # major that matches both sides backs it, so the CSA is not offered then. One
+  # side per war, as above.
+  NOT:
+    any_country:
+      sandbox_marked_civil_war_opponent()
+      OR:
+        THIS in PREV.PREV.cw_back_kin[]
+        AND:
+          tag(USA)
+          has_same_ideology_as_PREV()
 
 # Arc eligibility, named by a spec's `skip_if`: true = the director does not
 # pick the arc. Evaluated in the aggressor's scope.
