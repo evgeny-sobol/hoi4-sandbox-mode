@@ -527,3 +527,17 @@ sandbox_is_host:
       not country_exists(ENG)
       not country_exists(USA)
       sandbox_arc_tick_hosts()
+
+
+# THIS = an enemy of the partner PREV, ROOT = us. True when this war is one we
+# are asked to join: the enemy declared it on the partner and the partner
+# defends itself in it (a civil war declares both ways). An enemy we guarantee or
+# have a pact with is nobody we can be asked to fight.
+sandbox_is_ignored_enemy:
+  THIS in PREV.sandbox_attackers[]
+  PREV->has_defensive_war_with(PREV)
+  not has_war_with(ROOT)
+  not is_in_faction_with(ROOT)
+  not is_subject_of(ROOT)
+  not is_guaranteed_by(ROOT)
+  not has_non_aggression_pact_with(ROOT)

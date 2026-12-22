@@ -75,6 +75,7 @@ on_actions:
         if has_country_flag(sandbox_honor_exit_pending) and not has_country_flag(sandbox_honor_exit_fresh):
           sandbox_honor_expire_exit()
         update_country_leader_traits()
+        sandbox_forget_ended_attacks()
         # Ahead of the dropped obligations that the next call logs.
         sandbox_log_subject_change()
         update_honor_gain_monthly_factor()
@@ -192,6 +193,7 @@ on_actions:
   on_declare_war:
     effect:
       if is_sandbox_mode_on():
+        sandbox_remember_attack()
         apply_honor_on_declare_war()
         apply_rivalry_on_declare_war()
         # Feud war spirit: a war against a Feud rival is what turns it on, and

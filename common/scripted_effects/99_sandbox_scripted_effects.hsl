@@ -921,20 +921,17 @@ apply_honor_for_unmet_obligations():
           sandbox_log_slot = -1
           $sandbox_log_honor(honor_ignore_skip_subject)
   if not is_subject():
-    # Only a partner's defensive war counts, judged war by war. The loops ask
-    # from x's side: inside ROOT-> or other->, x itself would compile to THIS.
-    # An x we guarantee or have a pact with is no one we can be asked to fight.
+    # A partner counts through each enemy x we are asked to fight,
+    # sandbox_is_ignored_enemy().
     for other in every_other_country():
       if other->is_guaranteed_by(ROOT) and other->has_defensive_war():
         for x in every_other_country():
-          if other->has_defensive_war_with(PREV) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
-            if not is_subject_of(ROOT) and not is_guaranteed_by(ROOT) and not has_non_aggression_pact_with(ROOT) and other not in ROOT.&unmet_guarantees[]:
-              ROOT.&unmet_guarantees[].add(other)
+          if sandbox_is_ignored_enemy() and other not in ROOT.&unmet_guarantees[]:
+            ROOT.&unmet_guarantees[].add(other)
       if other->is_in_faction_with(ROOT) and other->has_defensive_war():
         for x in every_other_country():
-          if other->has_defensive_war_with(PREV) and not has_war_with(ROOT) and not is_in_faction_with(ROOT):
-            if not is_subject_of(ROOT) and not is_guaranteed_by(ROOT) and not has_non_aggression_pact_with(ROOT) and other not in ROOT.&unmet_allies[]:
-              ROOT.&unmet_allies[].add(other)
+          if sandbox_is_ignored_enemy() and other not in ROOT.&unmet_allies[]:
+            ROOT.&unmet_allies[].add(other)
 
   n_g = 0
   for v, _ in &unmet_guarantees[]:
@@ -956,6 +953,53 @@ apply_honor_for_unmet_obligations():
     ally_penalty = ally_room
   $add_honor(guarantee_penalty, honor_ignore_guarantee)
   $add_honor(ally_penalty, honor_ignore_call)
+  if has_global_flag(sandbox_log_honor):
+    sandbox_log_ignored_wars()
+
+
+# The partners and enemies behind this month's charge, so that it can be read
+# without the save. A cause the cap left at 0 writes nothing.
+sandbox_log_ignored_wars():
+  if guarantee_penalty < 0:
+    for v, _ in &unmet_guarantees[]:
+      if v in &prev_unmet_guarantees[]:
+        var:v:
+          for x in every_other_country():
+            if sandbox_is_ignored_enemy():
+              sandbox_log_partner = PREV
+              sandbox_log_enemy = THIS
+              ROOT:
+                log("#sandbox [GetDateText] [THIS.GetTag] honor_ignore_enemy cause=guarantee partner=[?sandbox_log_partner.GetTag] enemy=[?sandbox_log_enemy.GetTag] t=[?months_elapsed]")
+  if ally_penalty < 0:
+    for v, _ in &unmet_allies[]:
+      if v in &prev_unmet_allies[]:
+        var:v:
+          for x in every_other_country():
+            if sandbox_is_ignored_enemy():
+              sandbox_log_partner = PREV
+              sandbox_log_enemy = THIS
+              ROOT:
+                log("#sandbox [GetDateText] [THIS.GetTag] honor_ignore_enemy cause=call partner=[?sandbox_log_partner.GetTag] enemy=[?sandbox_log_enemy.GetTag] t=[?months_elapsed]")
+
+
+# on_declare_war, ROOT = attacker, FROM = target. The engine fires it for the
+# country declared on, not for those that join either side.
+sandbox_remember_attack():
+  FROM:
+    if ROOT not in &sandbox_attackers[]:
+      &sandbox_attackers[].add(ROOT)
+
+
+# Weekly: an ended war must not make a later one, which the same country only
+# joined, count as an attack.
+sandbox_forget_ended_attacks():
+  sandbox_keep_attackers[].clear()
+  for v, _ in &sandbox_attackers[]:
+    if has_war_with(var:v):
+      sandbox_keep_attackers[].add(v)
+  &sandbox_attackers[].clear()
+  for v, _ in sandbox_keep_attackers[]:
+    &sandbox_attackers[].add(v)
 
 
 inherit_honor_on_ruling_party_change():

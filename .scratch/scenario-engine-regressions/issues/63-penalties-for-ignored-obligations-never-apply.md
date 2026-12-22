@@ -131,3 +131,119 @@ against the core submodule pin, expected while core is uncommitted.
 
 Needs a game session: a guarantor of both sides (the SWI, LIE, AUS setup) pays nothing; a partner also defending
 against a third country still costs; `honor_ignore_call` has not been seen to fire yet.
+
+### 2026-12-22: second Rt56 run to 1941-01-01, reopened
+
+`honor_ignore_guarantee` was charged 22 times, -5 each:
+
+| Charged | Months | Period                   | Partner | How the partner entered the war                         |
+|---------|--------|--------------------------|---------|---------------------------------------------------------|
+| AFG     | 14     | 1939-12-01 to 1941-01-01 | TUR     | as an ally of POL (save: reason `ally`)                 |
+| BEL     | 5      | 1939-12-01 to 1940-04-01 | ENG     | through a guarantee (save: reason `guarantee`)          |
+| CHI     | 3      | 1939-07-01 to 1939-09-01 | GER     | most likely as an ally of NOR, attacked by DEN in May   |
+
+The log does not name the partner. For AFG and BEL it follows from the save of
+1941-01-01 and the dates (GER declared war on POL at 02:00 on 1939-10-11, TUR
+and ENG are at war with GER from 03:00). For CHI the war is over and it is
+inferred from the log only.
+
+**Defect.** The game counts a partner that joins the defending side as being in
+a defensive war. So a guarantor pays although nobody attacked the country it
+guarantees.
+
+The treaty-enemy rule was not exercised: AUS and LIE were not at war.
+`honor_ignore_call` has still never been charged.
+
+**Decided by the user, 2026-12-22:** only a war in which the enemy attacked the
+partner itself counts, for guaranteed countries and faction allies alike. A
+partner that joined someone else's war costs nothing.
+
+- [ ] First find out how a script can tell the country that was attacked from
+      one that joined the defending side. If there is no reliable way, stop and
+      report.
+- [ ] A guaranteed country or ally that joined a war as an ally, a guarantor or
+      an overlord or subject of the attacked country costs nothing.
+- [ ] An ally or guaranteed country that was attacked itself still counts, also
+      in wars started by scripts (focuses, events, the scenarios).
+- [ ] The free first month, the treaty-enemy rule, the subject exemption and the
+      cap of 10 a month stay.
+- [ ] The log names the partner and the enemy behind each charge.
+- [ ] The GDD and the v0.6.1 changelog of both mods describe the rule; both mods
+      compile; the static checks report no problems.
+
+### 2026-12-22: research, attacked or joined (no code written)
+
+**No way is proven, so nothing was built.**
+
+Documented (the game's `documentation/` and `common/on_actions/_documentation.md`):
+
+- `has_defensive_war_with` says only "One country has defensive war against other country". The runs show that a
+  joiner of the defending side passes it.
+- `has_war_with_wargoal_against`: "Checks if country has a war started with a wargoal against the target."
+- `on_declare_war`, `on_war_relation_added` and `on_war` exist. No trigger, effect or dynamic variable for "who was
+  attacked" was found; no script reader was found for the `reason` the save keeps.
+
+Vanilla usage:
+
+- `on_declare_war`: ROOT attacker, FROM "war target".
+- `on_war_relation_added`: ROOT "attacking side", FROM "defending side", for every new pair at war, so it does not
+  separate the attacked from a joiner.
+- Several vanilla files comment that `on_war_relation_added` fires after `on_declare_war` and "is triggered ALWAYS",
+  which hints that `on_declare_war` is not.
+- `has_war_with_wargoal_against` is used in one AI strategy and in peace conference files. None of these uses shows
+  what it returns for a country that joined.
+
+Candidates, both unproven:
+
+| Way                                                      | For                                      | Unproven or missing                                                                                |
+|----------------------------------------------------------|------------------------------------------|----------------------------------------------------------------------------------------------------|
+| `x = { has_war_with_wargoal_against = partner }`         | no storage; peace, annexation, old saves | whether x gets a goal against a joiner; script wars and civil wars; goals justified during the war |
+| `on_declare_war` stores on FROM that ROOT attacked it    | the hook names the target                | whether it fires for scripted `declare_war_on` and civil wars; wars older than the change          |
+
+Suggested next step (not built): a log-only line, as in ticket 62. For every partner and enemy the monthly pass would
+charge, log `has_war_with_wargoal_against`, and log every `on_declare_war` pair. One run with an attacked partner, a
+joined partner and a scripted war decides between the two. The criterion "the log names the partner and the enemy"
+would be met by the same line.
+
+### 2026-12-22: the logs already answer it, build on `on_declare_war`
+
+No probe run is needed. The mod's own lines in the two Rt56 runs of 2026-12-22
+show when `on_declare_war` fires (`apply_honor_on_declare_war()` and
+`apply_rivalry_on_declare_war()` run there):
+
+| Case                  | Fires | Evidence                                                                    |
+|-----------------------|-------|-----------------------------------------------------------------------------|
+| Direct attack         | yes   | 1939-10-11 02:00 GER on POL: `honor_war_break_pact_window`                  |
+| War of a scenario     | yes   | `honor_scenario_exempt` and `sc_ignite`: POL on LIT, ITA on FRA             |
+| Civil war             | yes   | `cw_declare` for PRU, ETH, SPR, EGY, SOV, JAP, USA, AUS                     |
+| Joiner, as ROOT       | no    | ENG at war with GER from 03:00, GER its rival at 50: no line for ENG        |
+| Joiner, as FROM       | no    | IRE at war with GER from 03:00, IRE a rival of GER at 100: no line for GER  |
+
+A joiner in either role would have written `rivals_war_support_declare`, which
+needs only a rival at 50 or more. In a civil war both directions can fire in
+the same hour (AUS and D08, 1939-11-15), so the store alone does not say who
+attacked; `has_defensive_war_with` stays as the second condition.
+
+Not shown: wars that a focus or event starts with `declare_war_on` outside the
+scenarios. If the hook does not fire there, the partner costs nothing, which is
+the harmless side to fail on. The same holds for wars older than the change.
+
+### 2026-12-22: attacks recorded from `on_declare_war` (not committed)
+
+- `sandbox_remember_attack()` (`on_declare_war`) adds ROOT to FROM's `sandbox_attackers[]`;
+  `sandbox_forget_ended_attacks()` (weekly) drops those no longer at war with the country.
+- Both loops of `apply_honor_for_unmet_obligations()` use one trigger, `sandbox_is_ignored_enemy` (scope `x`, PREV the
+  partner). It adds `is_in_array = { PREV.sandbox_attackers = THIS }` to the conditions kept from before.
+- Log: `#sandbox <date> <TAG> honor_ignore_enemy cause=guarantee|call partner=<TAG> enemy=<TAG> t=<month>`, gated by
+  `sandbox_log_honor`, written for partners in both snapshots of a cause that charged something.
+- With the cap, a cause charged only in part lists all of its partners; which of them is "unpaid" is not defined.
+- GDD and the existing v0.6.1 changelog line of both mods updated.
+
+Wars older than the record cost nothing. A war that ends and starts again within one week keeps the old entry.
+
+Checks: both mods compile; `check_if_else` reports no problems; `check_acceptance_static` reports only `[sync]` drift
+against the core submodule pin, expected while core is uncommitted.
+
+Needs a game session: a joiner costs nothing; an attacked partner costs from the second month, with matching
+`honor_ignore_enemy` lines; a scenario war counts; whether a focus or event `declare_war_on` outside the scenarios is
+recorded.
