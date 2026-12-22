@@ -5,6 +5,9 @@ focus_tree[id = greek_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $root_modifier()
+    completion_reward:
+      ROM:
+        $lapse_guarantee(THIS, $GRE, GRE_bring_home_the_exiled_republicans)
 
   focus[id = GRE_compromise_with_the_monarchists]:
     ai_will_do:
@@ -340,6 +343,9 @@ focus_tree[id = greek_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+    completion_reward:
+      ROM:
+        $lapse_guarantee(THIS, $GRE, GRE_recruit_the_fascists)
   focus[id = GRE_realign_ourselves_with_the_central_powers]:
     ai_will_do:
       +modifier:

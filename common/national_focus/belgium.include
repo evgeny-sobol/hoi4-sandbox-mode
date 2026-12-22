@@ -201,6 +201,13 @@ focus_tree[id = belgium_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+    completion_reward:
+      if:
+        FRA:
+          $lapse_guarantee(THIS, $BEL, BEL_repudiate_treaty_with_france)
+      if[1]:
+        ENG:
+          $lapse_guarantee(THIS, $BEL, BEL_repudiate_treaty_with_france)
 
   focus[id = BEL_dyle_plan]:
     available:

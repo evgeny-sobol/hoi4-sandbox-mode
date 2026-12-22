@@ -151,6 +151,28 @@ The mod's own 0-100 per-slot intensity toward a declared rival; it feeds
 opinion through fixed modifiers and never reads it.
 _Avoid_: opinion, hostility
 
+**Withdrawn guarantee**:
+A guarantee that ended by its guarantor's own decision: in diplomacy, by its own
+focus or by its own choice in an event. It costs the guarantor Honor. A
+guarantee that ended for an unknown reason counts as withdrawn.
+_Avoid_: dropped guarantee, cancelled guarantee
+
+**Lapsed guarantee**:
+A guarantee that ended without a decision of its guarantor, for example by an act
+of the guaranteed country. It costs no Honor.
+_Avoid_: withdrawn guarantee, betrayed guarantee
+
+**Cancelled pact**:
+A non-aggression pact ended by the decision of one partner. The partner who ended
+it is still bound by it for 6 months; the other one is released. If it is not
+known who ended it, both are still bound.
+_Avoid_: broken pact (a pact broken by war), dropped pact
+
+**Lapsed pact**:
+A non-aggression pact that ended without a decision of either partner. Both are
+released.
+_Avoid_: cancelled pact, expired pact
+
 **Statecraft**:
 The player-only decision category that surfaces a country's live sandbox state
 (Honor, Tyranny, Rivalry, external hostility, and active world crises) and

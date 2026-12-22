@@ -457,11 +457,12 @@ sandbox_log_tyranny_band_if_changed():
 
 
 # Persistent snapshots: last week in prev_* , this week rebuilt in guaranting / na_pacts.
-# A withdrawn guarantee is charged −10 at once (only we can withdraw it). A
-# cancelled pact is not charged here: either side may have cancelled it and
-# the game does not say which. Both are remembered in dropped_* (with the
-# month of the drop) so that a war declared within the window is still
-# charged as a betrayal by apply_honor_on_declare_war().
+# A guarantee that is gone is charged -10 at once. The diff cannot tell who
+# ended it, so a script that ends one without the guarantor's decision releases
+# the guarantor first ($lapse_guarantee), and what is left here counts as
+# withdrawn. A cancelled pact is not charged here. Both are remembered in
+# dropped_* (with the month of the drop) so that a war declared within the
+# window is still charged as a betrayal by apply_honor_on_declare_war().
 apply_honor_for_dropped_obligations():
   for v, _ in &prev_guaranting[]:
     if v not in &guaranting[] and v != 0:
@@ -550,6 +551,50 @@ forget_dropped_guarantee_of_FROM():
       &dropped_guarantees[].remove_at(idx)
       &dropped_guarantees_month[].remove_at(idx)
       break
+
+
+# Called through $lapse_guarantee / $release_pact (common/macros.hml).
+# sandbox_mark_side is released from its obligation towards sandbox_mark_other:
+# both weekly snapshots forget it, so neither the weekly diff nor a war charges
+# it. An obligation that no snapshot holds is left alone, with its window.
+sandbox_lapse_guarantee():
+  hidden_effect:
+    sandbox_mark_hit = 0
+    if is_sandbox_mode_on():
+      var:sandbox_mark_side:
+        if sandbox_mark_other in &guaranting[] or sandbox_mark_other in &prev_guaranting[]:
+          sandbox_mark_hit = 1
+          sandbox_mark_honor = honor
+          sandbox_mark_t = months_elapsed
+          &guaranting[].erase(sandbox_mark_other)
+          &prev_guaranting[].erase(sandbox_mark_other)
+          for v, idx in &dropped_guarantees[]:
+            if v == sandbox_mark_other:
+              &dropped_guarantees[].remove_at(idx)
+              &dropped_guarantees_month[].remove_at(idx)
+              break
+
+
+sandbox_release_pact():
+  hidden_effect:
+    sandbox_mark_hit = 0
+    if is_sandbox_mode_on():
+      var:sandbox_mark_side:
+        sandbox_mark_skip = 0
+        if sandbox_mark_keeps_enders == 1 and has_country_flag(sandbox_ends_pact_group):
+          sandbox_mark_skip = 1
+        if sandbox_mark_skip == 0:
+          if sandbox_mark_other in &na_pacts[] or sandbox_mark_other in &prev_na_pacts[]:
+            sandbox_mark_hit = 1
+            sandbox_mark_honor = honor
+            sandbox_mark_t = months_elapsed
+            &na_pacts[].erase(sandbox_mark_other)
+            &prev_na_pacts[].erase(sandbox_mark_other)
+            for v, idx in &dropped_pacts[]:
+              if v == sandbox_mark_other:
+                &dropped_pacts[].remove_at(idx)
+                &dropped_pacts_month[].remove_at(idx)
+                break
 
 
 # Friend-justification shock ledger (docs/gdd/Honor System.md, "Justifying a

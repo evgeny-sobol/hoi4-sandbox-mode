@@ -1,6 +1,6 @@
 # 57 - Guarantee dropped by the other side costs Honor
 
-Status: needs-triage
+Status: ready-for-human
 Type: bug
 Blocked by: none
 
@@ -46,27 +46,101 @@ there the guarantor made the choice.
 
 ## What to build
 
-To be decided with the user once the facts are in. Points to decide:
-
-- A guarantee ended by a script of the guaranteed country (the TUR case):
-  no charge for the guarantor, and no entry in `dropped_guarantees[]`.
-- A guarantee ended by a script the guarantor chose (the ENG case,
-  `india.421.a`): charged as now, or not.
-- A guarantee ended by a script nobody chose (if such scripts exist).
+The rules in the Answer and in ADR-0020, in both mods: marks in the scripts that
+end a guarantee or a pact, the effects they call, the log lines, and a check
+script that reports new sites.
 
 ## Acceptance criteria
 
 - [x] The facts above are established, with sources, and recorded in
       `docs/gdd/Honor System.md` (both mods if the code is shared).
-- [ ] The user has picked the rule for each kind of scripted drop; the ticket
+- [x] The user has picked the rule for each kind of scripted drop; the ticket
       records it.
 - [ ] In the TUR case of the evidence, TUR is not charged, and AFG is charged
       -10 as before.
-- [ ] A guarantee the guarantor drops in diplomacy still costs -10.
-- [ ] Both mods compile with zero errors, `sync_core.py --check` reports no
+- [ ] A guarantee the guarantor ends in diplomacy, by its own focus or by its own
+      choice in an event (`india.421.a`, `sik.2`, `sik.6.a`) still costs -10.
+- [ ] A marked guarantee costs nothing, is not in `dropped_guarantees[]`, and
+      writes one `honor_guarantee_lapsed` line with the cause.
+- [ ] After a marked pact end, the released side can declare war without the -50
+      in the same week and in the next 6 months. The side that ended the pact
+      still pays it. With no mark both pay, as now.
+- [ ] A mark does nothing when the obligation did not exist.
+- [x] Every site in the game and in Rt56 that ends a guarantee or a pact is listed
+      with its deciding country, and is marked or has a reason not to be.
+- [x] The check script fails on a site that is not in its baseline.
+- [x] Both mods compile with zero errors, `sync_core.py --check` reports no
       drift, and `check_acceptance_static.py` reports 0 problems.
 
 ## Answer
+
+Decided by the user on 2026-12-22 in three rounds, recorded in ADR-0020 (both
+mods). The rounds are in the Comments; where they differ, this list holds.
+
+- Only the guarantor's own decision costs Honor (-10): in diplomacy, by its focus,
+  its decision or its choice in an event. An unknown cause is charged.
+- A guarantee ended by the guaranteed country, a third country, an on_action or an
+  event of the guarantor with a single option lapses: no charge, no 6-month
+  window. The TUR / AFG scripts on a change of government and the capitulation
+  script of France belong here.
+- A country pays only for its own guarantee, not for ending one given to it.
+- A pact ended by one partner in a script: that partner stays bound for 6 months,
+  the other is released. Ended by neither: both are released. Ended in diplomacy
+  or by an unmarked script: both stay bound, as now.
+- A bound country that started the chain of events counts as the one that ended
+  the obligation, also when the last event has a single option or goes to a third
+  country (round 4).
+- Ending a pact without a war stays free.
+- `honor_guarantee_lapsed` and a like line for a pact, with a zero change and the
+  cause.
+- All sites in both mods, and a check script with a baseline.
+
+### Built (2026-12-22, not run in the game)
+
+- Core: `$lapse_guarantee`, `$release_pact`, `$release_pact_of_group`
+  (`common/macros.hml`) and `sandbox_lapse_guarantee()` /
+  `sandbox_release_pact()`; the comment above
+  `apply_honor_for_dropped_obligations()` no longer says only the guarantor can
+  withdraw.
+- `.include` marks: 55 blocks in the vanilla mod, 117 in the Rt56 mod, in
+  focuses, events, decisions, ideas and on_actions. HSL could overlay every
+  site.
+- Round 4: in chains a bound country started, only the other side is released
+  (`AAT_finland_continuation_war.10` / `.12`, `germany.88`,
+  `wuw_GER_realpolitik.22`, `poland.4` / `.7` / `.77` / `.97` / `.99`,
+  `mongol_foreign_influence.15`) and the starter's own guarantee has no mark
+  (`rt56.rom_general_election.5`, `BALTIC_events.203`,
+  `axis_minors_bulgaria.71`).
+- `new_ger.171` and `KMT_event.20` to `KMT_event.25` sign the same pact again on
+  the next line, so no pact ends there; their marks from the first build are
+  removed.
+- Log lines: `honor_guarantee_lapsed`, `honor_pact_released`, both with
+  `cause=`. `extract_sandbox.py` keeps them (it keeps every `#sandbox` line).
+- `.scratch/scripts/check_obligation_sites.py` with a baseline per mod (118 and
+  222 blocks). The list of sites is `../57-guarantee-drop-sites.md`.
+
+Checked on the compiled script only: every marked block holds the call with the
+right released country, partner and cause after the game's line; new overlays add
+nothing but mark lines; both mods compile; `sync_core.py --check` has no drift;
+the check script passes and fails on an added site.
+`check_acceptance_static.py` reports 0 problems in both mods.
+
+The unticked criteria need a run.
+
+Known failure cases:
+
+- In `mongol_foreign_influence.15` an ally that joined MON is released together
+  with the target: neither of that pair started the chain.
+- An obligation made and ended within one week is in no snapshot: no line.
+- A guarantee withdrawn in diplomacy and then "ended" by a marked script in the
+  same week is released.
+- The member who dissolves the Balkan Pact or Little Entente stays bound through
+  a flag of 40 days; when the idea's `on_remove` runs relative to the decision is
+  not established, the flag covers both orders.
+- The overlays address blocks by position; a game or Rt56 update can move one
+  into another block. The check script reports the move, the compile may not.
+- The `BUL_defy_moscow` and `FIN_*_threat` blocks target their own scope. That
+  they end nothing is an inference.
 
 ## Comments
 
@@ -208,3 +282,92 @@ The log names no script for any of them. What they add to the options:
   `BEL_repudiate_treaty_with_france` (an inference): the guarantor's choice, to
   be charged.
 - The TUR / AFG case did not occur in this run.
+
+### Findings before the grilling session (2026-12-22)
+
+- Every drop of the last run was matched against the `honor_ruling_party` lines.
+  In 4 of 9 the **guaranteed** country had changed government 2 to 4 days before
+  the check: KHM (SIK's guarantee), SIK (SOV's), ROM (FRA's and POL's). In none
+  of the 9 had the guarantor done so. This is a match in time; whether a script
+  or the engine ends the guarantee is not established. No script site was found
+  that ends FRA's guarantee of ROM and fits that date.
+- The other 5 (FRA/BEL, BEL/ENG, BEL/FRA, ENG/CYP, FRA/CZE) match no change of
+  government on either side.
+- The game has a trigger for the diplomatic action,
+  `DIPLOMACY_REVOKE_GUARANTEE_ENABLE_TRIGGER` (`common/scripted_triggers/diplomacy_scripted_triggers.txt`,
+  ROOT = the initiator). It can forbid the action, for example to the AI, but
+  does not report that the action was taken. Whether the AI ever takes it is not
+  known.
+- An option the tables above lack: mark the drop where the script makes it. A
+  focus, event or decision can be overlaid to record that this guarantee was not
+  ended by its guarantor. It needs no engine signal, only a list of overlaid
+  sites.
+
+### Decisions, round 1 (user, 2026-12-22)
+
+- Only the guarantor's own decision costs Honor, in diplomacy or in a script.
+- A drop with an unknown cause is charged; only described cases are exempt.
+- Exempt for a week after a change of government of the guaranteed country, and
+  after a change of government or a capitulation of the guarantor. Asked again in
+  round 2, see the correction.
+- Glossary terms: "Withdrawn guarantee" and "Lapsed guarantee".
+
+Correction to the findings above: the four matches with a change of government
+have script sites, and two of them look like the guarantor's own choice.
+
+- SIK/KHM: `sik.2`, both options end the guarantee and SIK is the recipient
+  (option a declares war on KHM, option b backs down). SOV/SIK: `sik.6.a`, SOV
+  accepts an offer. That these events ran is an inference from the pair and the
+  week; the log does not name them.
+- FRA/ROM and POL/ROM: `rt56.rom_general_election.5` ends every guarantee of ROM
+  in an `every_country` loop when the Romanian communists take power. The first
+  search missed it. This too is an inference from the pair and the date.
+- So a one-week exemption would have spared SIK and SOV for their own decisions.
+
+### Decisions, round 2 (user, 2026-12-22)
+
+- The one-week exemption is dropped. The script that ends a guarantee without its
+  guarantor's decision is marked instead, including the TUR / AFG scripts on a
+  change of government and the capitulation script of France.
+- Every site found is marked, in both mods, and a check script reports new sites
+  after a game or Rt56 update.
+- An event of the guarantor with a single option is no decision: the guarantee
+  lapses.
+- A lapsed guarantee opens no 6-month window.
+- A country pays only for its own guarantee, not for ending the guarantee another
+  country gave it.
+- A lapse gets its own line, `honor_guarantee_lapsed`, with a zero change and the
+  cause.
+- Non-aggression pacts are part of this ticket. The rule is asked in round 3.
+
+Facts for the pacts: scripts end a pact in 26 places (focus, event, decision and
+so on) of the game and in 55 of Rt56, by a scan for literal
+`diplomatic_relation` blocks outside `effect_tooltip`. The run to 1940-07-01 has
+68 `honor_pact_dropped` lines and no `honor_window_hit`: nobody was charged for a
+war after a dropped pact. `honor_war_break_pact` came once (CHI on HBC,
+1937-01-02).
+
+### Decisions, round 3 (user, 2026-12-22)
+
+- A partner that ends a pact in a script stays bound; the other is released.
+- A pact ended by neither partner releases both.
+- Ending a pact without a war stays free, in a script as in diplomacy.
+- The whole design is confirmed.
+
+### Decision, round 4 (user, 2026-12-22)
+
+The rule for single-option events and third countries released the country that
+had started the chain: in `poland.4` / `poland.7` SOV demands land, gets a wargoal
+when POL refuses, and could attack without the -50. The starter stays bound: a
+pact releases only the other side, and the starter's own guarantee is withdrawn.
+
+Four cases with an unclear starter were put to the user:
+
+- `denmark.44`: SOV stays bound, DEN is released. SOV had a real choice, and DEN
+  proposed trade, not an end of the pact.
+- `germany.1002`: both are released. GER chose to honour the pact, its ally
+  broke it, and `germany.14` comes to GER by itself.
+- `bftb_turkey.77`: the guarantees of TUR, GER and ITA lapse. IRQ decides (option
+  `77.a`, "fight"), and the TUR focus was support for IRQ.
+- `rt56.balkan_pact.3`: ROM's guarantee lapses. ROM offered to strengthen the
+  Balkan Pact; the neighbour had a real choice and refused.

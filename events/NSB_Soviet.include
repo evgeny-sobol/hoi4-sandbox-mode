@@ -15,3 +15,13 @@ country_event[id = NSB_soviet_communist_civil_war.003]:
 country_event[id = NSB_Soviet_fascist_civil_war.001]:
   immediate:
     $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)
+
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = NSB_soviet_foreign_politics_events.285]:
+  option[name = NSB_soviet_foreign_politics_events.285.b]:
+    every_other_country:
+      if:
+        $lapse_guarantee(THIS, ROOT, NSB_soviet_foreign_politics_events.285)
+      if[2]:
+        $release_pact(THIS, ROOT, NSB_soviet_foreign_politics_events.285)

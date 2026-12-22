@@ -744,6 +744,9 @@ focus_tree[id = turkish_focus]:
         $ai_sandbox_modifier()
       +modifier:
         $ai_scenario_focus_suppress()
+    completion_reward:
+      ROM:
+        $lapse_guarantee(THIS, $TUR, TUR_reconfigure_our_foreign_policy)
 
   focus[id = TUR_the_anglo_turkish_agreement]:
     ai_will_do:

@@ -6,3 +6,9 @@ country_event[id = BALTIC_events.4]:
         factor(0)
         sandbox_civil_war_ai_blocked()
     $sandbox_log_cw_event(BALTIC_events.4.b)
+
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = BALTIC_events.203]:
+  option[name = BALTIC_events.203.a]:
+    $lapse_guarantee(THIS, FROM, BALTIC_events.203)

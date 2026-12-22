@@ -757,6 +757,44 @@ macro break_non_aggression_pact_with(_tag_):
   &na_pacts[].erase(_tag_)
   &prev_na_pacts[].erase(_tag_)
 
+# Marks for a script that ends a guarantee or a pact without the decision of a
+# country it bound (ADR-0020, docs/gdd/Honor System.md). An .include overlay
+# calls them in the block where the game ends the obligation. The log is here
+# and not in the effect because the cause is a literal.
+macro sandbox_log_release(_event_, _cause_):
+  if sandbox_mark_hit == 1:
+    if has_global_flag(sandbox_log_honor):
+      log("#sandbox [GetDateText] [?sandbox_mark_side.GetTag] _event_ [?sandbox_mark_honor|.2]->[?sandbox_mark_honor|.2] d=0.00 age=0 other=[?sandbox_mark_other.GetTag] slot=-1 t=[?sandbox_mark_t] cause=_cause_")
+
+# The guarantor's guarantee of the other country lapses: no charge, no window.
+macro lapse_guarantee(_guarantor_, _guaranteed_, _cause_):
+  sandbox_mark_side = _guarantor_
+  sandbox_mark_other = _guaranteed_
+  sandbox_lapse_guarantee()
+  $sandbox_log_release(honor_guarantee_lapsed, _cause_)
+
+# One side of a pact is released; the other stays bound unless released too.
+macro release_pact(_released_, _partner_, _cause_):
+  sandbox_mark_side = _released_
+  sandbox_mark_other = _partner_
+  sandbox_mark_keeps_enders = 0
+  sandbox_release_pact()
+  $sandbox_log_release(honor_pact_released, _cause_)
+
+# A pact between two members of a group that one member may be dissolving: that
+# member carries sandbox_ends_pact_group and stays bound.
+macro release_pact_of_group(_a_, _b_, _cause_):
+  sandbox_mark_side = _a_
+  sandbox_mark_other = _b_
+  sandbox_mark_keeps_enders = 1
+  sandbox_release_pact()
+  $sandbox_log_release(honor_pact_released, _cause_)
+  sandbox_mark_side = _b_
+  sandbox_mark_other = _a_
+  sandbox_mark_keeps_enders = 1
+  sandbox_release_pact()
+  $sandbox_log_release(honor_pact_released, _cause_)
+
 # Scale betrayal focuses: Treacherous (honor −100) → 1, Inglorious at 24 → ~0.
 # Extra triggers in the same modifier (friend checks) AND with this body.
 macro ai_betrayal_modifier():
