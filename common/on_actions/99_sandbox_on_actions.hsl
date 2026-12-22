@@ -148,13 +148,17 @@ on_actions:
         update_country_leader_traits()
         sandbox_cw_backing_on_gov_change()
 
-  # ROOT = winner, FROM = loser, which still exists here. on_civil_war_end
-  # gives no usable FROM when a rebel tag wins (the cw_end line printed the
-  # winner as other=), so the loser is kept for it.
+  # ROOT = winner, FROM = loser, which still exists here. After a rebel victory
+  # a stored reference to the loser reads as the winner (the cw_end line printed
+  # the winner as other=), so cw_loser names it now. The stored tag still serves
+  # cw_end when the original government wins.
   on_civil_war_end_before_annexation:
     effect:
       if is_sandbox_mode_on():
         &sandbox_cw_end_loser = FROM
+        sandbox_cw_old = global.sandbox_civil_war_count
+        sandbox_log_other = FROM
+        $sandbox_log_cw_war(cw_loser)
 
   # ROOT = winner. The rebel tag itself is initialised by the weekly guard above;
   # on_coup_succeeded is not used because its ROOT is the country the coup was
@@ -163,6 +167,8 @@ on_actions:
     effect:
       if is_sandbox_mode_on():
         reset_honor_for_new_ruler()
+        # Before the next weekly diff, and while the loser is still stored.
+        sandbox_release_treaties_after_rebel_victory()
         # Rebuild the same day so an ignition slot opens without waiting a week.
         sandbox_log_other = FROM
         if sandbox_cw_end_loser != 0:

@@ -213,6 +213,21 @@ Known limits:
 - A guarantee withdrawn in diplomacy and then "ended" again by a marked script in the same week is released, because the mark reads the snapshot, not the game.
 - Four events look like a started chain and are not treated as one (decided 2026-12-22): in `denmark.44` SOV had a real choice and DEN proposed trade, so DEN is released; in `germany.1002` GER chose to honour the pact and its ally broke it, so both are released; in `bftb_turkey.77` IRQ decides and the TUR focus was support for IRQ, so the guarantees lapse; in `rt56.balkan_pact.3` (Rt56) the neighbour refused ROM's offer to strengthen the Balkan Pact, so ROM's guarantee lapses.
 
+### Obligations ended by a rebel victory
+
+A government that loses a civil war takes its guarantees and pacts with it. A stored reference to it then reads as the winner (seen in three rebel victories in two Rt56 runs; the rewrite is done before `on_civil_war_end`), so the weekly diff would charge every partner of the old government as if it had dropped the winner.
+
+`sandbox_release_treaties_after_rebel_victory()` runs from `on_civil_war_end` when the winner is a rebel tag (a dynamic country, or one whose tag is not its original tag), before the next weekly diff:
+
+- Every snapshot entry for the winner that no real guarantee or pact backs is released, and so is every such entry in the winner's own lists. A real treaty with the winner stays, and dropping it later is charged.
+- Entries for the loser are released too, in case the engine rewrites the references only after `on_civil_war_end`.
+- Each release writes `honor_guarantee_lapsed` / `honor_pact_released` with `cause=civil_war_end`.
+- The `dropped_*` windows are left alone: an obligation a country really dropped before the victory was its decision. What its entry reads as after the victory is not settled.
+
+A victory of the original government runs nothing new. The loser of any civil war is named by the `cw_loser` line, written by `on_civil_war_end_before_annexation`; after a rebel victory the `other=` of `cw_end` can name the winner.
+
+Seen in the game for pacts (2026-12-22). Not seen yet: a guarantee ended this way, and whether the winner ever takes over a treaty of the loser.
+
 ### Justifying a wargoal on a friend: -10 to start, then -5 per 30 pulses
 
 `on_justifying_wargoal_pulse` (ROOT = justifier, FROM = target) fires **daily** in vanilla, so the penalty is expressed in pulses, not in days. The first pulse against a friend costs **-10** on its own (event `honor_justify_friend_start`) and appends the target to `justify_shocked_friends[]`; that list is what stops "start the justification, cancel it, start it again" from being free intimidation. While the same justification runs, `honor_justify_pulses` counts the pulses and charges **-5** every 30 of them (event `honor_justify_friend`, ~ -5 per month); the counter resets to 0 on each charge.
@@ -300,7 +315,7 @@ No caller reads `&honor` directly. Everything goes through these entry points, a
 - `update_country_leader_traits()` / `remove_honor_leader_traits()` / `remove_tyranny_leader_traits()`: band-trait maintenance. The remove helpers exist because civil-war copies can already carry the parent's traits.
 - `sandbox_log_honor_band_if_changed()` / `sandbox_log_tyranny_band_if_changed()`: emit `honor_band_*` / `tyranny_band_*` only on a band crossing, which is the only place the 0.25 monthly drift becomes visible (the `|d| >= 2` rule in `$add_honor` suppresses it).
 - `update_honor_gain_monthly_factor()` and `update_tyranny_gain_monthly_factor()`: recompute the monthly factors on `on_weekly`.
-- `apply_honor_on_declare_war()`, `apply_honor_for_dropped_obligations()`, `apply_honor_for_unmet_obligations()`, `expire_dropped_obligations()`, `forget_dropped_pact_with_FROM()`, `forget_dropped_guarantee_of_FROM()`, `sandbox_lapse_guarantee()`, `sandbox_release_pact()`: the on_action and monthly bodies.
+- `apply_honor_on_declare_war()`, `apply_honor_for_dropped_obligations()`, `apply_honor_for_unmet_obligations()`, `expire_dropped_obligations()`, `forget_dropped_pact_with_FROM()`, `forget_dropped_guarantee_of_FROM()`, `sandbox_lapse_guarantee()`, `sandbox_release_pact()`, `sandbox_release_treaties_after_rebel_victory()`: the on_action and monthly bodies.
 - `inherit_honor_on_ruling_party_change()`, `reset_honor_for_new_ruler()`: the leader-change rules.
 
 The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_guarantee_lapsed`, `honor_pact_released`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_leave_skip_join`, `honor_leave_skip_leader`, `honor_leave_skip_dissolved`, `honor_leave_skip_freed`, `honor_leave_skip_former_subject`, `honor_leave_skip_overlord`, `honor_leave_probe`, `honor_autonomy_probe`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
@@ -381,6 +396,8 @@ Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (
 - [ ] A marked guarantee (for example `BEL_repudiate_treaty_with_france`, `rt56.rom_general_election.5`) logs `honor_guarantee_lapsed` once, and a war on that country later costs no `honor_war_attack_dropped_guarantee`.
 - [ ] After a marked pact end the released side declares war in the same week and again within 6 months with no -50; the side that ended the pact still pays it.
 - [ ] A marked script whose guarantee or pact does not exist writes no line and changes nothing.
+- [ ] After a rebel victory no guarantor or pact partner of the old government logs `honor_withdraw_guarantee` or `honor_pact_dropped` for the winner; each logs a release with `cause=civil_war_end`, and `cw_loser` names the loser.
+- [ ] A guarantee or pact made with the winner during the war survives the victory and is charged when dropped later.
 - [ ] Justifying a wargoal on a pact partner for 90 days costs -20 (-10 on the first pulse, then -5 at pulse 30 and pulse 60, so two charges); cancelling after a day and restarting the next day costs the -10 again only once the monthly expiry pruned the target, and nothing more while the same justification keeps running.
 - [x] A rebel tag spawned by a civil war has Honor/Tyranny traits by the end of its first week; the coup victim's values are untouched.
 - [x] A subject whose overlord fights a war the subject has not joined loses nothing for "ignoring" it.

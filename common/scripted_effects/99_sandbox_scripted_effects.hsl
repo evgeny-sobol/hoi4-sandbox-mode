@@ -568,11 +568,12 @@ sandbox_lapse_guarantee():
           sandbox_mark_t = months_elapsed
           &guaranting[].erase(sandbox_mark_other)
           &prev_guaranting[].erase(sandbox_mark_other)
-          for v, idx in &dropped_guarantees[]:
-            if v == sandbox_mark_other:
-              &dropped_guarantees[].remove_at(idx)
-              &dropped_guarantees_month[].remove_at(idx)
-              break
+          if sandbox_mark_keeps_window != 1:
+            for v, idx in &dropped_guarantees[]:
+              if v == sandbox_mark_other:
+                &dropped_guarantees[].remove_at(idx)
+                &dropped_guarantees_month[].remove_at(idx)
+                break
 
 
 sandbox_release_pact():
@@ -590,11 +591,39 @@ sandbox_release_pact():
             sandbox_mark_t = months_elapsed
             &na_pacts[].erase(sandbox_mark_other)
             &prev_na_pacts[].erase(sandbox_mark_other)
-            for v, idx in &dropped_pacts[]:
-              if v == sandbox_mark_other:
-                &dropped_pacts[].remove_at(idx)
-                &dropped_pacts_month[].remove_at(idx)
-                break
+            if sandbox_mark_keeps_window != 1:
+              for v, idx in &dropped_pacts[]:
+                if v == sandbox_mark_other:
+                  &dropped_pacts[].remove_at(idx)
+                  &dropped_pacts_month[].remove_at(idx)
+                  break
+
+
+# on_civil_war_end, ROOT = winner (docs/gdd/Honor System.md, "Obligations ended
+# by a rebel victory"). When rebels win, the old government's treaties are gone
+# and a stored reference to it reads as the winner, so the next weekly diff would
+# charge its partners. Every snapshot entry for the winner, or in the winner's
+# own lists, that no real treaty backs is released now. The dropped_* windows
+# stay: a drop made before the victory was a decision. The loser is released too,
+# in case the engine rewrites the references only later; a stored tag that was
+# already rewritten reads as ROOT and is skipped.
+sandbox_release_treaties_after_rebel_victory():
+  hidden_effect:
+    if is_dynamic_country() or not original_tag(THIS):
+      sandbox_cw_gone = sandbox_cw_end_loser
+      sandbox_mark_keeps_window = 1
+      for every_country():
+        if not ROOT->is_guaranteed_by(PREV):
+          $lapse_guarantee(THIS, ROOT, civil_war_end)
+        if not is_guaranteed_by(ROOT):
+          $lapse_guarantee(ROOT, THIS, civil_war_end)
+        if not has_non_aggression_pact_with(ROOT):
+          $release_pact(THIS, ROOT, civil_war_end)
+          $release_pact(ROOT, THIS, civil_war_end)
+        if sandbox_cw_gone != 0 and sandbox_cw_gone != ROOT:
+          $lapse_guarantee(THIS, sandbox_cw_gone, civil_war_end)
+          $release_pact(THIS, sandbox_cw_gone, civil_war_end)
+      sandbox_mark_keeps_window = 0
 
 
 # Friend-justification shock ledger (docs/gdd/Honor System.md, "Justifying a

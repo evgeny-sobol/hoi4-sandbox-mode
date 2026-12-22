@@ -1,3 +1,6 @@
+v0.6.1:
+* fix: when rebels win a civil war, the countries that guaranteed the old government or had a non-aggression pact with it no longer lose Honor or stay bound to the new regime, as if they had broken their word themselves
+
 v0.6.0:
 * feat: AI countries now weigh the combined strength of a target and its allies, subjects, overlord and guarantors (counting both deployed battalions and military factories) before picking war focuses - single-target, multi-target and state-owner focuses alike - avoiding suicidal wars while leaving human players unrestricted
 * feat: scenario aggressors actively build up their army and military industry from the start of their arc whenever their coalition falls short of surpassing their strongest target's coalition
