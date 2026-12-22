@@ -247,3 +247,52 @@ against the core submodule pin, expected while core is uncommitted.
 Needs a game session: a joiner costs nothing; an attacked partner costs from the second month, with matching
 `honor_ignore_enemy` lines; a scenario war counts; whether a focus or event `declare_war_on` outside the scenarios is
 recorded.
+
+### 2026-12-22: Rt56 run to 1941-01-01 with the fix, reopened for civil wars
+
+`honor_ignore_call` was charged for the first time, 49 times, -3 each, with a
+matching `honor_ignore_enemy` line:
+
+| Charged | Months | Partner | Enemy | Total |
+|---------|--------|---------|-------|-------|
+| ITA     | 13     | POL     | D09   | -39   |
+| HUN     | 13     | POL     | D09   | -39   |
+| AUS     | 11     | POL     | D09   | -33   |
+| SPR     | 7      | POL     | D09   | -21   |
+| CHI     | 5      | PRC     | HUN   | -15   |
+
+- The first month is free: the Polish civil war began on 1939-06-15, the first
+  charge came on 1939-08-01.
+- `honor_ignore_guarantee` was never charged, so the guarantee side, the cap and
+  the treaty-enemy rule are not shown.
+- Whether a partner that only joined a war was present is not checked for the
+  guarantee side.
+
+All charges but those of CHI are for a civil war: D09 are the rebels of POL.
+
+**Decided by the user, 2026-12-22:** staying out of a partner's civil war costs
+nothing, neither for a guaranteed country nor for a faction ally.
+
+- [ ] The other side of the partner's own civil war does not count as an enemy.
+      This includes civil wars with more than two sides (Spain) and those the mod
+      marks itself because the game does not know them as civil wars (USA).
+- [ ] A foreign country that attacks the partner during its civil war still
+      counts.
+- [ ] The GDD and the existing v0.6.1 changelog line of both mods say so; both
+      mods compile; the static checks report no problems.
+
+### 2026-12-22: a partner's civil war costs nothing (not committed)
+
+`sandbox_is_ignored_enemy` also asks `not sandbox_is_civil_war_opponent` (scope `x`, PREV the partner). The new trigger
+is true for: an `x` with `has_civil_war` that shares an original tag with the partner
+(`any_country_with_original_tag`, which covers every side of Spain and two rebel sides), a listed pair
+(`sandbox_cw_pair_partner`), or the marked war (`sandbox_marked_civil_war_opponent`). Judged per pair, so a foreign
+attacker of the partner still counts. GDD and the existing v0.6.1 changelog line of both mods updated.
+
+Not proven: that `any_country_with_original_tag` given a dynamic `x` uses its original tag (the mod's backing code
+already relies on it).
+
+Checks: both mods compile; `check_if_else` reports no problems; `check_acceptance_static` reports only `[sync]` drift.
+
+Needs a game session: no charge for a partner's civil war (rebel as enemy, and government as enemy of a rebel partner),
+Spain and the USA war included; a foreign attacker still charged.
