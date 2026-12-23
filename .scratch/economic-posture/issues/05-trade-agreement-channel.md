@@ -1,6 +1,6 @@
 # 05 - Trade agreement channel: deny rivals, try the positive seller
 
-Status: ready-for-human
+Status: resolved
 Type: task
 Blocked by: 01
 
@@ -30,13 +30,14 @@ behaviour.
 
 ## Acceptance criteria
 
-- [ ] Feud pairs show the negative `market_access_rights` desire in the
+- [x] Feud pairs show the negative `market_access_rights` desire in the
       generated file.
-- [ ] Either the variable form changes purchase behaviour in an observer run,
-      or the entry is gone and `ec_channel_unavailable` appears exactly once.
-- [ ] The generated file still holds three plans per tag on both paths.
-- [ ] Base game: `error.log` clean, sharing issue 02's answer.
-- [ ] The spec's Risks section carries the observed result rather than the
+- [ ] Void, the seller channel is dropped (see Comments): either the variable
+      form changes purchase behaviour in an observer run, or the entry is gone
+      and `ec_channel_unavailable` appears exactly once.
+- [x] The generated file still holds three plans per tag on both paths.
+- [x] Base game: `error.log` clean, sharing issue 02's answer.
+- [x] The spec's Risks section carries the observed result rather than the
       expectation.
 
 ## Out of scope
@@ -61,3 +62,17 @@ move purchases (then the channel is written, with the scan argued as its own
 decision first), or it is rejected and `ec_channel_unavailable` is emitted once
 per session. `ec_channel_unavailable` is reserved in the GDD's telemetry list and
 emitted by nothing today.
+
+## Comments
+
+### 2026-12-23: closed
+
+Decided by the user: the positive seller channel is dropped. It would give a
+nudge of +30 for a monthly scan of the world per country. The denial half stays.
+
+- The second criterion is void: the entry was never written, and
+  `ec_channel_unavailable` is removed from the GDD and the spec.
+- The generated file holds 275 `market_access_rights` entries and three plans per
+  tag (`check_economic_posture.py`: 0 problems).
+- The base game log is clean (issue 08, configuration 2).
+- The Risks section of the spec carries the decision.

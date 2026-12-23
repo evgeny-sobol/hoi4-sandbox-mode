@@ -1,6 +1,6 @@
 # 61 - The war exemption for dropped obligations never applies
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -47,14 +47,14 @@ zero score. It has the same flaw; no log line shows its effect.
 
 ## Acceptance criteria
 
-- [ ] After a war between two partners neither side logs
+- [x] After a war between two partners neither side logs
       `honor_withdraw_guarantee` or `honor_pact_dropped` for the other, and
       neither gets the other in its dropped lists.
-- [ ] A guarantee really withdrawn in peace is still charged -10.
-- [ ] The penalties for attacking a partner (-50, -40) are unchanged.
-- [ ] Our overlord gets a zero score in all three scorers.
-- [ ] The result of the search is recorded in this ticket.
-- [ ] Both mods compile; the static checks report no problems.
+- [x] A guarantee really withdrawn in peace is still charged -10.
+- [x] The penalties for attacking a partner (-50, -40) are unchanged.
+- [x] Our overlord gets a zero score in all three scorers.
+- [x] The result of the search is recorded in this ticket.
+- [x] Both mods compile; the static checks report no problems.
 
 ## Comments
 
@@ -95,3 +95,16 @@ only `[sync]` drift against the core submodule pin, expected while core is uncom
 
 Needs a game session: a war between former partners logs no `honor_withdraw_guarantee` / `honor_pact_dropped`; a
 peacetime withdrawal still costs -10; subjects do not get their overlord as rival.
+
+### 2026-12-23: closed
+
+Checked against the three Rt56 sessions of December 2026 (1936 to 1941-01-01):
+
+- 1940-06-15: JAP attacked its pact partner CHI and paid -50
+  (`honor_war_break_pact`). Neither side logged `honor_pact_dropped` or
+  `honor_withdraw_guarantee` for the other afterwards.
+- No subject took its overlord as a rival.
+- A guarantee lost in peace is still charged -10 (AST for PHI and INS).
+
+Not seen in a game, resting on the compiled script: a guarantee between partners
+at war, and the -40 penalty, which this ticket did not touch.

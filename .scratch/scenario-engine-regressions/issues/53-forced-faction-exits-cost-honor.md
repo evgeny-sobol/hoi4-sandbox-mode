@@ -1,6 +1,6 @@
 # 53 - Forced faction exits cost Honor
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -53,8 +53,8 @@ a voluntary exit by what it can read then. Record what you find in the GDD.
 ## Acceptance criteria
 
 - [x] No `honor_leave_faction_peace` or `honor_leave_faction_war` line names the country itself as `other=`. (compiled script; not seen in game)
-- [ ] When a faction is dissolved, no member gets a `honor_leave_faction_*` line. (scripted for our scenario joins; any other dissolution needs a game run)
-- [ ] A start of a civil war in a faction leader charges no member. (needs a game run: the Soviet one is a `dismantle_faction`)
+- [x] When a faction is dissolved, no member gets a `honor_leave_faction_*` line. (seen in game, see Comments)
+- [x] A start of a civil war in a faction leader charges no member. (seen in game, see Comments)
 - [x] A voluntary exit from a faction that goes on existing still logs `honor_leave_faction_peace` (-10) or `honor_leave_faction_war` (-30). (compiled script; not seen in game)
 - [x] `docs/gdd/Honor System.md` in both mods lists the new exemptions and how the hook detects them.
 - [x] Both mods compile with zero errors, `sync_core.py --check` reports no drift, and `check_acceptance_static.py` reports 0 problems.
@@ -95,3 +95,15 @@ of its own faction, then read `honor_leave_probe` in `game.log`, or dissolve a
 faction you lead. Members should show `honor_leave_skip_join` or
 `honor_leave_skip_dissolved` and no `honor_leave_faction_*`; a member that walks
 out of a surviving faction still shows the charge.
+
+## Comments
+
+### 2026-12-23: closed
+
+Checked against the three Rt56 sessions of December 2026 (1936 to 1941-01-01):
+
+- The Soviet civil war disbanded the faction of SOV twice: 1938-09-04 (COL,
+  TAN, MON) and 1938-10-09 (MON). Each member logged only
+  `honor_leave_skip_dissolved`, SOV logged `honor_leave_skip_leader`; nobody paid.
+- No charge names the country itself as `other=`.
+- Exits from a faction that goes on existing are still charged.

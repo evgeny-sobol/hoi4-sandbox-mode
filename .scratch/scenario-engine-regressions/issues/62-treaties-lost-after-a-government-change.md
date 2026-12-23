@@ -1,6 +1,6 @@
 # 62 - Treaties lost after a government change cost Honor
 
-Status: ready-for-human
+Status: resolved
 Type: task
 Blocked by: none
 
@@ -189,19 +189,19 @@ These are matches of dates and states over two runs, not a controlled test.
 
 **Decided by the user, 2026-12-22:** go on with the fix, without the test.
 
-- [ ] A guarantee that ends because either side became a subject or got another
+- [x] A guarantee that ends because either side became a subject or got another
       overlord charges nobody, in either direction.
-- [ ] A guarantee that ends because a side joined or founded a faction, so that
+- [x] A guarantee that ends because a side joined or founded a faction, so that
       the two are in different factions, charges nobody, in either direction.
-- [ ] Nobody pays later either: a pact or guarantee that ended with subject
+- [x] Nobody pays later either: a pact or guarantee that ended with subject
       status, and a guarantee that ended by a faction change, leaves no
       betrayal window (as `$lapse_guarantee` and `$release_pact` do).
-- [ ] A withdrawal with no such change in that week still costs -10, also
+- [x] A withdrawal with no such change in that week still costs -10, also
       between members of different factions.
-- [ ] The result does not depend on which country has its weekly pass first, nor
+- [x] The result does not depend on which country has its weekly pass first, nor
       on `on_puppet` alone.
-- [ ] Each release writes a log line that names the cause.
-- [ ] The GDD and the v0.6.1 changelog of both mods describe the rule; both mods
+- [x] Each release writes a log line that names the cause.
+- [x] The GDD and the v0.6.1 changelog of both mods describe the rule; both mods
       compile; the static checks report no problems.
 
 ### 2026-12-22: the fix (not committed)
@@ -251,3 +251,12 @@ Two charges remain, both on 1938-03-20: AST lost its guarantees of PHI and INS,
 faction in the log. Whether the AI withdrew them or the game ended them is not
 known. NZL still guarantees PHI in the save. No change is planned for one case;
 watch for more.
+
+### 2026-12-23: closed
+
+Closed by the user's decision. The run above shows releases for both causes, and
+no charge followed one. The order of the weekly passes rests on the compiled
+script.
+
+Watch for more cases like AST (1938-03-20, two charges of -10, cause unknown).
+Reopen this ticket if they repeat.

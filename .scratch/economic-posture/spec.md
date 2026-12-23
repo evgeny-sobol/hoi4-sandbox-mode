@@ -65,7 +65,7 @@ Rules:
 | Attitude towards the country | Equipment purchase | Selling and licences | Embargo |
 | --- | --- | --- | --- |
 | No slot, opinion < 0 | neutral | neutral | no |
-| No slot, opinion >= scale/2 | engine default + wave 3 seller channel | engine default | no |
+| No slot, opinion >= scale/2 | engine default | engine default | no |
 | Rival (25-74) | seller exclusion | no grant | no |
 | Feud (>= 75) | seller exclusion | no grant | yes |
 
@@ -74,8 +74,8 @@ own purchase and market-access acceptance (`EQUIPMENT_PURCHASE_ACCEPTANCE_OPINIO
 and `MARKET_ACCESS_ACCEPTANCE_OPINION` are 1.1 per opinion point), and a
 target-free buy bias of our own cannot be attitude-scoped: any country-scoped
 scan of the whole world per country per month is O(n) per country, which the
-embargo design already refuses (see State and limits). What we add on the
-positive side is wave 3's seller channel only.
+embargo design already refuses (see State and limits). So we add nothing on
+the positive side.
 
 ## Mechanisms
 
@@ -97,8 +97,8 @@ positive side is wave 3's seller channel only.
 
 1. **Wave 1** - embargoes and addressed equipment-market exclusion.
 2. **Wave 2** - licensed production.
-3. **Wave 3** - trade agreement: market-access denial towards rivals, plus the
-   positive seller channel if the scoped-variable form works (see Risks).
+3. **Wave 3** - trade agreement: market-access denial towards rivals. The
+   positive seller channel is dropped (see Risks).
 
 Every wave is shippable on its own; nothing in a later wave is needed for an
 earlier one to be coherent.
@@ -157,8 +157,6 @@ crossings, not censuses).
 - `ec_embargo_lifted` - actor, target, reason (detente, annexation, gone,
   cooldown), months held.
 - `ec_license_granted` - granter, receiver, equipment.
-- `ec_channel_unavailable` - the wave 3 variable form failed at runtime (once
-  per session, so the log says why the positive channel is missing).
 
 ## Repositories
 
@@ -230,11 +228,10 @@ observer run; what changed is which items vanilla evidence settled.
 
 1. `equipment_market_buy` accepts a scoped variable for `seller`
    (`common/ai_strategy/_documentation.md`: "Can be scoped variable"). **Not
-   exercised**: the positive channel is deferred (see 5 and the GDD's "Not yet
-   verified"), because picking a best-opinion partner needs the O(n) world scan
-   this design refuses. The denial half of wave 3 ships in `rival_feud`, and the
-   `ec_channel_unavailable` line stays reserved for the day the channel is
-   attempted.
+   exercised, and no longer needed**: the positive channel is dropped (user's
+   decision, 2026-12-23, issue 05), because picking a best-opinion partner needs
+   the O(n) world scan this design refuses. The denial half of wave 3 ships in
+   `rival_feud`.
 2. The `send_embargo` effect does not require the `EMBARGO_THREAT_THRESHOLD`
    gate: vanilla uses it as a plain effect inside a `has_dlc` wrapper.
    **Settled in game** (2026-10-18 run): 200 embargoes were sent and logged
@@ -277,10 +274,9 @@ ADRs carry the same record.
   infantry equipment the receiver's own techs allow, so it is deterministic per
   receiver and per year rather than random, and a receiver that can field none
   gets no grant.
-- **The positive seller channel is deferred**, not guessed: picking a
-  best-opinion partner needs a monthly world scan (the thing this design refuses
-  everywhere), and the engine form is unverified. Wave 3 therefore ships the
-  denial half only; issue 05 stays open for the observer run.
+- **The positive seller channel is dropped** (issue 05): picking a best-opinion
+  partner needs a monthly world scan (the thing this design refuses everywhere),
+  and the engine form is unverified. Wave 3 ships the denial half only.
 - **Embargo lift reasons are `gone` / `alliance` / `detente`.** A third-party
   annexation has no distinct engine signal, so it surfaces as `gone`; the spec's
   earlier "annexation" and "cooldown" reasons are dropped (a cooldown suppresses

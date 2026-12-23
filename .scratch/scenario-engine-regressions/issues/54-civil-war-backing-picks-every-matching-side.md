@@ -1,6 +1,6 @@
 # 54 - Civil-war backing picks every matching side
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -106,3 +106,13 @@ Implemented in the core and synced into both mods; nothing is committed.
 The criteria marked "not seen in game" were walked through by interpreting the
 compiled script over a mock world, for both mods, with the old output as a
 control that reproduces the logged defect.
+
+## Comments
+
+### 2026-12-23: closed
+
+Checked against the three Rt56 sessions of December 2026 (1936 to 1941-01-01): 66 `cw_support` lines. None has
+the backer itself or 0 as `rival=`, and no major backs two sides of one war.
+
+Not proven by the log: the case of two sides that share the group of the backer.
+The log does not print the government group. It rests on the compiled script.

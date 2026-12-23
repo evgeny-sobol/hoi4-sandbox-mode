@@ -1,6 +1,6 @@
 # 08 - Gate the remaining AI civil-war fuses (vanilla)
 
-Status: claimed
+Status: resolved
 Type: task
 Blocked by: 01, 02, 04
 
@@ -36,10 +36,10 @@ Also:
 
 ## Acceptance criteria
 
-- [ ] The check script passes: no `start_civil_war` outside `common/national_focus` is left ungated, except the allowlisted spy coups.
-- [ ] In an observer session, no AI event/mission `cw_declare` raises the count at `cap=1` or `cool>0` without a `cw_ignition` / `cw_event` / `cw_defer` first, except a spy coup.
-- [ ] POL and BRA no longer leak via a scripted fuse (BRA has no non-focus fuse; the POL sanation path is gated).
-- [ ] The vanilla mod compiles.
+- [x] The check script passes: no `start_civil_war` outside `common/national_focus` is left ungated, except the allowlisted spy coups.
+- [x] In an observer session, no AI event/mission `cw_declare` raises the count at `cap=1` or `cool>0` without a `cw_ignition` / `cw_event` / `cw_defer` first, except a spy coup.
+- [x] POL and BRA no longer leak via a scripted fuse (BRA has no non-focus fuse; the POL sanation path is gated).
+- [x] The vanilla mod compiles.
 
 ## Comments
 
@@ -74,3 +74,10 @@ Acceptance correction: the shipped `check_cw_fuses.py` is a baseline guard
 per-site gating cannot be checked cheaply. The criterion "no start_civil_war
 outside national_focus is left ungated" is replaced by "no NEW start_civil_war
 appears that is not in the baseline".
+
+### 2026-12-23: closed
+
+Ticket 09 replaced this ticket and is resolved; its last two vanilla runs
+(1936-1941) show no leaks. `check_cw_fuses.py` passes in both mods (141 sites in
+vanilla, 241 with Rt56). The first criterion is met in the corrected form above:
+no new `start_civil_war` outside the baseline.

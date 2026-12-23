@@ -1,6 +1,6 @@
 # 56 - Palestine civil war takes two slots
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -239,3 +239,8 @@ vanilla war) passes.
 - This corrects the inference in the research above that a capitulation was more
   likely. The first run fits the same event (`cw_count 2->0` 293 to 300 days
   after `.510`), but its log is gone, so that stays an inference.
+
+### 2026-12-23: closed
+
+All criteria are met, including the game run. A major that matches both sides
+(B1) did not occur in a game; that case rests on the compiled script.

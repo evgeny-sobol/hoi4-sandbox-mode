@@ -1,6 +1,6 @@
 # 55 - Overlord-driven faction exits cost Honor
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -180,3 +180,22 @@ The criteria marked "not seen in game" were walked through by interpreting the
 compiled script over a mock world, for both mods, assuming that the leaver is
 still in the faction at its call, that `end_puppet` fires no `on_action`, and
 that a disbanding leader is called within the hour after its members.
+
+## Comments
+
+### 2026-12-23: closed
+
+Checked against the three Rt56 sessions of December 2026 (1936 to 1941-01-01). The cases work in the game:
+
+| Line                              | Seen for                          |
+|-----------------------------------|-----------------------------------|
+| `honor_leave_skip_overlord`       | FRI, JOR, COG                     |
+| `honor_leave_skip_former_subject` | EGY, AST, SAF, MPL, BHU, ICE      |
+| `honor_leave_skip_dissolved`      | members of the faction of SOV     |
+| `honor_leave_skip_expired`        | nobody; rests on the script       |
+
+A follower still reads as a subject at its call, which was the open question.
+
+Two subjects were charged while their overlord stayed in the faction: XIC (-10,
+1939-05-15) and D10 (-30, 1940-08-25). The rule of this ticket charges that case
+on purpose, but the exit of D10 looks forced. Ticket 65 has it.
