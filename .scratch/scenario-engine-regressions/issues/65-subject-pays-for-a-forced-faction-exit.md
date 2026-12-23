@@ -75,3 +75,13 @@ problems; `check_acceptance_static` reports only `[sync]` drift against the core
 
 Needs a game run: the new line appears with no charge after it. The exemption for a country that is no subject and for
 a subject without a government change is checked in the script only.
+
+### 2026-12-23: game check, Rt56 run to 1941-11-23
+
+The new line did not come up: no subject left a faction in the hour of a government
+change.
+
+A second case like XIC: SHX, a subject since 1936 or later, left the faction of PRC on
+1939-01-31 at 11:00 while its overlord stayed in it, and paid -10. Its government did
+not change in that hour, and the log does not show the cause. By the rule the charge
+is correct. No change is planned; watch for more exits of this kind.
