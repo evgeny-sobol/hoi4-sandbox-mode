@@ -6,6 +6,7 @@ v0.6.1:
 * fix: staying out of a war that an enemy declared on a guaranteed country or a faction ally now costs Honor every month, at most 10 in total; wars they started or only joined cost nothing, their own civil wars cost nothing, and neither does an enemy you guarantee or have a non-aggression pact with
 * fix: AI countries no longer receive the Feud warning meant for the player, so they no longer raise their rivalry in answer to it
 * fix: a puppet whose government is changed in the same hour it leaves a faction no longer loses Honor for leaving
+* fix: military access given by backing a side in a civil war is now taken back when the backing ends
 
 v0.6.0:
 * feat: AI countries now weigh the combined strength of a target and its allies, subjects, overlord and guarantors (counting both deployed battalions and military factories) before picking war focuses - single-target, multi-target and state-owner focuses alike - avoiding suicidal wars while leaving human players unrestricted

@@ -1,6 +1,6 @@
 # 58 - Second American Civil War is not counted
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -77,8 +77,8 @@ Decided with the user; see the Answer. The options were:
 - [x] The list of civil wars made with a plain `declare_war_on` is complete for
       vanilla and Rt56, or the ticket says what was not searched.
 - [x] The user has picked an option; the ticket records it.
-- [ ] The start of this war is visible in the `cw_` lines.
-- [ ] `cw_count` rises by 1 (not 2) when the war starts and falls when it ends or
+- [x] The start of this war is visible in the `cw_` lines.
+- [x] `cw_count` rises by 1 (not 2) when the war starts and falls when it ends or
       turns protracted after 12 months; its end rolls the cooldown; an event
       ignition is deferred while it holds the slot.
 - [ ] For the AI, `.20` waits while the cap or the cooldown holds when `.2` came
@@ -89,7 +89,7 @@ Decided with the user; see the Answer. The options were:
 - [ ] The mark goes for good at peace or when a side is gone. A later war between
       USA and CSA, or a CSA made by a peace deal, is not counted.
 - [ ] Arc 12 derails after 18 months of this war.
-- [ ] The end of the war is visible in the `cw_` lines.
+- [x] The end of the war is visible in the `cw_` lines.
 - [x] `docs/gdd/Civil Wars.md` in both mods no longer uses USA and CSA as an
       example of a shared original tag without naming the exception.
 - [x] Both mods compile with zero errors, `sync_core.py --check` reports no
@@ -183,3 +183,23 @@ The war happened once and was counted:
 
 Not exercised: the wait of `.20` while the cap or the cooldown holds, a major
 that matches both sides, and the derail of arc 12 (that arc was not active).
+
+### 2026-12-23: game check, Rt56 run to 1941-11-23, closed
+
+The Second American Civil War came up for the first time:
+
+| Date       | Line                                                                             |
+|------------|----------------------------------------------------------------------------------|
+| 1938-04-14 | `USA cw_defer mtg_usa_civil_war_fascists.20`, while the war in POL held the slot |
+| 1938-07-06 | `USA cw_event mtg_usa_civil_war_fascists.20`, `cw=0`, no cooldown                |
+| 1938-07-09 | `cw_count 0->1`, `CSA cw_declare other=USA`                                      |
+| 1938-07-10 | JAP backs CSA, PRC backs USA, each with the other side as its rival              |
+| 1939-07-02 | `USA cw_protracted`, `cw_count 1->0`, a cooldown of 2 months                     |
+| 1940-07-22 | `USA cw_end other=CSA`; the count of the war in GER does not change              |
+
+While the war held the slot, other ignitions were deferred each week (EST, CHL, JAP,
+MEX).
+
+Not seen in a game, resting on the compiled script: a major that matches both sides,
+the derail of arc 12 after 18 months, a focus that calls `.2`, a human USA, and a
+later war between USA and CSA.

@@ -192,6 +192,8 @@ A backing ends by the prune (war over, or a government change; eligible or ineli
 | `send_lend_lease_desire` 200      | always, by adding -200                                                                      |
 | `send_volunteers_desire` 200      | only if the backing gave it (`cw_back_gave_volunteers[]`), by adding -200                   |
 
+The access given at enrolment is the kin side's access to the backer's territory. It is cancelled from the kin side's scope, `diplomatic_relation` naming the backer: run from the backer's scope, the cancel does nothing (Rt56 save of 1941-01-22).
+
 The current government is not consulted: a backer that stopped being fascist or communist still loses the volunteer strategy it was given.
 
 Two rules are the user's choices (2026-12-22):
@@ -481,7 +483,7 @@ Log-first. Observer sandbox unless the item says human or aiview. Tick only when
 - [ ] `Withdraw Backing` writes `statecraft_withdraw_backing` plus `cw_withdraw kin=<side> ai=0`, the two opinion modifiers are gone and no equipment moves the following month.
 - [ ] Ending that civil war, or a `Back Kin Side` pick whose government group then changes under the player, drops the ledger entry with `cw_withdraw` and stops the grant without a click - and auto-enrols nothing for the human.
 - [ ] An AI backer below 20% stability changes government: `cw_withdraw ... ai=1` for each side it no longer matches, and no `cw_support`.
-- [ ] A backing ends (war over, government change, `Withdraw Backing`) while the kin side exists: the backer's military access to it is gone unless it had it before, and in `aiview` the lend-lease and volunteer strategies toward it are back to their earlier value.
+- [ ] A backing ends (war over, government change, `Withdraw Backing`) while the kin side exists: its military access to the backer is gone unless it had it before, and in `aiview` the lend-lease and volunteer strategies toward it are back to their earlier value.
 - [ ] An AI backer that lost major status or has its own civil war: within a week of the backed war ending, both opinion modifiers toward its sides are gone.
 - [ ] A human major with no backing shows `Withdraw Backing` nowhere (`sandbox_cw_human_backer` is false on an empty ledger), and an AI major never writes `statecraft_back_kin`.
 

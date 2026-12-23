@@ -1586,11 +1586,13 @@ sandbox_cw_back_withdraw():
 sandbox_cw_back_teardown():
   if country_exists(sandbox_cw_end_kin):
     var:sandbox_cw_end_kin:
+      # A directed relation is cancelled by the side that HAS the access, the
+      # kin side, naming the giver. Run from the backer it does nothing.
+      if THIS in PREV.&cw_back_gave_access[]:
+        $diplomatic_relation(PREV, military_access, no)
+        PREV.&cw_back_gave_access[].erase(THIS)
       PREV:
         $remove_opinion_modifier(PREV, cw_back_kin)
-        if PREV in &cw_back_gave_access[]:
-          $diplomatic_relation(PREV, military_access, no)
-          &cw_back_gave_access[].erase(PREV)
         $add_ai_strategy(send_lend_lease_desire, PREV, -200)
         if PREV in &cw_back_gave_volunteers[]:
           $add_ai_strategy(send_volunteers_desire, PREV, -200)

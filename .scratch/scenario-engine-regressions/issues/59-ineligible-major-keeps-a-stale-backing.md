@@ -1,6 +1,6 @@
 # 59 - Ineligible major keeps a stale civil-war backing
 
-Status: ready-for-agent
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -198,9 +198,41 @@ known.
 
 To do:
 
-- [ ] The teardown takes the access back: the side that has it runs the effect.
-- [ ] `sandbox_joiner_enroll` and every other place in the mod that cancels a
+- [x] The teardown takes the access back: the side that has it runs the effect.
+- [x] `sandbox_joiner_enroll` and every other place in the mod that cancels a
       directed relation is checked for the same mistake.
-- [ ] The cause of the leftover record of JAP is found, or recorded as unknown.
-- [ ] Both mods compile; the static checks report no problems.
-- [ ] Game run: after a backing ends, its access is gone from the save.
+- [x] The cause of the leftover record of JAP is found, or recorded as unknown.
+- [x] Both mods compile; the static checks report no problems.
+- [x] Game run: after a backing ends, its access is gone from the save.
+
+### 2026-12-23: access is now cancelled from the kin side
+
+`sandbox_cw_back_teardown()` runs `diplomatic_relation` in the kin side's scope with the backer as `country`; the record
+is tested and erased in the backer's `cw_back_gave_access[]` from there. Access that existed before the backing has no
+record and is not touched. GDD and v0.6.1 changelog of both mods updated.
+
+- Evidence checked: the save and the diagnosis agree. Vanilla runs the cancel from the side with access in
+  `GOE_Iraq.txt` (`IRQ_political_events.24.b`), `WUW_Austria.txt` and `Yugoslavia.txt`, but from the giver in
+  `FIN.txt` and `TTBE_Romania.txt`, so the direction rests on the save.
+- Other cancels in the mod: `sandbox_joiner_enroll` only gives access. The non-aggression pact is mutual, and
+  `sandbox_submit_drop_guarantees` cancels from the guarantor, which is the side that holds a guarantee. No change.
+- The leftover record of JAP (10784.12865): cause unknown. The script adds a record only together with a ledger entry
+  and erases it in the teardown; no path that drops the entry without the teardown was found.
+- Checked in the compiled script of both mods (scopes and `country`); both compile; `check_if_else` reports no
+  problems; `check_acceptance_static` reports only `[sync]` drift against the core pin.
+- Known limit, inferred: a save where the old teardown already ran keeps the access. The record is gone, and a new
+  backing of the same side reads that access as someone else's.
+
+Needs a game run: after a backing ends, its access is gone from the save.
+
+### 2026-12-23: game check, Rt56 run to 1941-11-23, closed
+
+The access is taken back. The save holds no access given by a backing that has ended,
+though many of the sides still exist (ETH, SPR, D08, GER, USA). The nine accesses of
+the backings that still run are in place. The save before the fix kept all 13.
+
+Not seen in a game, resting on the compiled script: a backer below 20% stability or
+no longer a major, access that existed before the backing, and lend-lease and
+volunteers, which the check did not look at.
+
+The leftover record is split off to ticket 66.
