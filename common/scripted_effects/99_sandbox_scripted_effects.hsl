@@ -1164,6 +1164,10 @@ sandbox_honor_book_exit():
   &sandbox_exit_disbanded = 0
   &sandbox_exit_overlord = probe_overlord
   &sandbox_exit_overlord_in = probe_overlord_in
+  # A change of government earlier in this hour (sandbox_honor_note_government_change).
+  &sandbox_exit_gov_changed = 0
+  if has_country_flag(sandbox_honor_gov_changed):
+    &sandbox_exit_gov_changed = 1
   &sandbox_exit_war = 0
   if FROM->has_war():
     &sandbox_exit_war = 1
@@ -1236,12 +1240,33 @@ sandbox_honor_settle_exit():
     $sandbox_log_leave_skip(honor_leave_skip_former_subject)
   elif probe_overlord_left == 1:
     $sandbox_log_leave_skip(honor_leave_skip_overlord)
+  elif sandbox_exit_overlord != 0 and sandbox_exit_gov_changed == 1:
+    # A subject whose government changed in the hour of the exit did not choose
+    # it (ADR-0020).
+    $sandbox_log_leave_skip(honor_leave_skip_government_change)
   elif sandbox_exit_war == 1:
     sandbox_log_other = probe_from
     $add_honor(-30, honor_leave_faction_war)
   else:
     sandbox_log_other = probe_from
     $add_honor(-10, honor_leave_faction_peace)
+
+
+# THIS = a country whose ruling party just changed. Whether it comes before or
+# after the leave call of the same hour is up to the engine: before, the flag is
+# read at the booking; after, the pending charge is marked here. The flag is
+# cleared an hour later (sandbox_honor_exit.2); its day is only a backstop, and
+# the booking rewrites sandbox_exit_gov_changed, so no mark outlives its exit.
+sandbox_honor_note_government_change():
+  set_country_flag:
+    flag(sandbox_honor_gov_changed)
+    value(1)
+    days(1)
+  country_event:
+    id(sandbox_honor_exit.2)
+    hours(1)
+  if has_country_flag(sandbox_honor_exit_pending) and has_country_flag(sandbox_honor_exit_fresh):
+    &sandbox_exit_gov_changed = 1
 
 
 # THIS = a country whose booked charge outlived sandbox_honor_exit_fresh, so its

@@ -11,3 +11,13 @@ country_event:
     # A second exit inside the hour has settled the first one already.
     if has_country_flag(sandbox_honor_exit_pending):
       sandbox_honor_settle_exit()
+
+
+# Ends the hour in which a change of government excuses a subject's faction exit
+# (sandbox_honor_note_government_change).
+country_event:
+  id(sandbox_honor_exit.2)
+  hidden(yes)
+  is_triggered_only(yes)
+  immediate:
+    clr_country_flag(sandbox_honor_gov_changed)
