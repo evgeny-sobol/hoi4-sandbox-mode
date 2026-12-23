@@ -229,3 +229,25 @@ drift against the core submodule pin, expected while core is uncommitted.
 
 Needs a game session: the release lines appear for new subjects and faction joins and no -10 follows; an ordinary
 withdrawal, also across factions, still costs -10; no script errors from the snapshot.
+
+### 2026-12-22: Rt56 run to 1941-01-01 with the fix
+
+The releases work. No charge of -10 followed a new subject or a faction change:
+
+| Date       | Released                   | Treaty    | Cause     |
+|------------|----------------------------|-----------|-----------|
+| 1936-08-02 | SOV for SIK                | guarantee | `faction` |
+| 1938-05-08 | ITA for JAP                | guarantee | `faction` |
+| 1938-05-08 | JAP for ITA                | guarantee | `faction` |
+| 1939-04-09 | ETH with MON               | pact      | `subject` |
+| 1939-07-16 | FRA for ROM                | guarantee | `subject` |
+| 1939-10-15 | ENG for TUR                | guarantee | `faction` |
+| 1940-01-14 | FRA for YUG                | guarantee | `faction` |
+| 1940-08-26 | ITA for HUN                | guarantee | `subject` |
+| 1940-08-26 | AUS, HUN, ROM, LIE and INS | pacts     | `subject` |
+
+Two charges remain, both on 1938-03-20: AST lost its guarantees of PHI and INS,
+-10 each. AST changed its government on 1938-03-16 and had no new overlord or
+faction in the log. Whether the AI withdrew them or the game ended them is not
+known. NZL still guarantees PHI in the save. No change is planned for one case;
+watch for more.
