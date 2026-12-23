@@ -1,6 +1,6 @@
 # 64 - The Feud alert is sent to AI countries
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: bug
 Blocked by: none
 
@@ -41,10 +41,26 @@ both sit inside `is_ai(no)`.
 
 ## Acceptance criteria
 
-- [ ] An AI target gets no `sandbox_rivals.1`, no `rivals_alert_feud` line and no
+- [x] An AI target gets no `sandbox_rivals.1`, no `rivals_alert_feud` line and no
       entry in the cooldown ledger of the actor.
-- [ ] The conditions for a human target are unchanged.
-- [ ] Both mods compile; the static checks report no problems.
+- [x] The conditions for a human target are unchanged.
+- [x] Both mods compile; the static checks report no problems.
 - [ ] Game run: each `rivals_alert_feud` line has a human country as `other=`.
 
 ## Comments
+
+### 2026-12-23: fix
+
+In `sandbox_feud_alert()` the "target lists the actor" test now sits inside the human test, so an AI target leaves
+`feud_alert_worth` at 0: no event, no log line, no ledger entry. The conditions for a human target are unchanged. Both
+mods have a v0.6.1 changelog line; the Rivals GDD already states the rule.
+
+Checked in the compiled script of both mods; both compile; `check_if_else` reports no problems;
+`check_acceptance_static` reports only `[sync]` drift against the core pin (core uncommitted).
+
+Needs a game run: each `rivals_alert_feud` line has a human country as `other=`.
+
+Review addition: `feud_alert_ok` was reset only when the target had passed the first
+test. The monthly pass runs the effect for each rival slot, so after a warning to a
+human the next slot could still pass with an AI target. The reset now comes before
+the test. Both mods were compiled again and the compiled script was read back.
