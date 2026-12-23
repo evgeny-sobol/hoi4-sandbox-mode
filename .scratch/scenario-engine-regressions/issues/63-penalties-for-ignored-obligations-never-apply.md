@@ -1,6 +1,6 @@
 # 63 - The monthly penalties for ignored obligations never apply
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -56,14 +56,14 @@ if has_war_with(other) and not has_war_with(ROOT) and not is_in_faction_with(ROO
 
 ## Acceptance criteria
 
-- [ ] The GDD describes both decisions.
-- [ ] No country is charged more than 10 a month for both causes together.
-- [ ] A war started by an ally is not charged.
-- [ ] From the second month of such a war the two causes appear in the log, with
+- [x] The GDD describes both decisions.
+- [x] No country is charged more than 10 a month for both causes together.
+- [x] A war started by an ally is not charged.
+- [x] From the second month of such a war the two causes appear in the log, with
       the agreed amounts; the first month stays free.
-- [ ] A subject is not charged.
-- [ ] `docs/CHANGELOG.md` of both mods has an entry.
-- [ ] Both mods compile; the static checks report no problems.
+- [x] A subject is not charged.
+- [x] `docs/CHANGELOG.md` of both mods has an entry.
+- [x] Both mods compile; the static checks report no problems.
 
 ## Comments
 
@@ -107,11 +107,11 @@ country it guarantees, which costs more. No choice is free of a penalty.
 which we have a non-aggression pact, does not count, neither for a guaranteed
 country nor for a faction ally.
 
-- [ ] A partner whose only enemies are countries we guarantee or have a pact
+- [x] A partner whose only enemies are countries we guarantee or have a pact
       with costs nothing.
-- [ ] If the partner also defends itself against another country, that war still
+- [x] If the partner also defends itself against another country, that war still
       counts.
-- [ ] The GDD describes the rule; both mods compile; the static checks report no
+- [x] The GDD describes the rule; both mods compile; the static checks report no
       problems.
 
 ### 2026-12-22: treaty enemies no longer count (not committed)
@@ -158,17 +158,17 @@ The treaty-enemy rule was not exercised: AUS and LIE were not at war.
 partner itself counts, for guaranteed countries and faction allies alike. A
 partner that joined someone else's war costs nothing.
 
-- [ ] First find out how a script can tell the country that was attacked from
+- [x] First find out how a script can tell the country that was attacked from
       one that joined the defending side. If there is no reliable way, stop and
       report.
-- [ ] A guaranteed country or ally that joined a war as an ally, a guarantor or
+- [x] A guaranteed country or ally that joined a war as an ally, a guarantor or
       an overlord or subject of the attacked country costs nothing.
-- [ ] An ally or guaranteed country that was attacked itself still counts, also
+- [x] An ally or guaranteed country that was attacked itself still counts, also
       in wars started by scripts (focuses, events, the scenarios).
-- [ ] The free first month, the treaty-enemy rule, the subject exemption and the
+- [x] The free first month, the treaty-enemy rule, the subject exemption and the
       cap of 10 a month stay.
-- [ ] The log names the partner and the enemy behind each charge.
-- [ ] The GDD and the v0.6.1 changelog of both mods describe the rule; both mods
+- [x] The log names the partner and the enemy behind each charge.
+- [x] The GDD and the v0.6.1 changelog of both mods describe the rule; both mods
       compile; the static checks report no problems.
 
 ### 2026-12-22: research, attacked or joined (no code written)
@@ -273,12 +273,12 @@ All charges but those of CHI are for a civil war: D09 are the rebels of POL.
 **Decided by the user, 2026-12-22:** staying out of a partner's civil war costs
 nothing, neither for a guaranteed country nor for a faction ally.
 
-- [ ] The other side of the partner's own civil war does not count as an enemy.
+- [x] The other side of the partner's own civil war does not count as an enemy.
       This includes civil wars with more than two sides (Spain) and those the mod
       marks itself because the game does not know them as civil wars (USA).
-- [ ] A foreign country that attacks the partner during its civil war still
+- [x] A foreign country that attacks the partner during its civil war still
       counts.
-- [ ] The GDD and the existing v0.6.1 changelog line of both mods say so; both
+- [x] The GDD and the existing v0.6.1 changelog line of both mods say so; both
       mods compile; the static checks report no problems.
 
 ### 2026-12-22: a partner's civil war costs nothing (not committed)
@@ -296,3 +296,16 @@ Checks: both mods compile; `check_if_else` reports no problems; `check_acceptanc
 
 Needs a game session: no charge for a partner's civil war (rebel as enemy, and government as enemy of a rebel partner),
 Spain and the USA war included; a foreign attacker still charged.
+
+### 2026-12-23: game check, Rt56 run to 1941-01-22, closed
+
+- **Guarantee side.** JAP attacked CHI on 1940-03-07. GER guarantees CHI, has no
+  treaty with JAP and stayed out: -5 a month from 1940-05-01 to 1941-01-01, nine
+  charges, each with its `honor_ignore_enemy` line. The first month was free.
+- **A partner's civil war is free.** POL has fought D10 since 1940-09-14. The save
+  lists D10 among the attackers of POL. FRA is in the faction of POL, is not at war
+  with D10 and has no treaty with it, and was not charged.
+- `honor_ignore_call` for a foreign attacker was seen in the earlier runs only.
+
+Not seen in a game, resting on the compiled script: the cap of 10 a month, an enemy
+with whom the charged country has a treaty, and the civil wars of Spain and the USA.

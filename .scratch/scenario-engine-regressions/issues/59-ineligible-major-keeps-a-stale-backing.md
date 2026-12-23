@@ -1,6 +1,6 @@
 # 59 - Ineligible major keeps a stale civil-war backing
 
-Status: ready-for-human
+Status: ready-for-agent
 Type: bug
 Blocked by: none
 
@@ -155,3 +155,52 @@ Nothing was run in game.
 - A government change with no `on_government_change` event gets no strict pass.
 
 ## Comments
+
+### 2026-12-23: game check, Rt56 run to 1941-01-22, military access is never taken back
+
+Withdrawal on a government change works: FRA dropped SPR (1938-11-16), SOV dropped
+POL (1939-06-02) and JAP dropped POL (1940-10-03), each with `cw_withdraw` in the
+hour of the change. Their stability is not in the log.
+
+**The access stays.** In the save of 1941-01-22 all 13 accesses given by a backing
+that has ended, to a side that still exists, are in place with the date of the
+enrolment:
+
+| Side with access | Backers whose access stayed | Given on   |
+|------------------|-----------------------------|------------|
+| SPR              | ENG, USA                    | 1936-10-25 |
+| SPR              | FRA                         | 1937-07-25 |
+| BOL              | ENG, USA                    | 1936-11-08 |
+| D08              | GER, ITA                    | 1937-03-28 |
+| D09              | GER, ITA                    | 1938-05-22 |
+| SOV              | JAP                         | 1938-05-29 |
+| POL              | SOV, FRA, JAP               | 1939-03-12 |
+
+FRA backs POL again since 1940-09-30, but its first backing ended with the war on
+1939-08-26, and the access was not given anew.
+
+The teardown did run: SOV, FRA and JAP hold no record for POL in
+`cw_back_gave_access[]`. So the record is erased and the relation is not.
+
+**Likely cause: the wrong side runs the effect.** The teardown runs
+`diplomatic_relation = { country = <kin side> relation = military_access active = no }`
+in the scope of the backer, the country that gave the access. Vanilla ends the
+access of ENG to IRQ from the scope of ENG, the country that has it, with
+`country` = IRQ (`events/GOE_Iraq.txt`, `IRQ_political_events.24.b`). IRQ gave that
+access with `IRQ = { give_military_access = ENG }`, which the save stores as
+`first="ENG" second="IRQ"`; ours are stored the same way (`first="POL"
+second="JAP"`). Other vanilla scripts (`common/decisions/FIN.txt`) run it from the
+giver, so only a game run proves the direction.
+
+Second, smaller: JAP backs nobody but still holds one record in
+`cw_back_gave_access[]` (10784.12865). Which country it is and why it stayed is not
+known.
+
+To do:
+
+- [ ] The teardown takes the access back: the side that has it runs the effect.
+- [ ] `sandbox_joiner_enroll` and every other place in the mod that cancels a
+      directed relation is checked for the same mistake.
+- [ ] The cause of the leftover record of JAP is found, or recorded as unknown.
+- [ ] Both mods compile; the static checks report no problems.
+- [ ] Game run: after a backing ends, its access is gone from the save.

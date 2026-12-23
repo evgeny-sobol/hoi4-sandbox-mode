@@ -1,6 +1,6 @@
 # 64 - The Feud alert is sent to AI countries
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -45,7 +45,7 @@ both sit inside `is_ai(no)`.
       entry in the cooldown ledger of the actor.
 - [x] The conditions for a human target are unchanged.
 - [x] Both mods compile; the static checks report no problems.
-- [ ] Game run: each `rivals_alert_feud` line has a human country as `other=`.
+- [x] Game run: each `rivals_alert_feud` line has a human country as `other=`.
 
 ## Comments
 
@@ -64,3 +64,10 @@ Review addition: `feud_alert_ok` was reset only when the target had passed the f
 test. The monthly pass runs the effect for each rival slot, so after a warning to a
 human the next slot could still pass with an AI target. The reset now comes before
 the test. Both mods were compiled again and the compiled script was read back.
+
+### 2026-12-23: game check, Rt56 run to 1941-01-22, closed
+
+No `rivals_alert_feud` line, though 98 `rivals_feud` crossings were logged. The three
+earlier runs had 21 to 27 alerts each. The warning to a human did not come up: no
+country that meets the conditions crossed into Feud with GER, the country of the
+player in the save. That half rests on the compiled script.

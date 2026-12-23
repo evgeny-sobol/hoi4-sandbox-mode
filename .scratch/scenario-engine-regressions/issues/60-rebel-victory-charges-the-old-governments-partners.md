@@ -190,3 +190,12 @@ against the core submodule pin, expected while core is uncommitted.
 
 Needs a game session: a peace conference that removes a government writes release lines and no `honor_pact_dropped`
 for the winner; a real treaty with the winner survives.
+
+### 2026-12-23: game check, Rt56 run to 1941-01-22
+
+The rebels of AFG won on 1937-04-28: `cw_loser` names AFG, and TUR and IRQ logged
+`honor_pact_released ... cause=civil_war_end` with no charge and no later drop. Four
+victories of original governments (BOL, SPR, SOV, POL) show no false drop.
+
+Still not seen: a government removed by a peace conference, the last fix of this
+ticket.

@@ -371,3 +371,12 @@ Four cases with an unclear starter were put to the user:
   `77.a`, "fight"), and the TUR focus was support for IRQ.
 - `rt56.balkan_pact.3`: ROM's guarantee lapses. ROM offered to strengthen the
   Balkan Pact; the neighbour had a real choice and refused.
+
+### 2026-12-23: game check, Rt56 run to 1941-01-22
+
+Marked drops release without a charge: AFG and TUR on the government change of AFG
+(1937-03-24, guarantees and pacts both ways), and FRA for BEL on
+`BEL_declaration_of_neutrality` (1940-01-15).
+
+Still not seen: the AFG decision that ends the treaty with TUR, and a war declared
+inside a betrayal window.
