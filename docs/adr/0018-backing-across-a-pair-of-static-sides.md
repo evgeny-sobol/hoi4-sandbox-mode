@@ -61,6 +61,9 @@ The list is exact and has no false positives, but it is a list: a pair Rt56 adds
 later (or another mod makes) is not known until someone adds it, and until then
 the old behaviour holds for it (both sides backed, `rival=0`).
 
+Amended 2026-12-24: a civil war counts only while it is fought by two sides the
+mod knows, so a pair that is not on the list is neither counted nor backed.
+
 ## Consequences
 
 - A major that matches both PAL and ISR (EGY and SUD, VEN and VCW) backs

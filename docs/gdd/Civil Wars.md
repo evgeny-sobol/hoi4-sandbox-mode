@@ -36,7 +36,7 @@ What does **not** cause this pile-up (leave it alone in this iteration):
 
 ### Active-war counter
 
-Country-agnostic global `sandbox_civil_war_count`: number of **distinct `original_tag`** that are currently in a civil war (`has_civil_war = yes`, or the war the mod marks, below; `sandbox_in_civil_war`), without `SPR` (the Spanish Civil War takes no slot, ADR-0015) and without a protracted civil war (see "Protracted civil war", ADR-0016).
+Country-agnostic global `sandbox_civil_war_count`: number of **distinct `original_tag`** that are currently in a civil war (a fought engine war, see "A civil war counts only while it is fought", or the war the mod marks, below; `sandbox_in_civil_war`), without `SPR` (the Spanish Civil War takes no slot, ADR-0015) and without a protracted civil war (see "Protracted civil war", ADR-0016).
 
 Both sides of one engine civil war share an `original_tag` (a Baltic government and its rebel). Counting tags, not countries, means one war is 1, not 2-4. The sides of the war against the USA do not: CSA and USA are static tags, and the counter folds them into one entry itself (see "The civil war the mod marks" below).
 
@@ -82,13 +82,24 @@ sandbox_civil_war_ai_blocked:
 
 `sandbox_civil_war_cap_reached` already requires sandbox mode. Do not fold `is_ai` into the cap trigger: aiview should still show the cap as a country-level fact.
 
+### A civil war counts only while it is fought
+
+`has_civil_war` alone does not show that a war runs. A civil-war target can outlive its war: PAL kept `civil_war_target="ISR"` through its annexation and release, and read `has_civil_war` at peace (Rt56 save of 1941-01-01). So `sandbox_in_engine_civil_war` asks for both:
+
+- `has_civil_war`, and
+- an enemy that is another side of the war (`sandbox_cw_other_side`): a country of the same original tag, two rebel tags included, or the listed partner of a pair (ADR-0018).
+
+A side with several opponents stays in the war until the last is gone. A side at war only with unrelated countries is not in a civil war. A pair that is not on the list is not counted and not backed. In vanilla and the Road to 56, the only `add_civil_war_target` calls between different original tags are the three pairs on the Rt56 list; the others join sides of GER, ROM and Spain.
+
+The mod's own fuses and the game scripts they guard still read `has_civil_war`.
+
 ### The civil war the mod marks
 
 The uprising against a left-leaning USA (`mtg_usa_civil_war_fascists.*`) is a civil war, but `.21` only runs `declare_war_on`, so neither side reads `has_civil_war`. The mod marks it itself (ADR-0019). USB, the neutral bloc of the same chain, is no side of it.
 
 - **Mark**: the global flag `sandbox_usa_civil_war`, set by `sandbox_marked_civil_war_start()` after the declaration in `.21`. A side is the USA or the CSA while the flag is set and the two are at war (`sandbox_in_marked_civil_war`). A human who switched to CSA in `.20` changes nothing.
 - **End**: every recount first removes the flag for good when the two are at peace or one is gone (`sandbox_marked_civil_war_prune`). A recount runs weekly, and at once from `on_annex`, `on_capitulation` and `on_peaceconference_ended`. A later war between USA and CSA, or a CSA made by a peace deal, is not counted.
-- **One question**: every mod rule asks `sandbox_in_civil_war` (`has_civil_war` or the mark): the counter, backing eligibility and pick, the prune, the monthly grant, the arc derail and target status, the join scorer. Reads that guard a game script (the ITA, ETH, SOV, GRE, PER and EST fuses, the Soviet focus overlays) stay on `has_civil_war`.
+- **One question**: every mod rule asks `sandbox_in_civil_war` (a fought engine war or the mark): the counter, backing eligibility and pick, the prune, the monthly grant, the arc derail and target status, the join scorer. Reads that guard a game script (the ITA, ETH, SOV, GRE, PER and EST fuses, the Soviet focus overlays) stay on `has_civil_war`.
 - **Counter**: one entry under the USA and one slot. The protracted rule and the cooldown apply unchanged.
 - **Cap**: `.20` waits for the AI while the slot is held or the cooldown runs, when `.2` came from `.1` option b or from `.32`. It logs `cw_defer` and tries again in 7 days; nothing is split off meanwhile (`sandbox_usa_uprising_20`). When `USA_full_desegregation` or `USA_union_representation_act` called `.2` directly it is a focus ignition, exempt: the focus sets `sandbox_usa_uprising_focus`. A human is never held back.
 - **Backing**: the other side is the rival. A major that matches both sides backs the USA; the CSA is not offered to it. One side per war. A major at war with the side it matches does not take it, and at war with the USA does not pass to the CSA when it matches both. The USA and the CSA take no side in any civil war while this one runs.
@@ -148,7 +159,7 @@ Some wars are made between two static tags with `add_civil_war_target`, so their
 - It is not offered when its partner rules the major's government group, or when the major's ledger holds the partner. A major that matches both sides backs neither, the same outcome as a war with no legitimate government.
 - Its rival side is its partner. The walks by original tag run after it and override it, so a war with dynamic sides keeps its rival.
 
-The list is exact, with no false positives, and it is a list: a pair that is not on it keeps the old behaviour (both sides backed, `rival=0`) until someone adds it. A major that matches both sides of EGY / SUD or VEN / VCW backs neither, so the real government gets no backing from it. The counter, the cap, the cooldown and the `cw_declare` / `cw_end` lines are not part of the rule. A backing taken before it keeps until its war ends.
+The list is exact, with no false positives, and it is a list: a pair that is not on it is not seen as a civil war (not counted, not backed) until someone adds it. A major that matches both sides of EGY / SUD or VEN / VCW backs neither, so the real government gets no backing from it. The counter, the cap, the cooldown and the `cw_declare` / `cw_end` lines are not part of the rule. A backing taken before it keeps until its war ends.
 
 The sweep (`sandbox_cw_backing_sweep()`) runs weekly in the host country (`docs/gdd/Scenarios.md` "Monthly host chain"), fans out to every eligible major, and each major runs its own pass (`sandbox_cw_backing_for_major()`).
 
@@ -411,7 +422,7 @@ Rivals: `on_civil_war_end` already re-rolls the winner's personal rival. No extr
 - `$ai_civil_war_ignition_modifier` is `factor(0.25)` alone. Do not add a `factor(0)` cap block: a focus ignition is exempt from the cap and cooldown.
 - `$ai_sandbox_modifier()` stays on those focuses. Order: sandbox 40, then 0.25, then party/Tyranny as today.
 - Rebuild the counter on `on_weekly`, `on_civil_war_end`, and civil-war `on_declare_war`. Do not wait a week after a counted war ends to open a slot.
-- `original_tag` of a rebel is usually the parent's. If a dynamic `Dxx` tag ever shows `has_civil_war` with its own original_tag, it counts as its own slot; accept that.
+- `original_tag` of a rebel is usually the parent's. A dynamic `Dxx` tag with its own original_tag has no other side by original tag, so it counts only if it is one of a listed pair.
 - Empty `t*` slots in `#sandbox` lines often print the logging country (the host on a pulse, SPR on a Spanish line), because the array slot is empty. Trust `cw=`, not `t*` tags.
 - Compile after tagging `.include` files (`compile-after-hsl` rule), including `events/` and `common/decisions/` overlays.
 - The cooldown is global (`sandbox_civil_war_cooldown`), rolled by `sandbox_civil_war_roll_cooldown()` at session start and again inside `update_sandbox_civil_war_count()` whenever the count drops to 0 (also when the last counted war becomes protracted), and decremented monthly by `sandbox_civil_war_cooldown_tick()` in the host country.

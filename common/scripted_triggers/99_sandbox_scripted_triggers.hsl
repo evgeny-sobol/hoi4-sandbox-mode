@@ -309,8 +309,28 @@ sandbox_gre_george_cw_fuse_ready:
 # ---------------------------------------------------------------------------
 sandbox_in_civil_war:
   OR:
-    has_civil_war()
+    sandbox_in_engine_civil_war()
     sandbox_in_marked_civil_war()
+
+# A civil war of the engine that is still fought. has_civil_war() alone is not
+# enough: a civil-war target can outlive its war (it stays through an annexation
+# and a later release), so the country must also be at war with another side.
+# has_civil_war() is read first, so only a flagged country walks its enemies.
+sandbox_in_engine_civil_war:
+  has_civil_war()
+  any_enemy_country:
+    sandbox_cw_other_side()
+
+# THIS = an enemy of PREV: a side of the same civil war. The sides share an
+# original tag (two rebel tags included, as in Spain), or they are a listed pair
+# (docs/adr/0018). The marked war (docs/adr/0019) is not an engine civil war and
+# has its own trigger.
+sandbox_cw_other_side:
+  OR:
+    sandbox_cw_pair_partner()
+    any_country_with_original_tag:
+      raw original_tag_to_check = THIS
+      tag(PREV.PREV)
 
 # THIS = a side of the marked war. The war test keeps a stale mark from counting
 # between a peace and the next prune.
@@ -341,7 +361,7 @@ sandbox_marked_civil_war_opponent:
 sandbox_marked_civil_war_second_side:
   tag(CSA)
   sandbox_in_marked_civil_war()
-  not has_civil_war()
+  not sandbox_in_engine_civil_war()
 
 # THIS = the USA at mtg_usa_civil_war_fascists.20. The cap holds the uprising
 # back for the AI, unless a focus called .2 directly (a focus ignition, which
@@ -426,7 +446,7 @@ sandbox_cw_kin_candidate:
       any_country_with_original_tag:
         raw original_tag_to_check = THIS
         not tag(PREV)
-        has_civil_war()
+        sandbox_in_civil_war()
         has_same_ideology_as_PREV()
   NOT:
     any_country_with_original_tag:
