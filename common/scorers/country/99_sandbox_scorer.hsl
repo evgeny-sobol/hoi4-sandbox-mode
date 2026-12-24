@@ -226,7 +226,9 @@ scenario_join_scorer:
         is_in_faction_with(FROM)
       modifier:
         factor(0)
-        is_subject_of(FROM)
+        # A subject of any country, not only of the initiator: it could draw its
+        # overlord into the war.
+        is_subject()
       modifier:
         factor(0)
         FROM->is_subject_of(PREV)

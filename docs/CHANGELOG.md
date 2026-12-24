@@ -7,6 +7,7 @@ v0.6.1:
 * fix: AI countries no longer receive the Feud warning meant for the player, so they no longer raise their rivalry in answer to it
 * fix: a puppet whose government is changed in the same hour it leaves a faction no longer loses Honor for leaving
 * fix: military access given by backing a side in a civil war is now taken back when the backing ends
+* fix: a scenario no longer invites another country's subject to join its war
 * fix: a civil war that is over no longer counts towards the civil-war limit or gets backing when the game still treats a country as split by it
 
 v0.6.0:
