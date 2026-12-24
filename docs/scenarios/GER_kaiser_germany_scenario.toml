@@ -1,0 +1,70 @@
+# Arc 16: Kaiser Germany. Aggressor GER opposes Hitler, fights the
+# civil war for the crown, restores the Kaiserreich, then turns west
+# (variant A) or east (variant B). Second arc for GER (see Arc 1).
+
+id = "kaiser_germany_scenario"
+number = 16
+status = "ready"
+aggressor = "GER"
+key = "kaiser_germany"
+
+has_dlc = ["Gotterdammerung"]
+
+targets = { a = ["BEL", "LUX", "FRA"], b = ["POL", "SOV"] }
+
+suppress = ["GER_remilitarize_the_rhineland"]
+
+notes = """
+The monarchist arc: Germany opposes Hitler, tenders the future of the
+Reich to the monarchists and brings back the Kaiser after the civil
+war for the crown. The variant roll picks the western coup de main
+(BEL, LUX, FRA) or the eastern restoration (POL, SOV); the ladder
+releases claims and incidents at the crises rung and ultimatums plus
+join offers at peak. The arc holds its clock until the regime change
+lands, and tolerates a longer civil war than the standard cap while
+the crown is fought for.
+"""
+
+[gate]
+hold_ideology = "neutrality"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+civil_war_max_months = 18
+
+[ladder]
+crises_at_month = 14
+peak_at_month = 28
+crises_func = "sandbox_fire_kaiser_germany_crises"
+peak_func = "sandbox_fire_kaiser_germany_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_kaiser_germany.4"
+require = ["same_ideology", "same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "GER_oppose_hitler_ww",
+  "GER_tend_to_the_future_of_germany",
+  "GER_monarchist_sentiment",
+  "GER_revive_the_kaiserreich_ww",
+  "GER_return_of_the_kaiser_ww",
+  "GER_realpolitik",
+  "GER_reject_the_locarno_treaty",
+  "GER_schlieffen_once_more_ww"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "GER_oppose_hitler_ww",
+  "GER_tend_to_the_future_of_germany",
+  "GER_monarchist_sentiment",
+  "GER_revive_the_kaiserreich_ww",
+  "GER_return_of_the_kaiser_ww",
+  "GER_restore_the_brest_litovsk_borders",
+  "GER_subduing_the_baltic_states",
+  "GER_strike_eastward"
+]

@@ -104,7 +104,7 @@ def join(ns: str, agg: str, bloc: str, num: int) -> str:
         "    ai_chance:",
         "      factor(90)",
         "    if is_in_faction(yes):",
-        "      set_country_flag(sandbox_honor_skip_leave_faction)",
+        "      set_country_flag(sandbox_honor_scenario_exit)",
         "      leave_faction(yes)",
         f"    give_military_access({agg})",
         f"    {agg}:",

@@ -1,0 +1,146 @@
+# docs/gdd/Scenarios Catalog.md: arc events for estado_novo.
+add_namespace(sandbox_estado_novo)
+
+# Crisis: provocation lands on the aggressor's desk. Bolivia is the
+# object in every variant, so the rivalry charge always lands on BOL.
+country_event:
+  id(sandbox_estado_novo.1)
+  title(sandbox_estado_novo_1_t)
+  desc(sandbox_estado_novo_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(BRA)
+  option:
+    name(sandbox_estado_novo_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, estado_novo_crisis)
+    $sandbox_add_rivalry_vs(BOL, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_estado_novo_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, estado_novo_crisis_declined)
+
+# Ultimatum 2 (BOL): the annexation demand. Submission is puppeting
+# outright - La Paz under a Brazilian protectorate, the soft form of
+# the annexation the note threatens.
+country_event:
+  id(sandbox_estado_novo.2)
+  title(sandbox_estado_novo_2_t)
+  desc(sandbox_estado_novo_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(BOL)
+  option:
+    name(sandbox_estado_novo_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(BRA)
+    $sandbox_mutual_nap(BRA)
+    $sandbox_submit_record()
+    BRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, estado_novo_ult_2_submit)
+  option:
+    name(sandbox_estado_novo_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    BRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, estado_novo_ult_2_defy)
+
+# Ultimatum 3 (URG): Montevideo on the same terms - a small state facing
+# an annexation note accepts the protectorate instead.
+country_event:
+  id(sandbox_estado_novo.3)
+  title(sandbox_estado_novo_3_t)
+  desc(sandbox_estado_novo_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(URG)
+  option:
+    name(sandbox_estado_novo_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(BRA)
+    $sandbox_mutual_nap(BRA)
+    $sandbox_submit_record()
+    BRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, estado_novo_ult_3_submit)
+  option:
+    name(sandbox_estado_novo_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    BRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, estado_novo_ult_3_defy)
+
+# Ultimatum 6 (CHL): Santiago is a power price - concessions,
+# transferred industry and dropped guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_estado_novo.6)
+  title(sandbox_estado_novo_6_t)
+  desc(sandbox_estado_novo_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(CHL)
+  option:
+    name(sandbox_estado_novo_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(BRA)
+    $sandbox_submit_drop_guarantees(BRA)
+    $sandbox_mutual_nap(BRA)
+    $sandbox_submit_record()
+    BRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, estado_novo_ult_6_submit)
+  option:
+    name(sandbox_estado_novo_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    BRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, estado_novo_ult_6_defy)
+
+# Peak phase: a top-2 same-continent candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_estado_novo.4)
+  title(sandbox_estado_novo_4_t)
+  desc(sandbox_estado_novo_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(BRA)
+  option:
+    name(sandbox_estado_novo_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(BRA)
+    $sandbox_log_sc(sc_join, estado_novo_joined)
+  option:
+    name(sandbox_estado_novo_4_b)
+    ai_chance:
+      factor(10)

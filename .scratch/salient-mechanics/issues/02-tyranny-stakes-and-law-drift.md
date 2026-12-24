@@ -1,6 +1,6 @@
 # 02: Tyranny stakes and weekly domestic-law drift
 
-Status: ready-for-human
+Status: resolved
 Type: task
 Blocked by: None (can start immediately)
 
@@ -123,3 +123,9 @@ Open for the playtest: a law switch must move `law=` in the next monthly census
 line and fire `tyranny_factor_change`; `error.log` cleanliness for
 `resistance_target` and `war_stability_factor` on a leader trait (both are used
 by vanilla traits and spirits, but neither was observed on a run here).
+
+### 2026-12-23: closed
+
+Checked against the three Rt56 sessions of December 2026 (1936 to 1941-01-01): all 49 changes of `law=` in the
+census came with a `tyranny_factor_change` in the same month. The mod has no line
+in `error.log`. There is no log of a vanilla session.

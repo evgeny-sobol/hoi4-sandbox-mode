@@ -1,0 +1,121 @@
+# docs/gdd/Scenarios Catalog.md: arc events for habsburg_restoration.
+add_namespace(sandbox_habsburg_restoration)
+
+# Crisis: provocation lands on the aggressor's desk. Austria is the
+# object in every variant, so the rivalry charge always lands on AUS.
+country_event:
+  id(sandbox_habsburg_restoration.1)
+  title(sandbox_habsburg_restoration_1_t)
+  desc(sandbox_habsburg_restoration_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(HUN)
+  option:
+    name(sandbox_habsburg_restoration_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, habsburg_restoration_crisis)
+    $sandbox_add_rivalry_vs(AUS, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_habsburg_restoration_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, habsburg_restoration_crisis_declined)
+
+# Ultimatum 2 (AUS): the restoration itself. Vienna accepting the Crown
+# is the demand, so submission is puppeting outright - the restored
+# union on paper, not a frontier rectification.
+country_event:
+  id(sandbox_habsburg_restoration.2)
+  title(sandbox_habsburg_restoration_2_t)
+  desc(sandbox_habsburg_restoration_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(AUS)
+  option:
+    name(sandbox_habsburg_restoration_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(HUN)
+    $sandbox_mutual_nap(HUN)
+    $sandbox_submit_record()
+    HUN:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, habsburg_restoration_ult_2_submit)
+  option:
+    name(sandbox_habsburg_restoration_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    HUN:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, habsburg_restoration_ult_2_defy)
+
+# Ultimatum 6 (CZE): the Bohemian crown lands on the southern frontier.
+# The transfers are guarded on ownership, so a Prague that lost the
+# frontier districts to a third party pays the concession spirit instead
+# of losing nothing.
+country_event:
+  id(sandbox_habsburg_restoration.6)
+  title(sandbox_habsburg_restoration_6_t)
+  desc(sandbox_habsburg_restoration_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(CZE)
+  option:
+    name(sandbox_habsburg_restoration_6_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(HUN, 69)
+    $sandbox_submit_state(HUN, 74)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(HUN)
+    $sandbox_mutual_nap(HUN)
+    $sandbox_submit_record()
+    HUN:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, habsburg_restoration_ult_6_submit)
+  option:
+    name(sandbox_habsburg_restoration_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    HUN:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, habsburg_restoration_ult_6_defy)
+
+# Peak phase: a top-2 same-continent candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_habsburg_restoration.4)
+  title(sandbox_habsburg_restoration_4_t)
+  desc(sandbox_habsburg_restoration_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(HUN)
+  option:
+    name(sandbox_habsburg_restoration_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(HUN)
+    $sandbox_log_sc(sc_join, habsburg_restoration_joined)
+  option:
+    name(sandbox_habsburg_restoration_4_b)
+    ai_chance:
+      factor(10)

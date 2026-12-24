@@ -1,0 +1,50 @@
+# Arc 9: Balkan dominance. Aggressor ROM asserts the Balkan settlement:
+# Bulgaria in both variants, Hungary in variant A, Greece and the Bosporus
+# in variant B.
+
+id = "balkan_dominance_scenario"
+number = 9
+status = "ready"
+aggressor = "ROM"
+key = "balkan_dominance"
+
+targets = { a = ["BUL", "HUN"], b = ["BUL", "GRE", "TUR"] }
+
+suppress = ["ROM_preserve_greater_romania"]
+
+notes = """
+The Balkan arc: Romania drops the Greater Romania defence line, moves on
+Bulgaria first, then turns on the neighbour the roll names - Hungary in
+variant A, or Greece and the straits in variant B. The ladder releases
+claims and incidents at the crises rung and ultimatums plus join offers
+at peak.
+"""
+
+[ladder]
+crises_at_month = 12
+peak_at_month = 24
+crises_func = "sandbox_fire_balkan_dominance_crises"
+peak_func = "sandbox_fire_balkan_dominance_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_balkan_dominance.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "ROM_balkans_dominance",
+  "ROM_puppet_bulgaria",
+  "ROM_align_hungary"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "ROM_balkans_dominance",
+  "ROM_puppet_bulgaria",
+  "ROM_secure_greece",
+  "ROM_secure_the_bosporus"
+]

@@ -1,6 +1,6 @@
 # 06: Human Civil-war backing via Statecraft
 
-Status: done
+Status: ready-for-human
 Type: task
 Blocked by: 04
 

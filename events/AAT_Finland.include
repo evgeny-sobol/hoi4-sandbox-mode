@@ -1,0 +1,16 @@
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = AAT_finland_continuation_war.10]:
+  option[name = AAT_finland_continuation_war.10.a]:
+    IF:
+      FIN:
+        $release_pact($GER, THIS, AAT_finland_continuation_war.10)
+      GER:
+        $lapse_guarantee(THIS, $FIN, AAT_finland_continuation_war.10)
+country_event[id = AAT_finland_continuation_war.12]:
+  option[name = AAT_finland_continuation_war.12.a]:
+    IF:
+      FIN:
+        $release_pact($GER, THIS, AAT_finland_continuation_war.12)
+      GER:
+        $lapse_guarantee(THIS, $FIN, AAT_finland_continuation_war.12)

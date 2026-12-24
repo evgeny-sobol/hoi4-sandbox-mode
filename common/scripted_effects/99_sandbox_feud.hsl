@@ -13,6 +13,8 @@
 # Called from on_declare_war (both parties), on_peaceconference_ended,
 # on_capitulation and the monthly pass, so a war that ends or a rivalry that
 # drops out of the band loses the spirit on the next hook rather than never.
+# Temp `sandbox_new_enemy`: the other side of a war declared in this hook, which
+# has_war_with() does not see yet; 0 or unset everywhere else.
 sandbox_feud_war_spirit():
   feud_war = 0
   for i in range(3):
@@ -21,6 +23,8 @@ sandbox_feud_war_spirit():
         if rivalry[i] >= 75:
           rival_tag = rivals[i]
           if has_war_with(var:rival_tag):
+            feud_war = 1
+          elif rival_tag == sandbox_new_enemy:
             feud_war = 1
   if feud_war == 1:
     if not has_idea(sandbox_feud_war_spirit):
@@ -61,17 +65,20 @@ sandbox_feud_alert():
     # from every hop below.
     if country_exists(var:feud_alert_target):
       var:feud_alert_target:
+        # Only a human is warned: an AI target stays at 0, listed or not.
         if is_ai(no):
           PREV:
             feud_alert_worth = 1
-        if PREV in rivals[]:
-          PREV:
-            feud_alert_worth = 2
+          if PREV in rivals[]:
+            PREV:
+              feud_alert_worth = 2
         if is_neighbor_of(PREV):
           PREV:
             feud_alert_neighbor = 1
+    # Reset outside the test below: the monthly pass runs this for each slot in one
+    # temp scope, so a warning to a human would otherwise let the next slot pass.
+    feud_alert_ok = 0
     if feud_alert_worth > 0:
-      feud_alert_ok = 0
       # Only an AI actor warns a human; a human's own rivalry is the human's own
       # business, and human-to-human warnings make no sense in multiplayer.
       if not is_ai(yes):

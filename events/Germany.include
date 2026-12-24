@@ -8,3 +8,28 @@ country_event[id = germany.65]:
 country_event[id = germany.73]:
   +trigger:
     sandbox_civil_war_ai_allowed()
+
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = germany.14]:
+  option[name = germany.14.b]:
+    $release_pact($SOV, THIS, germany.14)
+country_event[id = germany.1002]:
+  option[name = germany.1002.b]:
+    GER:
+      $release_pact(THIS, $SOV, germany.1002)
+      $release_pact($SOV, THIS, germany.1002)
+country_event[id = germany.86]:
+  option[name = germany.86.b]:
+    if:
+      LIT:
+        $lapse_guarantee(THIS, $POL, germany.86)
+country_event[id = germany.88]:
+  option[name = germany.88.a]:
+    if:
+      POL:
+        OVERLORD:
+          $release_pact(THIS, $GER, germany.88)
+    if[1]:
+      POL:
+        $release_pact(THIS, $GER, germany.88)

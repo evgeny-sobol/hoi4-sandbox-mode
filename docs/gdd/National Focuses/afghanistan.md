@@ -157,28 +157,34 @@ swimlane-beta TD
         n86{"AFG_from_the_ashes"}
         n87["AFG_renounce_the_durand_line"]
         n88["AFG_restore_the_timurid_empire"]
-        n89["AFG_the_amu_darya_plan"]
+        n89{"AFG_the_amu_darya_plan"}
         n90["AFG_unite_pashtunistan"]
     end
     subgraph tier_9["Tier 9"]
         n91["AFG_alliance_with_turkik_peoples"]
         n92["AFG_exploit_turko_persian_heritage"]
         n93["AFG_fortify_pakistan"]
-        n94["AFG_proclaim_a_new_caliphate"]
-        n95["AFG_reclaim_the_emperors_lost_domain"]
+        n94["AFG_heirs_of_the_chagatai"]
+        n95["AFG_proclaim_a_new_caliphate"]
         n96["AFG_the_crown_and_the_world"]
         n97["AFG_topple_iran"]
-        n98["AFG_work_with_gestapo"]
+        n98["AFG_turanist_abitions"]
+        n99["AFG_work_with_gestapo"]
     end
     subgraph tier_10["Tier 10"]
-        n99["AFG_into_the_plains_of_india"]
-        n100["AFG_red_threat"]
-        n101["AFG_secure_baghdad"]
+        n100["AFG_into_the_plains_of_india"]
+        n101["AFG_reclaim_the_emperors_lost_domain"]
+        n102["AFG_red_threat"]
+        n103["AFG_secure_baghdad"]
     end
     subgraph tier_11["Tier 11"]
-        n102["AFG_pashtun_empire"]
-        n103["AFG_savior_of_the_holy_lands"]
+        n104["AFG_a_turanian_empire"]
+        n105["AFG_pashtun_empire"]
+        n106["AFG_reforging_the_yuan_dynastry"]
+        n107["AFG_savior_of_the_holy_lands"]
     end
+    n101 --> n104
+    n98 --> n104
     n74 --> n82
     n84 --> n91
     n74 --> n83
@@ -205,29 +211,33 @@ swimlane-beta TD
     n73 --> n85
     n87 --> n93
     n74 --> n86
+    n89 --> n94
     n31 --> n37
     n44 --> n51
     n40 --> n51
     n61 --> n76
     n50 --> n62
     n57 --> n63
-    n93 --> n99
+    n93 --> n100
     n39 --> n44
     n30 --> n32
-    n99 --> n102
-    n100 --> n102
+    n100 --> n105
+    n102 --> n105
     n55 --> n64
     n52 --> n64
-    n90 --> n94
+    n90 --> n95
     n57 --> n65
     n51 --> n65
     n42 --> n52
     n41 --> n53
     n69 --> n77
     n44 --> n54
-    n89 --> n95
+    n94 --> n101
+    n98 --> n101
     n69 --> n78
-    n91 --> n100
+    n91 --> n102
+    n101 --> n106
+    n94 --> n106
     n42 --> n55
     n47 --> n66
     n49 --> n66
@@ -247,10 +257,10 @@ swimlane-beta TD
     n38 --> n45
     n64 --> n79
     n71 --> n79
-    n101 --> n103
+    n103 --> n107
     n29 --> n35
-    n92 --> n101
-    n97 --> n101
+    n92 --> n103
+    n97 --> n103
     n30 --> n36
     n50 --> n70
     n48 --> n70
@@ -264,11 +274,12 @@ swimlane-beta TD
     n32 --> n39
     n44 --> n58
     n86 --> n97
+    n89 --> n98
     n55 --> n71
     n52 --> n71
     n39 --> n46
     n73 --> n90
-    n82 --> n98
+    n82 --> n99
     n27 x--x n28
     n29 x--x n30
     n40 x--x n41
@@ -276,6 +287,7 @@ swimlane-beta TD
     n41 x--x n44
     n92 x--x n97
     n43 x--x n46
+    n94 x--x n98
 ```
 
 # AFG_align_with_the_allies
@@ -283,35 +295,35 @@ swimlane-beta TD
 ```mermaid
 swimlane-beta TD
     subgraph tier_0["Tier 0"]
-        n104(("AFG_align_with_the_allies"))
-        n105["AFG_pursue_our_own_agenda"]
+        n108(("AFG_align_with_the_allies"))
+        n109["AFG_pursue_our_own_agenda"]
     end
     subgraph tier_1["Tier 1"]
-        n106["AFG_anti_soviet_cooperation"]
-        n107["AFG_prepare_for_operation_countenance"]
+        n110["AFG_anti_soviet_cooperation"]
+        n111["AFG_prepare_for_operation_countenance"]
     end
     subgraph tier_2["Tier 2"]
-        n108["AFG_protector_of_the_tajiks"]
-        n109["AFG_secure_iran"]
+        n112["AFG_protector_of_the_tajiks"]
+        n113["AFG_secure_iran"]
     end
     subgraph tier_3["Tier 3"]
-        n110["AFG_future_of_balochistan"]
-        n111["AFG_khorasan_buffer_state"]
-        n112["AFG_repeal_the_durand_line"]
+        n114["AFG_future_of_balochistan"]
+        n115["AFG_khorasan_buffer_state"]
+        n116["AFG_repeal_the_durand_line"]
     end
     subgraph tier_4["Tier 4"]
-        n113["AFG_linchpin_of_global_defense"]
+        n117["AFG_linchpin_of_global_defense"]
     end
-    n105 --> n106
-    n104 --> n106
     n109 --> n110
-    n109 --> n111
-    n112 --> n113
-    n110 --> n113
-    n104 --> n107
-    n106 --> n108
-    n109 --> n112
-    n107 --> n109
+    n108 --> n110
+    n113 --> n114
+    n113 --> n115
+    n116 --> n117
+    n114 --> n117
+    n108 --> n111
+    n110 --> n112
+    n113 --> n116
+    n111 --> n113
 ```
 
 # AFG_alternative_partnerships
@@ -319,31 +331,31 @@ swimlane-beta TD
 ```mermaid
 swimlane-beta TD
     subgraph tier_0["Tier 0"]
-        n114(("AFG_alternative_partnerships"))
-        n105["AFG_pursue_our_own_agenda"]
+        n118(("AFG_alternative_partnerships"))
+        n109["AFG_pursue_our_own_agenda"]
     end
     subgraph tier_1["Tier 1"]
-        n115["AFG_graveyard_of_empires"]
-        n116["AFG_officer_training"]
-        n117["AFG_permit_axis_airbases"]
+        n119["AFG_graveyard_of_empires"]
+        n120["AFG_officer_training"]
+        n121["AFG_permit_axis_airbases"]
     end
     subgraph tier_2["Tier 2"]
-        n118["AFG_axis_airforce"]
-        n119["AFG_axis_equipment"]
-        n120["AFG_join_axis"]
+        n122["AFG_axis_airforce"]
+        n123["AFG_axis_equipment"]
+        n124["AFG_join_axis"]
     end
     subgraph tier_3["Tier 3"]
-        n121["AFG_kabul_conference"]
+        n125["AFG_kabul_conference"]
     end
-    n117 --> n118
-    n116 --> n119
-    n105 --> n115
-    n114 --> n115
-    n117 --> n120
-    n116 --> n120
-    n120 --> n121
-    n114 --> n116
-    n114 --> n117
+    n121 --> n122
+    n120 --> n123
+    n109 --> n119
+    n118 --> n119
+    n121 --> n124
+    n120 --> n124
+    n124 --> n125
+    n118 --> n120
+    n118 --> n121
 ```
 
 # AFG_expand_telegraph_network
@@ -351,116 +363,116 @@ swimlane-beta TD
 ```mermaid
 swimlane-beta TD
     subgraph tier_0["Tier 0"]
-        n122(("AFG_expand_telegraph_network"))
-        n123["AFG_parliamentary_democracy"]
-        n124["AFG_promote_the_counter_elite"]
+        n126(("AFG_expand_telegraph_network"))
+        n127["AFG_parliamentary_democracy"]
+        n128["AFG_promote_the_counter_elite"]
     end
     subgraph tier_1["Tier 1"]
-        n125["AFG_clear_malarial_swamps"]
-        n126{"AFG_fruit_packing"}
-        n127["AFG_infrastructure_construction"]
-        n128["AFG_ministry_of_supply"]
-        n129["AFG_spinzar_cotton_factory"]
-        n130{"AFG_sugar_processing"}
+        n129["AFG_clear_malarial_swamps"]
+        n130{"AFG_fruit_packing"}
+        n131["AFG_infrastructure_construction"]
+        n132["AFG_ministry_of_supply"]
+        n133["AFG_spinzar_cotton_factory"]
+        n134{"AFG_sugar_processing"}
     end
     subgraph tier_2["Tier 2"]
-        n131["AFG_connect_the_cities"]
-        n132["AFG_electrification"]
-        n133["AFG_expand_karakul_lambskin_industry"]
-        n134["AFG_implement_currency_controls"]
-        n135["AFG_look_to_other_partners"]
-        n136["AFG_qargha_dam"]
-        n137["AFG_renew_soviet_trade_agreement"]
+        n135["AFG_connect_the_cities"]
+        n136["AFG_electrification"]
+        n137["AFG_expand_karakul_lambskin_industry"]
+        n138["AFG_implement_currency_controls"]
+        n139["AFG_look_to_other_partners"]
+        n140["AFG_qargha_dam"]
+        n141["AFG_renew_soviet_trade_agreement"]
     end
     subgraph tier_3["Tier 3"]
-        n138["AFG_75_year_oil_concessions"]
-        n139["AFG_establish_radio_networks"]
-        n140["AFG_kajaki_dam"]
-        n141["AFG_rail_construction"]
-        n142["AFG_salang_pass"]
-        n143["AFG_truck_factory"]
+        n142["AFG_75_year_oil_concessions"]
+        n143["AFG_establish_radio_networks"]
+        n144["AFG_kajaki_dam"]
+        n145["AFG_rail_construction"]
+        n146["AFG_salang_pass"]
+        n147["AFG_truck_factory"]
     end
     subgraph tier_4["Tier 4"]
-        n144["AFG_chromite_mines"]
-        n145["AFG_expand_kabul_university"]
-        n146["AFG_iron_mines"]
-        n147["AFG_socialist_coup"]
+        n148["AFG_chromite_mines"]
+        n149["AFG_expand_kabul_university"]
+        n150["AFG_iron_mines"]
+        n151["AFG_socialist_coup"]
     end
     subgraph tier_5["Tier 5"]
-        n148["AFG_international_brigades"]
-        n149["AFG_modern_economy"]
-        n150["AFG_request_soviet_support"]
-        n151["AFG_soviet_research_cooperation"]
-        n152["AFG_state_atheism"]
-        n153["AFG_state_industries"]
+        n152["AFG_international_brigades"]
+        n153["AFG_modern_economy"]
+        n154["AFG_request_soviet_support"]
+        n155["AFG_soviet_research_cooperation"]
+        n156["AFG_state_atheism"]
+        n157["AFG_state_industries"]
     end
     subgraph tier_6["Tier 6"]
-        n154["AFG_communist_industrialization"]
-        n155["AFG_support_soviets_in_asia"]
+        n158["AFG_communist_industrialization"]
+        n159["AFG_support_soviets_in_asia"]
     end
     subgraph tier_7["Tier 7"]
-        n156["AFG_communist_propaganda"]
-        n157["AFG_integrate_tajik_and_uzbek_republics"]
-        n158["AFG_sov_iran_war"]
+        n160["AFG_communist_propaganda"]
+        n161["AFG_integrate_tajik_and_uzbek_republics"]
+        n162["AFG_sov_iran_war"]
     end
     subgraph tier_8["Tier 8"]
-        n159["AFG_development_in_taj"]
-        n160["AFG_development_in_tms"]
-        n161["AFG_development_in_uzb"]
+        n163["AFG_development_in_taj"]
+        n164["AFG_development_in_tms"]
+        n165["AFG_development_in_uzb"]
     end
     subgraph tier_9["Tier 9"]
-        n162["AFG_central_asian_unification"]
+        n166["AFG_central_asian_unification"]
     end
-    n135 --> n138
-    n159 --> n162
-    n161 --> n162
-    n160 --> n162
-    n140 --> n144
-    n122 --> n125
-    n152 --> n154
-    n151 --> n154
-    n154 --> n156
-    n127 --> n131
-    n157 --> n159
-    n157 --> n160
-    n157 --> n161
-    n127 --> n132
-    n132 --> n139
-    n139 --> n145
-    n141 --> n145
-    n126 --> n133
-    n130 --> n133
-    n122 --> n126
-    n128 --> n134
-    n122 --> n127
-    n154 --> n157
-    n155 --> n157
-    n147 --> n148
-    n123 --> n148
-    n140 --> n146
-    n136 --> n140
-    n126 --> n135
-    n122 --> n128
-    n146 --> n149
-    n144 --> n149
-    n125 --> n136
-    n131 --> n141
-    n130 --> n137
-    n147 --> n150
-    n137 --> n142
-    n143 --> n147
-    n142 --> n147
-    n124 --> n147
+    n139 --> n142
+    n163 --> n166
+    n165 --> n166
+    n164 --> n166
+    n144 --> n148
+    n126 --> n129
+    n156 --> n158
     n155 --> n158
+    n158 --> n160
+    n131 --> n135
+    n161 --> n163
+    n161 --> n164
+    n161 --> n165
+    n131 --> n136
+    n136 --> n143
+    n143 --> n149
+    n145 --> n149
+    n130 --> n137
+    n134 --> n137
+    n126 --> n130
+    n132 --> n138
+    n126 --> n131
+    n158 --> n161
+    n159 --> n161
+    n151 --> n152
+    n127 --> n152
+    n144 --> n150
+    n140 --> n144
+    n130 --> n139
+    n126 --> n132
+    n150 --> n153
+    n148 --> n153
+    n129 --> n140
+    n135 --> n145
+    n134 --> n141
+    n151 --> n154
+    n141 --> n146
     n147 --> n151
-    n122 --> n129
-    n147 --> n152
-    n145 --> n153
-    n122 --> n130
-    n152 --> n155
+    n146 --> n151
+    n128 --> n151
+    n159 --> n162
     n151 --> n155
-    n137 --> n143
-    n135 x--x n137
+    n126 --> n133
+    n151 --> n156
+    n149 --> n157
+    n126 --> n134
+    n156 --> n159
+    n155 --> n159
+    n141 --> n147
+    n139 x--x n141
 ```
 
 # AFG_maintain_quami
@@ -473,40 +485,40 @@ swimlane-beta TD
         n3(("AFG_maintain_quami"))
     end
     subgraph tier_1["Tier 1"]
-        n163["AFG_asymmetric_warfare"]
+        n167["AFG_asymmetric_warfare"]
         n5["AFG_expand_border_guards"]
         n8["AFG_utilize_cameleers"]
     end
     subgraph tier_2["Tier 2"]
         n9["AFG_approach_foreign_inteligence_services"]
         n10["AFG_establish_camelry_regiments"]
-        n164["AFG_expand_quami_template"]
+        n168["AFG_expand_quami_template"]
         n2["AFG_khyber_pass_riflining"]
     end
     subgraph tier_3["Tier 3"]
-        n165["AFG_militia_cavalry"]
+        n169["AFG_militia_cavalry"]
         n15["AFG_mountain_training"]
-        n166["AFG_scavenging"]
+        n170["AFG_scavenging"]
     end
     subgraph tier_4["Tier 4"]
-        n167["AFG_cross_border_ties"]
-        n168["AFG_encourage_jezail_production"]
+        n171["AFG_cross_border_ties"]
+        n172["AFG_encourage_jezail_production"]
         n23["AFG_mountain_training_2"]
     end
     n5 --> n9
-    n3 --> n163
-    n165 --> n167
-    n166 --> n168
+    n3 --> n167
+    n169 --> n171
+    n170 --> n172
     n8 --> n10
     n3 --> n5
     n1 --> n5
-    n163 --> n164
-    n163 --> n2
-    n2 --> n165
+    n167 --> n168
+    n167 --> n2
+    n2 --> n169
     n2 --> n15
     n11 --> n15
     n15 --> n23
-    n2 --> n166
+    n2 --> n170
     n3 --> n8
     n1 --> n8
     n1 x--x n3
@@ -517,31 +529,31 @@ swimlane-beta TD
 ```mermaid
 swimlane-beta TD
     subgraph tier_0["Tier 0"]
-        n104["AFG_align_with_the_allies"]
-        n114["AFG_alternative_partnerships"]
-        n105{"AFG_pursue_our_own_agenda"}
+        n108["AFG_align_with_the_allies"]
+        n118["AFG_alternative_partnerships"]
+        n109{"AFG_pursue_our_own_agenda"}
     end
     subgraph tier_1["Tier 1"]
-        n169["AFG_afghan_pakistan_cold_War"]
-        n106["AFG_anti_soviet_cooperation"]
-        n115["AFG_graveyard_of_empires"]
-        n170["AFG_propose_confederation_with_pakistan"]
+        n173["AFG_afghan_pakistan_cold_War"]
+        n110["AFG_anti_soviet_cooperation"]
+        n119["AFG_graveyard_of_empires"]
+        n174["AFG_propose_confederation_with_pakistan"]
     end
     subgraph tier_2["Tier 2"]
-        n171["AFG_accelerate_integration"]
-        n172["AFG_hot_war_with_pakistan"]
-        n108["AFG_protector_of_the_tajiks"]
+        n175["AFG_accelerate_integration"]
+        n176["AFG_hot_war_with_pakistan"]
+        n112["AFG_protector_of_the_tajiks"]
     end
-    n170 --> n171
-    n105 --> n169
-    n105 --> n106
-    n104 --> n106
-    n105 --> n115
-    n114 --> n115
-    n169 --> n172
-    n105 --> n170
-    n106 --> n108
-    n169 x--x n170
+    n174 --> n175
+    n109 --> n173
+    n109 --> n110
+    n108 --> n110
+    n109 --> n119
+    n118 --> n119
+    n173 --> n176
+    n109 --> n174
+    n110 --> n112
+    n173 x--x n174
 ```
 
 # AFG_support_king_zahir
@@ -550,134 +562,134 @@ swimlane-beta TD
 swimlane-beta TD
     subgraph tier_0["Tier 0"]
         n27["AFG_against_kabul"]
-        n142["AFG_salang_pass"]
+        n146["AFG_salang_pass"]
         n28{"AFG_support_king_zahir"}
-        n143["AFG_truck_factory"]
+        n147["AFG_truck_factory"]
     end
     subgraph tier_1["Tier 1"]
-        n173["AFG_biding_our_time"]
-        n174["AFG_expand_the_kings_powerbase"]
+        n177["AFG_biding_our_time"]
+        n178["AFG_expand_the_kings_powerbase"]
     end
     subgraph tier_2["Tier 2"]
-        n175["AFG_forge_a_national_identity"]
-        n176["AFG_placeholder_1"]
-        n177["AFG_retire_the_uncles"]
-        n178["AFG_seek_british_investment"]
-        n179["AFG_visit_foreign_capitals"]
+        n179["AFG_forge_a_national_identity"]
+        n180["AFG_placeholder_1"]
+        n181["AFG_retire_the_uncles"]
+        n182["AFG_seek_british_investment"]
+        n183["AFG_visit_foreign_capitals"]
     end
     subgraph tier_3["Tier 3"]
-        n180["AFG_expand_royal_guard"]
-        n181["AFG_introduce_national_service"]
-        n124["AFG_promote_the_counter_elite"]
-        n182["AFG_reform_2"]
+        n184["AFG_expand_royal_guard"]
+        n185["AFG_introduce_national_service"]
+        n128["AFG_promote_the_counter_elite"]
+        n186["AFG_reform_2"]
     end
     subgraph tier_4["Tier 4"]
-        n183["AFG_ally_the_young_afghans"]
-        n184["AFG_gain_religious_support_for_reforms"]
-        n185["AFG_gant_refuge_to_jadidists"]
-        n123["AFG_parliamentary_democracy"]
-        n186["AFG_secure_dynasty"]
-        n147["AFG_socialist_coup"]
+        n187["AFG_ally_the_young_afghans"]
+        n188["AFG_gain_religious_support_for_reforms"]
+        n189["AFG_gant_refuge_to_jadidists"]
+        n127["AFG_parliamentary_democracy"]
+        n190["AFG_secure_dynasty"]
+        n151["AFG_socialist_coup"]
     end
     subgraph tier_5["Tier 5"]
-        n187["AFG_hold_elections"]
-        n148["AFG_international_brigades"]
-        n188["AFG_maintain_neutrality"]
-        n189["AFG_reform_1"]
-        n150["AFG_request_soviet_support"]
-        n151["AFG_soviet_research_cooperation"]
-        n152["AFG_state_atheism"]
+        n191["AFG_hold_elections"]
+        n152["AFG_international_brigades"]
+        n192["AFG_maintain_neutrality"]
+        n193["AFG_reform_1"]
+        n154["AFG_request_soviet_support"]
+        n155["AFG_soviet_research_cooperation"]
+        n156["AFG_state_atheism"]
     end
     subgraph tier_6["Tier 6"]
-        n154["AFG_communist_industrialization"]
-        n190["AFG_expel_allied_nationals"]
-        n191["AFG_expel_axis_nationals"]
-        n192["AFG_recruit_foreign_experts"]
-        n193["AFG_reform_3"]
-        n194["AFG_reform_4"]
-        n155["AFG_support_soviets_in_asia"]
+        n158["AFG_communist_industrialization"]
+        n194["AFG_expel_allied_nationals"]
+        n195["AFG_expel_axis_nationals"]
+        n196["AFG_recruit_foreign_experts"]
+        n197["AFG_reform_3"]
+        n198["AFG_reform_4"]
+        n159["AFG_support_soviets_in_asia"]
     end
     subgraph tier_7["Tier 7"]
-        n156["AFG_communist_propaganda"]
-        n195["AFG_concessions_to_pashtuns"]
-        n157["AFG_integrate_tajik_and_uzbek_republics"]
-        n196["AFG_rapprochement_with_non_pashtuns"]
-        n197["AFG_seek_american_aid"]
-        n158["AFG_sov_iran_war"]
+        n160["AFG_communist_propaganda"]
+        n199["AFG_concessions_to_pashtuns"]
+        n161["AFG_integrate_tajik_and_uzbek_republics"]
+        n200["AFG_rapprochement_with_non_pashtuns"]
+        n201["AFG_seek_american_aid"]
+        n162["AFG_sov_iran_war"]
     end
     subgraph tier_8["Tier 8"]
-        n198["AFG_defending_democracy"]
-        n159["AFG_development_in_taj"]
-        n160["AFG_development_in_tms"]
-        n161["AFG_development_in_uzb"]
+        n202["AFG_defending_democracy"]
+        n163["AFG_development_in_taj"]
+        n164["AFG_development_in_tms"]
+        n165["AFG_development_in_uzb"]
     end
     subgraph tier_9["Tier 9"]
-        n162["AFG_central_asian_unification"]
-        n199["AFG_follower_of_islam"]
-        n200["AFG_republic_of_afghanistan"]
-        n201["AFG_sinkiang_intervention"]
+        n166["AFG_central_asian_unification"]
+        n203["AFG_follower_of_islam"]
+        n204["AFG_republic_of_afghanistan"]
+        n205["AFG_sinkiang_intervention"]
     end
-    n124 --> n183
-    n28 --> n173
-    n159 --> n162
-    n161 --> n162
-    n160 --> n162
-    n152 --> n154
-    n151 --> n154
-    n154 --> n156
-    n193 --> n195
-    n196 --> n198
-    n157 --> n159
-    n157 --> n160
-    n157 --> n161
-    n179 --> n180
-    n28 --> n174
-    n188 --> n190
-    n188 --> n191
-    n198 --> n199
-    n197 --> n199
-    n174 --> n175
-    n173 --> n175
-    n124 --> n184
-    n124 --> n185
-    n123 --> n187
-    n154 --> n157
-    n155 --> n157
-    n147 --> n148
-    n123 --> n148
-    n179 --> n181
-    n186 --> n188
-    n124 --> n123
-    n173 --> n176
-    n177 --> n124
-    n194 --> n196
-    n189 --> n192
-    n184 --> n192
-    n123 --> n189
-    n184 --> n189
-    n176 --> n182
-    n178 --> n182
-    n189 --> n193
-    n187 --> n193
-    n189 --> n194
-    n198 --> n200
-    n195 --> n200
-    n147 --> n150
-    n174 --> n177
-    n182 --> n186
-    n192 --> n197
-    n173 --> n178
-    n198 --> n201
-    n143 --> n147
-    n142 --> n147
-    n124 --> n147
+    n128 --> n187
+    n28 --> n177
+    n163 --> n166
+    n165 --> n166
+    n164 --> n166
+    n156 --> n158
     n155 --> n158
+    n158 --> n160
+    n197 --> n199
+    n200 --> n202
+    n161 --> n163
+    n161 --> n164
+    n161 --> n165
+    n183 --> n184
+    n28 --> n178
+    n192 --> n194
+    n192 --> n195
+    n202 --> n203
+    n201 --> n203
+    n178 --> n179
+    n177 --> n179
+    n128 --> n188
+    n128 --> n189
+    n127 --> n191
+    n158 --> n161
+    n159 --> n161
+    n151 --> n152
+    n127 --> n152
+    n183 --> n185
+    n190 --> n192
+    n128 --> n127
+    n177 --> n180
+    n181 --> n128
+    n198 --> n200
+    n193 --> n196
+    n188 --> n196
+    n127 --> n193
+    n188 --> n193
+    n180 --> n186
+    n182 --> n186
+    n193 --> n197
+    n191 --> n197
+    n193 --> n198
+    n202 --> n204
+    n199 --> n204
+    n151 --> n154
+    n178 --> n181
+    n186 --> n190
+    n196 --> n201
+    n177 --> n182
+    n202 --> n205
     n147 --> n151
-    n147 --> n152
-    n152 --> n155
+    n146 --> n151
+    n128 --> n151
+    n159 --> n162
     n151 --> n155
-    n174 --> n179
-    n173 --> n179
+    n151 --> n156
+    n156 --> n159
+    n155 --> n159
+    n178 --> n183
+    n177 --> n183
     n27 x--x n28
-    n173 x--x n174
+    n177 x--x n178
 ```

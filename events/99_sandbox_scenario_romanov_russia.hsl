@@ -1,0 +1,189 @@
+# docs/gdd/Scenarios Catalog.md: arc events for romanov_russia.
+add_namespace(sandbox_romanov_russia)
+
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge
+# follows the live variant: variant A heats CAN, variant B heats MAN.
+country_event:
+  id(sandbox_romanov_russia.1)
+  title(sandbox_romanov_russia_1_t)
+  desc(sandbox_romanov_russia_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(SOV)
+  option:
+    name(sandbox_romanov_russia_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, romanov_russia_crisis)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(CAN, 10)
+    else:
+      $sandbox_add_rivalry_vs(MAN, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_romanov_russia_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, romanov_russia_crisis_declined)
+
+# Ultimatum 2 (CAN): the old eastern empire overseas. The five claimed
+# states move first, each guarded on ownership, so a Canada that lost
+# them to a third party pays the concession spirit instead of losing
+# nothing.
+country_event:
+  id(sandbox_romanov_russia.2)
+  title(sandbox_romanov_russia_2_t)
+  desc(sandbox_romanov_russia_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(CAN)
+  option:
+    name(sandbox_romanov_russia_2_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(SOV, 471)
+    $sandbox_submit_state(SOV, 739)
+    $sandbox_submit_state(SOV, 740)
+    $sandbox_submit_state(SOV, 473)
+    $sandbox_submit_state(SOV, 864)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
+    SOV:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_2_submit)
+  option:
+    name(sandbox_romanov_russia_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    SOV:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_2_defy)
+
+# Ultimatum 3 (USA): Washington is a major-power target, so the price
+# is the power arm - concessions, transferred industry and dropped
+# guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_romanov_russia.3)
+  title(sandbox_romanov_russia_3_t)
+  desc(sandbox_romanov_russia_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(USA)
+  option:
+    name(sandbox_romanov_russia_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(SOV)
+    $sandbox_submit_drop_guarantees(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
+    SOV:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_3_submit)
+  option:
+    name(sandbox_romanov_russia_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    SOV:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_3_defy)
+
+# Ultimatum 2b (MAN): Manchuria back under the restored crown -
+# puppeting is the soft form of the reclamation the note demands.
+country_event:
+  id(sandbox_romanov_russia.6)
+  title(sandbox_romanov_russia_6_t)
+  desc(sandbox_romanov_russia_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(MAN)
+  option:
+    name(sandbox_romanov_russia_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
+    SOV:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_6_submit)
+  option:
+    name(sandbox_romanov_russia_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    SOV:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_6_defy)
+
+# Ultimatum 3b (JAP): Tokyo pays the same power price across the
+# Pacific.
+country_event:
+  id(sandbox_romanov_russia.7)
+  title(sandbox_romanov_russia_7_t)
+  desc(sandbox_romanov_russia_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(JAP)
+  option:
+    name(sandbox_romanov_russia_7_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(SOV)
+    $sandbox_submit_drop_guarantees(SOV)
+    $sandbox_mutual_nap(SOV)
+    $sandbox_submit_record()
+    SOV:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_7_submit)
+  option:
+    name(sandbox_romanov_russia_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    SOV:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, romanov_russia_ult_7_defy)
+
+# Peak phase: a top-2 same-ideology candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_romanov_russia.4)
+  title(sandbox_romanov_russia_4_t)
+  desc(sandbox_romanov_russia_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(SOV)
+  option:
+    name(sandbox_romanov_russia_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(SOV)
+    $sandbox_log_sc(sc_join, romanov_russia_joined)
+  option:
+    name(sandbox_romanov_russia_4_b)
+    ai_chance:
+      factor(10)

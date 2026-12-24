@@ -34,11 +34,10 @@ sandbox_refresh_incoming_threats():
 # ---------------------------------------------------------------------------
 
 
-# THIS = a human major. Rebuilds cw_kin_candidates[] for `Back Kin Side`: every
-# civil-war side whose ruling government matches ours, that we are not at war
-# with and that the ledger does not already hold. Bounded by the walk (the
-# civil-war cap keeps this to one war, so at most two sides) and capped at ten
-# so a chain of overlapping wars cannot grow the menu.
+# THIS = a human major. Rebuilds cw_kin_candidates[] for `Back Kin Side`: the
+# sides sandbox_cw_kin_candidate offers us, at most one per civil war - the same
+# pick the AI sweep makes. Capped at ten so a chain of overlapping wars cannot
+# grow the menu.
 #
 # The engine has no "who is in a civil war" query outside a full country walk,
 # so this is one. That is why it runs on the lifecycle hooks (civil-war

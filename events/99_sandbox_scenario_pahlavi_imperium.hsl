@@ -1,0 +1,125 @@
+# docs/gdd/Scenarios Catalog.md: arc events for pahlavi_imperium.
+add_namespace(sandbox_pahlavi_imperium)
+
+# Crisis: provocation lands on the aggressor's desk. Afghanistan is the
+# object in every variant, so the rivalry charge always lands on AFG.
+country_event:
+  id(sandbox_pahlavi_imperium.1)
+  title(sandbox_pahlavi_imperium_1_t)
+  desc(sandbox_pahlavi_imperium_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(PER)
+  option:
+    name(sandbox_pahlavi_imperium_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_crisis)
+    $sandbox_add_rivalry_vs(AFG, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_pahlavi_imperium_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_crisis_declined)
+
+# Ultimatum 2 (AFG): the territory demand itself. The two claimed
+# districts move first, each guarded on ownership, so a Kabul that lost
+# them to a third party pays the concession spirit instead of losing
+# nothing.
+country_event:
+  id(sandbox_pahlavi_imperium.2)
+  title(sandbox_pahlavi_imperium_2_t)
+  desc(sandbox_pahlavi_imperium_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(AFG)
+  option:
+    name(sandbox_pahlavi_imperium_2_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(PER, 415)
+    $sandbox_submit_state(PER, 1009)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(PER)
+    $sandbox_mutual_nap(PER)
+    $sandbox_submit_record()
+    PER:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_ult_2_submit)
+  option:
+    name(sandbox_pahlavi_imperium_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    PER:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_ult_2_defy)
+
+# Ultimatum 6 (IRQ): Baghdad's districts next, on the same terms: the
+# river cities the demand names move first, guarded on ownership, with
+# the concession spirit behind them.
+country_event:
+  id(sandbox_pahlavi_imperium.6)
+  title(sandbox_pahlavi_imperium_6_t)
+  desc(sandbox_pahlavi_imperium_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(IRQ)
+  option:
+    name(sandbox_pahlavi_imperium_6_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(PER, 1011)
+    $sandbox_submit_state(PER, 676)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(PER)
+    $sandbox_mutual_nap(PER)
+    $sandbox_submit_record()
+    PER:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_ult_6_submit)
+  option:
+    name(sandbox_pahlavi_imperium_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    PER:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_ult_6_defy)
+
+# Peak phase: a top-2 same-ideology candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_pahlavi_imperium.4)
+  title(sandbox_pahlavi_imperium_4_t)
+  desc(sandbox_pahlavi_imperium_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(PER)
+  option:
+    name(sandbox_pahlavi_imperium_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(PER)
+    $sandbox_log_sc(sc_join, pahlavi_imperium_joined)
+  option:
+    name(sandbox_pahlavi_imperium_4_b)
+    ai_chance:
+      factor(10)

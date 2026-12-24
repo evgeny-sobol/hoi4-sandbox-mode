@@ -1,0 +1,70 @@
+# Arc 14: Estado Novo. Aggressor BRA secures the tribunal, proclaims the
+# Estado Novo under Vargas, dominates the Americas and moves south:
+# Bolivia and Uruguay in variant A, Bolivia and Chile in variant B.
+
+id = "estado_novo_scenario"
+number = 14
+status = "ready"
+aggressor = "BRA"
+key = "estado_novo"
+
+has_dlc = ["Trial of Allegiance"]
+
+targets = { a = ["BOL", "URG"], b = ["BOL", "CHL"] }
+
+suppress = [
+  "BRA_cooperation_in_the_americas",
+  "BRA_ban_political_parties",
+  "BRA_prepare_for_second_intentona"
+]
+
+notes = """
+The Estado Novo arc: Brazil builds the national security tribunal,
+keeps the military's support and proclaims the new state under Vargas,
+whose restored government then carries the domination of the Americas
+southward. The variant roll picks the River Plate pair (BOL, URG) or
+the Pacific pair (BOL, CHL); the ladder releases claims and incidents
+at the crises rung and ultimatums plus join offers at peak. The arc
+holds its clock until the regime change lands: Brazil starts
+democratic, and the domination focuses ask for the new government.
+"""
+
+[gate]
+hold_ideology = "neutrality"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+
+[ladder]
+crises_at_month = 14
+peak_at_month = 28
+crises_func = "sandbox_fire_estado_novo_crises"
+peak_func = "sandbox_fire_estado_novo_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_estado_novo.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "BRA_tribunal_de_seguranca_nacional",
+  "BRA_ensure_continued_military_support",
+  "BRA_estado_novo",
+  "BRA_the_polaca",
+  "BRA_domination_of_the_americas",
+  "BRA_attack_bolivia"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "BRA_tribunal_de_seguranca_nacional",
+  "BRA_ensure_continued_military_support",
+  "BRA_estado_novo",
+  "BRA_the_polaca",
+  "BRA_domination_of_the_americas",
+  "BRA_attack_bolivia",
+  "BRA_attack_chile"
+]

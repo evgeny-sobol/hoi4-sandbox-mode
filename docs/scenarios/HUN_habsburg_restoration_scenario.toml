@@ -1,0 +1,44 @@
+# Arc 10: Habsburg restoration. Aggressor HUN restores the monarchy,
+# invites the Habsburg prince, and takes Austria by force; variant B
+# adds Czechoslovakia.
+
+id = "habsburg_restoration_scenario"
+number = 10
+status = "ready"
+aggressor = "HUN"
+key = "habsburg_restoration"
+
+targets = { a = ["AUS"], b = ["AUS", "CZE"] }
+
+suppress = ["HUN_economic_intervention"]
+
+notes = """
+The restoration arc: Hungary balances its budget, strengthens the
+monarchists, elects a king and invites the Habsburg prince home, then
+moves on Austria before anyone else can take it. The variant roll picks
+Austria alone or Austria with Czechoslovakia; the ladder releases claims
+and incidents at the crises rung and ultimatums plus join offers at peak.
+The fast ladder is deliberate: the arc must act before Berlin
+consumes Austria itself.
+"""
+
+[ladder]
+crises_at_month = 10
+peak_at_month = 20
+crises_func = "sandbox_fire_habsburg_restoration_crises"
+peak_func = "sandbox_fire_habsburg_restoration_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_habsburg_restoration.4"
+require = ["same_continent"]
+
+[[paths]]
+focuses = [
+  "HUN_balanced_budget",
+  "HUN_strengthen_the_monarchists",
+  "HUN_elect_a_king",
+  "HUN_invite_the_habsburg_prince",
+  "HUN_take_austria_by_force"
+]

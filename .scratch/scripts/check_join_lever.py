@@ -68,13 +68,15 @@ def problems_for(mod: Path) -> list[str]:
                 out.append(f"{mod.name}: 99_sandbox_engine.hsl:{line} ends the arc "
                            f"without {BROADCAST}")
 
-    # The six peak invite events are the arc files' `.4` events; the news file
-    # also carries a `.4`, so it is excluded by name rather than by id.
+    # One peak invite event per arc file (the arc files' `.4` events; the
+    # news file also carries a `.4`, so it is excluded by name rather than
+    # by id). The count follows the shipped arcs, not a fixed number.
     events = sorted(p for p in (mod / "events").glob("99_sandbox_scenario_*.hsl")
                     if p.name != "99_sandbox_scenario_news.hsl")
     invites = [p for p in events if re.search(r"id\(sandbox_.*\.4\)", p.read_text(encoding="utf-8"))]
-    if len(invites) != 6:
-        out.append(f"{mod.name}: found {len(invites)} peak invite events, expected 6")
+    if len(invites) != len(events):
+        out.append(f"{mod.name}: found {len(invites)} peak invite events, "
+                   f"expected {len(events)} (one per arc file)")
     for p in invites:
         if ENROLL not in p.read_text(encoding="utf-8"):
             out.append(f"{mod.name}: {p.name} has no {ENROLL}...) in its accept option")

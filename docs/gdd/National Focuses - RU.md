@@ -260,7 +260,7 @@ Alt-history ветки, начинающие гражданскую войну, 
         sandbox_civil_war_cap_reached()     # 3 distinct original_tags already in a civil war
 ```
 
-**Root** такой ветки (первый эксклюзивный выбор, фиксирующий ее): только `$ai_civil_war_root_modifier()` (те же 0.25, **без** капа - иначе Испания-1936 заморозит каждое alt-history дерево).
+**Root** такой ветки (первый эксклюзивный выбор, фиксирующий ее): только `$ai_civil_war_root_modifier()` (те же 0.25, **без** капа - иначе одна идущая гражданская война заморозит каждое alt-history дерево).
 
 Ивенты, миссии, решения, BoP-диапазоны и `on_action`, зовущие `start_civil_war`, капятся так же (`docs/gdd/Civil Wars.md`, "Event and mission overlays"). Не дублировать эти паттерны здесь.
 

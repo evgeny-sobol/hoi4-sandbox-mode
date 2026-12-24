@@ -1,0 +1,154 @@
+# docs/gdd/Scenarios Catalog.md: arc events for ottoman_restoration.
+add_namespace(sandbox_ottoman_restoration)
+
+# Crisis: provocation lands on the aggressor's desk. Greece is the
+# object in every variant, so the rivalry charge always lands on GRE.
+country_event:
+  id(sandbox_ottoman_restoration.1)
+  title(sandbox_ottoman_restoration_1_t)
+  desc(sandbox_ottoman_restoration_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(TUR)
+  option:
+    name(sandbox_ottoman_restoration_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_crisis)
+    $sandbox_add_rivalry_vs(GRE, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_ottoman_restoration_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_crisis_declined)
+
+# Ultimatum 2 (GRE): the Macedonian districts. The two claimed states
+# move first, each guarded on ownership, so an Athens that lost them to
+# a third party pays the concession spirit instead of losing nothing.
+country_event:
+  id(sandbox_ottoman_restoration.2)
+  title(sandbox_ottoman_restoration_2_t)
+  desc(sandbox_ottoman_restoration_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(GRE)
+  option:
+    name(sandbox_ottoman_restoration_2_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(TUR, 184)
+    $sandbox_submit_state(TUR, 731)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(TUR)
+    $sandbox_mutual_nap(TUR)
+    $sandbox_submit_record()
+    TUR:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_ult_2_submit)
+  option:
+    name(sandbox_ottoman_restoration_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    TUR:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_ult_2_defy)
+
+# Ultimatum 6 (IRQ): the oil districts. Basrah and Mosul move first on
+# the same guarded terms.
+country_event:
+  id(sandbox_ottoman_restoration.6)
+  title(sandbox_ottoman_restoration_6_t)
+  desc(sandbox_ottoman_restoration_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(IRQ)
+  option:
+    name(sandbox_ottoman_restoration_6_a)
+    $sandbox_submit_ai_chance()
+    sandbox_submit_land = 0
+    $sandbox_submit_state(TUR, 1011)
+    $sandbox_submit_state(TUR, 676)
+    if sandbox_submit_land == 0:
+      $sandbox_submit_concessions(TUR)
+    $sandbox_mutual_nap(TUR)
+    $sandbox_submit_record()
+    TUR:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_ult_6_submit)
+  option:
+    name(sandbox_ottoman_restoration_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    TUR:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_ult_6_defy)
+
+# Ultimatum 3 (YUG): Belgrade is a power price - concessions,
+# transferred industry and dropped guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_ottoman_restoration.3)
+  title(sandbox_ottoman_restoration_3_t)
+  desc(sandbox_ottoman_restoration_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(YUG)
+  option:
+    name(sandbox_ottoman_restoration_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(TUR)
+    $sandbox_submit_drop_guarantees(TUR)
+    $sandbox_mutual_nap(TUR)
+    $sandbox_submit_record()
+    TUR:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_ult_3_submit)
+  option:
+    name(sandbox_ottoman_restoration_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    TUR:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_ult_3_defy)
+
+# Peak phase: a top-2 same-ideology candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_ottoman_restoration.4)
+  title(sandbox_ottoman_restoration_4_t)
+  desc(sandbox_ottoman_restoration_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(TUR)
+  option:
+    name(sandbox_ottoman_restoration_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(TUR)
+    $sandbox_log_sc(sc_join, ottoman_restoration_joined)
+  option:
+    name(sandbox_ottoman_restoration_4_b)
+    ai_chance:
+      factor(10)

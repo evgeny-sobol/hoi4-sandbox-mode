@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard: the iteration-2 invariants that compile clean when broken (issue 10).
 
-Seven checks, each one asserting a decision recorded in an ADR or the spec:
+Eight checks, each one asserting a decision recorded in an ADR or the spec:
 
 1. ADR-0010: zero `*.gui` files in the mod (no `interface/` overrides, no
    `scripted_gui` panels). A `.gui` copy silently couples both mods to upstream
@@ -20,6 +20,9 @@ Seven checks, each one asserting a decision recorded in an ADR or the spec:
    vanilla tool for `_sandbox`, and a parity scan against the Rt56 sources for
    `_sandbox-r56`, whose includes carry per-focus extras the vanilla tool cannot
    read back.
+8. Every option of every crisis event (`sandbox_<arc>.1`) writes its
+   `sc_crisis` line: `<arc>_crisis` for option a, `<arc>_crisis_declined` for
+   the others. Without it a refusal reads like an event that never fired.
 
 Usage:
     check_acceptance_static.py [mod_dir ...] [--self-test]
@@ -95,8 +98,11 @@ def ultimatum_problems(mod: pathlib.Path) -> list[str]:
     if not catalog_path.is_file():
         return [f"{mod.name}: missing {CATALOG}"]
     peaks = peak_ultimatums(catalog_path.read_text(encoding="utf-8", errors="replace"))
-    if len(peaks) != 6:
-        out.append(f"{mod.name}: {len(peaks)} peak function(s) in the catalog, expected 6")
+    arc_files = [p for p in (mod / EVENTS).glob("99_sandbox_scenario_*.hsl")
+                 if p.name != "99_sandbox_scenario_news.hsl"]
+    if len(peaks) != len(arc_files):
+        out.append(f"{mod.name}: {len(peaks)} peak function(s) in the catalog, "
+                   f"expected {len(arc_files)} (one per arc event file)")
     for arc, ids in peaks.items():
         if not ids:
             out.append(f"{mod.name}: {arc} peak fires no ultimatum event")
@@ -123,6 +129,32 @@ def ultimatum_problems(mod: pathlib.Path) -> list[str]:
                            f"(no state, puppet or appeasement spirit)")
             if not any(tok in defy for tok in DEFY_PRICE):
                 out.append(f"{path.name}: {eid} Defy option grants the aggressor no wargoal")
+    return out
+
+
+def crisis_log_problems(mod: pathlib.Path) -> list[str]:
+    out: list[str] = []
+    for path in sorted((mod / EVENTS).glob("99_sandbox_scenario_*.hsl")):
+        if path.name == "99_sandbox_scenario_news.hsl":
+            continue
+        arc = path.stem.removeprefix("99_sandbox_scenario_")
+        eid = f"sandbox_{arc}.1"
+        text = path.read_text(encoding="utf-8", errors="replace")
+        pos = text.find(f"id({eid})")
+        if pos < 0:
+            out.append(f"{path.name}: no crisis event {eid}")
+            continue
+        nxt = re.search(r"\ncountry_event:", text[pos:])
+        block = text[pos:pos + nxt.start()] if nxt else text[pos:]
+        options = OPTION.split(block)[1:]
+        if not options:
+            out.append(f"{path.name}: {eid} has no option")
+        for part in options:
+            suffix = "crisis" if re.search(rf"name\([\w.]*_a\)", part) else "crisis_declined"
+            line = f"$sandbox_log_sc(sc_crisis, {arc}_{suffix})"
+            if not any(l.strip() == line for l in part.splitlines()):
+                out.append(f"{path.name}: an option of {eid} does not write "
+                           f"sc_crisis {arc}_{suffix}")
     return out
 
 
@@ -238,6 +270,7 @@ CHECKS = (
     ("gui", gui_problems),
     ("targeted_modifier", targeted_modifier_problems),
     ("ultimatum", ultimatum_problems),
+    ("crisis_log", crisis_log_problems),
     ("economic_posture", economic_posture_problems),
     ("sync", sync_problems),
     ("catalog", catalog_problems),
@@ -264,6 +297,10 @@ def fixture(root: pathlib.Path, name: str) -> pathlib.Path:
         for a in ARCS), encoding="utf-8")
     for arc in ARCS:
         (mod / EVENTS / f"99_sandbox_scenario_{arc}.hsl").write_text(
+            f"country_event:\n  id(sandbox_{arc}.1)\n  option:\n"
+            f"    name(sandbox_{arc}_1_a)\n    $sandbox_log_sc(sc_crisis, {arc}_crisis)\n"
+            f"  option:\n    name(sandbox_{arc}_1_b)\n"
+            f"    $sandbox_log_sc(sc_crisis, {arc}_crisis_declined)\n"
             f"country_event:\n  id(sandbox_{arc}.2)\n  option:\n"
             f"    name(sandbox_{arc}_2_a)\n    $sandbox_submit_state(T, 1)\n"
             f"  option:\n    name(sandbox_{arc}_2_b)\n    $create_wargoal(PREV, topple_government)\n",
@@ -311,6 +348,10 @@ def negative_self_test() -> int:
         broken("gui", "gui", add_gui)
         broken("targeted_modifier", "targeted_modifier", add_targeted)
         broken("ultimatum", "ultimatum_defy", strip("$create_wargoal(PREV, topple_government)", ""))
+        broken("crisis_log", "crisis_declined",
+               strip("$sandbox_log_sc(sc_crisis, nazi_germany_crisis_declined)", ""))
+        broken("crisis_log", "crisis_taken",
+               strip("$sandbox_log_sc(sc_crisis, nazi_germany_crisis)", ""))
         broken("ultimatum", "ultimatum_submit", strip("$sandbox_submit_state(T, 1)", "add_war_support(0.1)"))
 
         # The subprocess checks are proven against a tree that has nothing they

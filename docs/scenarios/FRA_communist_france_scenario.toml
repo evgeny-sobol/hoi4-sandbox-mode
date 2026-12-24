@@ -1,0 +1,75 @@
+# Arc 18: Communist France. Aggressor FRA forms the Popular Front,
+# forces the issue into a commune, then carries the revolution north
+# and east (variant A) or south and west (variant B). Second arc for
+# FRA (see Arc 5).
+
+id = "communist_france_scenario"
+number = 18
+status = "ready"
+aggressor = "FRA"
+key = "communist_france"
+
+has_dlc = ["La Resistance"]
+
+targets = { a = ["ENG", "GER"], b = ["ITA", "SPR"] }
+
+suppress = ["FRA_revive_the_national_bloc"]
+
+notes = """
+The revolution arc: France forms the Popular Front, invites communist
+ministers, celebrates the Commune and forces the issue into a communist
+government, then carries the revolution abroad. The variant roll picks
+the northern and eastern capitals (ENG, GER) or the southern and
+western ones (ITA, SPR); the ladder releases claims and incidents at
+the crises rung and ultimatums plus join offers at peak. The arc holds
+its clock until the regime change lands, and tolerates a longer civil
+war than the standard cap while the revolution is fought for.
+"""
+
+[gate]
+hold_ideology = "communism"
+hold_max_months = 30
+hold_reason = "no_regime_change"
+civil_war_max_months = 18
+
+[ladder]
+crises_at_month = 14
+peak_at_month = 28
+crises_func = "sandbox_fire_communist_france_crises"
+peak_func = "sandbox_fire_communist_france_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_communist_france.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "FRA_form_the_popular_front",
+  "FRA_invite_communist_ministers",
+  "FRA_strengthen_the_unions",
+  "FRA_celebrate_the_commune",
+  "FRA_force_the_issue",
+  "FRA_revolution_to_the_utmost",
+  "FRA_destroy_the_counter_revolution",
+  "FRA_loyalty_to_the_cause",
+  "FRA_carry_the_revolution_north",
+  "FRA_carry_the_revolution_east"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "FRA_form_the_popular_front",
+  "FRA_invite_communist_ministers",
+  "FRA_strengthen_the_unions",
+  "FRA_celebrate_the_commune",
+  "FRA_force_the_issue",
+  "FRA_revolution_to_the_utmost",
+  "FRA_destroy_the_counter_revolution",
+  "FRA_loyalty_to_the_cause",
+  "FRA_carry_the_revolution_south",
+  "FRA_carry_the_revolution_west"
+]

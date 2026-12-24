@@ -1,0 +1,681 @@
+# Generated from docs/scenarios/*.toml and the focus trees by
+# core/tools/build_scenario_catalog.py - do not edit by hand.
+
+sandbox_nazi_germany_path_closed():
+  OR:
+    has_completed_focus(GER_befriend_czechoslovakia)
+    raw focus_progress: {
+      focus = GER_befriend_czechoslovakia
+      progress > 0
+    }
+    has_completed_focus(GER_danzig_for_slovakia)
+    raw focus_progress: {
+      focus = GER_danzig_for_slovakia
+      progress > 0
+    }
+    has_completed_focus(GER_influence_the_benelux)
+    raw focus_progress: {
+      focus = GER_influence_the_benelux
+      progress > 0
+    }
+    has_completed_focus(GER_oppose_hitler)
+    raw focus_progress: {
+      focus = GER_oppose_hitler
+      progress > 0
+    }
+    has_completed_focus(GER_oppose_hitler_ww)
+    raw focus_progress: {
+      focus = GER_oppose_hitler_ww
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(GER_heed_von_neuraths_concerns)
+        raw focus_progress: {
+          focus = GER_heed_von_neuraths_concerns
+          progress > 0
+        }
+      OR:
+        has_completed_focus(GER_reorganize_the_wehrmacht)
+        raw focus_progress: {
+          focus = GER_reorganize_the_wehrmacht
+          progress > 0
+        }
+
+sandbox_fascist_italy_path_closed():
+  OR:
+    has_completed_focus(ITA_convene_the_grand_council)
+    raw focus_progress: {
+      focus = ITA_convene_the_grand_council
+      progress > 0
+    }
+    has_completed_focus(ITA_defy_the_duce)
+    raw focus_progress: {
+      focus = ITA_defy_the_duce
+      progress > 0
+    }
+    has_completed_focus(ITA_mare_nostrum_bba)
+    raw focus_progress: {
+      focus = ITA_mare_nostrum_bba
+      progress > 0
+    }
+    has_completed_focus(ITA_towards_a_greater_italy)
+    raw focus_progress: {
+      focus = ITA_towards_a_greater_italy
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(ITA_la_battaglia_del_grano)
+        raw focus_progress: {
+          focus = ITA_la_battaglia_del_grano
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ITA_la_battaglia_per_la_terra)
+        raw focus_progress: {
+          focus = ITA_la_battaglia_per_la_terra
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(ITA_solid_progress)
+        raw focus_progress: {
+          focus = ITA_solid_progress
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ITA_struggle_in_ethiopia)
+        raw focus_progress: {
+          focus = ITA_struggle_in_ethiopia
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(ITA_solid_progress)
+        raw focus_progress: {
+          focus = ITA_solid_progress
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ITA_the_abyssinian_fiasco)
+        raw focus_progress: {
+          focus = ITA_the_abyssinian_fiasco
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(ITA_struggle_in_ethiopia)
+        raw focus_progress: {
+          focus = ITA_struggle_in_ethiopia
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ITA_the_abyssinian_fiasco)
+        raw focus_progress: {
+          focus = ITA_the_abyssinian_fiasco
+          progress > 0
+        }
+
+sandbox_militarist_japan_path_closed():
+  OR:
+    has_completed_focus(JAP_okadas_military_purge_speech)
+    raw focus_progress: {
+      focus = JAP_okadas_military_purge_speech
+      progress > 0
+    }
+    has_completed_focus(JAP_reprimand_hamada_kunimatsu)
+    raw focus_progress: {
+      focus = JAP_reprimand_hamada_kunimatsu
+      progress > 0
+    }
+    has_completed_focus(JAP_revere_the_emperor_destroy_the_traitors)
+    raw focus_progress: {
+      focus = JAP_revere_the_emperor_destroy_the_traitors
+      progress > 0
+    }
+    has_completed_focus(JAP_strengthen_civilian_government)
+    raw focus_progress: {
+      focus = JAP_strengthen_civilian_government
+      progress > 0
+    }
+    has_completed_focus(JAP_support_the_kodoha_faction)
+    raw focus_progress: {
+      focus = JAP_support_the_kodoha_faction
+      progress > 0
+    }
+    has_completed_focus(JAP_the_unthinkable_option)
+    raw focus_progress: {
+      focus = JAP_the_unthinkable_option
+      progress > 0
+    }
+
+sandbox_soviet_west_path_closed():
+  OR:
+    has_completed_focus(SOV_beaten_but_not_defeated)
+    raw focus_progress: {
+      focus = SOV_beaten_but_not_defeated
+      progress > 0
+    }
+    has_completed_focus(SOV_claims_in_baltic)
+    raw focus_progress: {
+      focus = SOV_claims_in_baltic
+      progress > 0
+    }
+    has_completed_focus(SOV_offer_poland_protection)
+    raw focus_progress: {
+      focus = SOV_offer_poland_protection
+      progress > 0
+    }
+    has_completed_focus(SOV_respect_baltic_self_determination)
+    raw focus_progress: {
+      focus = SOV_respect_baltic_self_determination
+      progress > 0
+    }
+    has_completed_focus(SOV_the_left_opposition)
+    raw focus_progress: {
+      focus = SOV_the_left_opposition
+      progress > 0
+    }
+    has_completed_focus(SOV_the_right_opposition)
+    raw focus_progress: {
+      focus = SOV_the_right_opposition
+      progress > 0
+    }
+
+sandbox_napoleonic_france_path_closed():
+  OR:
+    has_completed_focus(FRA_form_the_popular_front)
+    raw focus_progress: {
+      focus = FRA_form_the_popular_front
+      progress > 0
+    }
+    has_completed_focus(FRA_national_regeneration)
+    raw focus_progress: {
+      focus = FRA_national_regeneration
+      progress > 0
+    }
+    has_completed_focus(FRA_orleanist_restoration)
+    raw focus_progress: {
+      focus = FRA_orleanist_restoration
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(FRA_review_foreign_policy)
+        raw focus_progress: {
+          focus = FRA_review_foreign_policy
+          progress > 0
+        }
+      not has_completed_focus(FRA_utilize_the_leagues)
+    has_completed_focus(FRA_the_legitimate_heir)
+    raw focus_progress: {
+      focus = FRA_the_legitimate_heir
+      progress > 0
+    }
+
+sandbox_monarchical_great_britain_grant_kept():
+  OR:
+    has_completed_focus(ENG_the_kings_party)
+    raw focus_progress: {
+      focus = ENG_the_kings_party
+      progress > 0
+    }
+
+sandbox_monarchical_great_britain_path_closed():
+  OR:
+    has_completed_focus(ENG_concessions_to_the_trade_unions)
+    raw focus_progress: {
+      focus = ENG_concessions_to_the_trade_unions
+      progress > 0
+    }
+    has_completed_focus(ENG_organize_the_blackshirts)
+    raw focus_progress: {
+      focus = ENG_organize_the_blackshirts
+      progress > 0
+    }
+    has_completed_focus(ENG_steady_as_she_goes)
+    raw focus_progress: {
+      focus = ENG_steady_as_she_goes
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(ENG_alliance_with_germany)
+        raw focus_progress: {
+          focus = ENG_alliance_with_germany
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_noninterference_treaty_with_germany)
+        raw focus_progress: {
+          focus = ENG_noninterference_treaty_with_germany
+          progress > 0
+        }
+
+sandbox_sanation_revanchism_path_closed():
+  OR:
+    has_completed_focus(POL_align_with_the_west)
+    raw focus_progress: {
+      focus = POL_align_with_the_west
+      progress > 0
+    }
+    has_completed_focus(POL_assemble_the_regency_council)
+    raw focus_progress: {
+      focus = POL_assemble_the_regency_council
+      progress > 0
+    }
+    has_completed_focus(POL_baltic_security)
+    raw focus_progress: {
+      focus = POL_baltic_security
+      progress > 0
+    }
+    has_completed_focus(POL_camp_of_national_unity)
+    raw focus_progress: {
+      focus = POL_camp_of_national_unity
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(POL_camp_of_national_unity)
+        raw focus_progress: {
+          focus = POL_camp_of_national_unity
+          progress > 0
+        }
+      not has_completed_focus(POL_the_sanation_right)
+    has_completed_focus(POL_dissolve_the_bbwr)
+    raw focus_progress: {
+      focus = POL_dissolve_the_bbwr
+      progress > 0
+    }
+    has_completed_focus(POL_lithuanian_ultimatum)
+    raw focus_progress: {
+      focus = POL_lithuanian_ultimatum
+      progress > 0
+    }
+    has_completed_focus(POL_nationalist_constitution)
+    raw focus_progress: {
+      focus = POL_nationalist_constitution
+      progress > 0
+    }
+    has_completed_focus(POL_organize_the_peasants_strike)
+    raw focus_progress: {
+      focus = POL_organize_the_peasants_strike
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(POL_ozon)
+        raw focus_progress: {
+          focus = POL_ozon
+          progress > 0
+        }
+      not has_completed_focus(POL_the_sanation_right)
+    has_completed_focus(POL_restore_the_sejm)
+    raw focus_progress: {
+      focus = POL_restore_the_sejm
+      progress > 0
+    }
+    has_completed_focus(POL_the_left_chairman)
+    raw focus_progress: {
+      focus = POL_the_left_chairman
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(POL_the_left_chairman)
+        raw focus_progress: {
+          focus = POL_the_left_chairman
+          progress > 0
+        }
+      not has_completed_focus(POL_the_sanation_right)
+
+sandbox_balkan_dominance_path_closed():
+  OR:
+    has_completed_focus(ROM_preserve_greater_romania)
+    raw focus_progress: {
+      focus = ROM_preserve_greater_romania
+      progress > 0
+    }
+
+sandbox_habsburg_restoration_path_closed():
+  OR:
+    has_completed_focus(HUN_demand_a_referendum)
+    raw focus_progress: {
+      focus = HUN_demand_a_referendum
+      progress > 0
+    }
+    has_completed_focus(HUN_economic_intervention)
+    raw focus_progress: {
+      focus = HUN_economic_intervention
+      progress > 0
+    }
+    has_completed_focus(HUN_elect_a_democratic_king)
+    raw focus_progress: {
+      focus = HUN_elect_a_democratic_king
+      progress > 0
+    }
+    has_completed_focus(HUN_elect_a_fascist_king)
+    raw focus_progress: {
+      focus = HUN_elect_a_fascist_king
+      progress > 0
+    }
+
+sandbox_pahlavi_imperium_path_closed():
+  OR:
+    has_completed_focus(PER_rally_the_reformers)
+    raw focus_progress: {
+      focus = PER_rally_the_reformers
+      progress > 0
+    }
+    has_completed_focus(PER_stand_with_giants)
+    raw focus_progress: {
+      focus = PER_stand_with_giants
+      progress > 0
+    }
+
+sandbox_communist_america_path_closed():
+  OR:
+    has_completed_focus(USA_reestablish_the_gold_standard)
+    raw focus_progress: {
+      focus = USA_reestablish_the_gold_standard
+      progress > 0
+    }
+
+sandbox_ottoman_restoration_grant_kept():
+  OR:
+    has_completed_focus(TUR_pivot_to_the_past)
+    raw focus_progress: {
+      focus = TUR_pivot_to_the_past
+      progress > 0
+    }
+
+sandbox_ottoman_restoration_path_closed():
+  OR:
+    has_completed_focus(TUR_continue_the_policy_of_etatism)
+    raw focus_progress: {
+      focus = TUR_continue_the_policy_of_etatism
+      progress > 0
+    }
+    has_completed_focus(TUR_continue_to_prioritise_balkan_integrity)
+    raw focus_progress: {
+      focus = TUR_continue_to_prioritise_balkan_integrity
+      progress > 0
+    }
+    has_completed_focus(TUR_join_the_central_powers)
+    raw focus_progress: {
+      focus = TUR_join_the_central_powers
+      progress > 0
+    }
+    has_completed_focus(TUR_reconfigure_our_foreign_policy)
+    raw focus_progress: {
+      focus = TUR_reconfigure_our_foreign_policy
+      progress > 0
+    }
+
+sandbox_estado_novo_path_closed():
+  OR:
+    has_completed_focus(BRA_cooperation_in_the_americas)
+    raw focus_progress: {
+      focus = BRA_cooperation_in_the_americas
+      progress > 0
+    }
+    has_completed_focus(BRA_end_the_state_of_emergency)
+    raw focus_progress: {
+      focus = BRA_end_the_state_of_emergency
+      progress > 0
+    }
+    has_completed_focus(BRA_estado_moderno)
+    raw focus_progress: {
+      focus = BRA_estado_moderno
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(BRA_estado_moderno)
+        raw focus_progress: {
+          focus = BRA_estado_moderno
+          progress > 0
+        }
+      not has_completed_focus(BRA_ensure_continued_military_support)
+    AND:
+      OR:
+        has_completed_focus(BRA_estado_novo)
+        raw focus_progress: {
+          focus = BRA_estado_novo
+          progress > 0
+        }
+      not has_completed_focus(BRA_ensure_continued_military_support)
+    has_completed_focus(BRA_prepare_for_second_intentona)
+    raw focus_progress: {
+      focus = BRA_prepare_for_second_intentona
+      progress > 0
+    }
+
+sandbox_nationalist_china_path_closed():
+  OR:
+    has_completed_focus(CHI_denounce_feudalism)
+    raw focus_progress: {
+      focus = CHI_denounce_feudalism
+      progress > 0
+    }
+    has_completed_focus(CHI_end_military_primacy)
+    raw focus_progress: {
+      focus = CHI_end_military_primacy
+      progress > 0
+    }
+    has_completed_focus(CHI_prepare_for_a_change_in_leadership)
+    raw focus_progress: {
+      focus = CHI_prepare_for_a_change_in_leadership
+      progress > 0
+    }
+    has_completed_focus(CHI_strengthening_our_resolve)
+    raw focus_progress: {
+      focus = CHI_strengthening_our_resolve
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(CHI_expand_the_tongzi_jun)
+        raw focus_progress: {
+          focus = CHI_expand_the_tongzi_jun
+          progress > 0
+        }
+      OR:
+        has_completed_focus(CHI_introduce_the_baojia_system)
+        raw focus_progress: {
+          focus = CHI_introduce_the_baojia_system
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(CHI_towards_a_popular_army)
+        raw focus_progress: {
+          focus = CHI_towards_a_popular_army
+          progress > 0
+        }
+      OR:
+        has_completed_focus(CHI_towards_a_professional_army)
+        raw focus_progress: {
+          focus = CHI_towards_a_professional_army
+          progress > 0
+        }
+
+sandbox_kaiser_germany_path_closed():
+  OR:
+    has_completed_focus(GER_backdoor_negotiations)
+    raw focus_progress: {
+      focus = GER_backdoor_negotiations
+      progress > 0
+    }
+    has_completed_focus(GER_bypass_maginot_in_the_south_ww)
+    raw focus_progress: {
+      focus = GER_bypass_maginot_in_the_south_ww
+      progress > 0
+    }
+    has_completed_focus(GER_carte_blanche_for_alsace_and_french_colonies_ww)
+    raw focus_progress: {
+      focus = GER_carte_blanche_for_alsace_and_french_colonies_ww
+      progress > 0
+    }
+    has_completed_focus(GER_military_dictatorship)
+    raw focus_progress: {
+      focus = GER_military_dictatorship
+      progress > 0
+    }
+    has_completed_focus(GER_remilitarize_the_rhineland)
+    raw focus_progress: {
+      focus = GER_remilitarize_the_rhineland
+      progress > 0
+    }
+    has_completed_focus(GER_see_to_the_eastern_front_ww)
+    raw focus_progress: {
+      focus = GER_see_to_the_eastern_front_ww
+      progress > 0
+    }
+    has_completed_focus(GER_start_the_proletarian_revolution)
+    raw focus_progress: {
+      focus = GER_start_the_proletarian_revolution
+      progress > 0
+    }
+    has_completed_focus(GER_the_monarchy_compromise_ww)
+    raw focus_progress: {
+      focus = GER_the_monarchy_compromise_ww
+      progress > 0
+    }
+
+sandbox_romanov_russia_path_closed():
+  OR:
+    has_completed_focus(SOV_dismantle_the_zemsky_sobor)
+    raw focus_progress: {
+      focus = SOV_dismantle_the_zemsky_sobor
+      progress > 0
+    }
+    has_completed_focus(SOV_japanese_overtures)
+    raw focus_progress: {
+      focus = SOV_japanese_overtures
+      progress > 0
+    }
+    has_completed_focus(SOV_the_path_of_marxism_leninism)
+    raw focus_progress: {
+      focus = SOV_the_path_of_marxism_leninism
+      progress > 0
+    }
+
+sandbox_communist_france_path_closed():
+  OR:
+    has_completed_focus(FRA_anti_fascist_coalition)
+    raw focus_progress: {
+      focus = FRA_anti_fascist_coalition
+      progress > 0
+    }
+    has_completed_focus(FRA_loyalty_to_moscow)
+    raw focus_progress: {
+      focus = FRA_loyalty_to_moscow
+      progress > 0
+    }
+    has_completed_focus(FRA_reconciliation)
+    raw focus_progress: {
+      focus = FRA_reconciliation
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(FRA_review_foreign_policy)
+        raw focus_progress: {
+          focus = FRA_review_foreign_policy
+          progress > 0
+        }
+      not has_completed_focus(FRA_invite_communist_ministers)
+    has_completed_focus(FRA_revive_the_national_bloc)
+    raw focus_progress: {
+      focus = FRA_revive_the_national_bloc
+      progress > 0
+    }
+
+sandbox_communist_britain_path_closed():
+  OR:
+    has_completed_focus(ENG_follow_moscow)
+    raw focus_progress: {
+      focus = ENG_follow_moscow
+      progress > 0
+    }
+    has_completed_focus(ENG_organize_the_blackshirts)
+    raw focus_progress: {
+      focus = ENG_organize_the_blackshirts
+      progress > 0
+    }
+    has_completed_focus(ENG_steady_as_she_goes)
+    raw focus_progress: {
+      focus = ENG_steady_as_she_goes
+      progress > 0
+    }
+    has_completed_focus(ENG_the_kings_party)
+    raw focus_progress: {
+      focus = ENG_the_kings_party
+      progress > 0
+    }
+    AND:
+      OR:
+        has_completed_focus(ENG_soviet_cooperation)
+        raw focus_progress: {
+          focus = ENG_soviet_cooperation
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_tackle_capitalism)
+        raw focus_progress: {
+          focus = ENG_tackle_capitalism
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(ENG_soviet_cooperation)
+        raw focus_progress: {
+          focus = ENG_soviet_cooperation
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_the_british_communist_alternative)
+        raw focus_progress: {
+          focus = ENG_the_british_communist_alternative
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(ENG_enforce_decolonization)
+        raw focus_progress: {
+          focus = ENG_enforce_decolonization
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_reach_out_across_the_channel)
+        raw focus_progress: {
+          focus = ENG_reach_out_across_the_channel
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_tackle_capitalism)
+        raw focus_progress: {
+          focus = ENG_tackle_capitalism
+          progress > 0
+        }
+    AND:
+      OR:
+        has_completed_focus(ENG_enforce_decolonization)
+        raw focus_progress: {
+          focus = ENG_enforce_decolonization
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_reach_out_across_the_channel)
+        raw focus_progress: {
+          focus = ENG_reach_out_across_the_channel
+          progress > 0
+        }
+      OR:
+        has_completed_focus(ENG_the_british_communist_alternative)
+        raw focus_progress: {
+          focus = ENG_the_british_communist_alternative
+          progress > 0
+        }

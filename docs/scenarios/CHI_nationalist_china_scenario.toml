@@ -1,0 +1,54 @@
+# Arc 15: Nationalist China. Aggressor CHI unifies the interior in
+# variant A (Sinkiang, the Ma clique, Tibet) or pre-empts Japan and
+# Manchuria in variant B, on the NCNS sea tree.
+
+id = "nationalist_china_scenario"
+number = 15
+status = "ready"
+aggressor = "CHI"
+key = "nationalist_china"
+
+has_dlc = ["No Compromise, No Surrender"]
+
+targets = { a = ["SIK", "XSM", "TIB"], b = ["MAN", "JAP"] }
+
+notes = """
+The unification arc: Nationalist China takes the party-state road,
+denounces feudalism and speaks of one nation undivided, then turns on
+the warlords of the interior - or, in the other variant, prepares for
+the leadership change, avoids another crisis and pre-empts the
+inevitable war with Japan. The ladder releases claims and incidents at
+the crises rung and ultimatums plus join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 12
+peak_at_month = 24
+crises_func = "sandbox_fire_nationalist_china_crises"
+peak_func = "sandbox_fire_nationalist_china_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_nationalist_china.4"
+require = ["same_continent"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "CHI_dang_guo",
+  "CHI_denounce_feudalism",
+  "CHI_one_nation_undivided",
+  "CHI_from_many_to_one",
+  "CHI_the_sky_cannot_have_two_suns",
+  "CHI_preemptive_strike"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "CHI_dang_guo",
+  "CHI_prepare_for_a_change_in_leadership",
+  "CHI_avoid_another_crisis",
+  "CHI_preempt_the_inevitable"
+]

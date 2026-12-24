@@ -1,5 +1,7 @@
-# docs/gdd/Civil Wars.md Pattern A: INS_communist_events.4 is queued by a
-# common/decisions decision (not a focus). Discard it while the AI is capped.
-country_event[id = INS_communist_events.4]:
-  +trigger:
-    sandbox_civil_war_ai_allowed()
+# docs/gdd/Civil Wars.md: the war behind INS_launch_revolution is option a of
+# INS_communist_events.1, run by the target. The gate is on the decision
+# (common/decisions/INS.include), so this only logs. Not in immediate: option b
+# gives up without a war.
+country_event[id = INS_communist_events.1]:
+  option[name = INS_communist_events.1.a]:
+    $sandbox_log_cw_event(INS_communist_events.1)

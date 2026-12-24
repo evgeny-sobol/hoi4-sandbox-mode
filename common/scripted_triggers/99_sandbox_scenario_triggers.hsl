@@ -12,3 +12,50 @@ sandbox_scenario_pin_is_napoleonic_france:
   raw has_game_rule: { rule = sandbox_scenario option = napoleonic_france }
 sandbox_scenario_pin_is_monarchical_great_britain:
   raw has_game_rule: { rule = sandbox_scenario option = monarchical_great_britain }
+sandbox_scenario_pin_is_sanation_revanchism:
+  raw has_game_rule: { rule = sandbox_scenario option = sanation_revanchism }
+sandbox_scenario_pin_is_balkan_dominance:
+  raw has_game_rule: { rule = sandbox_scenario option = balkan_dominance }
+sandbox_scenario_pin_is_habsburg_restoration:
+  raw has_game_rule: { rule = sandbox_scenario option = habsburg_restoration }
+sandbox_scenario_pin_is_pahlavi_imperium:
+  raw has_game_rule: { rule = sandbox_scenario option = pahlavi_imperium }
+sandbox_scenario_pin_is_communist_america:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_america }
+sandbox_scenario_pin_is_ottoman_restoration:
+  raw has_game_rule: { rule = sandbox_scenario option = ottoman_restoration }
+sandbox_scenario_pin_is_estado_novo:
+  raw has_game_rule: { rule = sandbox_scenario option = estado_novo }
+sandbox_scenario_pin_is_nationalist_china:
+  raw has_game_rule: { rule = sandbox_scenario option = nationalist_china }
+sandbox_scenario_pin_is_kaiser_germany:
+  raw has_game_rule: { rule = sandbox_scenario option = kaiser_germany }
+sandbox_scenario_pin_is_romanov_russia:
+  raw has_game_rule: { rule = sandbox_scenario option = romanov_russia }
+sandbox_scenario_pin_is_communist_france:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_france }
+sandbox_scenario_pin_is_communist_britain:
+  raw has_game_rule: { rule = sandbox_scenario option = communist_britain }
+
+# The live arc cannot advance without the Soviet civil war, so that war ignores
+# the civil-war cap and the cooldown (docs/gdd/Civil Wars.md "Live-arc
+# exemption"). THIS is the Soviet Union. The number is the `number` of
+# SOV romanov_russia in docs/scenarios/; it differs from the Rt56 one.
+# The core retry sandbox_retry_sov_civil_war_fuse calls this by name.
+sandbox_arc_requires_soviet_war:
+  is_live_scenario_driving_aggressor()
+  global.sandbox_scenario == 17
+
+# The mod's tail of the upkeep host chain (core sandbox_is_host), asked only
+# once HAI, GER, SOV, JAP, ITA, ENG and USA are gone.
+# Vanilla has no extra host.
+sandbox_arc_tick_hosts:
+  always(no)
+
+# The other side of a listed pair war (docs/adr/0018). THIS = the other side,
+# PREV = the side asked about. The shared backing code reads it in
+# sandbox_cw_kin_candidate and sandbox_cw_back_enrol. Vanilla has no war between
+# two static tags that read has_civil_war(): Spain and Romania keep one original
+# tag on both sides, so the list is empty.
+sandbox_cw_pair_partner:
+  always(no)

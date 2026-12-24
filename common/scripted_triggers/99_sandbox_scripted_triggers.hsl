@@ -199,7 +199,7 @@ sandbox_is_rival_candidate:
   # next monthly pass, so offering them would create a slot that deletes itself.
   not is_in_faction_with(PREV)
   not is_subject_of(PREV)
-  PREV->NOT->is_subject_of(THIS)
+  PREV->NOT->is_subject_of(PREV)
 
 # The slot `Declare National Rival` would fill: a free national slot 1 or 2, or
 # - when both are held - the LOWER of them provided that one is at
@@ -298,15 +298,81 @@ sandbox_gre_george_cw_fuse_ready:
   has_country_flag(GRE_monarchist_civil_war_generals_returned)
   has_country_flag(GRE_monarchist_civil_war_riots)
 
-# Sunfall MTTH is live enough to log a wait (full vanilla trigger is longer).
-sandbox_jap_sfl_fuse_ready:
-  original_tag($JAP)
-  not has_civil_war()
-  not is_subject()
-  not has_global_flag(jap_civil_war_sf)
-  not has_completed_focus(JAP_the_unthinkable_option)
-  not has_completed_focus(JAP_strengthen_civilian_government)
-  not has_completed_focus(JAP_revoke_the_peace_preservation_law)
+# ---------------------------------------------------------------------------
+# The civil war the mod marks itself (docs/adr/0019). The uprising against the
+# USA (mtg_usa_civil_war_fascists.21) is an ordinary declare_war_on between two
+# static tags, so has_civil_war() is false on both sides. The mark is the global
+# flag sandbox_usa_civil_war; sandbox_marked_civil_war_prune() removes it for
+# good once the war is over. Every mod rule about civil wars asks
+# sandbox_in_civil_war(), never has_civil_war() alone. Reads that guard a
+# vanilla or Rt56 script stay on has_civil_war().
+# ---------------------------------------------------------------------------
+sandbox_in_civil_war:
+  OR:
+    sandbox_in_engine_civil_war()
+    sandbox_in_marked_civil_war()
+
+# A civil war of the engine that is still fought. has_civil_war() alone is not
+# enough: a civil-war target can outlive its war (it stays through an annexation
+# and a later release), so the country must also be at war with another side.
+# has_civil_war() is read first, so only a flagged country walks its enemies.
+# Inside on_declare_war the new war is not visible yet: that hook lists its two
+# sides in the temp array sandbox_cw_new_sides[], empty everywhere else.
+sandbox_in_engine_civil_war:
+  has_civil_war()
+  OR:
+    any_enemy_country:
+      sandbox_cw_other_side()
+    THIS in sandbox_cw_new_sides[]
+
+# THIS = an enemy of PREV: a side of the same civil war. The sides share an
+# original tag (two rebel tags included, as in Spain), or they are a listed pair
+# (docs/adr/0018). The marked war (docs/adr/0019) is not an engine civil war and
+# has its own trigger.
+sandbox_cw_other_side:
+  OR:
+    sandbox_cw_pair_partner()
+    any_country_with_original_tag:
+      raw original_tag_to_check = THIS
+      tag(PREV.PREV)
+
+# THIS = a side of the marked war. The war test keeps a stale mark from counting
+# between a peace and the next prune.
+sandbox_in_marked_civil_war:
+  has_global_flag(sandbox_usa_civil_war)
+  OR:
+    AND:
+      tag(USA)
+      has_war_with(CSA)
+    AND:
+      tag(CSA)
+      has_war_with(USA)
+
+# The marked war is still on: both sides exist and fight.
+sandbox_marked_civil_war_on:
+  country_exists(USA)
+  country_exists(CSA)
+  USA->has_war_with(CSA)
+
+# THIS = the other side of the marked war, PREV = the side asked about.
+sandbox_marked_civil_war_opponent:
+  sandbox_in_marked_civil_war()
+  has_war_with(PREV)
+  PREV->sandbox_in_marked_civil_war()
+
+# The side the counter skips, so that the marked war takes one slot under the
+# USA. A CSA that is also in an engine civil war of its own counts for that one.
+sandbox_marked_civil_war_second_side:
+  tag(CSA)
+  sandbox_in_marked_civil_war()
+  not sandbox_in_engine_civil_war()
+
+# THIS = the USA at mtg_usa_civil_war_fascists.20. The cap holds the uprising
+# back for the AI, unless a focus called .2 directly (a focus ignition, which
+# set sandbox_usa_uprising_focus).
+sandbox_usa_uprising_deferred:
+  not has_country_flag(sandbox_usa_uprising_focus)
+  sandbox_civil_war_ai_blocked()
 
 # A major that may take a backing action (spec .scratch/civil-war-backing):
 # major power, AI, not itself in a civil war, and not near collapse. "Near
@@ -314,7 +380,7 @@ sandbox_jap_sfl_fuse_ready:
 sandbox_cw_backer_eligible:
   is_major(yes)
   is_ai(yes)
-  not has_civil_war()
+  not sandbox_in_civil_war()
   $has_stability(0.2)
 
 # A human that holds a civil-war backing and therefore needs the lifecycle
@@ -330,27 +396,188 @@ sandbox_cw_human_backer:
   is_ai(no)
   cw_back_kin[] != null
 
+# A country whose ledger is pruned without taking a new side: a human backer
+# (never eligible, since eligibility needs an AI), or an AI that holds a backing
+# and has lost major status, entered a civil war of its own or fallen below the
+# stability floor. The ledger is tested first, so a country without one costs
+# one array-size check in the weekly walk.
+sandbox_cw_prune_only_backer:
+  cw_back_kin[] != null
+  not sandbox_cw_backer_eligible()
+
 # A human major that may be offered civil-war sides to back (issue 06): major,
 # human, not in a war of its own, and not near collapse - the same stability
 # floor the AI sweep uses, read here as a condition for enrolling at all.
 sandbox_cw_human_backer_eligible:
   is_ai(no)
   is_major(yes)
-  not has_civil_war()
+  not sandbox_in_civil_war()
   $has_stability(0.2)
 
-# One civil-war side a human major may back: in a civil war, ruling the same
-# government group, not at war with the human, and not already in the ledger.
-# THIS = the candidate, PREV = the human.
+# The civil-war side a major may back. The AI sweep and `Back Kin Side` both
+# read it. THIS = the candidate, PREV = the major.
 #
-# THIS/PREV, not THIS/ROOT: the same body serves the pool walk (an
-# `every_country()` entered in the human's scope, where PREV is the human and
-# ROOT may be HAI) and a decision's `target_trigger`, reached as
+# The sides of one war share an original tag. A side qualifies when it rules the
+# major's government group and either it is the legitimate government (its tag
+# is that original tag, so it is not a dynamic country) or no other side of the
+# war rules that group. So at most one side per war qualifies (docs/adr/0017).
+# It must also not be at war with the major, and the ledger must hold no side of
+# that war yet: the choice is frozen, one side per war.
+#
+# A side of a listed pair war has no legitimate government to tell it from its
+# partner (docs/adr/0018): some scripts make a civil war between two static tags
+# with add_civil_war_target, so the sides have different original tags. Each mod
+# lists its pairs in `sandbox_cw_pair_partner` (THIS = the other side, PREV = the
+# side asked about; common/scripted_triggers/99_sandbox_scenario_triggers.hsl,
+# empty in vanilla). Such a side qualifies only when its partner does not rule
+# the major's government group and the ledger holds no side of the partner: a
+# major that matches both sides backs neither.
+#
+# THIS/PREV, not THIS/ROOT: the same body serves a walk (an `every_country()`
+# entered in the major's scope, where PREV is the major and ROOT may be HAI) and
+# a decision's `target_trigger`, reached as
 # `FROM->sandbox_cw_kin_candidate()` - there THIS becomes FROM and PREV stays
-# the human, so one body covers both call shapes.
+# the human, so one body covers every call shape. Inside the nested walks THIS
+# is the other side, PREV the candidate and PREV.PREV the major.
 sandbox_cw_kin_candidate:
-  has_civil_war()
+  sandbox_in_civil_war()
   not tag(PREV)
   has_same_ideology_as_PREV()
   not has_war_with(PREV)
-  THIS not in PREV.cw_back_kin[]
+  OR:
+    is_dynamic_country(no)
+    NOT:
+      any_country_with_original_tag:
+        raw original_tag_to_check = THIS
+        not tag(PREV)
+        sandbox_in_civil_war()
+        has_same_ideology_as_PREV()
+  NOT:
+    any_country_with_original_tag:
+      raw original_tag_to_check = THIS
+      THIS in PREV.PREV.cw_back_kin[]
+  NOT:
+    any_country:
+      sandbox_cw_pair_partner()
+      OR:
+        has_same_ideology_as_PREV()
+        THIS in PREV.PREV.cw_back_kin[]
+  # The marked war (docs/adr/0019) has a legitimate government, the USA: a
+  # major that matches both sides backs it, so the CSA is not offered then. One
+  # side per war, as above.
+  NOT:
+    any_country:
+      sandbox_marked_civil_war_opponent()
+      OR:
+        THIS in PREV.PREV.cw_back_kin[]
+        AND:
+          tag(USA)
+          has_same_ideology_as_PREV()
+
+# Arc eligibility, named by a spec's `skip_if`: true = the director does not
+# pick the arc. Evaluated in the aggressor's scope.
+
+# romanov_russia: the Great Purge closes the root for good, a Soviet civil war
+# closes the focuses that follow it.
+sandbox_romanov_path_lost:
+  OR:
+    AND:
+      not has_completed_focus(SOV_beaten_but_not_defeated)
+      raw check_variable: { SOV_great_purge_counter > 0 }
+    SOV_soviet_civil_war_not_started(no)
+
+# monarchical_great_britain: Edward VIII gave up the throne without the
+# director's grant.
+sandbox_eng_throne_lost:
+  OR:
+    has_country_flag(ENG_abdication_crisis_changed_mind)
+    AND:
+      has_country_flag(ENG_edward_abdicating)
+      not has_country_flag(sandbox_granted_ENG_edward_abdicating)
+
+# communist_britain: a king who refused to abdicate keeps the trade unions out.
+sandbox_eng_refused_to_abdicate:
+  not has_completed_focus(ENG_concessions_to_the_trade_unions)
+  has_country_flag(edward_viii_refused_to_abdicate_flag)
+  not has_country_flag(ENG_abdication_crisis_changed_mind)
+
+
+# The one country that runs the global upkeep (docs/gdd/Scenarios.md "Monthly
+# host chain"): HAI while it exists, else the next existing country of the
+# chain, else the mod's tail. on_weekly / on_monthly fire only for countries
+# that exist, so a fixed host stops for good when it is annexed.
+sandbox_is_host:
+  OR:
+    tag(HAI)
+    AND:
+      not country_exists(HAI)
+      tag(GER)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      tag(SOV)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      tag(JAP)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      tag(ITA)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      not country_exists(ITA)
+      tag(ENG)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      not country_exists(ITA)
+      not country_exists(ENG)
+      tag(USA)
+    AND:
+      not country_exists(HAI)
+      not country_exists(GER)
+      not country_exists(SOV)
+      not country_exists(JAP)
+      not country_exists(ITA)
+      not country_exists(ENG)
+      not country_exists(USA)
+      sandbox_arc_tick_hosts()
+
+
+# THIS = an enemy of the partner PREV, ROOT = us. True when this war is one we
+# are asked to join: the enemy declared it on the partner and the partner
+# defends itself in it (a civil war declares both ways). An enemy we guarantee or
+# have a pact with is nobody we can be asked to fight, and neither is the other
+# side of the partner's own civil war.
+sandbox_is_ignored_enemy:
+  THIS in PREV.sandbox_attackers[]
+  PREV->has_defensive_war_with(PREV)
+  not has_war_with(ROOT)
+  not is_in_faction_with(ROOT)
+  not is_subject_of(ROOT)
+  not is_guaranteed_by(ROOT)
+  not has_non_aggression_pact_with(ROOT)
+  not sandbox_is_civil_war_opponent()
+
+
+# THIS = an enemy of PREV: is it the other side of PREV's own civil war? Every
+# side of one engine civil war shares an original tag (Spain has several); the
+# listed pairs (docs/adr/0018) and the marked war (docs/adr/0019) do not.
+sandbox_is_civil_war_opponent:
+  OR:
+    AND:
+      has_civil_war()
+      any_country_with_original_tag:
+        raw original_tag_to_check = THIS
+        tag(PREV.PREV)
+    sandbox_cw_pair_partner()
+    sandbox_marked_civil_war_opponent()

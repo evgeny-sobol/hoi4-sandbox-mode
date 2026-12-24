@@ -4,16 +4,31 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_tribunal_de_seguranca_nacional)
+
   focus[id = BRA_ensure_continued_military_support]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_ensure_continued_military_support)
+
 
   focus[id = BRA_work_with_the_integralists]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_work_with_the_integralists)
+
 
   focus[id = BRA_estado_moderno]:
     ai_will_do:
@@ -23,20 +38,40 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_estado_novo)
+
   focus[id = BRA_cohen_plan]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_cohen_plan)
+
 
   focus[id = BRA_the_polaca]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_the_polaca)
+
 
   focus[id = BRA_anaue]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_anaue)
+
 
   focus[id = BRA_autarky]:
     +ai_will_do:
@@ -70,6 +105,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         $ai_civil_war_ignition_modifier()
     completion_reward:
       $sandbox_log_cw_ignition(BRA_ban_political_parties)
@@ -78,21 +115,41 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_establish_psad)
+
 
   focus[id = BRA_decree_no_37]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_decree_no_37)
+
 
   focus[id = BRA_federal_employment_plan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_federal_employment_plan)
+
 
   focus[id = BRA_reward_army_loyalty]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_reward_army_loyalty)
+
 
   focus[id = BRA_depose_vargas]:
     +ai_will_do:
@@ -103,29 +160,59 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_secure_our_borders)
+
 
   focus[id = BRA_reject_cosmopolitanism]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_reject_cosmopolitanism)
+
 
   focus[id = BRA_departamento_feminino]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_departamento_feminino)
+
 
   focus[id = BRA_in_vargas_we_trust]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_in_vargas_we_trust)
+
   focus[id = BRA_integrity_of_the_fatherland]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_integrity_of_the_fatherland)
+
   focus[id = BRA_brazil_integral]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_brazil_integral)
+
 
   focus[id = BRA_reinvigorate_the_navy]:
     ai_will_do:
@@ -136,6 +223,11 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_ethical_internationalism)
+
 
   focus[id = BRA_coffee_crisis_aftermath]:
     ai_will_do:
@@ -270,6 +362,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_suppress()
+      +modifier:
         f = (mtth:democracy_factor + mtth:monarchy_factor) / (mtth:democracy_factor + 2 * mtth:monarchy_factor + mtth:fascism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
@@ -353,9 +447,14 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         f = (mtth:fascism_factor + mtth:monarchy_factor) / (mtth:democracy_factor + 2 * mtth:monarchy_factor + mtth:fascism_factor) * 2
         factor(f)
         is_sandbox_mode_on()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_domination_of_the_americas)
+
 
   focus[id = BRA_berlin_accords]:
     ai_will_do:
@@ -391,6 +490,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         antagonism = 1 - ($opinion_factor($ENG) + $opinion_factor($FRA) + $opinion_factor($HOL)) / 3
@@ -415,6 +516,9 @@ focus_tree[id = brazil_tree]:
           $ENG->is_friend_of_PREV()
           $FRA->is_friend_of_PREV()
           $HOL->is_friend_of_PREV()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_guyana_crisis)
+
 
   focus[id = BRA_defense_of_the_fatherland]:
     ai_will_do:
@@ -468,6 +572,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($BOL)
@@ -475,6 +581,9 @@ focus_tree[id = brazil_tree]:
         $ai_rivalry_modifier($BOL)
       +modifier:
         $ai_betrayal_modifier_vs($BOL)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_attack_bolivia)
+
 
   focus[id = BRA_paraguay_intervention]:
     available:
@@ -483,6 +592,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PAR)
@@ -490,6 +601,9 @@ focus_tree[id = brazil_tree]:
         $ai_rivalry_modifier($PAR)
       +modifier:
         $ai_betrayal_modifier_vs($PAR)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_paraguay_intervention)
+
 
   focus[id = BRA_provoke_argentina]:
     available:
@@ -513,6 +627,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($CHL)
@@ -520,6 +636,9 @@ focus_tree[id = brazil_tree]:
         $ai_rivalry_modifier($CHL)
       +modifier:
         $ai_betrayal_modifier_vs($CHL)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_attack_chile)
+
 
   focus[id = BRA_panama_push]:
     available:
@@ -692,6 +811,8 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_suppress()
       +modifier:
         $root_modifier()
   focus[id = BRA_infilitrate_the_military]:
@@ -880,32 +1001,62 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_romanticize_the_old_empire)
+
   focus[id = BRA_vassouras_line]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_vassouras_line)
+
   focus[id = BRA_petropolis_line]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_petropolis_line)
+
   focus[id = BRA_restore_the_coffee_barons]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_restore_the_coffee_barons)
+
 
   focus[id = BRA_constitutional_monarchy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_low_tyranny_tilt()
     completion_reward:
       $add_tyranny(-10)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_constitutional_monarchy)
+
 
   focus[id = BRA_undermine_democracy]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_undermine_democracy)
+
 
   focus[id = BRA_invest_in_the_armed_forces]:
     ai_will_do:
@@ -931,6 +1082,11 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_use_the_national_security_law)
+
 
   focus[id = BRA_united_kingdom_of_brazil_and_portugal]:
     ai_will_do:
@@ -966,6 +1122,11 @@ focus_tree[id = brazil_tree]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_empire_of_brazil)
+
 
   focus[id = BRA_reclaim_territory_in_south_america]:
     available:
@@ -974,6 +1135,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($URG)
@@ -981,6 +1144,9 @@ focus_tree[id = brazil_tree]:
         $ai_rivalry_modifier($URG)
       +modifier:
         $ai_betrayal_modifier_vs($URG)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_reclaim_territory_in_south_america)
+
 
   focus[id = BRA_spirit_of_acre_war]:
     available:
@@ -1004,6 +1170,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_war_support_modifier()
@@ -1013,6 +1181,9 @@ focus_tree[id = brazil_tree]:
         $ai_rivalry_modifier($POR)
       +modifier:
         $ai_betrayal_modifier_vs($POR)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_demand_portugese_territory)
+
 
   focus[id = BRA_demand_portugese_submission]:
     available:
@@ -1021,6 +1192,8 @@ focus_tree[id = brazil_tree]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_war_support_modifier()
@@ -1030,11 +1203,19 @@ focus_tree[id = brazil_tree]:
         $ai_rivalry_modifier($POR)
       +modifier:
         $ai_betrayal_modifier_vs($POR)
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_demand_portugese_submission)
+
 
   focus[id = BRA_restoration_of_honor]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost()
+    +completion_reward:
+      $sandbox_log_sc_focus(BRA_restoration_of_honor)
+
 
   focus[id = BRA_expand_colonial_empire]:
     ai_will_do:

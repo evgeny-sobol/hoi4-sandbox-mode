@@ -1702,6 +1702,11 @@ focus_tree[id = japan_wtt_focus]:
           $PRC->is_friend_of_PREV()
           $MON->is_friend_of_PREV()
           $TAN->is_friend_of_PREV()
+    completion_reward:
+      every_other_country:
+        IF[2]:
+          ROOT:
+            $release_pact(PREV, THIS, JAP_strike_down_the_enemy_of_the_people)
 
   focus[id = JAP_prepare_for_the_final_war]:
     ai_will_do:
@@ -1979,6 +1984,9 @@ focus_tree[id = japan_wtt_focus]:
         $ai_rivalry_modifier($SIA)
       +modifier:
         $ai_betrayal_modifier_vs($SIA)
+    completion_reward:
+      if:
+        $release_pact($SIA, THIS, JAP_occupy_siam)
 
   focus[id = JAP_strike_the_southern_road]:
     available:
@@ -2482,8 +2490,6 @@ focus_tree[id = japan_wtt_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
-        $ai_scenario_focus_boost_variant(b)
-      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($PRC)
@@ -2491,8 +2497,6 @@ focus_tree[id = japan_wtt_focus]:
         $ai_rivalry_modifier($PRC)
       +modifier:
         $ai_betrayal_modifier_vs($PRC)
-    +completion_reward:
-      $sandbox_log_sc_focus(JAP_formalize_japan_china_manchukuo_alliance)
 
 
   focus[id = JAP_konoes_first_cabinet]:
