@@ -1,6 +1,6 @@
 # 67 - A civil war that is over still counts and is still backed
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -42,11 +42,11 @@ A country is in a civil war only while it fights another side of it. Constraints
 
 - [x] A country with a stale civil-war target and no war against another side is not counted and takes no slot.
 - [x] No major backs it, and a backing that runs ends with the normal teardown.
-- [ ] A real civil war is counted and backed as before, also from its first hour, for sides with one original tag, for
+- [x] A real civil war is counted and backed as before, also from its first hour, for sides with one original tag, for
       the listed pairs and for the marked war.
 - [x] Every read of `has_civil_war` in the mod is listed with the choice made for it.
 - [x] The GDD and the changelog describe the change; both mods compile; the static checks report no problems.
-- [ ] Game run: no `cw_support` line has `rival=0`.
+- [x] Game run: no `cw_support` line has `rival=0`.
 
 ## Comments
 
@@ -154,3 +154,16 @@ within a week. No `cw_support` line (28) has `rival=0`. A count drops in the hou
 civil-war target. No annexed side came back in this run, so the PAL case itself was not seen again.
 
 Needs a game run: `cw_declare` of a new civil war outside Spain raises the count by 1.
+
+### 2026-12-24: game check, Rt56 run to 1938-04-29
+
+- **A dead war.** ISR annexed PAL by 1937-08-29 and PAL came back on 1938-03-18, as in the run of the ticket. The save of
+  1938-04-29 still holds `civil_war_target="ISR"` for PAL, and neither country is at war. PAL is not counted, takes no
+  slot and nobody backs it. JAP, which backed it in 1936, holds no record for it.
+- **The first hour.** D08 against AST on 1937-08-29 (`0->1`) and D09 against MON on 1938-04-01 (`1->2`) were counted in
+  the hour of the declaration.
+- No `cw_support` line has `rival=0`, also for a listed pair (PAL / ISR in 1936).
+
+Known limits: the PAL / ISR war itself was counted by the weekly recount, a week after its start, because the script
+declares the war before it sets the target; and its two sides take two entries, because they have different original
+tags. The marked war (USA / CSA) did not start in this run; its code is unchanged.

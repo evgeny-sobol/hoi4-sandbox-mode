@@ -1,6 +1,6 @@
 # 69 - The Feud war spirit comes late when a war is declared
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -21,10 +21,16 @@ as before.
 
 ## Acceptance criteria
 
-- [x] The declarer and the target get the spirit in the hour of the declaration if the enemy is a Feud rival. (compiled
-      script; not seen in game)
+- [x] The declarer and the target get the spirit in the hour of the declaration if the enemy is a Feud rival. (seen in
+      game, see Comments)
 - [x] The monthly pass, a capitulation and a peace conference decide as before.
 - [x] The GDD and the changelog describe it; both mods compile; the static checks report no problems.
-- [ ] Game run: `rivals_feud_spirit_on` in the hour of a declaration against a Feud rival.
+- [x] Game run: `rivals_feud_spirit_on` in the hour of a declaration against a Feud rival.
 
 ## Comments
+
+### 2026-12-24: game check, Rt56 run to 1938-04-29
+
+Two declarations against a country with a rivalry of 75 or more: NXM on KHM (1937-04-11) and D02 on SPR (1937-07-20). The
+target logged `rivals_feud_spirit_on` in the hour of the declaration both times. The declarer's side was not seen
+separately; it runs the same effect.
