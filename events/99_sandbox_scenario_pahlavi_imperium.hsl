@@ -22,6 +22,7 @@ country_event:
     name(sandbox_pahlavi_imperium_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, pahlavi_imperium_crisis_declined)
 
 # Ultimatum 2 (AFG): the territory demand itself. The two claimed
 # districts move first, each guarded on ownership, so a Kabul that lost

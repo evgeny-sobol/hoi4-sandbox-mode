@@ -24,6 +24,7 @@ country_event:
     name(sandbox_militarist_japan_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, militarist_japan_crisis_declined)
 
 # Ultimatum 2 (CHI | SOV).
 country_event:

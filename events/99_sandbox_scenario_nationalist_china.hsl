@@ -25,6 +25,7 @@ country_event:
     name(sandbox_nationalist_china_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, nationalist_china_crisis_declined)
 
 # Ultimatum 2 (SIK): the unification demand. Sinkiang accepting Nanjing
 # authority is the demand, so submission is puppeting outright - the

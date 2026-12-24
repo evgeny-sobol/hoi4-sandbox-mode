@@ -25,6 +25,7 @@ country_event:
     name(sandbox_communist_britain_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, communist_britain_crisis_declined)
 
 # Ultimatum 2 (GER): the home of Marx under liberation terms.
 # Submission is puppeting outright - the soft form of the liberation

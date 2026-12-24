@@ -21,6 +21,7 @@ country_event:
     name(sandbox_napoleonic_france_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, napoleonic_france_crisis_declined)
 
 # Ultimatum 2 (BEL).
 country_event:

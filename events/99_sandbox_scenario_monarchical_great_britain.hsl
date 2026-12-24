@@ -21,6 +21,7 @@ country_event:
     name(sandbox_monarchical_great_britain_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, monarchical_great_britain_crisis_declined)
 
 # Ultimatum 2 (the variant's rival: ITA | JAP | SOV | USA).
 country_event:

@@ -24,6 +24,7 @@ country_event:
     name(sandbox_fascist_italy_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, fascist_italy_crisis_declined)
 
 # Ultimatum 2 (ENG | YUG).
 country_event:

@@ -22,6 +22,7 @@ country_event:
     name(sandbox_ottoman_restoration_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, ottoman_restoration_crisis_declined)
 
 # Ultimatum 2 (GRE): the Macedonian districts. The two claimed states
 # move first, each guarded on ownership, so an Athens that lost them to

@@ -25,6 +25,7 @@ country_event:
     name(sandbox_sanation_revanchism_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, sanation_revanchism_crisis_declined)
 
 # Ultimatum 2 (LIT): the Lithuanian settlement. Lithuania is a Baltic
 # micro-state, so submission is puppeting outright (the soviet_west .5 arm).

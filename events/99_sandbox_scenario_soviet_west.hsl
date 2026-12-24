@@ -24,6 +24,7 @@ country_event:
     name(sandbox_soviet_west_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, soviet_west_crisis_declined)
 
 # Ultimatum 2 (EST | POL).
 country_event:

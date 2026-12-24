@@ -25,6 +25,7 @@ country_event:
     name(sandbox_kaiser_germany_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, kaiser_germany_crisis_declined)
 
 # Ultimatum 2 (BEL): the Ardennes corridor the western plan names. The
 # transfer is guarded on ownership, so a Brussels that lost the district

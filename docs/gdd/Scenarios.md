@@ -515,6 +515,8 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.
 
+Both options of a crisis event (`sandbox_<arc>.1`) write an `sc_crisis` line: `sc_crisis <arc>_crisis` when the aggressor takes the crisis and `sc_crisis <arc>_crisis_declined` when it refuses it. A log with neither line means the event did not fire (`.scratch/scripts/check_acceptance_static.py` guards both options).
+
 ### Sampling cadence
 
 A recurring state is sampled on a schedule; a transition is logged when it

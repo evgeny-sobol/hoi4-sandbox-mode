@@ -22,6 +22,7 @@ country_event:
     name(sandbox_estado_novo_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, estado_novo_crisis_declined)
 
 # Ultimatum 2 (BOL): the annexation demand. Submission is puppeting
 # outright - La Paz under a Brazilian protectorate, the soft form of
