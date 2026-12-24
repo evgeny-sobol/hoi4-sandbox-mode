@@ -1,17 +1,28 @@
-v0.6.1:
-* fix: a guarantee or non-aggression pact that ends because one side became a puppet, or a guarantee that ends because one side joined another faction, no longer costs anyone Honor
-* fix: when rebels win a civil war, even if a peace conference removes the old government, the countries that guaranteed it or had a non-aggression pact with it no longer lose Honor or stay bound to the new regime, as if they had broken their word themselves
-* fix: going to war with a country you guaranteed or had a non-aggression pact with no longer also counts as withdrawing from it in peacetime
-* fix: a subject's overlord is no longer offered or picked as its rival, nor picked to join its subject's scenario, and a country that holds core land of another now sees that country as a likelier rival
-* fix: staying out of a war that an enemy declared on a guaranteed country or a faction ally now costs Honor every month, at most 10 in total; wars they started or only joined cost nothing, their own civil wars cost nothing, and neither does an enemy you guarantee or have a non-aggression pact with
-* fix: AI countries no longer receive the Feud warning meant for the player, so they no longer raise their rivalry in answer to it
-* fix: a puppet whose government is changed in the same hour it leaves a faction no longer loses Honor for leaving
-* fix: military access given by backing a side in a civil war is now taken back when the backing ends
+v0.7.0:
+* feat: twelve new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, Nationalist China, Kaiser Germany, Romanov Russia, Communist America, Communist France and Communist Britain
+* feat: a new scenario can be drawn at random like the old ones or chosen in the scenario game rule; the random draw skips a scenario when you do not own the DLC it needs
+* feat: the Spanish Civil War no longer uses up the civil-war limit, so another civil war can break out elsewhere while Spain fights
+* feat: a civil war that drags on for more than a year stops counting towards the civil-war limit, so one stalled war no longer keeps every other one from starting
+* feat: the war between the USA and the Confederate States is now treated as a civil war: it counts towards the limit, and the major powers back its sides
+* fix: a random scenario is no longer wasted on a country that can no longer play it: scenarios are skipped when the lead country has capitulated or closed that path in its focus tree, or when all its targets are gone
+* fix: when a scenario ended early, its replacement could be an unfinished fascist America scenario in which nothing ever happened; it is no longer drawn
+* fix: several scenarios waited for national focuses the lead country could never take, and reached their peak late because of it; their paths can be completed now
 * fix: a scenario no longer invites another country's subject to join its war
-* fix: the Feud war spirit now appears as soon as a war with a Feud rival is declared, not up to a month later
-* fix: a civil war that is over no longer counts towards the civil-war limit or gets backing when the game still treats a country as split by it
-* fix: in a civil war with three or more sides, a side that is still fighting no longer gets a new Honor, Tyranny and personal rival each time another side is defeated; only the last side left does
-* fix: the scenario log now records when an aggressor turns down its crisis, so a refusal no longer looks like a crisis that never happened
+* fix: the American and Soviet civil wars could be lost for good when their moment came while the civil-war limit was full; a civil war started by a national focus now always breaks out
+* fix: AI Indonesia could spark revolutions in other countries regardless of the civil-war limit; it now waits for a free slot
+* fix: annexing Haiti froze the scenario, the pause between civil wars and foreign backing of civil wars for the rest of the game; everything keeps running now
+* fix: a civil war that is over no longer counts towards the civil-war limit or draws foreign backing
+* fix: a major power now backs only one side of a civil war - the government if it is a kindred one - instead of several sides at once
+* fix: when a major power stops backing a side in a civil war, the military access that came with it ends too
+* fix: in a civil war with three or more sides, those still fighting no longer get a new Honor, Tyranny and personal rival each time one side falls; only the final winner does
+* fix: you no longer lose Honor for leaving a faction when it was not your choice: when the faction is disbanded, when you follow your overlord out of it, when you have just been released, or when your government is replaced from outside while you are a subject
+* fix: you no longer lose Honor for a guarantee or non-aggression pact that someone else ended - because one side became a puppet, a guaranteed country joined another faction, or an event or another country's decision cancelled it
+* fix: when rebels win a civil war, the countries that had guaranteed the old government or had a pact with it no longer lose Honor or stay bound to the new regime
+* fix: going to war with a country you guaranteed or had a pact with is punished once, for the war, and no longer also as a broken promise in peacetime
+* fix: ignoring an attack on a country you guarantee or on a faction ally now really costs Honor: every month you stay out, up to 10 in total. Wars they started or merely joined, their civil wars, and enemies you have a guarantee or pact with are exempt
+* fix: the Feud war spirit now appears the moment war is declared between Feud rivals, not up to a month later
+* fix: a subject and its overlord no longer become rivals, and a country that holds another's core land is now more likely to pick that country as its rival
+* fix: Feud warnings are meant for the player and no longer reach AI countries, which answered them by raising the rivalry further
 
 v0.6.0:
 * feat: AI countries now weigh the combined strength of a target and its allies, subjects, overlord and guarantors (counting both deployed battalions and military factories) before picking war focuses - single-target, multi-target and state-owner focuses alike - avoiding suicidal wars while leaving human players unrestricted
