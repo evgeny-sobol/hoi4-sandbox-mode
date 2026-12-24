@@ -199,9 +199,13 @@ on_actions:
         apply_rivalry_on_declare_war()
         # Feud war spirit: a war against a Feud rival is what turns it on, and
         # the defender's own Feud rival may be the attacker, so both sides run
-        # the check.
+        # the check. The engine does not show this war yet (has_war_with is
+        # false for the pair inside this hook), so each side is told its enemy.
+        sandbox_new_enemy = FROM
         sandbox_feud_war_spirit()
+        sandbox_new_enemy = ROOT
         FROM->sandbox_feud_war_spirit()
+        sandbox_new_enemy = 0
         # Scenario ignition (docs/gdd/Scenarios.md "Lifecycle").
         sandbox_scenario_ignite()
         if has_civil_war() and FROM->has_civil_war():
