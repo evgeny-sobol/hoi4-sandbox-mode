@@ -124,8 +124,33 @@ a dead target is not; no `cw_support` line has `rival=0`.
 
 ### 2026-12-24: review
 
-- **The first hour, from the log.** `has_war_with` is already true inside `on_declare_war`: the Feud war spirit, which
-  tests it there, turned on in the hour of the declaration (ETH against ITA on 1936-07-13, MNC against ITA on
-  1940-09-04). That these hooks see the war through `any_enemy_country` too stays an inference.
+- **The first hour.** This entry first said that the log proves the war is visible inside `on_declare_war`. That was
+  wrong; see the next comment.
 - **ADR-0018** is amended in both mods: a pair that is not on the list is neither counted nor backed.
 - The remaining `[sync]` drift is the uncommitted core work; it ends with the core commit.
+
+### 2026-12-24: the first hour fails in a game run
+
+New Rt56 game with the fix. D08 declared war on PRU on 1936-03-27 and `cw_declare` read `0->0`; the weekly recount on
+1936-03-29 counted the war. So a new civil war is counted up to a week late, a regression of this ticket.
+
+Cause: the war is not visible yet inside `on_declare_war`. The six earlier Rt56 logs hold 77 `rivals_war_support_attacked`
+lines from that hook. Nearly all of these countries had a rivalry of 75 or more with the attacker, and the Feud war
+spirit, which tests `has_war_with` in the same hook, turned on in that hour once. The two cases cited before (ETH, MNC)
+came from another path, probably a capitulation. A test through `has_war_with` would fail in the same way.
+
+Not fixed yet.
+
+### 2026-12-24: the first hour fixed, and the rest of the game run
+
+**Fix.** `on_declare_war` lists the two sides of the new war in the temp array `sandbox_cw_new_sides[]`, and
+`sandbox_in_engine_civil_war` accepts a listed side. The list is cleared at the end of the hook, so the test for a real
+war holds everywhere else. Limit: two countries that both hold a civil-war target and go to war for another reason are
+counted until the next recount.
+
+**The run to 1940-04-01, without this fix.** No start of a civil war was counted in its own hour; the count followed
+within a week. No `cw_support` line (28) has `rival=0`. A count drops in the hour the war ends. In the save of
+1940-04-04 every backer's access records match its kin ledger, and only the sides of the two running wars have a
+civil-war target. No annexed side came back in this run, so the PAL case itself was not seen again.
+
+Needs a game run: `cw_declare` of a new civil war outside Spain raises the count by 1.

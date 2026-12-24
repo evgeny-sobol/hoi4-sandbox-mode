@@ -89,7 +89,7 @@ sandbox_civil_war_ai_blocked:
 - `has_civil_war`, and
 - an enemy that is another side of the war (`sandbox_cw_other_side`): a country of the same original tag, two rebel tags included, or the listed partner of a pair (ADR-0018).
 
-A side with several opponents stays in the war until the last is gone. A side at war only with unrelated countries is not in a civil war. A pair that is not on the list is not counted and not backed. In vanilla and the Road to 56, the only `add_civil_war_target` calls between different original tags are the three pairs on the Rt56 list; the others join sides of GER, ROM and Spain.
+The engine does not show a new war inside `on_declare_war`, so that hook lists the two sides in the temp array `sandbox_cw_new_sides[]` and the recount takes them from there. A side with several opponents stays in the war until the last is gone. A side at war only with unrelated countries is not in a civil war. A pair that is not on the list is not counted and not backed. In vanilla and the Road to 56, the only `add_civil_war_target` calls between different original tags are the three pairs on the Rt56 list; the others join sides of GER, ROM and Spain.
 
 The mod's own fuses and the game scripts they guard still read `has_civil_war`.
 

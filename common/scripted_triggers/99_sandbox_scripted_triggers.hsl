@@ -316,10 +316,14 @@ sandbox_in_civil_war:
 # enough: a civil-war target can outlive its war (it stays through an annexation
 # and a later release), so the country must also be at war with another side.
 # has_civil_war() is read first, so only a flagged country walks its enemies.
+# Inside on_declare_war the new war is not visible yet: that hook lists its two
+# sides in the temp array sandbox_cw_new_sides[], empty everywhere else.
 sandbox_in_engine_civil_war:
   has_civil_war()
-  any_enemy_country:
-    sandbox_cw_other_side()
+  OR:
+    any_enemy_country:
+      sandbox_cw_other_side()
+    THIS in sandbox_cw_new_sides[]
 
 # THIS = an enemy of PREV: a side of the same civil war. The sides share an
 # original tag (two rebel tags included, as in Spain), or they are a listed pair

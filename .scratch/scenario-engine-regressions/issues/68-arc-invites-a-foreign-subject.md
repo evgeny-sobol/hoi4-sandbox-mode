@@ -1,6 +1,6 @@
 # 68 - An arc invites the subject of another country
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -23,6 +23,11 @@ changed.
 - [x] The scorer gives 0 to a subject of any country, in both mods.
 - [x] The GDD and the changelog describe it.
 - [x] Both mods compile; the static checks report no problems.
-- [ ] Game run: no `sc_offer invited` line names a subject.
+- [x] Game run: no `sc_offer invited` line names a subject.
 
 ## Comments
+
+### 2026-12-24: game check, Rt56 run to 1940-04-01
+
+The arc of Greater Yugoslavia invited ENG and ITA on 1940-01-01; neither was a subject. The log does not show whether a
+subject would have been invited without the fix.

@@ -199,3 +199,11 @@ victories of original governments (BOL, SPR, SOV, POL) show no false drop.
 
 Still not seen: a government removed by a peace conference, the last fix of this
 ticket.
+
+### 2026-12-24: game check, Rt56 run to 1940-04-01
+
+In Spain the rebels D02 beat D01 on 1939-02-25. SOV and D09 had a pact with D01 and logged `honor_pact_released ...
+cause=civil_war_end` with no charge, and no `honor_pact_dropped` names D02 later. TUR and SOV won as original
+governments with no false drop.
+
+Still not seen: a government removed by a peace conference.
