@@ -380,3 +380,10 @@ Marked drops release without a charge: AFG and TUR on the government change of A
 
 Still not seen: the AFG decision that ends the treaty with TUR, and a war declared
 inside a betrayal window.
+
+### 2026-12-24: game check, Rt56 run to 1941-01-01
+
+A war inside a betrayal window was seen. JAP and CHI ended their pact on 1939-01-29 with no mark; JAP declared war on
+1939-06-15 and logged `honor_window_hit` and `honor_war_break_pact_window` -50. So an unmarked end keeps the charge.
+
+Still not seen: the AFG decision that ends the treaty with TUR, and a war by the released side after a marked pact end.

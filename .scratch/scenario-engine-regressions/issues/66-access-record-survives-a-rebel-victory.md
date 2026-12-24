@@ -1,6 +1,6 @@
 # 66 - The access record of a backing survives a rebel victory
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -42,7 +42,7 @@ of the opinion modifier, may be aimed at the winner instead of the lost side.
 - [x] The normal teardown of ticket 59 is unchanged.
 - [x] What the teardown does to the winner is checked, and recorded here.
 - [x] Both mods compile; the static checks report no problems.
-- [ ] Game run: after a rebel victory, the save holds no record for the lost side.
+- [x] Game run: after a rebel victory, the save holds no record for the lost side.
 
 ## Comments
 
@@ -122,3 +122,11 @@ mod initialized it. The initialization on 1940-08-12 filled all three slots agai
 and 2 only when they are empty, so D09 was no longer in slot 2. `check_rival_slot_uniqueness` replays the log lines and
 does not know about the initialization. The census rows show no repeated tag. The `[sync]` drift ends with the core
 commit, so the checks criterion is ticked.
+
+### 2026-12-24: game check, Rt56 run to 1941-01-01
+
+The rebels D08 won against SOV on 1938-11-14; IRQ and JAP backed SOV. The save of 1941-01-01 holds no record for SOV.
+For every backer the access records are the same list as the kin ledger, and the volunteer records are a part of it, so
+no record is left from an ended backing. The two runs before the fix each kept a record after such a defeat.
+
+Not shown by the log: whether IRQ and JAP gave SOV access that had to be recorded.

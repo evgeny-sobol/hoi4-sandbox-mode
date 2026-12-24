@@ -5,7 +5,9 @@ Two independent signals over a session extract, because each covers what the
 other cannot:
 
 * **Event stream** - replays `rivals_set` into a per-country three-slot model and
-  flags a write whose tag already occupies a different slot. Covers all 131
+  flags a write whose tag already occupies a different slot. `honor_init` empties
+  the model: a new country can log rivals before the mod initializes it, and the
+  initialization fills the slots from empty. Covers all 131
   countries that ever touch a slot, but it only sees writes that happen inside the
   extract window, and a lost write makes later state wrong rather than obvious.
 * **Monthly `census`** - flags a row whose two `rN=` fields name the same tag.
@@ -43,6 +45,8 @@ EVENT = re.compile(
     r"\b(?P<country>[A-Z]{3}) (?P<kind>rivals_set|rivals_clear_\w+)"
     r".*?other=(?P<other>[A-Z0-9]{3}) slot=(?P<slot>[0-2])\b"
 )
+# `#sandbox  1:00, 12 August, 1940 SIL honor_init 0.00->72.00 ...`
+INIT = re.compile(r"\b(?P<country>[A-Z][A-Z0-9]{2}) honor_init\b")
 # `#sandbox  1:00, 1 February, 1936 GER census ... r0=USA:54 r1=ENG:53 r2=LIT:52 ...`
 CENSUS = re.compile(
     r"\b(?P<country>[A-Z]{3}) census\b.*?"
@@ -63,6 +67,10 @@ def scan_events(lines: list[str]) -> tuple[list[str], int]:
     problems: list[str] = []
     events = 0
     for line in lines:
+        init = INIT.search(line)
+        if init:
+            state.pop(init.group("country"), None)
+            continue
         m = EVENT.search(line)
         if not m:
             continue
@@ -95,6 +103,7 @@ def scan_census(lines: list[str]) -> tuple[list[str], int]:
     problems: list[str] = []
     rows = 0
     parsed = 0
+    empty = 0
     for line in lines:
         m = CENSUS.search(line)
         if not m:
@@ -104,6 +113,9 @@ def scan_census(lines: list[str]) -> tuple[list[str], int]:
         tags = [t for t in (tag_of(f) for f in fields) if t]
         if tags:
             parsed += 1
+        # `r0=0 r1=0 r2=0` is a country with no rival, not a broken line.
+        elif all(f == "0" for f in fields):
+            empty += 1
         if len(tags) != len(set(tags)):
             country = m.group("country")
             dupes = sorted({t for t in tags if tags.count(t) > 1})
@@ -117,8 +129,8 @@ def scan_census(lines: list[str]) -> tuple[list[str], int]:
         problems.append(
             f"census carries no parseable TAG:strength field in any of {rows} rows - the census line itself is broken"
         )
-    elif rows and parsed < rows:
-        problems.append(f"census: only {parsed} of {rows} rows carry a parseable TAG:strength field")
+    elif rows and parsed + empty < rows:
+        problems.append(f"census: only {parsed + empty} of {rows} rows carry a parseable TAG:strength field")
     return problems, rows
 
 
