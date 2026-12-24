@@ -1597,9 +1597,10 @@ sandbox_cw_back_teardown():
         if PREV in &cw_back_gave_volunteers[]:
           $add_ai_strategy(send_volunteers_desire, PREV, -200)
           &cw_back_gave_volunteers[].erase(PREV)
-  else:
-    &cw_back_gave_access[].erase(sandbox_cw_end_kin)
-    &cw_back_gave_volunteers[].erase(sandbox_cw_end_kin)
+  # By the stored value, whatever the branch above did. After a rebel victory
+  # the stored loser opens the winner's scope, so the tests there miss it.
+  &cw_back_gave_access[].erase(sandbox_cw_end_kin)
+  &cw_back_gave_volunteers[].erase(sandbox_cw_end_kin)
   if country_exists(sandbox_cw_end_rival):
     # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
     # and PREV is the backer, so the modifier is removed from the backer

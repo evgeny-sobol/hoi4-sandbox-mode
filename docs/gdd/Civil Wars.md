@@ -201,6 +201,8 @@ Two rules are the user's choices (2026-12-22):
 - **A kin side that no longer exists: nothing is reversed for it, and its records are dropped.** The rival's opinion modifier is still removed if the rival exists. No source says whether the engine keeps a strategy aimed at an annexed country. If it does, the +200 stays on a returning or reused tag, a new backing stacks to 400, and access that survived is read as someone else's and never removed. A backed side that loses its war is normally annexed, so this is a common path.
 - **A backing from a save older than the records: the opinions and lend-lease are taken back, access and volunteers are not.** They linger, and a new backing of the same side stacks the volunteer strategy to 400.
 
+**A kin side that loses to rebels.** The records are erased by the value stored for the side, so none stays for it. The rest of the teardown follows what the stored reference opens. Inferred from saves and from the treaty lists (see "Obligations ended by a rebel victory" in the Honor System), not from a source: it opens the winner, although the stored value does not change. The teardown then adds `send_lend_lease_desire` -200 towards the winner, takes no access from it and does not cancel a volunteer strategy. Whether the engine moves the old +200 strategies to the winner is not known.
+
 #### Human backing (Statecraft, issue 06)
 
 The auto-enrol above is **AI only**. A human major takes two decisions in the
