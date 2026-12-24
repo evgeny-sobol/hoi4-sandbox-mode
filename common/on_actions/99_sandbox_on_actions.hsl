@@ -167,10 +167,15 @@ on_actions:
   # ROOT = winner. The rebel tag itself is initialised by the weekly guard above;
   # on_coup_succeeded is not used because its ROOT is the country the coup was
   # staged against, not the new regime.
+  # With three or more sides the hook runs for every side that is left each time
+  # one is removed, so only a side with no opponent left gets a new ruler. The
+  # engine trigger is asked, not sandbox_in_civil_war(): the marked war is a
+  # separate war and does not hold the reroll back.
   on_civil_war_end:
     effect:
       if is_sandbox_mode_on():
-        reset_honor_for_new_ruler()
+        if not sandbox_in_engine_civil_war():
+          reset_honor_for_new_ruler()
         # Before the next weekly diff, and while the loser is still stored.
         sandbox_release_treaties_after_rebel_victory()
         # Rebuild the same day so an ignition slot opens without waiting a week.

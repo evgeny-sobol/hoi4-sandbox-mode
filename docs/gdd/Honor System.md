@@ -333,6 +333,8 @@ A human country keeps half the signed value (`honor = 0.5 * honor`): 60 becomes 
 
 Civil war winner (`on_civil_war_end`, ROOT = winner, `reset_honor_for_new_ruler()`): a human winner is set to 0; an AI winner gets a fresh `randi(-100, 100)`. Nothing is inherited.
 
+In a civil war with three or more sides the engine runs the hook for every side that is left, each time one is removed (seen for the Spanish Civil War). Honor, Tyranny and the personal rival are rerolled only for a side that has no opponent left in the civil war (`not sandbox_in_engine_civil_war()`). A side that still fights another side keeps all three. The treaty release, the civil-war recount, the `cw_end` line and the human backing menu run for every side. The war the mod marks itself (ADR-0019) does not hold the reroll back.
+
 Rebel tags, coup regimes, and released nations are created after startup and never saw `on_startup`. They are initialised lazily: `on_weekly` runs `initialize_country_for_sandbox_mode()` for any country without the `sandbox_initialized` flag, which rolls Honor/Tyranny exactly like a startup country. `on_coup_succeeded` is deliberately not used: its ROOT is the country the coup was staged *against*, not the new regime.
 
 A new character installed without a party change (a civil-war split, a `promote_leader`) is caught by `on_government_change`, which re-runs `update_country_leader_traits()`. That function is guarded by `has_ruling_country_leader()` (exists, and has a `is_country_leader()` character), because `add_country_leader_trait` is invalid without one; a missing band trait forces `prev_honor` / `prev_tyranny` back to `999`, so the next tick applies the right trait from scratch.
@@ -441,6 +443,7 @@ Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (
 - [x] After a peaceful ruling-party change, an AI country's Honor equals half the old value plus a random offset in [-50, 50], clamped.
 - [ ] After a peaceful ruling-party change, a human country's Honor equals half the old signed value, with no random offset.
 - [ ] A human civil-war winner's Honor is 0. An AI winner rolls `randi(-100, 100)`.
+- [ ] A side removed from a three-sided civil war: the sides that still fight log no `honor_civil_war` line; the last side left logs one.
 - [ ] A leader at Honor -30 can take a "break pact" and "attack guaranteed" focus but not a "leave faction to attack ally" focus; at -80 all three are available. Unblocked by code: `can_PREV_get_wargoal_on_THIS` is tiered (`is_honored_leader(no)` for a pact, `is_dishonorable_leader()` for a guarantee, `is_treacherous_leader()` for a faction ally). What is still missing is the run itself.
 - [x] The monthly factor shown in `LocKey_honor_tt` does not grow week over week when the diplomatic situation is unchanged (regression test for the array-clear bug).
 - [ ] A faction disbanded by its leader's own exit charges no member: each logs `honor_leave_skip_dissolved` within an hour.

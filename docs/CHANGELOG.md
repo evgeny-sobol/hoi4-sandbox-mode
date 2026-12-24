@@ -10,6 +10,7 @@ v0.6.1:
 * fix: a scenario no longer invites another country's subject to join its war
 * fix: the Feud war spirit now appears as soon as a war with a Feud rival is declared, not up to a month later
 * fix: a civil war that is over no longer counts towards the civil-war limit or gets backing when the game still treats a country as split by it
+* fix: in a civil war with three or more sides, a side that is still fighting no longer gets a new Honor, Tyranny and personal rival each time another side is defeated; only the last side left does
 
 v0.6.0:
 * feat: AI countries now weigh the combined strength of a target and its allies, subjects, overlord and guarantors (counting both deployed battalions and military factories) before picking war focuses - single-target, multi-target and state-owner focuses alike - avoiding suicidal wars while leaving human players unrestricted

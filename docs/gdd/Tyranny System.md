@@ -168,7 +168,7 @@ The tooltip `LocKey_honor_tt` displays `tyranny_gain_monthly_factor` beside `hon
 Tyranny is a property of the regime more than of the person, so inertia is stronger than for Honor.
 
 - Peaceful ruling-party change (`on_ruling_party_change`): `tyranny = 0.5 * tyranny + 0.5 * randi(min, max)` using the new government's row of the table; `tyranny_home` is recomputed. Institutions persist, ideology changes direction.
-- Civil-war victory (`on_civil_war_end`, ROOT = winner): full `randi(min, max)` for the new government. The old apparatus is gone.
+- Civil-war victory (`on_civil_war_end`, ROOT = winner): full `randi(min, max)` for the new government. The old apparatus is gone. A side that still has an opponent in the civil war is not a winner yet and keeps its Tyranny (see `docs/gdd/Honor System.md`, "Leader change").
 - Rebel tags and coup regimes are new countries: they are initialised lazily by the weekly `sandbox_initialized` guard (see `docs/gdd/Honor System.md`, "Leader change") and roll like a startup country. `on_coup_succeeded` is not used because its ROOT is the country the coup was staged against.
 
 Then `update_country_leader_traits()` runs, and `reroll_leader_rival()` gives the new ruler a fresh personal rival (`docs/gdd/Rivals System.md`, "Ruler change"). `on_government_change` re-runs `update_country_leader_traits()` alone, because a government change that is not a ruling-party change must not reroll either axis.

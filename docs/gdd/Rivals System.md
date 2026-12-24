@@ -79,7 +79,7 @@ The dead `rival_ideology` branch is gone from `$ideology_factor`, so the scorers
 
 ### Ruler change
 
-On `on_ruling_party_change` and for the winner of `on_civil_war_end`: `reroll_leader_rival()` runs - it sets `sandbox_clear_rival_no_cooldown`, calls `clear_rival()` on slot 0, clears the flag, then `select_major_rival()` immediately. National slots are untouched. A new ruler therefore always has a fresh personal enemy, matching the tooltip.
+On `on_ruling_party_change` and for the winner of `on_civil_war_end`: `reroll_leader_rival()` runs - it sets `sandbox_clear_rival_no_cooldown`, calls `clear_rival()` on slot 0, clears the flag, then `select_major_rival()` immediately. A side that still has an opponent in the civil war keeps its personal rival (`docs/gdd/Honor System.md`, "Leader change"). National slots are untouched. A new ruler therefore always has a fresh personal enemy, matching the tooltip.
 
 ### Losing a rival
 
