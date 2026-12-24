@@ -387,3 +387,11 @@ A war inside a betrayal window was seen. JAP and CHI ended their pact on 1939-01
 1939-06-15 and logged `honor_window_hit` and `honor_war_break_pact_window` -50. So an unmarked end keeps the charge.
 
 Still not seen: the AFG decision that ends the treaty with TUR, and a war by the released side after a marked pact end.
+
+### 2026-12-24: game check, vanilla run to 1941-01-01
+
+A guarantor's own choice in an event is still charged: GER demanded Slovenia, ENG and FRA refused to support YUG
+(`events/Britain.txt`, `events/France.txt`), and both logged `honor_withdraw_guarantee` -10 for YUG on 1939-04-02. YUG
+ceded the state on 1939-03-27.
+
+Still not seen: the AFG decision that ends the treaty with TUR, and a war by the released side after a marked pact end.

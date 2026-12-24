@@ -34,3 +34,8 @@ as before.
 Two declarations against a country with a rivalry of 75 or more: NXM on KHM (1937-04-11) and D02 on SPR (1937-07-20). The
 target logged `rivals_feud_spirit_on` in the hour of the declaration both times. The declarer's side was not seen
 separately; it runs the same effect.
+
+### 2026-12-24: game check, vanilla run to 1941-01-01
+
+The declarer's side was seen: JAP declared war on CHI on 1938-02-25 (rivalry 75 at the last monthly pass, no war with
+CHI before), and both logged `rivals_feud_spirit_on` in that hour.
