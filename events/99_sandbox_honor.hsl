@@ -1,0 +1,23 @@
+# docs/gdd/Honor System.md "Leaving a faction": the charge for a member's exit,
+# booked by on_leave_faction and settled an hour later. THIS = the leaver.
+add_namespace(sandbox_honor_exit)
+
+
+country_event:
+  id(sandbox_honor_exit.1)
+  hidden(yes)
+  is_triggered_only(yes)
+  immediate:
+    # A second exit inside the hour has settled the first one already.
+    if has_country_flag(sandbox_honor_exit_pending):
+      sandbox_honor_settle_exit()
+
+
+# Ends the hour in which a change of government excuses a subject's faction exit
+# (sandbox_honor_note_government_change).
+country_event:
+  id(sandbox_honor_exit.2)
+  hidden(yes)
+  is_triggered_only(yes)
+  immediate:
+    clr_country_flag(sandbox_honor_gov_changed)

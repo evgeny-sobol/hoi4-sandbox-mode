@@ -1,0 +1,64 @@
+# Arc 11: Pahlavi imperium. Aggressor PER follows the imperial trunk:
+# demand Afghan territory in both variants, Iraqi territory in variant B.
+
+id = "pahlavi_imperium_scenario"
+number = 11
+status = "ready"
+aggressor = "PER"
+key = "pahlavi_imperium"
+
+has_dlc = ["Graveyard of Empires"]
+
+targets = { a = ["AFG"], b = ["AFG", "IRQ"] }
+
+suppress = [
+  "PER_rally_the_reformers",
+  "PER_stand_with_giants"
+]
+
+notes = """
+The imperial arc: Persia takes the Pahlavi imperium road, assesses the
+opposition, and turns expansionist with a pact signed in Tehran. The
+variant roll picks Afghanistan alone or Afghanistan with Iraq; the
+ladder releases claims and incidents at the crises rung and ultimatums
+plus join offers at peak.
+"""
+
+[ladder]
+crises_at_month = 16
+peak_at_month = 28
+crises_func = "sandbox_fire_pahlavi_imperium_crises"
+peak_func = "sandbox_fire_pahlavi_imperium_peak"
+
+[joiners]
+select = "top_n_by_scorer"
+n = 2
+invite_event = "sandbox_pahlavi_imperium.4"
+require = ["same_ideology"]
+
+[[paths]]
+variants = ["a"]
+focuses = [
+  "PER_the_pahlavi_imperium",
+  "PER_legacy_of_greatness",
+  "PER_assessing_the_opposition",
+  "PER_imperial_expansionism",
+  "PER_tehran_moscow_pact",
+  "PER_demand_afghan_territory",
+  "PER_war_plan_darius",
+  "PER_usurp_afghanistan"
+]
+
+[[paths]]
+variants = ["b"]
+focuses = [
+  "PER_the_pahlavi_imperium",
+  "PER_legacy_of_greatness",
+  "PER_assessing_the_opposition",
+  "PER_imperial_expansionism",
+  "PER_tehran_moscow_pact",
+  "PER_demand_afghan_territory",
+  "PER_demand_iraqi_territory",
+  "PER_war_plan_cambyses",
+  "PER_path_through_iraq"
+]

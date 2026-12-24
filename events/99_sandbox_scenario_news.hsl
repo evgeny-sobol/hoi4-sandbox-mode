@@ -297,3 +297,687 @@ news_event:
   is_triggered_only(yes)
   option:
     name(sandbox_news_18_a)
+
+# sanation_revanchism: crises rung. A looks north to the Baltic, B south
+# to Prague.
+news_event:
+  id(sandbox_news.19)
+  title(sandbox_news_19_t)
+  desc:
+    text(sandbox_news_19_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_19_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_19_a)
+
+# sanation_revanchism: peak rung. A sends notes to Kaunas, Riga and
+# Tallinn, B to Prague and Kaunas.
+news_event:
+  id(sandbox_news.20)
+  title(sandbox_news_20_t)
+  desc:
+    text(sandbox_news_20_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_20_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_20_a)
+
+# sanation_revanchism: settlement. A closes with the Baltic capitals,
+# B with Prague and Kaunas.
+news_event:
+  id(sandbox_news.21)
+  title(sandbox_news_21_t)
+  desc:
+    text(sandbox_news_21_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_21_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_21_a)
+
+# balkan_dominance: crises rung. A looks to Sofia and Budapest, B south
+# and east to Athens and the straits.
+news_event:
+  id(sandbox_news.22)
+  title(sandbox_news_22_t)
+  desc:
+    text(sandbox_news_22_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_22_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_22_a)
+
+# balkan_dominance: peak rung. A sends notes to Sofia and Budapest, B to
+# Sofia, Athens and the straits.
+news_event:
+  id(sandbox_news.23)
+  title(sandbox_news_23_t)
+  desc:
+    text(sandbox_news_23_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_23_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_23_a)
+
+# balkan_dominance: settlement. A closes with Sofia and Budapest, B with
+# Sofia, Athens and the straits.
+news_event:
+  id(sandbox_news.24)
+  title(sandbox_news_24_t)
+  desc:
+    text(sandbox_news_24_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_24_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_24_a)
+
+# habsburg_restoration: crises rung. Vienna in every variant, Prague
+# added in the second.
+news_event:
+  id(sandbox_news.25)
+  title(sandbox_news_25_t)
+  desc:
+    text(sandbox_news_25_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_25_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_25_a)
+
+# habsburg_restoration: peak rung. A sends its note to Vienna alone,
+# B adds Prague.
+news_event:
+  id(sandbox_news.26)
+  title(sandbox_news_26_t)
+  desc:
+    text(sandbox_news_26_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_26_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_26_a)
+
+# habsburg_restoration: settlement. Vienna accepts the Crown in every
+# variant, Prague cedes the crown lands in the second.
+news_event:
+  id(sandbox_news.27)
+  title(sandbox_news_27_t)
+  desc:
+    text(sandbox_news_27_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_27_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_27_a)
+
+# pahlavi_imperium: crises rung. Kabul in every variant, Baghdad added
+# in the second.
+news_event:
+  id(sandbox_news.28)
+  title(sandbox_news_28_t)
+  desc:
+    text(sandbox_news_28_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_28_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_28_a)
+
+# pahlavi_imperium: peak rung. A sends its note to Kabul alone, B adds
+# Baghdad.
+news_event:
+  id(sandbox_news.29)
+  title(sandbox_news_29_t)
+  desc:
+    text(sandbox_news_29_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_29_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_29_a)
+
+# pahlavi_imperium: settlement. Kabul cedes the demanded districts in
+# every variant, Baghdad the river cities in the second.
+news_event:
+  id(sandbox_news.30)
+  title(sandbox_news_30_t)
+  desc:
+    text(sandbox_news_30_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_30_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_30_a)
+
+# communist_america: crises rung. A looks across the Atlantic, B
+# across the Pacific.
+news_event:
+  id(sandbox_news.31)
+  title(sandbox_news_31_t)
+  desc:
+    text(sandbox_news_31_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_31_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_31_a)
+
+# communist_america: peak rung. A sends notes to London and Paris,
+# B to Tokyo and Berlin.
+news_event:
+  id(sandbox_news.32)
+  title(sandbox_news_32_t)
+  desc:
+    text(sandbox_news_32_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_32_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_32_a)
+
+# communist_america: settlement. A closes with London and Paris,
+# B with Tokyo and Berlin.
+news_event:
+  id(sandbox_news.33)
+  title(sandbox_news_33_t)
+  desc:
+    text(sandbox_news_33_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_33_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_33_a)
+
+# ottoman_restoration: crises rung. Athens in every variant, Baghdad
+# or Belgrade added in the second position.
+news_event:
+  id(sandbox_news.34)
+  title(sandbox_news_34_t)
+  desc:
+    text(sandbox_news_34_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_34_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_34_a)
+
+# ottoman_restoration: peak rung. A sends notes to Athens and Baghdad,
+# B to Athens and Belgrade.
+news_event:
+  id(sandbox_news.35)
+  title(sandbox_news_35_t)
+  desc:
+    text(sandbox_news_35_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_35_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_35_a)
+
+# ottoman_restoration: settlement. Athens cedes the Macedonian districts
+# in every variant; Baghdad or Belgrade settle alongside.
+news_event:
+  id(sandbox_news.36)
+  title(sandbox_news_36_t)
+  desc:
+    text(sandbox_news_36_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_36_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_36_a)
+
+# estado_novo: crises rung. La Paz in every variant, Montevideo or
+# Santiago added behind it.
+news_event:
+  id(sandbox_news.37)
+  title(sandbox_news_37_t)
+  desc:
+    text(sandbox_news_37_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_37_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_37_a)
+
+# estado_novo: peak rung. A sends notes to La Paz and Montevideo,
+# B to La Paz and Santiago.
+news_event:
+  id(sandbox_news.38)
+  title(sandbox_news_38_t)
+  desc:
+    text(sandbox_news_38_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_38_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_38_a)
+
+# estado_novo: settlement. La Paz accepts the protectorate in every
+# variant; Montevideo or Santiago settle alongside.
+news_event:
+  id(sandbox_news.39)
+  title(sandbox_news_39_t)
+  desc:
+    text(sandbox_news_39_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_39_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_39_a)
+
+# nationalist_china: crises rung. A looks west to the warlords,
+# B north to Manchuria.
+news_event:
+  id(sandbox_news.40)
+  title(sandbox_news_40_t)
+  desc:
+    text(sandbox_news_40_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_40_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_40_a)
+
+# nationalist_china: peak rung. A sends notes to the western warlords,
+# B to Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.41)
+  title(sandbox_news_41_t)
+  desc:
+    text(sandbox_news_41_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_41_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_41_a)
+
+# nationalist_china: settlement. A closes with the western warlords,
+# B with Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.42)
+  title(sandbox_news_42_t)
+  desc:
+    text(sandbox_news_42_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_42_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_42_a)
+
+# kaiser_germany: crises rung. A looks west to Brussels, B east to
+# Warsaw.
+news_event:
+  id(sandbox_news.43)
+  title(sandbox_news_43_t)
+  desc:
+    text(sandbox_news_43_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_43_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_43_a)
+
+# kaiser_germany: peak rung. A sends notes to Brussels, the Grand
+# Duchy and Paris, B to Warsaw and Moscow.
+news_event:
+  id(sandbox_news.44)
+  title(sandbox_news_44_t)
+  desc:
+    text(sandbox_news_44_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_44_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_44_a)
+
+# kaiser_germany: settlement. A closes with Brussels, the Grand Duchy
+# and Paris, B with Warsaw and Moscow.
+news_event:
+  id(sandbox_news.45)
+  title(sandbox_news_45_t)
+  desc:
+    text(sandbox_news_45_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_45_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_45_a)
+
+# romanov_russia: crises rung. A looks across the ocean to Ottawa,
+# B east to Hsinking.
+news_event:
+  id(sandbox_news.46)
+  title(sandbox_news_46_t)
+  desc:
+    text(sandbox_news_46_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_46_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_46_a)
+
+# romanov_russia: peak rung. A sends notes to Ottawa and Washington,
+# B to Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.47)
+  title(sandbox_news_47_t)
+  desc:
+    text(sandbox_news_47_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_47_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_47_a)
+
+# romanov_russia: settlement. A closes with Ottawa and Washington,
+# B with Hsinking and Tokyo.
+news_event:
+  id(sandbox_news.48)
+  title(sandbox_news_48_t)
+  desc:
+    text(sandbox_news_48_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_48_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_48_a)
+
+# communist_france: crises rung. A looks north across the Channel,
+# B south across the Alps.
+news_event:
+  id(sandbox_news.49)
+  title(sandbox_news_49_t)
+  desc:
+    text(sandbox_news_49_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_49_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_49_a)
+
+# communist_france: peak rung. A sends notes to London and Berlin,
+# B to Rome and Madrid.
+news_event:
+  id(sandbox_news.50)
+  title(sandbox_news_50_t)
+  desc:
+    text(sandbox_news_50_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_50_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_50_a)
+
+# communist_france: settlement. A closes with London and Berlin,
+# B with Rome and Madrid.
+news_event:
+  id(sandbox_news.51)
+  title(sandbox_news_51_t)
+  desc:
+    text(sandbox_news_51_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_51_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_51_a)
+
+# communist_britain: crises rung. A looks east to Berlin,
+# B west across the Atlantic.
+news_event:
+  id(sandbox_news.52)
+  title(sandbox_news_52_t)
+  desc:
+    text(sandbox_news_52_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_52_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_002)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_52_a)
+
+# communist_britain: peak rung. A sends its note to Berlin,
+# B across the Atlantic to Washington.
+news_event:
+  id(sandbox_news.53)
+  title(sandbox_news_53_t)
+  desc:
+    text(sandbox_news_53_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_53_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_53_a)
+
+# communist_britain: settlement. A closes with Berlin,
+# B with Washington.
+news_event:
+  id(sandbox_news.54)
+  title(sandbox_news_54_t)
+  desc:
+    text(sandbox_news_54_d_a)
+    trigger:
+      global.sandbox_target_variant == 0
+  desc:
+    text(sandbox_news_54_d_b)
+    trigger:
+      global.sandbox_target_variant != 0
+  picture(GFX_news_event_005)
+  major(yes)
+  is_triggered_only(yes)
+  option:
+    name(sandbox_news_54_a)

@@ -1,0 +1,8 @@
+# docs/gdd/Civil Wars.md Pattern D: the AI does not launch a revolution while
+# the cap is full or cooling. The war is in INS_communist_events.1; discarding
+# that event instead would waste the political power and the target.
+INS_pacific_revolution_cat:
+  INS_launch_revolution:
+    ai_will_do:
+      +modifier:
+        $ai_civil_war_decision_cap()

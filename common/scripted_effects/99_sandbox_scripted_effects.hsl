@@ -32,6 +32,11 @@ initialize_country_for_sandbox_mode():
   # pool is a temp array and is filled by the same refresh as the rival menu.
   &cw_back_kin[].clear()
   &cw_back_rival[].clear()
+  # The kin sides whose backing gave access or the volunteer strategy, so that
+  # the teardown takes back only that (sandbox_cw_back_teardown). Lend-lease is
+  # given by every backing and needs no record.
+  &cw_back_gave_access[].clear()
+  &cw_back_gave_volunteers[].clear()
   # Block 1 of the Statecraft header prints both drift terms on their own; the
   # weekly factor passes only write them after the first tick.
   &honor_zero_drift = 0
@@ -84,11 +89,13 @@ initialize_new_country_leader():
   else:
     &honor = randi(-100, 100)
   &prev_honor = 999
+  # The parent is the static country of this country's original tag. Inside
+  # PREV (this country), PREV is the candidate; THIS would be this country
+  # itself, and every static country would then match.
   sandbox_parent = 0
-  for cty in every_other_country():
-    if PREV->original_tag(THIS):
-      PREV:
-        sandbox_parent = PREV
+  for every_other_country():
+    if PREV->original_tag(PREV):
+      sandbox_parent = THIS
   sandbox_log_slot = -1
   sandbox_log_other = sandbox_parent
   sandbox_log_old = 0
@@ -450,34 +457,169 @@ sandbox_log_tyranny_band_if_changed():
 
 
 # Persistent snapshots: last week in prev_* , this week rebuilt in guaranting / na_pacts.
-# A withdrawn guarantee is charged −10 at once (only we can withdraw it). A
-# cancelled pact is not charged here: either side may have cancelled it and
-# the game does not say which. Both are remembered in dropped_* (with the
-# month of the drop) so that a war declared within the window is still
-# charged as a betrayal by apply_honor_on_declare_war().
+# A guarantee that is gone is charged -10 at once. The diff cannot tell who
+# ended it, so a script that ends one without the guarantor's decision releases
+# the guarantor first ($lapse_guarantee), and what is left here counts as
+# withdrawn. A cancelled pact is not charged here. Both are remembered in
+# dropped_* (with the month of the drop) so that a war declared within the
+# window is still charged as a betrayal by apply_honor_on_declare_war().
 apply_honor_for_dropped_obligations():
   for v, _ in &prev_guaranting[]:
     if v not in &guaranting[] and v != 0:
+      sandbox_judged = v
+      sandbox_judge_treaty_sides()
       var:v:
-        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not ROOT->has_war_with(THIS):
-          ROOT:
-            sandbox_log_other = PREV
-            $add_honor(-10, honor_withdraw_guarantee)
-          ROOT.&dropped_guarantees[].add(THIS)
-          ROOT.&dropped_guarantees_month[].add(ROOT.months_elapsed)
+        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not has_war_with(ROOT):
+          # A guarantee ends with a new overlord, and with a faction change that
+          # leaves the two sides in different factions. Nobody decided to end
+          # it: no charge and no window (ADR-0020).
+          if sandbox_new_overlord == 1:
+            sandbox_mark_release()
+            $sandbox_log_release(honor_guarantee_lapsed, subject)
+          elif sandbox_new_faction == 1 and is_in_faction(yes) and ROOT->is_in_faction(yes):
+            sandbox_mark_release()
+            $sandbox_log_release(honor_guarantee_lapsed, faction)
+          else:
+            ROOT:
+              sandbox_log_other = PREV
+              $add_honor(-10, honor_withdraw_guarantee)
+            ROOT.&dropped_guarantees[].add(THIS)
+            ROOT.&dropped_guarantees_month[].add(ROOT.months_elapsed)
   for v, _ in &prev_na_pacts[]:
     if v not in &na_pacts[] and v != 0:
+      sandbox_judged = v
+      sandbox_judge_treaty_sides()
       var:v:
-        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not ROOT->has_war_with(THIS):
-          ROOT:
-            sandbox_log_old = honor
-            sandbox_log_new = honor
-            sandbox_log_delta = 0
-            sandbox_log_other = PREV
-            sandbox_log_slot = -1
-            $sandbox_log_honor(honor_pact_dropped)
-          ROOT.&dropped_pacts[].add(THIS)
-          ROOT.&dropped_pacts_month[].add(ROOT.months_elapsed)
+        if exists() and not has_capitulated() and not is_subject_of(ROOT) and not is_in_faction_with(ROOT) and not has_war_with(ROOT):
+          # Pacts survive between factions, so only a new overlord excuses.
+          if sandbox_new_overlord == 1:
+            sandbox_mark_release()
+            $sandbox_log_release(honor_pact_released, subject)
+          else:
+            ROOT:
+              sandbox_log_old = honor
+              sandbox_log_new = honor
+              sandbox_log_delta = 0
+              sandbox_log_other = PREV
+              sandbox_log_slot = -1
+              $sandbox_log_honor(honor_pact_dropped)
+            ROOT.&dropped_pacts[].add(THIS)
+            ROOT.&dropped_pacts_month[].add(ROOT.months_elapsed)
+
+
+# The values the release log line reads; ROOT's treaty with sandbox_judged.
+sandbox_mark_release():
+  sandbox_mark_hit = 1
+  sandbox_mark_other = sandbox_judged
+  ROOT:
+    sandbox_mark_side = THIS
+    sandbox_mark_honor = honor
+    sandbox_mark_t = months_elapsed
+
+
+# Where THIS stands: overlord (0 = none), faction (0 = none, 1 = member, 2 =
+# leader) and up to two other members, the leader first. The members identify
+# the faction: its leader can change while nobody moves.
+sandbox_read_side():
+  sandbox_side_overlord = 0
+  sandbox_side_faction = 0
+  sandbox_side_mate_a = 0
+  sandbox_side_mate_b = 0
+  if is_subject():
+    OVERLORD:
+      sandbox_side_overlord = THIS
+  if is_in_faction(yes):
+    sandbox_side_faction = 1
+    if is_faction_leader(yes):
+      sandbox_side_faction = 2
+    else:
+      faction_leader:
+        sandbox_side_mate_a = THIS
+    for mate in every_allied_country():
+      if sandbox_side_mate_a == 0:
+        sandbox_side_mate_a = mate
+      elif sandbox_side_mate_b == 0 and mate != sandbox_side_mate_a:
+        sandbox_side_mate_b = mate
+
+
+# THIS = one side of a lost treaty, sandbox_was_* = where it stood at ROOT's
+# last weekly pass. Only raises the two sandbox_new_* results.
+sandbox_judge_side():
+  sandbox_read_side()
+  if sandbox_side_overlord != 0 and sandbox_side_overlord != sandbox_was_overlord:
+    sandbox_new_overlord = 1
+  if sandbox_side_faction != 0:
+    if sandbox_was_faction == 0:
+      sandbox_new_faction = 1
+    elif sandbox_was_mate_a == 0:
+      # It was alone in its own faction; a move makes it somebody's member.
+      if sandbox_side_faction == 1:
+        sandbox_new_faction = 1
+    else:
+      sandbox_kept_mate = 0
+      if is_in_faction_with(var:sandbox_was_mate_a):
+        sandbox_kept_mate = 1
+      if sandbox_was_mate_b != 0:
+        if is_in_faction_with(var:sandbox_was_mate_b):
+          sandbox_kept_mate = 1
+      if sandbox_kept_mate == 0:
+        sandbox_new_faction = 1
+
+
+# ROOT's weekly pass: did either side of the treaty with sandbox_judged get a new
+# overlord or faction since ROOT's last pass? Both old states are ROOT's own
+# snapshot, so the answer does not depend on whose pass ran first. Without a
+# snapshot nothing is excused.
+sandbox_judge_treaty_sides():
+  sandbox_new_overlord = 0
+  sandbox_new_faction = 0
+  sandbox_found = 0
+  for s, i in &sandbox_snap_partners[]:
+    if s == sandbox_judged:
+      sandbox_found = 1
+      sandbox_was_overlord = sandbox_snap_overlords[i]
+      sandbox_was_faction = sandbox_snap_factions[i]
+      sandbox_was_mate_a = sandbox_snap_mates_a[i]
+      sandbox_was_mate_b = sandbox_snap_mates_b[i]
+  if sandbox_found == 1:
+    var:sandbox_judged:
+      sandbox_judge_side()
+    sandbox_was_overlord = sandbox_own_overlord
+    sandbox_was_faction = sandbox_own_faction
+    sandbox_was_mate_a = sandbox_own_mate_a
+    sandbox_was_mate_b = sandbox_own_mate_b
+    sandbox_judge_side()
+
+
+sandbox_snapshot_partner():
+  if sandbox_judged != 0 and sandbox_judged not in &sandbox_snap_partners[]:
+    var:sandbox_judged:
+      sandbox_read_side()
+    &sandbox_snap_partners[].add(sandbox_judged)
+    &sandbox_snap_overlords[].add(sandbox_side_overlord)
+    &sandbox_snap_factions[].add(sandbox_side_faction)
+    &sandbox_snap_mates_a[].add(sandbox_side_mate_a)
+    &sandbox_snap_mates_b[].add(sandbox_side_mate_b)
+
+
+# End of ROOT's weekly pass: where ROOT and every treaty partner stand now.
+sandbox_snapshot_treaty_sides():
+  &sandbox_snap_partners[].clear()
+  &sandbox_snap_overlords[].clear()
+  &sandbox_snap_factions[].clear()
+  &sandbox_snap_mates_a[].clear()
+  &sandbox_snap_mates_b[].clear()
+  sandbox_read_side()
+  &sandbox_own_overlord = sandbox_side_overlord
+  &sandbox_own_faction = sandbox_side_faction
+  &sandbox_own_mate_a = sandbox_side_mate_a
+  &sandbox_own_mate_b = sandbox_side_mate_b
+  for v, _ in &guaranting[]:
+    sandbox_judged = v
+    sandbox_snapshot_partner()
+  for v, _ in &na_pacts[]:
+    sandbox_judged = v
+    sandbox_snapshot_partner()
 
 
 # Forget drops older than the betrayal window (6 months). Runs monthly.
@@ -545,6 +687,109 @@ forget_dropped_guarantee_of_FROM():
       break
 
 
+# Called through $lapse_guarantee / $release_pact (common/macros.hml).
+# sandbox_mark_side is released from its obligation towards sandbox_mark_other:
+# both weekly snapshots forget it, so neither the weekly diff nor a war charges
+# it. An obligation that no snapshot holds is left alone, with its window.
+sandbox_lapse_guarantee():
+  hidden_effect:
+    sandbox_mark_hit = 0
+    if is_sandbox_mode_on():
+      var:sandbox_mark_side:
+        if sandbox_mark_other in &guaranting[] or sandbox_mark_other in &prev_guaranting[]:
+          sandbox_mark_hit = 1
+          sandbox_mark_honor = honor
+          sandbox_mark_t = months_elapsed
+          &guaranting[].erase(sandbox_mark_other)
+          &prev_guaranting[].erase(sandbox_mark_other)
+          if sandbox_mark_keeps_window != 1:
+            for v, idx in &dropped_guarantees[]:
+              if v == sandbox_mark_other:
+                &dropped_guarantees[].remove_at(idx)
+                &dropped_guarantees_month[].remove_at(idx)
+                break
+
+
+sandbox_release_pact():
+  hidden_effect:
+    sandbox_mark_hit = 0
+    if is_sandbox_mode_on():
+      var:sandbox_mark_side:
+        sandbox_mark_skip = 0
+        if sandbox_mark_keeps_enders == 1 and has_country_flag(sandbox_ends_pact_group):
+          sandbox_mark_skip = 1
+        if sandbox_mark_skip == 0:
+          if sandbox_mark_other in &na_pacts[] or sandbox_mark_other in &prev_na_pacts[]:
+            sandbox_mark_hit = 1
+            sandbox_mark_honor = honor
+            sandbox_mark_t = months_elapsed
+            &na_pacts[].erase(sandbox_mark_other)
+            &prev_na_pacts[].erase(sandbox_mark_other)
+            if sandbox_mark_keeps_window != 1:
+              for v, idx in &dropped_pacts[]:
+                if v == sandbox_mark_other:
+                  &dropped_pacts[].remove_at(idx)
+                  &dropped_pacts_month[].remove_at(idx)
+                  break
+
+
+# on_civil_war_end, ROOT = winner (docs/gdd/Honor System.md, "Obligations ended
+# by a rebel victory"). When rebels win, the old government's treaties are gone
+# and a stored reference to it reads as the winner, so the next weekly diff would
+# charge its partners. Every snapshot entry for the winner, or in the winner's
+# own lists, that no real treaty backs is released now. The dropped_* windows
+# stay: a drop made before the victory was a decision. The loser is released too,
+# in case the engine rewrites the references only later; a stored tag that was
+# already rewritten reads as ROOT and is skipped.
+sandbox_release_treaties_after_rebel_victory():
+  hidden_effect:
+    if is_dynamic_country() or not original_tag(THIS):
+      sandbox_cw_gone = sandbox_cw_end_loser
+      sandbox_mark_keeps_window = 1
+      for every_country():
+        if not ROOT->is_guaranteed_by(PREV):
+          $lapse_guarantee(THIS, ROOT, civil_war_end)
+        if not is_guaranteed_by(ROOT):
+          $lapse_guarantee(ROOT, THIS, civil_war_end)
+        if not has_non_aggression_pact_with(ROOT):
+          $release_pact(THIS, ROOT, civil_war_end)
+          $release_pact(ROOT, THIS, civil_war_end)
+        if sandbox_cw_gone != 0 and sandbox_cw_gone != ROOT:
+          $lapse_guarantee(THIS, sandbox_cw_gone, civil_war_end)
+          $release_pact(THIS, sandbox_cw_gone, civil_war_end)
+        sandbox_release_entries_reading_as_winner()
+      sandbox_mark_keeps_window = 0
+
+
+# THIS = a country, ROOT = the winner of a civil war. A government removed by a
+# peace conference leaves no stored loser (on_civil_war_end_before_annexation
+# does not run), and its entries in other countries' lists read as the winner
+# without matching it in an array test. So each entry is entered as a scope: one
+# that reads as the winner, with no treaty behind it, is released as it is
+# stored. Collected first, because a release edits the list being walked.
+sandbox_release_entries_reading_as_winner():
+  sandbox_stale_guaranteed[].clear()
+  sandbox_stale_pacts[].clear()
+  if not ROOT->is_guaranteed_by(PREV):
+    for w, _ in &prev_guaranting[]:
+      if w != 0:
+        var:w:
+          if tag(ROOT):
+            sandbox_stale_guaranteed[].add(w)
+  if not has_non_aggression_pact_with(ROOT):
+    for w, _ in &prev_na_pacts[]:
+      if w != 0:
+        var:w:
+          if tag(ROOT):
+            sandbox_stale_pacts[].add(w)
+  for w, _ in sandbox_stale_guaranteed[]:
+    sandbox_stale_entry = w
+    $lapse_guarantee(THIS, sandbox_stale_entry, civil_war_end)
+  for w, _ in sandbox_stale_pacts[]:
+    sandbox_stale_entry = w
+    $release_pact(THIS, sandbox_stale_entry, civil_war_end)
+
+
 # Friend-justification shock ledger (docs/gdd/Honor System.md, "Justifying a
 # wargoal on a friend"): a target stays listed while we keep justifying against
 # it, so the -10 day-1 charge is paid once per justification cycle and a fresh
@@ -588,6 +833,7 @@ update_honor_gain_monthly_factor():
   &prev_na_pacts[].clear()
   for v, _ in &na_pacts[]:
     ROOT.&prev_na_pacts[].add(v)
+  sandbox_snapshot_treaty_sides()
 
   obligation = 0.20 * &guaranting[].size() + 0.05 * &na_pacts[].size() + 0.05 * allies
   obligation = clamp(obligation, 0, 1.0)
@@ -705,17 +951,17 @@ apply_honor_for_unmet_obligations():
           sandbox_log_slot = -1
           $sandbox_log_honor(honor_ignore_skip_subject)
   if not is_subject():
+    # A partner counts through each enemy x we are asked to fight,
+    # sandbox_is_ignored_enemy().
     for other in every_other_country():
       if other->is_guaranteed_by(ROOT) and other->has_defensive_war():
         for x in every_other_country():
-          if other->has_war_with(x) and not ROOT->has_war_with(x) and not ROOT->is_in_faction_with(x):
-            if not x->is_subject_of(ROOT) and other not in ROOT.&unmet_guarantees[]:
-              ROOT.&unmet_guarantees[].add(other)
-      if other->is_in_faction_with(ROOT) and other->has_war():
+          if sandbox_is_ignored_enemy() and other not in ROOT.&unmet_guarantees[]:
+            ROOT.&unmet_guarantees[].add(other)
+      if other->is_in_faction_with(ROOT) and other->has_defensive_war():
         for x in every_other_country():
-          if other->has_war_with(x) and not ROOT->has_war_with(x) and not ROOT->is_in_faction_with(x):
-            if not x->is_subject_of(ROOT) and other not in ROOT.&unmet_allies[]:
-              ROOT.&unmet_allies[].add(other)
+          if sandbox_is_ignored_enemy() and other not in ROOT.&unmet_allies[]:
+            ROOT.&unmet_allies[].add(other)
 
   n_g = 0
   for v, _ in &unmet_guarantees[]:
@@ -725,13 +971,65 @@ apply_honor_for_unmet_obligations():
   for v, _ in &unmet_allies[]:
     if v in &prev_unmet_allies[]:
       n_a += 1
-  # Macro arguments must be plain values, not expressions.
-  if n_g > 0:
-    guarantee_penalty = -5 * n_g
-    $add_honor(guarantee_penalty, honor_ignore_guarantee)
-  if n_a > 0:
-    ally_penalty = -3 * n_a
-    $add_honor(ally_penalty, honor_ignore_call)
+  # Both causes together cost at most 10 a month: guarantees are charged first,
+  # allies get what is left. $add_honor() does nothing for 0, and its macro
+  # arguments must be plain values, not expressions.
+  guarantee_penalty = -5 * n_g
+  if guarantee_penalty < -10:
+    guarantee_penalty = -10
+  ally_penalty = -3 * n_a
+  ally_room = -10 - guarantee_penalty
+  if ally_penalty < ally_room:
+    ally_penalty = ally_room
+  $add_honor(guarantee_penalty, honor_ignore_guarantee)
+  $add_honor(ally_penalty, honor_ignore_call)
+  if has_global_flag(sandbox_log_honor):
+    sandbox_log_ignored_wars()
+
+
+# The partners and enemies behind this month's charge, so that it can be read
+# without the save. A cause the cap left at 0 writes nothing.
+sandbox_log_ignored_wars():
+  if guarantee_penalty < 0:
+    for v, _ in &unmet_guarantees[]:
+      if v in &prev_unmet_guarantees[]:
+        var:v:
+          for x in every_other_country():
+            if sandbox_is_ignored_enemy():
+              sandbox_log_partner = PREV
+              sandbox_log_enemy = THIS
+              ROOT:
+                log("#sandbox [GetDateText] [THIS.GetTag] honor_ignore_enemy cause=guarantee partner=[?sandbox_log_partner.GetTag] enemy=[?sandbox_log_enemy.GetTag] t=[?months_elapsed]")
+  if ally_penalty < 0:
+    for v, _ in &unmet_allies[]:
+      if v in &prev_unmet_allies[]:
+        var:v:
+          for x in every_other_country():
+            if sandbox_is_ignored_enemy():
+              sandbox_log_partner = PREV
+              sandbox_log_enemy = THIS
+              ROOT:
+                log("#sandbox [GetDateText] [THIS.GetTag] honor_ignore_enemy cause=call partner=[?sandbox_log_partner.GetTag] enemy=[?sandbox_log_enemy.GetTag] t=[?months_elapsed]")
+
+
+# on_declare_war, ROOT = attacker, FROM = target. The engine fires it for the
+# country declared on, not for those that join either side.
+sandbox_remember_attack():
+  FROM:
+    if ROOT not in &sandbox_attackers[]:
+      &sandbox_attackers[].add(ROOT)
+
+
+# Weekly: an ended war must not make a later one, which the same country only
+# joined, count as an attack.
+sandbox_forget_ended_attacks():
+  sandbox_keep_attackers[].clear()
+  for v, _ in &sandbox_attackers[]:
+    if has_war_with(var:v):
+      sandbox_keep_attackers[].add(v)
+  &sandbox_attackers[].clear()
+  for v, _ in sandbox_keep_attackers[]:
+    &sandbox_attackers[].add(v)
 
 
 inherit_honor_on_ruling_party_change():
@@ -792,6 +1090,194 @@ reset_honor_for_new_ruler():
   reroll_leader_rival()
 
 
+# Diagnostic for the treaties a country loses on becoming a subject: decides
+# nothing. ROOT = the country. Guarantees given and received and pacts are read
+# from the game; the stored sizes are what the last weekly pass recorded.
+sandbox_count_treaties():
+  subj_given = 0
+  subj_received = 0
+  subj_pacts = 0
+  for other in every_other_country():
+    if is_guaranteed_by(ROOT):
+      subj_given += 1
+    if ROOT->is_guaranteed_by(PREV):
+      subj_received += 1
+    if has_non_aggression_pact_with(ROOT):
+      subj_pacts += 1
+  subj_stored_guarantees = &guaranting[].size()
+  subj_stored_pacts = &na_pacts[].size()
+
+
+# ROOT = the new subject, FROM = the overlord. From on_puppet.
+sandbox_log_subject_start_on_puppet():
+  if has_global_flag(sandbox_log_honor):
+    sandbox_count_treaties()
+    subj_overlord = FROM
+    log("#sandbox [GetDateText] [THIS.GetTag] honor_subject_start overlord=[?subj_overlord.GetTag] source=on_puppet guarantees=[?subj_given|.0] guaranteed_by=[?subj_received|.0] pacts=[?subj_pacts|.0] stored_guarantees=[?subj_stored_guarantees|.0] stored_pacts=[?subj_stored_pacts|.0] t=[?months_elapsed]")
+
+
+# Weekly, before the dropped obligations are judged: on_puppet may not fire on
+# every route. Stored 0 = not a subject; the first pass only stores. The value
+# is kept without the log gate, so a flag set mid-game reports no stale change.
+sandbox_log_subject_change():
+  subj_overlord = 0
+  if is_subject():
+    OVERLORD:
+      subj_overlord = THIS
+  if has_variable(sandbox_subject_overlord) and subj_overlord != 0 and subj_overlord != sandbox_subject_overlord:
+    if has_global_flag(sandbox_log_honor):
+      sandbox_count_treaties()
+      subj_old = sandbox_subject_overlord
+      if subj_old != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_subject_start overlord=[?subj_overlord.GetTag] old=[?subj_old.GetTag] source=weekly guarantees=[?subj_given|.0] guaranteed_by=[?subj_received|.0] pacts=[?subj_pacts|.0] stored_guarantees=[?subj_stored_guarantees|.0] stored_pacts=[?subj_stored_pacts|.0] t=[?months_elapsed]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_subject_start overlord=[?subj_overlord.GetTag] old=none source=weekly guarantees=[?subj_given|.0] guaranteed_by=[?subj_received|.0] pacts=[?subj_pacts|.0] stored_guarantees=[?subj_stored_guarantees|.0] stored_pacts=[?subj_stored_pacts|.0] t=[?months_elapsed]")
+  &sandbox_subject_overlord = subj_overlord
+
+
+# THIS = a subject, on its weekly pass. The flag lives 8 days so that it covers
+# the gap to the next pass; it is never cleared for no longer being a subject,
+# which is exactly what the settle test looks for.
+sandbox_honor_remember_overlord():
+  set_country_flag:
+    flag(sandbox_honor_was_subject)
+    value(1)
+    days(8)
+  OVERLORD:
+    probe_overlord = THIS
+  &sandbox_was_overlord = probe_overlord
+
+
+# A member's walk-out is charged an hour after the call, because what forced it
+# may only show by then (docs/gdd/Honor System.md "Leaving a faction").
+# THIS = the leaver, FROM = the leader; the hook sets probe_overlord (0 when the
+# leaver is nobody's subject).
+sandbox_honor_book_exit():
+  set_country_flag(sandbox_honor_exit_pending)
+  # The charge expires with this flag, which lives a day like the marks the
+  # settle tests read.
+  set_country_flag:
+    flag(sandbox_honor_exit_fresh)
+    value(1)
+    days(1)
+  &sandbox_exit_leader = FROM
+  &sandbox_exit_disbanded = 0
+  &sandbox_exit_overlord = probe_overlord
+  &sandbox_exit_overlord_in = probe_overlord_in
+  # A change of government earlier in this hour (sandbox_honor_note_government_change).
+  &sandbox_exit_gov_changed = 0
+  if has_country_flag(sandbox_honor_gov_changed):
+    &sandbox_exit_gov_changed = 1
+  &sandbox_exit_war = 0
+  if FROM->has_war():
+    &sandbox_exit_war = 1
+  country_event:
+    id(sandbox_honor_exit.1)
+    hours(1)
+
+
+# THIS = a leader leaving its own faction, which disbands it. A charge booked
+# against it in the last hour was no walk-out. Marking it now, and not reading
+# the leader an hour later, keeps a walk-out from a faction it founds after this
+# one charged (the sandbox_honor_left_faction flag lives a whole day).
+sandbox_honor_excuse_members():
+  for every_other_country():
+    if has_country_flag(sandbox_honor_exit_pending) and sandbox_exit_leader == PREV:
+      &sandbox_exit_disbanded = 1
+
+
+# THIS = the leaver. Drops or charges its pending exit. Nothing if the leader has
+# disbanded the faction since the call: that goes first, like the dissolved
+# branch at the call, so it uses up no mark and the order of the engine's calls
+# does not change the result. Nothing either for a country set free, or for a
+# subject whose overlord has left that faction too. "Has left" is out of it now,
+# and either a member at our call or seen leaving it (the engine may call the
+# overlord first); an overlord that was never a member has not. A country is also
+# free when it stopped being a subject in the last 8 days and the faction it left
+# is its former overlord's: led by it, still holding it, or left by it within a
+# day.
+sandbox_honor_settle_exit():
+  clr_country_flag(sandbox_honor_exit_pending)
+  clr_country_flag(sandbox_honor_exit_fresh)
+  probe_from = sandbox_exit_leader
+  probe_former_subject = 0
+  if not is_subject() and has_country_flag(sandbox_honor_was_subject):
+    probe_ex = sandbox_was_overlord
+    if probe_ex == probe_from:
+      probe_former_subject = 1
+    if country_exists(probe_ex):
+      var:probe_ex:
+        if has_country_flag(sandbox_honor_left_faction) and sandbox_left_leader == probe_from:
+          probe_former_subject = 1
+      if country_exists(probe_from):
+        var:probe_from:
+          var:probe_ex:
+            if is_in_faction_with(PREV):
+              probe_former_subject = 1
+  probe_overlord = sandbox_exit_overlord
+  probe_overlord_left = 0
+  if probe_overlord != 0:
+    if sandbox_exit_overlord_in == 1:
+      probe_overlord_left = 1
+    if country_exists(probe_overlord):
+      var:probe_overlord:
+        if has_country_flag(sandbox_honor_left_faction) and sandbox_left_leader == probe_from:
+          probe_overlord_left = 1
+      if country_exists(probe_from):
+        var:probe_from:
+          var:probe_overlord:
+            if is_in_faction_with(PREV):
+              probe_overlord_left = 0
+  # Either of the freed tests excuses one exit: both flags are used up with it.
+  if sandbox_exit_disbanded == 1:
+    $sandbox_log_leave_skip(honor_leave_skip_dissolved)
+  elif has_country_flag(sandbox_honor_freed):
+    clr_country_flag(sandbox_honor_freed)
+    clr_country_flag(sandbox_honor_was_subject)
+    $sandbox_log_leave_skip(honor_leave_skip_freed)
+  elif probe_former_subject == 1:
+    clr_country_flag(sandbox_honor_was_subject)
+    $sandbox_log_leave_skip(honor_leave_skip_former_subject)
+  elif probe_overlord_left == 1:
+    $sandbox_log_leave_skip(honor_leave_skip_overlord)
+  elif sandbox_exit_overlord != 0 and sandbox_exit_gov_changed == 1:
+    # A subject whose government changed in the hour of the exit did not choose
+    # it (ADR-0020).
+    $sandbox_log_leave_skip(honor_leave_skip_government_change)
+  elif sandbox_exit_war == 1:
+    sandbox_log_other = probe_from
+    $add_honor(-30, honor_leave_faction_war)
+  else:
+    sandbox_log_other = probe_from
+    $add_honor(-10, honor_leave_faction_peace)
+
+
+# THIS = a country whose ruling party just changed. Whether it comes before or
+# after the leave call of the same hour is up to the engine: before, the flag is
+# read at the booking; after, the pending charge is marked here. The flag is
+# cleared an hour later (sandbox_honor_exit.2); its day is only a backstop, and
+# the booking rewrites sandbox_exit_gov_changed, so no mark outlives its exit.
+sandbox_honor_note_government_change():
+  set_country_flag:
+    flag(sandbox_honor_gov_changed)
+    value(1)
+    days(1)
+  country_event:
+    id(sandbox_honor_exit.2)
+    hours(1)
+  if has_country_flag(sandbox_honor_exit_pending) and has_country_flag(sandbox_honor_exit_fresh):
+    &sandbox_exit_gov_changed = 1
+
+
+# THIS = a country whose booked charge outlived sandbox_honor_exit_fresh, so its
+# event did not run. Dropped, not charged: by now the marks that tell a forced
+# exit from a walk-out are gone (docs/gdd/Honor System.md "Leaving a faction").
+sandbox_honor_expire_exit():
+  clr_country_flag(sandbox_honor_exit_pending)
+  probe_from = sandbox_exit_leader
+  $sandbox_log_leave_skip(honor_leave_skip_expired)
+
+
 # Roll the cooldown that holds the slot after a capped civil war ends
 # (docs/gdd/Civil Wars.md "Cooldown"). Global: one slot, one cooldown.
 sandbox_civil_war_roll_cooldown():
@@ -804,89 +1290,182 @@ sandbox_civil_war_cooldown_tick():
     global.&sandbox_civil_war_cooldown -= 1
 
 
-# Distinct original_tags with has_civil_war. seen[] is rebuilt from scratch
-# every call (docs/gdd/Civil Wars.md). every_country_with_original_tag uses the
-# candidate's original_tag, so SPR/SPA/SPB count as one slot.
+# Distinct original_tags in a civil war (sandbox_in_civil_war), except SPR: the Spanish Civil War
+# takes no slot (ADR-0015), and every side of it has that original_tag. A war
+# stops counting after 12 months, while it runs on (ADR-0016). seen[] holds the
+# counted tags and is rebuilt from scratch every call (docs/gdd/Civil Wars.md).
 #
-# Do not bind a loop variable on every_country_with_original_tag: that
-# parameter is evaluated in THIS (the civil-war country). Binding `sib`
-# would compile `cty` to PREV — the on_weekly/on_civil_war_end ROOT —
-# and Spain's rebel tags would each take a slot.
+# The only state kept between calls is one entry per running war:
+# sandbox_civil_war_wars[] (the original tag) and, at the same index,
+# sandbox_civil_war_starts[] (month first seen; -1 once protracted and logged).
+# Both are rebuilt here, so a war nobody fights any more drops out. An entry
+# names the static country of the original tag, not the side that happens to
+# fight: the engine hands an annexed Dxx tag to a later war.
+# Hence PREV->original_tag(PREV): the side's original tag against that static
+# country. The other way round would name the side's own tag, a Dxx for a rebel.
+#
+# Months are the host's global counter: months_elapsed is per country and stops
+# for an annexed one.
 update_sandbox_civil_war_count():
+  # Before the walk, so every recount agrees on whether the marked war is on.
+  sandbox_marked_civil_war_prune()
   sandbox_cw_old = global.sandbox_civil_war_count
   global.&sandbox_civil_war_count = 0
   global.&sandbox_civil_war_seen[].clear()
-  for cty in every_country():
-    if has_civil_war():
+  sandbox_seed_host_months()
+  sandbox_cw_now = global.sandbox_host_months
+  sandbox_cw_prev_wars[].clear()
+  sandbox_cw_prev_starts[].clear()
+  sandbox_cw_protracted[].clear()
+  # Undefined before the first recount of a session or of an older save.
+  if global.sandbox_civil_war_wars[].size() > 0:
+    for sandbox_cw_war, sandbox_cw_idx in global.sandbox_civil_war_wars[]:
+      sandbox_cw_prev_wars[].add(sandbox_cw_war)
+      sandbox_cw_prev_starts[].add(global.sandbox_civil_war_starts[sandbox_cw_idx])
+  global.&sandbox_civil_war_wars[].clear()
+  global.&sandbox_civil_war_starts[].clear()
+  for every_country():
+    if sandbox_in_civil_war() and not original_tag($SPR) and not sandbox_marked_civil_war_second_side():
+      # A government and its rebels share one entry and one slot.
       already = 0
-      for every_country_with_original_tag():
-        raw original_tag_to_check = cty
-        if THIS in global.sandbox_civil_war_seen[]:
-          already = 1
+      for sandbox_cw_war, _ in global.sandbox_civil_war_wars[]:
+        var:sandbox_cw_war:
+          if PREV->original_tag(PREV):
+            already = 1
       if already == 0:
-        global.&sandbox_civil_war_seen[].add(cty)
-        global.&sandbox_civil_war_count += 1
-  if global.sandbox_civil_war_count != sandbox_cw_old:
-    $sandbox_log_cw_snapshot(cw_count)
-  # The slot just freed: hold it behind a fresh random cooldown.
+        sandbox_cw_anchor = THIS
+        if is_dynamic_country():
+          for every_possible_country():
+            if not is_dynamic_country() and PREV->original_tag(PREV):
+              sandbox_cw_anchor = THIS
+        sandbox_cw_start = sandbox_cw_now
+        for sandbox_cw_war, sandbox_cw_idx in sandbox_cw_prev_wars[]:
+          var:sandbox_cw_war:
+            if PREV->original_tag(PREV):
+              sandbox_cw_start = sandbox_cw_prev_starts[sandbox_cw_idx]
+        if sandbox_cw_start >= 0:
+          # Subtract into a temp first: the game rejects MATH in check_variable.
+          sandbox_cw_age = sandbox_cw_now - sandbox_cw_start
+          if sandbox_cw_age >= 12:
+            sandbox_cw_start = -1
+            sandbox_cw_protracted[].add(sandbox_cw_anchor)
+          else:
+            global.&sandbox_civil_war_seen[].add(THIS)
+            global.&sandbox_civil_war_count += 1
+        global.&sandbox_civil_war_wars[].add(sandbox_cw_anchor)
+        global.&sandbox_civil_war_starts[].add(sandbox_cw_start)
+  # The slot just freed: hold it behind a fresh random cooldown. Rolled before
+  # the log lines so their cool= shows it.
   if sandbox_cw_old > 0 and global.sandbox_civil_war_count == 0:
     sandbox_civil_war_roll_cooldown()
+  for sandbox_cw_war, _ in sandbox_cw_protracted[]:
+    var:sandbox_cw_war:
+      $sandbox_log_cw_protracted()
+  # A war that turned protracted gets its cw_count even when another war
+  # started in the same recount and the number did not move.
+  if global.sandbox_civil_war_count != sandbox_cw_old or sandbox_cw_protracted[].size() > 0:
+    $sandbox_log_cw_snapshot(cw_count)
+  sandbox_marked_civil_war_log_end()
+
+
+# THIS = the USA (mtg_usa_civil_war_fascists.21), after the CSA's declaration.
+# The start of the marked war: the mark, the recount and the cw_declare line,
+# with the attacker first as on_declare_war writes it.
+sandbox_marked_civil_war_start():
+  if is_sandbox_mode_on() and sandbox_marked_civil_war_on():
+    set_global_flag(sandbox_usa_civil_war)
+    update_sandbox_civil_war_count()
+    CSA:
+      sandbox_log_other = $USA
+      $sandbox_log_cw_war(cw_declare, USA)
+
+
+# Remove the mark for good once the sides are at peace or one of them is gone:
+# a later war between them is an ordinary war. Sets sandbox_mcw_ended for
+# sandbox_marked_civil_war_log_end(), which runs after the recount.
+sandbox_marked_civil_war_prune():
+  sandbox_mcw_ended = 0
+  if has_global_flag(sandbox_usa_civil_war) and not sandbox_marked_civil_war_on():
+    clr_global_flag(sandbox_usa_civil_war)
+    sandbox_mcw_ended = 1
+
+
+# The cw_end line, in the scope of the side that is left (the USA when both
+# are). sandbox_log_other belongs to the caller of the recount, so keep it.
+sandbox_marked_civil_war_log_end():
+  if sandbox_mcw_ended == 1:
+    sandbox_mcw_log_other = sandbox_log_other
+    if country_exists($USA):
+      USA:
+        sandbox_log_other = $CSA
+        $sandbox_log_cw_war(cw_end, CSA)
+    elif country_exists($CSA):
+      CSA:
+        sandbox_log_other = $USA
+        $sandbox_log_cw_war(cw_end, USA)
+    sandbox_log_other = sandbox_mcw_log_other
+
+
+# Peace, capitulation and annexation hooks: recount the same day the marked war
+# ends instead of at the next weekly pulse.
+sandbox_marked_civil_war_check():
+  if has_global_flag(sandbox_usa_civil_war) and not sandbox_marked_civil_war_on():
+    update_sandbox_civil_war_count()
 
 
 # ---------------------------------------------------------------------------
 # Civil-war backing (spec .scratch/civil-war-backing, issues 01-04).
-# A major backs the side of every ongoing civil war whose ruling government
-# matches its own (the "kin side") and opposes the other side (the "rival
-# side"). The choice is recorded once, per major, in that major's own ledger
-# and cleared when the war ends. Runs weekly from the HAI census host; the
+# A major backs one side of an ongoing civil war whose ruling government matches
+# its own (the "kin side") and opposes the side that fights it (the "rival
+# side"). sandbox_cw_kin_candidate picks the side. The choice is recorded once,
+# per major, in that major's own ledger and cleared when the war ends. Runs weekly from the host country; the
 # sweep leaves original_tag_to_check unbound (see update_sandbox_civil_war_count).
 # ---------------------------------------------------------------------------
 
 
-# THIS = HAI. Fan out to every eligible AI major; each runs its own pass in
+# THIS = the host. Fan out to every eligible AI major; each runs its own pass in
 # its scope. The sweep is the frozen-choice prune: it only drops a backing
 # whose war ended (see sandbox_cw_backing_for_major).
 #
-# Human majors run the prune half only (issue 06): they enrol through the
-# `Back Kin Side` decision, so an auto-enrol here would hand them a backing
-# nobody asked for. The prune is what stops a human ledger from outliving its
-# war, so it must run for them even though the enrol must not.
+# Every other country with a ledger runs the prune half only
+# (sandbox_cw_prune_only_backer): a human, who enrols through the `Back Kin
+# Side` decision (issue 06), and an AI that is not eligible to take a side. The
+# prune is what stops a ledger from outliving its war, so it must run for them
+# even though the enrol must not. The two filters exclude each other, so no
+# country is pruned twice.
 sandbox_cw_backing_sweep():
   for m in every_country().which(sandbox_cw_backer_eligible()):
     sandbox_cw_strict = 0
     sandbox_cw_backing_for_major()
-  for m in every_country().which(sandbox_cw_human_backer()):
+  for m in every_country().which(sandbox_cw_prune_only_backer()):
     sandbox_cw_strict = 0
     sandbox_cw_backing_prune()
 
 
 # THIS = a major. Drop backings whose war ended (and their opinion), then back
-# each newly matching side once. Ledger (per major): &cw_back_kin[] /
+# one side of each war not backed yet. Ledger (per major): &cw_back_kin[] /
 # &cw_back_rival[] hold the two sides of each backed war. Normally the choice
 # is frozen: only a war end drops it. The government-change path sets
 # sandbox_cw_strict, which additionally drops a kin side the major no longer
 # matches and logs cw_withdraw.
 #
 # AI-only: the enrol half is what hands a country a backing nobody asked for,
-# so issue 06 routes human majors to sandbox_cw_backing_prune() instead and
-# leaves enrolment to the `Back Kin Side` decision.
+# so issue 06 routes humans to sandbox_cw_backing_prune() instead and leaves
+# enrolment to the `Back Kin Side` decision.
 sandbox_cw_backing_for_major():
   sandbox_cw_backing_prune()
-  # A civil-war side matching THIS major's government, not its own war, not
-  # already backed: back it. `sandbox_cw_back_enrol` holds the body, so the
-  # human decision and this loop cannot drift apart.
-  for s in every_country().which(has_civil_war()):
-    if has_same_ideology_as_PREV():
-      if not PREV->has_war_with(THIS):
-        if THIS not in PREV.&cw_back_kin[]:
-          sandbox_cw_back_enrol()
+  # The same trigger `Back Kin Side` offers from and the same
+  # `sandbox_cw_back_enrol` body, so the human and this loop cannot drift apart.
+  for s in every_country().which(sandbox_in_civil_war()):
+    if sandbox_cw_kin_candidate():
+      sandbox_cw_back_enrol()
 
 
 # THIS = a major. Keep the backings that are still live, drop the rest with
-# their two opinion modifiers. `sandbox_cw_strict` additionally drops a kin side
+# everything the enrolment gave. `sandbox_cw_strict` additionally drops a kin side
 # the major no longer matches and logs cw_withdraw - the government-change rule.
-# Human backers run this half only (issue 06): the ledger must not outlive its
-# war, but nothing here enrols a new one.
+# Humans and ineligible AI countries run this half only: the ledger must not
+# outlive its war, but nothing here enrols a new one.
 sandbox_cw_backing_prune():
   sandbox_cwb_keep[].clear()
   sandbox_cwb_keep_rival[].clear()
@@ -895,7 +1474,7 @@ sandbox_cw_backing_prune():
     &sandbox_cwb_live = 0
     if country_exists(w):
       var:w:
-        if has_civil_war():
+        if sandbox_in_civil_war():
           PREV:
             if sandbox_cw_strict == 0:
               &sandbox_cwb_live = 1
@@ -906,17 +1485,12 @@ sandbox_cw_backing_prune():
       sandbox_cwb_keep[].add(w)
       sandbox_cwb_keep_rival[].add(r)
     else:
-      if country_exists(w):
-        var:w:
-          PREV:
-            $remove_opinion_modifier(PREV, cw_back_kin)
-            if sandbox_cw_strict == 1:
-              &sandbox_cw_kin = w
-              $sandbox_log_cw_withdraw()
-      if country_exists(r):
-        var:r:
-          PREV:
-            $remove_opinion_modifier(PREV, cw_back_rival)
+      if sandbox_cw_strict == 1 and country_exists(w):
+        &sandbox_cw_kin = w
+        $sandbox_log_cw_withdraw()
+      sandbox_cw_end_kin = w
+      sandbox_cw_end_rival = r
+      sandbox_cw_back_teardown()
   &cw_back_kin[].clear()
   &cw_back_rival[].clear()
   for v, _ in sandbox_cwb_keep[]:
@@ -937,17 +1511,33 @@ sandbox_cw_back_enrol():
     PREV.&cw_back_kin[].add(THIS)
     PREV.&sandbox_cw_kin = THIS
     PREV.&sandbox_cw_rival = 0
+    # The rival is a side of this war that fights the kin side. A side of a
+    # listed pair takes its partner first (docs/adr/0018), a side of the marked
+    # war the other one (docs/adr/0019); the walks by original
+    # tag then override it, and the last of them overrides the first, so a side
+    # of another government group wins.
+    for every_country():
+      if sandbox_cw_pair_partner() or sandbox_marked_civil_war_opponent():
+        PREV.PREV.&sandbox_cw_rival = THIS
     for every_country_with_original_tag():
       raw original_tag_to_check = THIS
-      if has_civil_war():
-        if not has_same_ideology_as_PREV():
-          PREV.PREV.&sandbox_cw_rival = THIS
+      if has_civil_war() and has_war_with(PREV):
+        PREV.PREV.&sandbox_cw_rival = THIS
+    for every_country_with_original_tag():
+      raw original_tag_to_check = THIS
+      if has_civil_war() and has_war_with(PREV) and not has_same_ideology_as_PREV():
+        PREV.PREV.&sandbox_cw_rival = THIS
     PREV:
       $add_opinion_modifier(PREV, cw_back_kin)
-      give_military_access(PREV)
+      # Record only what this backing gives: access that is already there
+      # belongs to someone else and must survive the teardown.
+      if not gives_military_access_to(PREV):
+        give_military_access(PREV)
+        &cw_back_gave_access[].add(PREV)
       $add_ai_strategy(send_lend_lease_desire, PREV, 200)
       if has_government(fascism) or has_government(communism):
         $add_ai_strategy(send_volunteers_desire, PREV, 200)
+        &cw_back_gave_volunteers[].add(PREV)
       if country_exists(sandbox_cw_rival):
         &cw_back_rival[].add(sandbox_cw_rival)
         var:sandbox_cw_rival:
@@ -958,16 +1548,9 @@ sandbox_cw_back_enrol():
       $sandbox_log_cw_support()
 
 
-# THIS = the backer, FROM = the kin side to drop. The exact inverse of
-# sandbox_cw_back_enrol(): both ledger slots, both opinion modifiers and the
-# cw_withdraw line, found by walking the paired arrays at the same index.
-#
-# Calling convention differs from the enrol on purpose: this one runs in the
-# scope the decision's `complete_effect` already gives us (THIS = backer,
-# FROM = the picked side), while enrolment has to sit in the side's scope to
-# resolve the rival pair. The strict government-change drop in
-# sandbox_cw_backing_prune() keeps its own inline copy because it already holds
-# the index; keep the two in step.
+# THIS = the backer, FROM = the kin side to drop. Both ledger slots and the
+# cw_withdraw line, found by walking the paired arrays at the same index; the
+# rest is sandbox_cw_back_teardown().
 sandbox_cw_back_withdraw():
   sandbox_cw_pair_idx = -1
   sandbox_cw_pair_rival = 0
@@ -981,17 +1564,53 @@ sandbox_cw_back_withdraw():
     &cw_back_rival[].remove_at(sandbox_cw_pair_idx)
     &sandbox_cw_kin = FROM
     $sandbox_log_cw_withdraw()
-    $remove_opinion_modifier(FROM, cw_back_kin)
-    if country_exists(sandbox_cw_pair_rival):
-      # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
-      # and PREV is the backer, so the modifier is removed from the backer
-      # against the rival.
-      var:sandbox_cw_pair_rival:
-        PREV:
-          $remove_opinion_modifier(PREV, cw_back_rival)
+    sandbox_cw_end_kin = FROM
+    sandbox_cw_end_rival = sandbox_cw_pair_rival
+    sandbox_cw_back_teardown()
 
 
-# THIS = HAI (on_monthly host). Fan out to eligible AI majors; each supplies
+# THIS = the backer; sandbox_cw_end_kin / sandbox_cw_end_rival = the sides of
+# the backing that ends (rival 0 if it has none). The inverse of what
+# sandbox_cw_back_enrol() gives, shared by the prune and `Withdraw Backing` so
+# the two cannot drift apart; each caller drops the ledger entry and logs.
+#
+# A strategy is cancelled by adding the opposite value. Lend-lease is given by
+# every enrolment, so it is always cancelled. Access and volunteers follow the
+# records written at enrolment, never the backer's present government, and each
+# record is erased as it is used; a backing from a save older than the records
+# keeps those two.
+#
+# A kin side that no longer exists gets nothing reversed, and its records are
+# dropped: no source says whether the engine keeps a strategy aimed at an
+# annexed country.
+sandbox_cw_back_teardown():
+  if country_exists(sandbox_cw_end_kin):
+    var:sandbox_cw_end_kin:
+      # A directed relation is cancelled by the side that HAS the access, the
+      # kin side, naming the giver. Run from the backer it does nothing.
+      if THIS in PREV.&cw_back_gave_access[]:
+        $diplomatic_relation(PREV, military_access, no)
+        PREV.&cw_back_gave_access[].erase(THIS)
+      PREV:
+        $remove_opinion_modifier(PREV, cw_back_kin)
+        $add_ai_strategy(send_lend_lease_desire, PREV, -200)
+        if PREV in &cw_back_gave_volunteers[]:
+          $add_ai_strategy(send_volunteers_desire, PREV, -200)
+          &cw_back_gave_volunteers[].erase(PREV)
+  # By the stored value, whatever the branch above did. After a rebel victory
+  # the stored loser opens the winner's scope, so the tests there miss it.
+  &cw_back_gave_access[].erase(sandbox_cw_end_kin)
+  &cw_back_gave_volunteers[].erase(sandbox_cw_end_kin)
+  if country_exists(sandbox_cw_end_rival):
+    # Same hop shape as the enrolment: inside var:<rival> THIS is the rival
+    # and PREV is the backer, so the modifier is removed from the backer
+    # against the rival.
+    var:sandbox_cw_end_rival:
+      PREV:
+        $remove_opinion_modifier(PREV, cw_back_rival)
+
+
+# THIS = the host (on_monthly). Fan out to eligible AI majors; each supplies
 # its active backings. Monthly so the grant repeats while the war runs and
 # stops once the prune drops the ended war. Human majors with a ledger get the
 # same grant (issue 06) - a human backer's stockpile feeds the war it chose.
@@ -1015,7 +1634,7 @@ sandbox_cw_backing_monthly_for_major():
   for w, idx in &cw_back_kin[]:
     if country_exists(w):
       var:w:
-        if has_civil_war():
+        if sandbox_in_civil_war():
           PREV:
             $send_equipment(infantry_equipment, sandbox_cwb_amount, PREV)
 
@@ -1023,13 +1642,15 @@ sandbox_cw_backing_monthly_for_major():
 # THIS = a country whose government changed (on_government_change). A major
 # re-evaluates at once: the strict prune drops backings that no longer match
 # its new government (logging cw_withdraw), and the same pass picks up the
-# newly matching side without waiting for the weekly sweep - for an AI only.
-# A human's ledger is pruned strictly but never auto-enrolled (issue 06).
+# newly matching side without waiting for the weekly sweep - for an eligible AI
+# only. Any other ledger (a human's, issue 06, or an ineligible AI's) is pruned
+# strictly and gets no new side. Strict here even while ineligible: the later
+# weekly sweep is not, so a side that stopped matching would otherwise stay.
 sandbox_cw_backing_on_gov_change():
   if sandbox_cw_backer_eligible():
     sandbox_cw_strict = 1
     sandbox_cw_backing_for_major()
-  elif sandbox_cw_human_backer():
+  elif sandbox_cw_prune_only_backer():
     sandbox_cw_strict = 1
     sandbox_cw_backing_prune()
 
@@ -1086,13 +1707,18 @@ sandbox_delay_capped_cw_missions():
     sandbox_delay_capped_cw_missions_mod()
 
 
+# The weekly retries below log `cw_event` only for an event that does not log
+# itself. The ITA, ETH, SOV and PER events carry the line in their own
+# `immediate` (each mod's event overlay), so it is written once
+# whichever path fires them - the focus, the mission, the BoP range, or this
+# retry. The GRE and EST events do not, so their retries keep the line.
+
 # BoP on_activate fires once. If the cap skipped it, retry when a slot opens.
 sandbox_retry_ita_civil_war_fuse():
   if original_tag($ITA) and not has_civil_war() and not has_completed_focus(ITA_crush_opposition) and not has_country_flag(ITA_fascist_side_for_character_split_flag) and sandbox_ita_grand_council_total_control():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(BBA_italy_civil_war.1)
     else:
-      $sandbox_log_cw_event(BBA_italy_civil_war.1)
       country_event(BBA_italy_civil_war.1)
 
 
@@ -1101,33 +1727,36 @@ sandbox_retry_eth_civil_war_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(BBA_ethiopia_balance_of_power_events.01)
     else:
-      $sandbox_log_cw_event(BBA_ethiopia_balance_of_power_events.01)
       set_country_flag(ETH_rebellion_happened_flag)
       country_event:
         id(BBA_ethiopia_balance_of_power_events.01)
         hours(4)
 
 
+# Two fuses share the Soviet war-starter events, and the completed focus tells
+# them apart (docs/gdd/Civil Wars.md "Focus exemption"):
+# - focus completed: a focus ignition, never held back. This is a backstop for
+#   the event the focus queues; both check SOV_soviet_civil_war, so the war
+#   starts once.
+# - only SOV_civil_war_triggered_flag: the on_daily_SOV roll. It sets the flag
+#   before it fires, and the flag stops both the next roll and the focuses, so a
+#   capped roll is lost unless it is fired again here. Vanilla rolls for a human
+#   only, hence is_ai.
+# The global flags are read directly: SOV_soviet_civil_war_not_started() is also
+# false while only the roll's flag is set.
 sandbox_retry_sov_civil_war_fuse():
-  if original_tag($SOV) and SOV_soviet_civil_war_not_started() and not has_civil_war():
+  if original_tag($SOV) and is_ai(yes) and not has_civil_war() and not has_global_flag(SOV_soviet_civil_war) and not has_global_flag(SOV_soviet_civil_war_over):
     if has_completed_focus(SOV_left_opposition_coup):
-      if sandbox_civil_war_ai_blocked():
-        $sandbox_log_cw_defer(NSB_soviet_communist_civil_war.001)
-      else:
-        $sandbox_log_cw_event(NSB_soviet_communist_civil_war.001)
-        country_event(NSB_soviet_communist_civil_war.001)
+      country_event(NSB_soviet_communist_civil_war.001)
     elif has_completed_focus(SOV_coup_detat):
-      if sandbox_civil_war_ai_blocked():
-        $sandbox_log_cw_defer(NSB_soviet_communist_civil_war.003)
-      else:
-        $sandbox_log_cw_event(NSB_soviet_communist_civil_war.003)
-        country_event(NSB_soviet_communist_civil_war.003)
+      country_event(NSB_soviet_communist_civil_war.003)
     elif has_completed_focus(SOV_the_hands_do):
-      if sandbox_civil_war_ai_blocked():
-        $sandbox_log_cw_defer(NSB_Soviet_fascist_civil_war.001)
+      country_event(NSB_Soviet_fascist_civil_war.001)
+    elif has_country_flag(SOV_civil_war_triggered_flag):
+      if sandbox_civil_war_ai_blocked() and not sandbox_arc_requires_soviet_war():
+        $sandbox_log_cw_defer(NSB_soviet_civil_war_common.003)
       else:
-        $sandbox_log_cw_event(NSB_Soviet_fascist_civil_war.001)
-        country_event(NSB_Soviet_fascist_civil_war.001)
+        country_event(NSB_soviet_civil_war_common.003)
 
 
 sandbox_retry_gre_civil_war_fuse():
@@ -1144,7 +1773,6 @@ sandbox_retry_per_civil_war_fuse():
     if sandbox_civil_war_ai_blocked():
       $sandbox_log_cw_defer(PER_revolution_events.1)
     else:
-      $sandbox_log_cw_event(PER_revolution_events.1)
       country_event(PER_revolution_events.1)
 
 
@@ -1165,8 +1793,6 @@ sandbox_log_waiting_cw_fuses():
     if sandbox_civil_war_ai_blocked():
       if original_tag($AST) and sandbox_ast_veterans_fuse_ready():
         $sandbox_log_cw_defer(on_daily_AST)
-      if sandbox_jap_sfl_fuse_ready():
-        $sandbox_log_cw_defer(sfl.1)
 
 
 reset_tyranny_for_new_ruler():
@@ -1590,17 +2216,44 @@ sandbox_log_census():
   if is_sandbox_mode_on():
     if has_global_flag(sandbox_log_honor) or has_global_flag(sandbox_log_tyranny) or has_global_flag(sandbox_log_rivals):
       if is_sandbox_census_country():
-        # Issue 06 cosmetic: an empty slot prints `0` rather than `TAG:0`. The
-        # cached-string form was tried and does NOT work - the game substitutes
-        # the temporary's VALUE, not the text it holds, so `[?r0_text]` printed a
-        # float and broke all 524 census rows in the 1941 session. Keep the
-        # conditional inline.
-        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+        sandbox_log_census_line()
         if original_tag(GER):
           GER_sandbox_count_inner_circle_foci()
           # A reading of the count, not a change: the census has no before-value
           # to compare against, so it reports was == became and d=0.
           $sandbox_log_ger_inner_circle_reading(GER_inner_circle_census)
+
+
+# The census line itself. An empty rival slot holds 0, and `[?rivals^N.GetTag]`
+# on 0 prints the country's own tag, so an empty slot would read `SOV:0`. The
+# line therefore branches on each slot and prints a bare `0` for an empty one,
+# the form `.scratch/scripts/check_rival_slot_uniqueness.py` expects. The eight
+# lines differ only in the r0..r2 fields; a new census field goes into all of
+# them. A cached string cannot replace the branches: the game substitutes a
+# temporary's value, not its text, so `[?r0_text]` prints a float.
+sandbox_log_census_line():
+  if rivals[0] != 0:
+    if rivals[1] != 0:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+    else:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=0 r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=[?rivals^0.GetTag]:[?rivalry^0|.0] r1=0 r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+  else:
+    if rivals[1] != 0:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=[?rivals^1.GetTag]:[?rivalry^1|.0] r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+    else:
+      if rivals[2] != 0:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=0 r2=[?rivals^2.GetTag]:[?rivalry^2|.0] cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] census honor=[?honor|.2] hfac=[?honor_gain_monthly_factor|.2] ob=[?honor_obligation_gain|.2] tyr=[?tyranny|.2] tfac=[?tyranny_gain_monthly_factor|.2] war=[?tyranny_war_rate|.2] stab=[?tyranny_stability_rate|.2] law=[?tyranny_law_rate|.2] g=[?guaranting^num] jp=[?honor_justify_pulses] r0=0 r1=0 r2=0 cw=[?global.sandbox_civil_war_count|.0] t=[?months_elapsed] home=[?tyranny_home|.1]")
 
 
 # ---------------------------------------------------------------------------

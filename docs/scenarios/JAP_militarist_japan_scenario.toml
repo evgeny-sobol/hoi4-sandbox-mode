@@ -40,7 +40,6 @@ focuses = [
 variants = ["b"]
 focuses = [
   "JAP_ensure_temporary_peace_with_china",
-  "JAP_formalize_japan_china_manchukuo_alliance",
   "JAP_sea_greater_east_asian_co_properity_sphere",
   "JAP_hokushin_ron"
 ]

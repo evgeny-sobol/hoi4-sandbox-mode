@@ -25,6 +25,7 @@ country_event:
     name(sandbox_nazi_germany_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, nazi_germany_crisis_declined)
 
 # Ultimatum 2a (CZE): the Sudetenland.
 country_event:
@@ -186,7 +187,7 @@ country_event:
     ai_chance:
       factor(90)
     if is_in_faction(yes):
-      set_country_flag(sandbox_honor_skip_leave_faction)
+      set_country_flag(sandbox_honor_scenario_exit)
       leave_faction(yes)
     $sandbox_joiner_enroll(GER)
     $sandbox_log_sc(sc_join, nazi_germany_joined)

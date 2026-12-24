@@ -1,5 +1,5 @@
 # The Spanish Civil War is exempt from the AI civil-war cap and cooldown
-# (docs/adr/0012), but it still occupies a slot once it starts. These overlays
+# (docs/adr/0012) and takes no slot once it starts (docs/adr/0015). These overlays
 # only log the ignition; the vanilla trigger is untouched, so the war fires on
 # its own schedule.
 country_event[id = spain.1]:

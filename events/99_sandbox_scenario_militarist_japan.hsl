@@ -24,6 +24,7 @@ country_event:
     name(sandbox_militarist_japan_1_b)
     ai_chance:
       factor(15)
+    $sandbox_log_sc(sc_crisis, militarist_japan_crisis_declined)
 
 # Ultimatum 2 (CHI | SOV).
 country_event:
@@ -117,7 +118,7 @@ country_event:
     ai_chance:
       factor(90)
     if is_in_faction(yes):
-      set_country_flag(sandbox_honor_skip_leave_faction)
+      set_country_flag(sandbox_honor_scenario_exit)
       leave_faction(yes)
     $sandbox_joiner_enroll(JAP)
     $sandbox_log_sc(sc_join, militarist_japan_joined)

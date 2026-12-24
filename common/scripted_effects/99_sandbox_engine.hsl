@@ -125,8 +125,52 @@ sandbox_clear_arc_ledgers():
 sandbox_scenario_stamp_submit_threshold():
   global.&sandbox_submit_cut = THIS.num_divisions * 0.25
 
-# Monthly host-chain entry point: refresh Force assessment with sc_balance
-# telemetry enabled, then advance the scenario ladder tick.
+# The upkeep of the host country (sandbox_is_host). When the host changes, the
+# new one's pulse may fall days after the old one's, so it stays idle until a
+# week, or 31 days, have passed (no calendar month then holds two runs); the
+# same host is never held back.
+sandbox_host_weekly():
+  sandbox_host_due = 1
+  if has_variable(global.sandbox_host_week_day):
+    if not tag(var:global.sandbox_host_week_tag):
+      sandbox_host_age = global.num_days - global.sandbox_host_week_day
+      if sandbox_host_age < 7:
+        sandbox_host_due = 0
+  if sandbox_host_due == 1:
+    global.&sandbox_host_week_tag = THIS
+    global.&sandbox_host_week_day = global.num_days
+    update_sandbox_civil_war_count()
+    sandbox_cw_backing_sweep()
+    sandbox_cw_old = global.sandbox_civil_war_count
+    $sandbox_log_cw_snapshot(cw_pulse)
+
+sandbox_host_monthly():
+  sandbox_host_due = 1
+  if has_variable(global.sandbox_host_month_day):
+    if not tag(var:global.sandbox_host_month_tag):
+      sandbox_host_age = global.num_days - global.sandbox_host_month_day
+      if sandbox_host_age < 31:
+        sandbox_host_due = 0
+  if sandbox_host_due == 1:
+    global.&sandbox_host_month_tag = THIS
+    global.&sandbox_host_month_day = global.num_days
+    # HAI's own pulse has already counted this month, so the seed includes it.
+    if has_variable(global.sandbox_host_months):
+      global.&sandbox_host_months += 1
+    else:
+      sandbox_seed_host_months()
+    sandbox_civil_war_cooldown_tick()
+    sandbox_cw_backing_monthly()
+    sandbox_monthly_host_tick()
+
+# The month counter of the protracted civil war (ADR-0016). It takes over from
+# HAI's months_elapsed, in which an older save holds its start months.
+sandbox_seed_host_months():
+  if not has_variable(global.sandbox_host_months):
+    global.&sandbox_host_months = HAI.months_elapsed
+
+# Monthly entry point of the host's scenario work: refresh Force assessment
+# with sc_balance telemetry enabled, then advance the scenario ladder tick.
 sandbox_monthly_host_tick():
   fa_log_balance = 1
   sandbox_update_force_assessment()
@@ -136,7 +180,7 @@ sandbox_monthly_host_tick():
 # ADR-0013):
 # Recomputes every existing country's own_power, offensive_power, and
 # defensive_power. Runs once at on_startup (after country init and scenario
-# pick) and monthly on the HAI host chain before sandbox_scenario_tick().
+# pick) and monthly in the host country before sandbox_scenario_tick().
 sandbox_update_force_assessment():
   # Pass 1: scalar own_power for every existing country.
   for cty in every_country():

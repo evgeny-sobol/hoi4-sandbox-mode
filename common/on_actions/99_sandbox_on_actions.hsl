@@ -1,15 +1,19 @@
 # Shared on_actions skeleton (docs/gdd/Scenarios.md "Hooks and telemetry").
 # Per-mod arc hooks (generated into common/scripted_effects/99_sandbox_arc_hooks.hsl,
-# with the hand-written parts in each mod's 99_sandbox_scenarios.hsl):
+# with the hand-written parts in each mod's 99_sandbox_scenarios.hsl and
+# 99_sandbox_scenario_triggers.hsl):
 #   sandbox_arc_on_weekly()              - mod-owned extra weekly fuse retries (may be empty)
 #   sandbox_arc_wargoal_expire_hook()    - sc_goal_end per-arc tag gates
-#   sandbox_arc_tick_hosts()             - extra monthly tick hosts past USA
-#     (vanilla chain ends at USA; Rt56 appends FRA then HUN)
+#   sandbox_arc_tick_hosts (trigger)     - the mod's tail of the upkeep host
+#     chain past USA (vanilla has none; Rt56 appends FRA then HUN)
+#
+# Global upkeep runs in one host country (sandbox_is_host): HAI, else the next
+# existing one of GER, SOV, JAP, ITA, ENG, USA and the mod's tail.
 on_actions:
   on_startup:
     effect:
       HAI:
-        log("#sandbox Mode Overhaul v0.6.0")
+        log("#sandbox Mode Overhaul v0.7.0")
       if is_historical_focus_on(no):
         $HAI->set_global_flag(sandbox_mode_enabled)
         # Logging gates (docs/gdd/* "Hooks and telemetry"): each system logs only
@@ -59,9 +63,21 @@ on_actions:
         # never went through on_startup: initialise them on their first week.
         if not has_country_flag(sandbox_initialized):
           initialize_country_for_sandbox_mode()
-        # One-shot guard set by on_release_as_free; must not outlive the week.
+        # Guards for one faction exit, set by on_release_as_free and by the
+        # scenario-join events; they must not outlive the week.
         clr_country_flag(sandbox_honor_skip_leave_faction)
+        clr_country_flag(sandbox_honor_scenario_exit)
+        # end_puppet fires neither on_subject_free nor on_release_as_free, so a
+        # country set free by it is known only from having been a subject.
+        if is_subject(yes):
+          sandbox_honor_remember_overlord()
+        # A booked charge whose event never ran must not wait for the next exit.
+        if has_country_flag(sandbox_honor_exit_pending) and not has_country_flag(sandbox_honor_exit_fresh):
+          sandbox_honor_expire_exit()
         update_country_leader_traits()
+        sandbox_forget_ended_attacks()
+        # Ahead of the dropped obligations that the next call logs.
+        sandbox_log_subject_change()
         update_honor_gain_monthly_factor()
         update_tyranny_gain_monthly_factor()
         sandbox_delay_capped_cw_missions()
@@ -73,12 +89,9 @@ on_actions:
         sandbox_retry_est_civil_war_fuse()
         sandbox_arc_on_weekly()
         sandbox_log_waiting_cw_fuses()
-        # One rebuild + pulse per week (HAI is the sandbox flag holder).
-        if tag(HAI):
-          update_sandbox_civil_war_count()
-          sandbox_cw_backing_sweep()
-          sandbox_cw_old = global.sandbox_civil_war_count
-          $sandbox_log_cw_snapshot(cw_pulse)
+        # One civil-war rebuild, backing sweep and pulse per week, in the host.
+        if sandbox_is_host():
+          sandbox_host_weekly()
         # Human civil-war backing menu (issue 06): rebuilt weekly in the human's
         # own scope, so a war that started since the last rebuild is offerable.
         # The pool builder walks every country, so this is the expensive half;
@@ -120,32 +133,16 @@ on_actions:
           # and the same reason: it is a panel input, not a game state.
           sandbox_refresh_rival_candidates()
         sandbox_log_census()
-        # Scenario ladder tick (docs/gdd/Scenarios.md "Lifecycle"). on_monthly
-        # runs per country, so the tick fires in exactly one host per month:
-        # HAI is the primary host with a fallback chain through the majors.
-        if tag(HAI):
-          sandbox_civil_war_cooldown_tick()
-          sandbox_cw_backing_monthly()
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and tag(GER):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and tag(SOV):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and tag(JAP):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and tag(ITA):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and tag(ENG):
-          sandbox_monthly_host_tick()
-        elif not country_exists(HAI) and not country_exists(GER) and not country_exists(SOV) and not country_exists(JAP) and not country_exists(ITA) and not country_exists(ENG) and tag(USA):
-          sandbox_monthly_host_tick()
-        else:
-          sandbox_arc_tick_hosts()
+        # Cooldown, backing grant and scenario ladder tick (docs/gdd/Scenarios.md
+        # "Lifecycle"). on_monthly runs per country, so they run in the host only.
+        if sandbox_is_host():
+          sandbox_host_monthly()
 
   on_ruling_party_change:
     effect:
       if is_sandbox_mode_on():
         inherit_honor_on_ruling_party_change()
+        sandbox_honor_note_government_change()
 
   # Civil-war splits and ideology swaps often install a new character without
   # initialize_new_country_leader (the initialized flag copies with the tag).
@@ -155,15 +152,37 @@ on_actions:
         update_country_leader_traits()
         sandbox_cw_backing_on_gov_change()
 
+  # ROOT = winner, FROM = loser, which still exists here. After a rebel victory
+  # a stored reference to the loser reads as the winner (the cw_end line printed
+  # the winner as other=), so cw_loser names it now. The stored tag still serves
+  # cw_end when the original government wins.
+  on_civil_war_end_before_annexation:
+    effect:
+      if is_sandbox_mode_on():
+        &sandbox_cw_end_loser = FROM
+        sandbox_cw_old = global.sandbox_civil_war_count
+        sandbox_log_other = FROM
+        $sandbox_log_cw_war(cw_loser)
+
   # ROOT = winner. The rebel tag itself is initialised by the weekly guard above;
   # on_coup_succeeded is not used because its ROOT is the country the coup was
   # staged against, not the new regime.
+  # With three or more sides the hook runs for every side that is left each time
+  # one is removed, so only a side with no opponent left gets a new ruler. The
+  # engine trigger is asked, not sandbox_in_civil_war(): the marked war is a
+  # separate war and does not hold the reroll back.
   on_civil_war_end:
     effect:
       if is_sandbox_mode_on():
-        reset_honor_for_new_ruler()
+        if not sandbox_in_engine_civil_war():
+          reset_honor_for_new_ruler()
+        # Before the next weekly diff, and while the loser is still stored.
+        sandbox_release_treaties_after_rebel_victory()
         # Rebuild the same day so an ignition slot opens without waiting a week.
         sandbox_log_other = FROM
+        if sandbox_cw_end_loser != 0:
+          sandbox_log_other = sandbox_cw_end_loser
+        &sandbox_cw_end_loser = 0
         update_sandbox_civil_war_count()
         $sandbox_log_cw_war(cw_end)
         # Human backing menu (issue 06): the side that just made peace must stop
@@ -180,17 +199,27 @@ on_actions:
   on_declare_war:
     effect:
       if is_sandbox_mode_on():
+        sandbox_remember_attack()
         apply_honor_on_declare_war()
         apply_rivalry_on_declare_war()
         # Feud war spirit: a war against a Feud rival is what turns it on, and
         # the defender's own Feud rival may be the attacker, so both sides run
-        # the check.
+        # the check. The engine does not show this war yet (has_war_with is
+        # false for the pair inside this hook), so each side is told its enemy.
+        sandbox_new_enemy = FROM
         sandbox_feud_war_spirit()
+        sandbox_new_enemy = ROOT
         FROM->sandbox_feud_war_spirit()
+        sandbox_new_enemy = 0
         # Scenario ignition (docs/gdd/Scenarios.md "Lifecycle").
         sandbox_scenario_ignite()
         if has_civil_war() and FROM->has_civil_war():
           sandbox_log_other = FROM
+          # The war is not visible yet, so sandbox_in_engine_civil_war() takes
+          # these two from the list.
+          sandbox_cw_new_sides[].clear()
+          sandbox_cw_new_sides[].add(THIS)
+          sandbox_cw_new_sides[].add(FROM)
           update_sandbox_civil_war_count()
           $sandbox_log_cw_war(cw_declare)
           # Human backing menu (issue 06): a fresh civil war is offerable the
@@ -198,6 +227,7 @@ on_actions:
           # the hook - both sides already report `has_civil_war` here.
           if sandbox_cw_human_backer_eligible():
             sandbox_refresh_cw_kin_candidates()
+          sandbox_cw_new_sides[].clear()
 
   # ROOT = justifier, FROM = target. The pulse is DAILY in vanilla, so the
   # -5 of the GDD is charged once per 30 pulses against a friend, and the first
@@ -234,21 +264,87 @@ on_actions:
   on_leave_faction:
     effect:
       if is_sandbox_mode_on():
+        # One pending charge per country: a second exit settles the first before
+        # any of its data is overwritten, or drops it if it has expired.
+        if has_country_flag(sandbox_honor_exit_pending):
+          if has_country_flag(sandbox_honor_exit_fresh):
+            sandbox_honor_settle_exit()
+          else:
+            sandbox_honor_expire_exit()
+        # Read by a subject's booked charge: its overlord left this faction too.
+        set_country_flag:
+          flag(sandbox_honor_left_faction)
+          value(1)
+          days(1)
+        &sandbox_left_leader = FROM
+        # The engine calls the members of a disbanding faction first, while FROM
+        # still leads it, and the leader after them in the same hour.
+        if tag(FROM):
+          sandbox_honor_excuse_members()
+        # What the engine shows at this very call, for the diagnostic line
+        # (docs/gdd/Honor System.md "Leaving a faction").
+        probe_from = FROM
+        probe_from_leads = 0
+        if FROM->is_faction_leader(yes):
+          probe_from_leads = 1
+        probe_from_in = 0
+        if FROM->is_in_faction(yes):
+          probe_from_in = 1
+        probe_root_in = 0
+        if is_in_faction(yes):
+          probe_root_in = 1
+        probe_subject = 0
+        probe_overlord = 0
+        probe_overlord_in = 0
+        if is_subject(yes):
+          probe_subject = 1
+          OVERLORD:
+            probe_overlord = THIS
+            if is_in_faction_with(FROM):
+              probe_overlord_in = 1
+        probe_freed = 0
+        if has_country_flag(sandbox_honor_freed):
+          probe_freed = 1
+        probe_was_subject = 0
+        if has_country_flag(sandbox_honor_was_subject):
+          probe_was_subject = 1
         if has_country_flag(sandbox_honor_skip_leave_faction):
           clr_country_flag(sandbox_honor_skip_leave_faction)
-        elif is_subject_of(FROM) or FROM->has_capitulated():
-          pass
+          $sandbox_log_leave_probe(released)
+        elif has_country_flag(sandbox_honor_scenario_exit) or FROM->has_country_flag(sandbox_honor_scenario_exit):
+          # ROOT joins a scenario aggressor, or FROM does and takes its own
+          # faction down. A leading joiner keeps the flag for the calls of its
+          # members; the weekly clear removes it.
+          if not tag(FROM):
+            clr_country_flag(sandbox_honor_scenario_exit)
+          $sandbox_log_leave_probe(scenario_join)
+          $sandbox_log_leave_skip(honor_leave_skip_join)
+        elif is_subject_of(FROM):
+          $sandbox_log_leave_probe(subject)
+        elif FROM->has_capitulated():
+          $sandbox_log_leave_probe(capitulated)
+        elif tag(FROM):
+          # A leader leaving its own faction disbands it.
+          $sandbox_log_leave_probe(leader)
+          $sandbox_log_leave_skip(honor_leave_skip_leader)
         elif has_country_flag(expelled_by_leader):
           clr_country_flag(expelled_by_leader)
+          $sandbox_log_leave_probe(expelled)
           FROM:
             sandbox_log_other = ROOT
             $add_honor(-15, honor_expel_member)
-        elif FROM->has_war():
-          sandbox_log_other = FROM
-          $add_honor(-30, honor_leave_faction_war)
+        elif FROM->is_faction_leader(no):
+          # The faction is gone already, so nobody walked out on it.
+          $sandbox_log_leave_probe(dissolved)
+          $sandbox_log_leave_skip(honor_leave_skip_dissolved)
         else:
-          sandbox_log_other = FROM
-          $add_honor(-10, honor_leave_faction_peace)
+          # A member walked out, or something made it: book the charge and
+          # decide an hour later.
+          if FROM->has_war():
+            $sandbox_log_leave_probe(booked_war)
+          else:
+            $sandbox_log_leave_probe(booked_peace)
+          sandbox_honor_book_exit()
 
   # ROOT = joining country, FROM = caller / country whose war was joined
   on_join_allies:
@@ -276,6 +372,7 @@ on_actions:
   on_puppet:
     effect:
       if is_sandbox_mode_on():
+        sandbox_log_subject_start_on_puppet()
         review_rivals()
         FROM->review_rivals()
 
@@ -284,12 +381,14 @@ on_actions:
     effect:
       if is_sandbox_mode_on():
         clear_annexed_from_rivals()
+        sandbox_marked_civil_war_check()
 
   # ROOT is capitulated country, FROM is winner
   on_capitulation:
     effect:
       if is_sandbox_mode_on():
         apply_rivalry_on_capitulation()
+        sandbox_marked_civil_war_check()
         # The war is over for us: the Feud spirit has to go the same hour.
         sandbox_feud_war_spirit()
 
@@ -299,6 +398,30 @@ on_actions:
     effect:
       if is_sandbox_mode_on():
         sandbox_feud_war_spirit()
+        sandbox_marked_civil_war_check()
+
+  # ROOT = the freed country, FROM = the previous overlord. Marks it for a day:
+  # a faction exit forced by the same script costs it no Honor. The booked charge
+  # reads the flag, so it does not matter which of the two the engine calls first.
+  on_subject_free:
+    effect:
+      if is_sandbox_mode_on():
+        set_country_flag:
+          flag(sandbox_honor_freed)
+          value(1)
+          days(1)
+
+  # ROOT = subject, FROM = overlord. Diagnostic only, decides nothing: a later run
+  # shows whether end_puppet fires it (the engine exposes no autonomy state name).
+  on_subject_autonomy_level_change:
+    effect:
+      if is_sandbox_mode_on():
+        if has_global_flag(sandbox_log_honor):
+          probe_from = FROM
+          probe_subject = 0
+          if is_subject(yes):
+            probe_subject = 1
+          log("#sandbox [GetDateText] [THIS.GetTag] honor_autonomy_probe from=[?probe_from.GetTag] subject=[?probe_subject|.0] autonomy_ratio=[?autonomy_ratio|.2] t=[?months_elapsed]")
 
   # ROOT = released nation, FROM = releaser
   on_release_as_free:

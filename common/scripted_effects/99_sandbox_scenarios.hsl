@@ -2,7 +2,10 @@
 # once at on_startup in HAI scope; the ladder tick runs monthly.
 # State (globals, all 0 until picked):
 #   sandbox_scenario: 0 none, 1 nazi_germany, 2 fascist_italy, 3 militarist_japan, 4 soviet_west,
-#     5 napoleonic_france, 6 monarchical_great_britain
+#     5 napoleonic_france, 6 monarchical_great_britain, 8 sanation_revanchism, 9 balkan_dominance,
+#     10 habsburg_restoration, 11 pahlavi_imperium, 12 communist_america,
+#     13 ottoman_restoration, 14 estado_novo, 15 nationalist_china, 16 kaiser_germany,
+#     17 romanov_russia, 18 communist_france, 19 communist_britain
 #   sandbox_scenario_phase: 0 smolder, 1 crises, 2 peak, 3 ended
 #   sandbox_scenario_pin: 0 random, 1 pinned to the picked arc
 #   sandbox_derailed_arcs[]: ids that derailed this session
@@ -24,16 +27,36 @@ sandbox_set_targets():
     gen_napoleonic_france_scenario_set_targets()
   if global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_set_targets()
+  if global.sandbox_scenario == 8:
+    gen_sanation_revanchism_scenario_set_targets()
+  if global.sandbox_scenario == 9:
+    gen_balkan_dominance_scenario_set_targets()
+  if global.sandbox_scenario == 10:
+    gen_habsburg_restoration_scenario_set_targets()
+  if global.sandbox_scenario == 11:
+    gen_pahlavi_imperium_scenario_set_targets()
+  if global.sandbox_scenario == 12:
+    gen_communist_america_scenario_set_targets()
+  if global.sandbox_scenario == 13:
+    gen_ottoman_restoration_scenario_set_targets()
+  if global.sandbox_scenario == 14:
+    gen_estado_novo_scenario_set_targets()
+  if global.sandbox_scenario == 15:
+    gen_nationalist_china_scenario_set_targets()
+  if global.sandbox_scenario == 16:
+    gen_kaiser_germany_scenario_set_targets()
+  if global.sandbox_scenario == 17:
+    gen_romanov_russia_scenario_set_targets()
+  if global.sandbox_scenario == 18:
+    gen_communist_france_scenario_set_targets()
+  if global.sandbox_scenario == 19:
+    gen_communist_britain_scenario_set_targets()
 
 # Hand-written arc hooks for the shared on_actions skeleton. The two
 # generated hooks (wargoal_expire / justify) live in
-# common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all
-# four unconditionally, so both must exist even when empty.
+# common/scripted_effects/99_sandbox_arc_hooks.hsl. The skeleton calls all of
+# them unconditionally, so each must exist even when empty.
 sandbox_arc_on_weekly():
-  pass
-
-# The vanilla tick chain ends at USA; this mod has no extra host.
-sandbox_arc_tick_hosts():
   pass
 
 # Mod-specific mission ids for the shared weekly cap delay. The core loop
@@ -51,6 +74,18 @@ sandbox_pick_scenario():
   gen_soviet_west_scenario_pin()
   gen_napoleonic_france_scenario_pin()
   gen_monarchical_great_britain_scenario_pin()
+  gen_sanation_revanchism_scenario_pin()
+  gen_balkan_dominance_scenario_pin()
+  gen_habsburg_restoration_scenario_pin()
+  gen_pahlavi_imperium_scenario_pin()
+  gen_communist_america_scenario_pin()
+  gen_ottoman_restoration_scenario_pin()
+  gen_estado_novo_scenario_pin()
+  gen_nationalist_china_scenario_pin()
+  gen_kaiser_germany_scenario_pin()
+  gen_romanov_russia_scenario_pin()
+  gen_communist_france_scenario_pin()
+  gen_communist_britain_scenario_pin()
   if global.sandbox_scenario_pin == 0:
     # Random pick (default): equal roll over eligible arcs (aggressor exists
     # and is AI-run; ADR-0009).
@@ -62,6 +97,18 @@ sandbox_pick_scenario():
     gen_soviet_west_scenario_eligible()
     gen_napoleonic_france_scenario_eligible()
     gen_monarchical_great_britain_scenario_eligible()
+    gen_sanation_revanchism_scenario_eligible()
+    gen_balkan_dominance_scenario_eligible()
+    gen_habsburg_restoration_scenario_eligible()
+    gen_pahlavi_imperium_scenario_eligible()
+    gen_communist_america_scenario_eligible()
+    gen_ottoman_restoration_scenario_eligible()
+    gen_estado_novo_scenario_eligible()
+    gen_nationalist_china_scenario_eligible()
+    gen_kaiser_germany_scenario_eligible()
+    gen_romanov_russia_scenario_eligible()
+    gen_communist_france_scenario_eligible()
+    gen_communist_britain_scenario_eligible()
     if eligible[].size() == 0:
       global.&sandbox_scenario = 0
     else:
@@ -87,6 +134,18 @@ sandbox_pick_scenario():
   gen_soviet_west_scenario_roll_variant()
   gen_napoleonic_france_scenario_roll_variant()
   gen_monarchical_great_britain_scenario_roll_variant()
+  gen_sanation_revanchism_scenario_roll_variant()
+  gen_balkan_dominance_scenario_roll_variant()
+  gen_habsburg_restoration_scenario_roll_variant()
+  gen_pahlavi_imperium_scenario_roll_variant()
+  gen_communist_america_scenario_roll_variant()
+  gen_ottoman_restoration_scenario_roll_variant()
+  gen_estado_novo_scenario_roll_variant()
+  gen_nationalist_china_scenario_roll_variant()
+  gen_kaiser_germany_scenario_roll_variant()
+  gen_romanov_russia_scenario_roll_variant()
+  gen_communist_france_scenario_roll_variant()
+  gen_communist_britain_scenario_roll_variant()
   sandbox_set_targets()
   sandbox_seed_actors()
   gen_nazi_germany_scenario_pick_log()
@@ -95,6 +154,18 @@ sandbox_pick_scenario():
   gen_soviet_west_scenario_pick_log()
   gen_napoleonic_france_scenario_pick_log()
   gen_monarchical_great_britain_scenario_pick_log()
+  gen_sanation_revanchism_scenario_pick_log()
+  gen_balkan_dominance_scenario_pick_log()
+  gen_habsburg_restoration_scenario_pick_log()
+  gen_pahlavi_imperium_scenario_pick_log()
+  gen_communist_america_scenario_pick_log()
+  gen_ottoman_restoration_scenario_pick_log()
+  gen_estado_novo_scenario_pick_log()
+  gen_nationalist_china_scenario_pick_log()
+  gen_kaiser_germany_scenario_pick_log()
+  gen_romanov_russia_scenario_pick_log()
+  gen_communist_france_scenario_pick_log()
+  gen_communist_britain_scenario_pick_log()
   $sandbox_log_sc(sc_phase, smolder)
   sandbox_scenario_log_variant()
 
@@ -107,34 +178,68 @@ sandbox_scenario_log_variant():
   gen_soviet_west_scenario_log_variant()
   gen_napoleonic_france_scenario_log_variant()
   gen_monarchical_great_britain_scenario_log_variant()
+  gen_sanation_revanchism_scenario_log_variant()
+  gen_balkan_dominance_scenario_log_variant()
+  gen_habsburg_restoration_scenario_log_variant()
+  gen_pahlavi_imperium_scenario_log_variant()
+  gen_communist_america_scenario_log_variant()
+  gen_ottoman_restoration_scenario_log_variant()
+  gen_estado_novo_scenario_log_variant()
+  gen_nationalist_china_scenario_log_variant()
+  gen_kaiser_germany_scenario_log_variant()
+  gen_romanov_russia_scenario_log_variant()
+  gen_communist_france_scenario_log_variant()
+  gen_communist_britain_scenario_log_variant()
 
 # docs/gdd/Scenarios.md "Selection": repick after a derail on random.
-# Eligibility matches the generated pick: the aggressor must exist, be run by the
-# AI (ADR-0009), and not already be at war with ANY declared target of any
-# variant (issue 04). Strict on purpose: the director would rather keep a
-# half-spent arc out of the pool than hand the session a war it did not ignite.
-# A skipped arc is not appended to sandbox_derailed_arcs[], so it returns to the
-# pool on a later repick.
+# Each arc with a spec is offered by its generated gen_<arc>_eligible(), the
+# same gate as the first pick: the aggressor exists, is run by the AI
+# (ADR-0009), is not at war with any declared target of any variant (issue 04),
+# owns the DLC, and its path is not closed (CONTEXT.md). Only the derail ledger
+# is added here. An arc skipped by the gate is not appended to
+# sandbox_derailed_arcs[], so it returns to the pool on a later repick.
 sandbox_scenario_maybe_repick():
   if global.sandbox_scenario_pin == 0:
     global.&sandbox_derailed_arcs[].add(global.sandbox_scenario)
     for every_country():
       &scenario_enemies[].clear()
     eligible[].clear()
-    if country_exists(GER) and GER->is_ai(yes) and 1 not in global.sandbox_derailed_arcs[] and not GER->has_war_with(CZE) and not GER->has_war_with(POL) and not GER->has_war_with(FRA) and not GER->has_war_with(ENG):
-      eligible[].add(1)
-    if country_exists(ITA) and ITA->is_ai(yes) and 2 not in global.sandbox_derailed_arcs[] and not ITA->has_war_with(ENG) and not ITA->has_war_with(FRA) and not ITA->has_war_with(YUG) and not ITA->has_war_with(SWI):
-      eligible[].add(2)
-    if country_exists(JAP) and JAP->is_ai(yes) and 3 not in global.sandbox_derailed_arcs[] and not JAP->has_war_with(CHI) and not JAP->has_war_with(AST) and not JAP->has_war_with(SOV) and not JAP->has_war_with(MON):
-      eligible[].add(3)
-    if country_exists(SOV) and SOV->is_ai(yes) and 4 not in global.sandbox_derailed_arcs[] and not SOV->has_war_with(EST) and not SOV->has_war_with(LAT) and not SOV->has_war_with(LIT) and not SOV->has_war_with(POL) and not SOV->has_war_with(ROM):
-      eligible[].add(4)
-    if country_exists(FRA) and FRA->is_ai(yes) and 5 not in global.sandbox_derailed_arcs[] and not FRA->has_war_with(BEL) and not FRA->has_war_with(HOL) and not FRA->has_war_with(LUX):
-      eligible[].add(5)
-    if country_exists(ENG) and ENG->is_ai(yes) and 6 not in global.sandbox_derailed_arcs[] and not ENG->has_war_with(ITA) and not ENG->has_war_with(IRE) and not ENG->has_war_with(JAP) and not ENG->has_war_with(SOV) and not ENG->has_war_with(USA):
-      eligible[].add(6)
-    if country_exists(USA) and USA->is_ai(yes) and 7 not in global.sandbox_derailed_arcs[] and not USA->has_war_with(CAN) and not USA->has_war_with(MEX):
-      eligible[].add(7)
+    if 1 not in global.sandbox_derailed_arcs[]:
+      gen_nazi_germany_scenario_eligible()
+    if 2 not in global.sandbox_derailed_arcs[]:
+      gen_fascist_italy_scenario_eligible()
+    if 3 not in global.sandbox_derailed_arcs[]:
+      gen_militarist_japan_scenario_eligible()
+    if 4 not in global.sandbox_derailed_arcs[]:
+      gen_soviet_west_scenario_eligible()
+    if 5 not in global.sandbox_derailed_arcs[]:
+      gen_napoleonic_france_scenario_eligible()
+    if 6 not in global.sandbox_derailed_arcs[]:
+      gen_monarchical_great_britain_scenario_eligible()
+    if 8 not in global.sandbox_derailed_arcs[]:
+      gen_sanation_revanchism_scenario_eligible()
+    if 9 not in global.sandbox_derailed_arcs[]:
+      gen_balkan_dominance_scenario_eligible()
+    if 10 not in global.sandbox_derailed_arcs[]:
+      gen_habsburg_restoration_scenario_eligible()
+    if 11 not in global.sandbox_derailed_arcs[]:
+      gen_pahlavi_imperium_scenario_eligible()
+    if 12 not in global.sandbox_derailed_arcs[]:
+      gen_communist_america_scenario_eligible()
+    if 13 not in global.sandbox_derailed_arcs[]:
+      gen_ottoman_restoration_scenario_eligible()
+    if 14 not in global.sandbox_derailed_arcs[]:
+      gen_estado_novo_scenario_eligible()
+    if 15 not in global.sandbox_derailed_arcs[]:
+      gen_nationalist_china_scenario_eligible()
+    if 16 not in global.sandbox_derailed_arcs[]:
+      gen_kaiser_germany_scenario_eligible()
+    if 17 not in global.sandbox_derailed_arcs[]:
+      gen_romanov_russia_scenario_eligible()
+    if 18 not in global.sandbox_derailed_arcs[]:
+      gen_communist_france_scenario_eligible()
+    if 19 not in global.sandbox_derailed_arcs[]:
+      gen_communist_britain_scenario_eligible()
     if eligible[].size() == 0:
       # Issue 32: a none_eligible repick is only sane when every aggressor is
       # really gone or already derailed. Record the inputs so the next
@@ -175,6 +280,18 @@ sandbox_scenario_maybe_repick():
       gen_soviet_west_scenario_roll_variant()
       gen_napoleonic_france_scenario_roll_variant()
       gen_monarchical_great_britain_scenario_roll_variant()
+      gen_sanation_revanchism_scenario_roll_variant()
+      gen_balkan_dominance_scenario_roll_variant()
+      gen_habsburg_restoration_scenario_roll_variant()
+      gen_pahlavi_imperium_scenario_roll_variant()
+      gen_communist_america_scenario_roll_variant()
+      gen_ottoman_restoration_scenario_roll_variant()
+      gen_estado_novo_scenario_roll_variant()
+      gen_nationalist_china_scenario_roll_variant()
+      gen_kaiser_germany_scenario_roll_variant()
+      gen_romanov_russia_scenario_roll_variant()
+      gen_communist_france_scenario_roll_variant()
+      gen_communist_britain_scenario_roll_variant()
       sandbox_set_targets()
       sandbox_seed_actors()
       if global.sandbox_scenario == 1:
@@ -195,6 +312,42 @@ sandbox_scenario_maybe_repick():
       if global.sandbox_scenario == 6:
         $sandbox_log_sc(sc_repick, monarchical_great_britain)
         $sandbox_log_sc(sc_pick, monarchical_great_britain)
+      if global.sandbox_scenario == 8:
+        $sandbox_log_sc(sc_repick, sanation_revanchism)
+        $sandbox_log_sc(sc_pick, sanation_revanchism)
+      if global.sandbox_scenario == 9:
+        $sandbox_log_sc(sc_repick, balkan_dominance)
+        $sandbox_log_sc(sc_pick, balkan_dominance)
+      if global.sandbox_scenario == 10:
+        $sandbox_log_sc(sc_repick, habsburg_restoration)
+        $sandbox_log_sc(sc_pick, habsburg_restoration)
+      if global.sandbox_scenario == 11:
+        $sandbox_log_sc(sc_repick, pahlavi_imperium)
+        $sandbox_log_sc(sc_pick, pahlavi_imperium)
+      if global.sandbox_scenario == 12:
+        $sandbox_log_sc(sc_repick, communist_america)
+        $sandbox_log_sc(sc_pick, communist_america)
+      if global.sandbox_scenario == 13:
+        $sandbox_log_sc(sc_repick, ottoman_restoration)
+        $sandbox_log_sc(sc_pick, ottoman_restoration)
+      if global.sandbox_scenario == 14:
+        $sandbox_log_sc(sc_repick, estado_novo)
+        $sandbox_log_sc(sc_pick, estado_novo)
+      if global.sandbox_scenario == 15:
+        $sandbox_log_sc(sc_repick, nationalist_china)
+        $sandbox_log_sc(sc_pick, nationalist_china)
+      if global.sandbox_scenario == 16:
+        $sandbox_log_sc(sc_repick, kaiser_germany)
+        $sandbox_log_sc(sc_pick, kaiser_germany)
+      if global.sandbox_scenario == 17:
+        $sandbox_log_sc(sc_repick, romanov_russia)
+        $sandbox_log_sc(sc_pick, romanov_russia)
+      if global.sandbox_scenario == 18:
+        $sandbox_log_sc(sc_repick, communist_france)
+        $sandbox_log_sc(sc_pick, communist_france)
+      if global.sandbox_scenario == 19:
+        $sandbox_log_sc(sc_repick, communist_britain)
+        $sandbox_log_sc(sc_pick, communist_britain)
       $sandbox_log_sc(sc_phase, smolder)
       sandbox_scenario_log_variant()
 
@@ -214,6 +367,30 @@ sandbox_seed_actors():
     gen_napoleonic_france_scenario_seed()
   if global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_seed()
+  if global.sandbox_scenario == 8:
+    gen_sanation_revanchism_scenario_seed()
+  if global.sandbox_scenario == 9:
+    gen_balkan_dominance_scenario_seed()
+  if global.sandbox_scenario == 10:
+    gen_habsburg_restoration_scenario_seed()
+  if global.sandbox_scenario == 11:
+    gen_pahlavi_imperium_scenario_seed()
+  if global.sandbox_scenario == 12:
+    gen_communist_america_scenario_seed()
+  if global.sandbox_scenario == 13:
+    gen_ottoman_restoration_scenario_seed()
+  if global.sandbox_scenario == 14:
+    gen_estado_novo_scenario_seed()
+  if global.sandbox_scenario == 15:
+    gen_nationalist_china_scenario_seed()
+  if global.sandbox_scenario == 16:
+    gen_kaiser_germany_scenario_seed()
+  if global.sandbox_scenario == 17:
+    gen_romanov_russia_scenario_seed()
+  if global.sandbox_scenario == 18:
+    gen_communist_france_scenario_seed()
+  if global.sandbox_scenario == 19:
+    gen_communist_britain_scenario_seed()
 
 # Runs in the aggressor's scope. Each live target slot is seeded as a
 # rival and both sides record scenario_enemies[]. Body lives in the shared
@@ -238,7 +415,12 @@ sandbox_scenario_tick():
     phase_at_tick_start = global.sandbox_scenario_phase
     sandbox_scenario_check_ignite_by_war()
     sandbox_scenario_check_appeasement()
+    phase_before_derail = global.sandbox_scenario_phase
     sandbox_scenario_check_derail()
+    # A derail takes back a flag the pick granted to an aggressor that never
+    # started the path it unlocks; ignition and appeasement keep it.
+    if phase_before_derail < 3 and global.sandbox_scenario_phase == 3:
+      gen_scenario_release_grants()
     # Two ways an arc can be over on entry: it ended during this tick (both
     # paths, derail or ignition), or it ignited from on_declare_war an hour
     # earlier and left the pending flag behind. A pinned session is handled by
@@ -256,6 +438,18 @@ sandbox_scenario_tick():
   gen_soviet_west_scenario_tick()
   gen_napoleonic_france_scenario_tick()
   gen_monarchical_great_britain_scenario_tick()
+  gen_sanation_revanchism_scenario_tick()
+  gen_balkan_dominance_scenario_tick()
+  gen_habsburg_restoration_scenario_tick()
+  gen_pahlavi_imperium_scenario_tick()
+  gen_communist_america_scenario_tick()
+  gen_ottoman_restoration_scenario_tick()
+  gen_estado_novo_scenario_tick()
+  gen_nationalist_china_scenario_tick()
+  gen_kaiser_germany_scenario_tick()
+  gen_romanov_russia_scenario_tick()
+  gen_communist_france_scenario_tick()
+  gen_communist_britain_scenario_tick()
   sandbox_scenario_s7_telemetry()
 
 # Shared join-2.0 helper: industry snapshot for the scorer. Body lives in
@@ -705,6 +899,854 @@ sandbox_fire_monarchical_great_britain_peak():
         id(sandbox_news.12)
       sandbox_select_monarchical_great_britain_joiners()
 
+# Crises phase for sanation_revanchism: provocation lands on the
+# aggressor's desk. The variant picks the frontier: A presses Kaunas, B
+# presses Prague, so a variant whose own lead target is gone raises no
+# crisis instead of the other variant's. The world broadcast rides the
+# rung and fires once either way.
+sandbox_fire_sanation_revanchism_crises():
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase == 1:
+    POL:
+      if global.sandbox_target_variant == 0 and country_exists(LIT) and not POL->has_war_with(LIT):
+        country_event:
+          id(sandbox_sanation_revanchism.1)
+      elif global.sandbox_target_variant != 0 and country_exists(CZE) and not POL->has_war_with(CZE):
+        country_event:
+          id(sandbox_sanation_revanchism.1)
+      news_event:
+        id(sandbox_news.19)
+
+# Peak phase for sanation_revanchism: ultimatums to the chosen targets,
+# then join offers. Lithuania takes the same note in both variants.
+sandbox_fire_sanation_revanchism_peak():
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    POL:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(LIT):
+        LIT:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, lit_gone)
+      if country_exists(LIT) and not POL->has_war_with(LIT):
+        LIT:
+          country_event:
+            id(sandbox_sanation_revanchism.2)
+      if country_exists(LAT):
+        LAT:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, lat_gone)
+      if country_exists(LAT) and not POL->has_war_with(LAT):
+        LAT:
+          country_event:
+            id(sandbox_sanation_revanchism.3)
+      if country_exists(EST):
+        EST:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, est_gone)
+      if country_exists(EST) and not POL->has_war_with(EST):
+        EST:
+          country_event:
+            id(sandbox_sanation_revanchism.5)
+    else:
+      if country_exists(CZE):
+        CZE:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, cze_gone)
+      if country_exists(CZE) and not POL->has_war_with(CZE):
+        CZE:
+          country_event:
+            id(sandbox_sanation_revanchism.6)
+      if country_exists(LIT):
+        LIT:
+          $sandbox_log_target_status(POL)
+      else:
+        POL:
+          $sandbox_log_sc(sc_target, lit_gone)
+      if country_exists(LIT) and not POL->has_war_with(LIT):
+        LIT:
+          country_event:
+            id(sandbox_sanation_revanchism.2)
+    POL:
+      news_event:
+        id(sandbox_news.20)
+      sandbox_select_sanation_revanchism_joiners()
+
+# Crises phase for balkan_dominance: provocation lands on the aggressor's
+# desk. The variant picks the frontier: A presses Sofia, B presses Athens,
+# so a variant whose own lead target is gone raises no crisis instead of
+# the other variant's. The world broadcast rides the rung and fires once
+# either way.
+sandbox_fire_balkan_dominance_crises():
+  if global.sandbox_scenario == 9 and global.sandbox_scenario_phase == 1:
+    ROM:
+      if global.sandbox_target_variant == 0 and country_exists(BUL) and not ROM->has_war_with(BUL):
+        country_event:
+          id(sandbox_balkan_dominance.1)
+      elif global.sandbox_target_variant != 0 and country_exists(GRE) and not ROM->has_war_with(GRE):
+        country_event:
+          id(sandbox_balkan_dominance.1)
+      news_event:
+        id(sandbox_news.22)
+
+# Peak phase for balkan_dominance: ultimatums to the chosen targets, then
+# join offers. Bulgaria takes the same note in both variants.
+sandbox_fire_balkan_dominance_peak():
+  if global.sandbox_scenario == 9 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    ROM:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(BUL):
+        BUL:
+          $sandbox_log_target_status(ROM)
+      else:
+        ROM:
+          $sandbox_log_sc(sc_target, bul_gone)
+      if country_exists(BUL) and not ROM->has_war_with(BUL):
+        BUL:
+          country_event:
+            id(sandbox_balkan_dominance.2)
+      if country_exists(HUN):
+        HUN:
+          $sandbox_log_target_status(ROM)
+      else:
+        ROM:
+          $sandbox_log_sc(sc_target, hun_gone)
+      if country_exists(HUN) and not ROM->has_war_with(HUN):
+        HUN:
+          country_event:
+            id(sandbox_balkan_dominance.3)
+    else:
+      if country_exists(BUL):
+        BUL:
+          $sandbox_log_target_status(ROM)
+      else:
+        ROM:
+          $sandbox_log_sc(sc_target, bul_gone)
+      if country_exists(BUL) and not ROM->has_war_with(BUL):
+        BUL:
+          country_event:
+            id(sandbox_balkan_dominance.2)
+      if country_exists(GRE):
+        GRE:
+          $sandbox_log_target_status(ROM)
+      else:
+        ROM:
+          $sandbox_log_sc(sc_target, gre_gone)
+      if country_exists(GRE) and not ROM->has_war_with(GRE):
+        GRE:
+          country_event:
+            id(sandbox_balkan_dominance.6)
+      if country_exists(TUR):
+        TUR:
+          $sandbox_log_target_status(ROM)
+      else:
+        ROM:
+          $sandbox_log_sc(sc_target, tur_gone)
+      if country_exists(TUR) and not ROM->has_war_with(TUR):
+        TUR:
+          country_event:
+            id(sandbox_balkan_dominance.5)
+    ROM:
+      news_event:
+        id(sandbox_news.23)
+      sandbox_select_balkan_dominance_joiners()
+
+# Crises phase for habsburg_restoration: provocation lands on the
+# aggressor's desk. Austria is the object in every variant, so the crisis
+# always presses Vienna; the world broadcast rides the rung and fires
+# once either way.
+sandbox_fire_habsburg_restoration_crises():
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase == 1:
+    HUN:
+      if country_exists(AUS) and not HUN->has_war_with(AUS):
+        country_event:
+          id(sandbox_habsburg_restoration.1)
+      news_event:
+        id(sandbox_news.25)
+
+# Peak phase for habsburg_restoration: ultimatums to the chosen targets,
+# then join offers. Austria takes the same note in both variants.
+sandbox_fire_habsburg_restoration_peak():
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    HUN:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(AUS):
+        AUS:
+          $sandbox_log_target_status(HUN)
+      else:
+        HUN:
+          $sandbox_log_sc(sc_target, aus_gone)
+      if country_exists(AUS) and not HUN->has_war_with(AUS):
+        AUS:
+          country_event:
+            id(sandbox_habsburg_restoration.2)
+    else:
+      if country_exists(AUS):
+        AUS:
+          $sandbox_log_target_status(HUN)
+      else:
+        HUN:
+          $sandbox_log_sc(sc_target, aus_gone)
+      if country_exists(AUS) and not HUN->has_war_with(AUS):
+        AUS:
+          country_event:
+            id(sandbox_habsburg_restoration.2)
+      if country_exists(CZE):
+        CZE:
+          $sandbox_log_target_status(HUN)
+      else:
+        HUN:
+          $sandbox_log_sc(sc_target, cze_gone)
+      if country_exists(CZE) and not HUN->has_war_with(CZE):
+        CZE:
+          country_event:
+            id(sandbox_habsburg_restoration.6)
+    HUN:
+      news_event:
+        id(sandbox_news.26)
+      sandbox_select_habsburg_restoration_joiners()
+
+# Crises phase for pahlavi_imperium: provocation lands on the
+# aggressor's desk. Afghanistan is the object in every variant, so the
+# crisis always presses Kabul; the world broadcast rides the rung and
+# fires once either way.
+sandbox_fire_pahlavi_imperium_crises():
+  if global.sandbox_scenario == 11 and global.sandbox_scenario_phase == 1:
+    PER:
+      if country_exists(AFG) and not PER->has_war_with(AFG):
+        country_event:
+          id(sandbox_pahlavi_imperium.1)
+      news_event:
+        id(sandbox_news.28)
+
+# Peak phase for pahlavi_imperium: ultimatums to the chosen targets,
+# then join offers. Afghanistan takes the same note in both variants.
+sandbox_fire_pahlavi_imperium_peak():
+  if global.sandbox_scenario == 11 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    PER:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(AFG):
+        AFG:
+          $sandbox_log_target_status(PER)
+      else:
+        PER:
+          $sandbox_log_sc(sc_target, afg_gone)
+      if country_exists(AFG) and not PER->has_war_with(AFG):
+        AFG:
+          country_event:
+            id(sandbox_pahlavi_imperium.2)
+    else:
+      if country_exists(AFG):
+        AFG:
+          $sandbox_log_target_status(PER)
+      else:
+        PER:
+          $sandbox_log_sc(sc_target, afg_gone)
+      if country_exists(AFG) and not PER->has_war_with(AFG):
+        AFG:
+          country_event:
+            id(sandbox_pahlavi_imperium.2)
+      if country_exists(IRQ):
+        IRQ:
+          $sandbox_log_target_status(PER)
+      else:
+        PER:
+          $sandbox_log_sc(sc_target, irq_gone)
+      if country_exists(IRQ) and not PER->has_war_with(IRQ):
+        IRQ:
+          country_event:
+            id(sandbox_pahlavi_imperium.6)
+    PER:
+      news_event:
+        id(sandbox_news.29)
+      sandbox_select_pahlavi_imperium_joiners()
+
+# Crises phase for communist_america: provocation lands on the
+# aggressor's desk. The variant picks the ocean: A presses London,
+# B presses Tokyo, so a variant whose own lead target is gone raises
+# no crisis instead of the other variant's. The world broadcast rides
+# the rung and fires once either way.
+sandbox_fire_communist_america_crises():
+  if global.sandbox_scenario == 12 and global.sandbox_scenario_phase == 1:
+    USA:
+      if global.sandbox_target_variant == 0 and country_exists(ENG) and not USA->has_war_with(ENG):
+        country_event:
+          id(sandbox_communist_america.1)
+      elif global.sandbox_target_variant != 0 and country_exists(JAP) and not USA->has_war_with(JAP):
+        country_event:
+          id(sandbox_communist_america.1)
+      news_event:
+        id(sandbox_news.31)
+
+# Peak phase for communist_america: ultimatums to the chosen targets,
+# then join offers.
+sandbox_fire_communist_america_peak():
+  if global.sandbox_scenario == 12 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    USA:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(ENG):
+        ENG:
+          $sandbox_log_target_status(USA)
+      else:
+        USA:
+          $sandbox_log_sc(sc_target, eng_gone)
+      if country_exists(ENG) and not USA->has_war_with(ENG):
+        ENG:
+          country_event:
+            id(sandbox_communist_america.2)
+      if country_exists(FRA):
+        FRA:
+          $sandbox_log_target_status(USA)
+      else:
+        USA:
+          $sandbox_log_sc(sc_target, fra_gone)
+      if country_exists(FRA) and not USA->has_war_with(FRA):
+        FRA:
+          country_event:
+            id(sandbox_communist_america.3)
+    else:
+      if country_exists(JAP):
+        JAP:
+          $sandbox_log_target_status(USA)
+      else:
+        USA:
+          $sandbox_log_sc(sc_target, jap_gone)
+      if country_exists(JAP) and not USA->has_war_with(JAP):
+        JAP:
+          country_event:
+            id(sandbox_communist_america.6)
+      if country_exists(GER):
+        GER:
+          $sandbox_log_target_status(USA)
+      else:
+        USA:
+          $sandbox_log_sc(sc_target, ger_gone)
+      if country_exists(GER) and not USA->has_war_with(GER):
+        GER:
+          country_event:
+            id(sandbox_communist_america.7)
+    USA:
+      news_event:
+        id(sandbox_news.32)
+      sandbox_select_communist_america_joiners()
+
+# Crises phase for ottoman_restoration: provocation lands on the
+# aggressor's desk. Greece is the object in every variant, so the
+# crisis always presses Athens; the world broadcast rides the rung and
+# fires once either way.
+sandbox_fire_ottoman_restoration_crises():
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 1:
+    TUR:
+      if country_exists(GRE) and not TUR->has_war_with(GRE):
+        country_event:
+          id(sandbox_ottoman_restoration.1)
+      news_event:
+        id(sandbox_news.34)
+
+# Peak phase for ottoman_restoration: ultimatums to the chosen targets,
+# then join offers. Greece takes the same note in both variants.
+sandbox_fire_ottoman_restoration_peak():
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    TUR:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(GRE):
+        GRE:
+          $sandbox_log_target_status(TUR)
+      else:
+        TUR:
+          $sandbox_log_sc(sc_target, gre_gone)
+      if country_exists(GRE) and not TUR->has_war_with(GRE):
+        GRE:
+          country_event:
+            id(sandbox_ottoman_restoration.2)
+      if country_exists(IRQ):
+        IRQ:
+          $sandbox_log_target_status(TUR)
+      else:
+        TUR:
+          $sandbox_log_sc(sc_target, irq_gone)
+      if country_exists(IRQ) and not TUR->has_war_with(IRQ):
+        IRQ:
+          country_event:
+            id(sandbox_ottoman_restoration.6)
+    else:
+      if country_exists(GRE):
+        GRE:
+          $sandbox_log_target_status(TUR)
+      else:
+        TUR:
+          $sandbox_log_sc(sc_target, gre_gone)
+      if country_exists(GRE) and not TUR->has_war_with(GRE):
+        GRE:
+          country_event:
+            id(sandbox_ottoman_restoration.2)
+      if country_exists(YUG):
+        YUG:
+          $sandbox_log_target_status(TUR)
+      else:
+        TUR:
+          $sandbox_log_sc(sc_target, yug_gone)
+      if country_exists(YUG) and not TUR->has_war_with(YUG):
+        YUG:
+          country_event:
+            id(sandbox_ottoman_restoration.3)
+    TUR:
+      news_event:
+        id(sandbox_news.35)
+      sandbox_select_ottoman_restoration_joiners()
+
+# Crises phase for estado_novo: provocation lands on the aggressor's
+# desk. Bolivia is the object in every variant, so the crisis always
+# presses La Paz; the world broadcast rides the rung and fires once
+# either way.
+sandbox_fire_estado_novo_crises():
+  if global.sandbox_scenario == 14 and global.sandbox_scenario_phase == 1:
+    BRA:
+      if country_exists(BOL) and not BRA->has_war_with(BOL):
+        country_event:
+          id(sandbox_estado_novo.1)
+      news_event:
+        id(sandbox_news.37)
+
+# Peak phase for estado_novo: ultimatums to the chosen targets, then join
+# offers. Bolivia takes the same note in both variants.
+sandbox_fire_estado_novo_peak():
+  if global.sandbox_scenario == 14 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    BRA:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(BOL):
+        BOL:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, bol_gone)
+      if country_exists(BOL) and not BRA->has_war_with(BOL):
+        BOL:
+          country_event:
+            id(sandbox_estado_novo.2)
+      if country_exists(URG):
+        URG:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, urg_gone)
+      if country_exists(URG) and not BRA->has_war_with(URG):
+        URG:
+          country_event:
+            id(sandbox_estado_novo.3)
+    else:
+      if country_exists(BOL):
+        BOL:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, bol_gone)
+      if country_exists(BOL) and not BRA->has_war_with(BOL):
+        BOL:
+          country_event:
+            id(sandbox_estado_novo.2)
+      if country_exists(CHL):
+        CHL:
+          $sandbox_log_target_status(BRA)
+      else:
+        BRA:
+          $sandbox_log_sc(sc_target, chl_gone)
+      if country_exists(CHL) and not BRA->has_war_with(CHL):
+        CHL:
+          country_event:
+            id(sandbox_estado_novo.6)
+    BRA:
+      news_event:
+        id(sandbox_news.38)
+      sandbox_select_estado_novo_joiners()
+
+# Crises phase for nationalist_china: provocation lands on the
+# aggressor's desk. The variant picks the frontier: A presses Sinkiang,
+# B presses Manchuria, so a variant whose own lead target is gone
+# raises no crisis instead of the other variant's. The world broadcast
+# rides the rung and fires once either way.
+sandbox_fire_nationalist_china_crises():
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 1:
+    CHI:
+      if global.sandbox_target_variant == 0 and country_exists(SIK) and not CHI->has_war_with(SIK):
+        country_event:
+          id(sandbox_nationalist_china.1)
+      elif global.sandbox_target_variant != 0 and country_exists(MAN) and not CHI->has_war_with(MAN):
+        country_event:
+          id(sandbox_nationalist_china.1)
+      news_event:
+        id(sandbox_news.40)
+
+# Peak phase for nationalist_china: ultimatums to the chosen targets,
+# then join offers.
+sandbox_fire_nationalist_china_peak():
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    CHI:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(SIK):
+        SIK:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, sik_gone)
+      if country_exists(SIK) and not CHI->has_war_with(SIK):
+        SIK:
+          country_event:
+            id(sandbox_nationalist_china.2)
+      if country_exists(XSM):
+        XSM:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, xsm_gone)
+      if country_exists(XSM) and not CHI->has_war_with(XSM):
+        XSM:
+          country_event:
+            id(sandbox_nationalist_china.3)
+      if country_exists(TIB):
+        TIB:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, tib_gone)
+      if country_exists(TIB) and not CHI->has_war_with(TIB):
+        TIB:
+          country_event:
+            id(sandbox_nationalist_china.5)
+    else:
+      if country_exists(MAN):
+        MAN:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, man_gone)
+      if country_exists(MAN) and not CHI->has_war_with(MAN):
+        MAN:
+          country_event:
+            id(sandbox_nationalist_china.6)
+      if country_exists(JAP):
+        JAP:
+          $sandbox_log_target_status(CHI)
+      else:
+        CHI:
+          $sandbox_log_sc(sc_target, jap_gone)
+      if country_exists(JAP) and not CHI->has_war_with(JAP):
+        JAP:
+          country_event:
+            id(sandbox_nationalist_china.7)
+    CHI:
+      news_event:
+        id(sandbox_news.41)
+      sandbox_select_nationalist_china_joiners()
+
+# Crises phase for kaiser_germany: provocation lands on the aggressor's
+# desk. The variant picks the frontier: A presses Brussels, B presses
+# Warsaw, so a variant whose own lead target is gone raises no crisis
+# instead of the other variant's. The world broadcast rides the rung
+# and fires once either way.
+sandbox_fire_kaiser_germany_crises():
+  if global.sandbox_scenario == 16 and global.sandbox_scenario_phase == 1:
+    GER:
+      if global.sandbox_target_variant == 0 and country_exists(BEL) and not GER->has_war_with(BEL):
+        country_event:
+          id(sandbox_kaiser_germany.1)
+      elif global.sandbox_target_variant != 0 and country_exists(POL) and not GER->has_war_with(POL):
+        country_event:
+          id(sandbox_kaiser_germany.1)
+      news_event:
+        id(sandbox_news.43)
+
+# Peak phase for kaiser_germany: ultimatums to the chosen targets, then
+# join offers.
+sandbox_fire_kaiser_germany_peak():
+  if global.sandbox_scenario == 16 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    GER:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(BEL):
+        BEL:
+          $sandbox_log_target_status(GER)
+      else:
+        GER:
+          $sandbox_log_sc(sc_target, bel_gone)
+      if country_exists(BEL) and not GER->has_war_with(BEL):
+        BEL:
+          country_event:
+            id(sandbox_kaiser_germany.2)
+      if country_exists(LUX):
+        LUX:
+          $sandbox_log_target_status(GER)
+      else:
+        GER:
+          $sandbox_log_sc(sc_target, lux_gone)
+      if country_exists(LUX) and not GER->has_war_with(LUX):
+        LUX:
+          country_event:
+            id(sandbox_kaiser_germany.3)
+      if country_exists(FRA):
+        FRA:
+          $sandbox_log_target_status(GER)
+      else:
+        GER:
+          $sandbox_log_sc(sc_target, fra_gone)
+      if country_exists(FRA) and not GER->has_war_with(FRA):
+        FRA:
+          country_event:
+            id(sandbox_kaiser_germany.5)
+    else:
+      if country_exists(POL):
+        POL:
+          $sandbox_log_target_status(GER)
+      else:
+        GER:
+          $sandbox_log_sc(sc_target, pol_gone)
+      if country_exists(POL) and not GER->has_war_with(POL):
+        POL:
+          country_event:
+            id(sandbox_kaiser_germany.6)
+      if country_exists(SOV):
+        SOV:
+          $sandbox_log_target_status(GER)
+      else:
+        GER:
+          $sandbox_log_sc(sc_target, sov_gone)
+      if country_exists(SOV) and not GER->has_war_with(SOV):
+        SOV:
+          country_event:
+            id(sandbox_kaiser_germany.7)
+    GER:
+      news_event:
+        id(sandbox_news.44)
+      sandbox_select_kaiser_germany_joiners()
+
+# Crises phase for romanov_russia: provocation lands on the aggressor's
+# desk. The variant picks the ocean: A presses Ottawa, B presses
+# Hsinking, so a variant whose own lead target is gone raises no crisis
+# instead of the other variant's. The world broadcast rides the rung
+# and fires once either way.
+sandbox_fire_romanov_russia_crises():
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 1:
+    SOV:
+      if global.sandbox_target_variant == 0 and country_exists(CAN) and not SOV->has_war_with(CAN):
+        country_event:
+          id(sandbox_romanov_russia.1)
+      elif global.sandbox_target_variant != 0 and country_exists(MAN) and not SOV->has_war_with(MAN):
+        country_event:
+          id(sandbox_romanov_russia.1)
+      news_event:
+        id(sandbox_news.46)
+
+# Peak phase for romanov_russia: ultimatums to the chosen targets, then
+# join offers.
+sandbox_fire_romanov_russia_peak():
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    SOV:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(CAN):
+        CAN:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, can_gone)
+      if country_exists(CAN) and not SOV->has_war_with(CAN):
+        CAN:
+          country_event:
+            id(sandbox_romanov_russia.2)
+      if country_exists(USA):
+        USA:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, usa_gone)
+      if country_exists(USA) and not SOV->has_war_with(USA):
+        USA:
+          country_event:
+            id(sandbox_romanov_russia.3)
+    else:
+      if country_exists(MAN):
+        MAN:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, man_gone)
+      if country_exists(MAN) and not SOV->has_war_with(MAN):
+        MAN:
+          country_event:
+            id(sandbox_romanov_russia.6)
+      if country_exists(JAP):
+        JAP:
+          $sandbox_log_target_status(SOV)
+      else:
+        SOV:
+          $sandbox_log_sc(sc_target, jap_gone)
+      if country_exists(JAP) and not SOV->has_war_with(JAP):
+        JAP:
+          country_event:
+            id(sandbox_romanov_russia.7)
+    SOV:
+      news_event:
+        id(sandbox_news.47)
+      sandbox_select_romanov_russia_joiners()
+
+# Crises phase for communist_france: provocation lands on the
+# aggressor's desk. The variant picks the frontier: A presses London,
+# B presses Rome, so a variant whose own lead target is gone raises no
+# crisis instead of the other variant's. The world broadcast rides the
+# rung and fires once either way.
+sandbox_fire_communist_france_crises():
+  if global.sandbox_scenario == 18 and global.sandbox_scenario_phase == 1:
+    FRA:
+      if global.sandbox_target_variant == 0 and country_exists(ENG) and not FRA->has_war_with(ENG):
+        country_event:
+          id(sandbox_communist_france.1)
+      elif global.sandbox_target_variant != 0 and country_exists(ITA) and not FRA->has_war_with(ITA):
+        country_event:
+          id(sandbox_communist_france.1)
+      news_event:
+        id(sandbox_news.49)
+
+# Peak phase for communist_france: ultimatums to the chosen targets,
+# then join offers.
+sandbox_fire_communist_france_peak():
+  if global.sandbox_scenario == 18 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    FRA:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(ENG):
+        ENG:
+          $sandbox_log_target_status(FRA)
+      else:
+        FRA:
+          $sandbox_log_sc(sc_target, eng_gone)
+      if country_exists(ENG) and not FRA->has_war_with(ENG):
+        ENG:
+          country_event:
+            id(sandbox_communist_france.2)
+      if country_exists(GER):
+        GER:
+          $sandbox_log_target_status(FRA)
+      else:
+        FRA:
+          $sandbox_log_sc(sc_target, ger_gone)
+      if country_exists(GER) and not FRA->has_war_with(GER):
+        GER:
+          country_event:
+            id(sandbox_communist_france.3)
+    else:
+      if country_exists(ITA):
+        ITA:
+          $sandbox_log_target_status(FRA)
+      else:
+        FRA:
+          $sandbox_log_sc(sc_target, ita_gone)
+      if country_exists(ITA) and not FRA->has_war_with(ITA):
+        ITA:
+          country_event:
+            id(sandbox_communist_france.6)
+      if country_exists(SPR):
+        SPR:
+          $sandbox_log_target_status(FRA)
+      else:
+        FRA:
+          $sandbox_log_sc(sc_target, spr_gone)
+      if country_exists(SPR) and not FRA->has_war_with(SPR):
+        SPR:
+          country_event:
+            id(sandbox_communist_france.7)
+    FRA:
+      news_event:
+        id(sandbox_news.50)
+      sandbox_select_communist_france_joiners()
+
+# Crises phase for communist_britain: provocation lands on the
+# aggressor's desk. The variant picks the ocean: A presses Berlin,
+# B presses Washington, so a variant whose own lead target is gone
+# raises no crisis instead of the other variant's. The world broadcast
+# rides the rung and fires once either way.
+sandbox_fire_communist_britain_crises():
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase == 1:
+    ENG:
+      if global.sandbox_target_variant == 0 and country_exists(GER) and not ENG->has_war_with(GER):
+        country_event:
+          id(sandbox_communist_britain.1)
+      elif global.sandbox_target_variant != 0 and country_exists(USA) and not ENG->has_war_with(USA):
+        country_event:
+          id(sandbox_communist_britain.1)
+      news_event:
+        id(sandbox_news.52)
+
+# Peak phase for communist_britain: ultimatums to the chosen targets,
+# then join offers.
+sandbox_fire_communist_britain_peak():
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase == 2:
+    # Issue 08: the Submit weight reads this threshold, and it must be
+    # stamped before the first ultimatum goes out.
+    ENG:
+      sandbox_scenario_stamp_submit_threshold()
+    if global.sandbox_target_variant == 0:
+      if country_exists(GER):
+        GER:
+          $sandbox_log_target_status(ENG)
+      else:
+        ENG:
+          $sandbox_log_sc(sc_target, ger_gone)
+      if country_exists(GER) and not ENG->has_war_with(GER):
+        GER:
+          country_event:
+            id(sandbox_communist_britain.2)
+    else:
+      if country_exists(USA):
+        USA:
+          $sandbox_log_target_status(ENG)
+      else:
+        ENG:
+          $sandbox_log_sc(sc_target, usa_gone)
+      if country_exists(USA) and not ENG->has_war_with(USA):
+        USA:
+          country_event:
+            id(sandbox_communist_britain.6)
+    ENG:
+      news_event:
+        id(sandbox_news.53)
+      sandbox_select_communist_britain_joiners()
+
 # s7 diagnostic (read-only): monthly strength + wargoal snapshot.
 sandbox_scenario_s7_telemetry():
   if global.sandbox_scenario == 1 and global.sandbox_scenario_phase < 3:
@@ -719,6 +1761,30 @@ sandbox_scenario_s7_telemetry():
     gen_napoleonic_france_scenario_telemetry()
   if global.sandbox_scenario == 6 and global.sandbox_scenario_phase < 3:
     gen_monarchical_great_britain_scenario_telemetry()
+  if global.sandbox_scenario == 8 and global.sandbox_scenario_phase < 3:
+    gen_sanation_revanchism_scenario_telemetry()
+  if global.sandbox_scenario == 9 and global.sandbox_scenario_phase < 3:
+    gen_balkan_dominance_scenario_telemetry()
+  if global.sandbox_scenario == 10 and global.sandbox_scenario_phase < 3:
+    gen_habsburg_restoration_scenario_telemetry()
+  if global.sandbox_scenario == 11 and global.sandbox_scenario_phase < 3:
+    gen_pahlavi_imperium_scenario_telemetry()
+  if global.sandbox_scenario == 12 and global.sandbox_scenario_phase < 3:
+    gen_communist_america_scenario_telemetry()
+  if global.sandbox_scenario == 13 and global.sandbox_scenario_phase < 3:
+    gen_ottoman_restoration_scenario_telemetry()
+  if global.sandbox_scenario == 14 and global.sandbox_scenario_phase < 3:
+    gen_estado_novo_scenario_telemetry()
+  if global.sandbox_scenario == 15 and global.sandbox_scenario_phase < 3:
+    gen_nationalist_china_scenario_telemetry()
+  if global.sandbox_scenario == 16 and global.sandbox_scenario_phase < 3:
+    gen_kaiser_germany_scenario_telemetry()
+  if global.sandbox_scenario == 17 and global.sandbox_scenario_phase < 3:
+    gen_romanov_russia_scenario_telemetry()
+  if global.sandbox_scenario == 18 and global.sandbox_scenario_phase < 3:
+    gen_communist_france_scenario_telemetry()
+  if global.sandbox_scenario == 19 and global.sandbox_scenario_phase < 3:
+    gen_communist_britain_scenario_telemetry()
 
 # docs/gdd/Scenarios.md "Ultimatum stakes" (issue 08): the per-arc half of the
 # `Appeasement` resolution. `sandbox_scenario_check_appeasement()` (core) gates
@@ -760,6 +1826,54 @@ sandbox_resolve_appeasement():
     ENG:
       if $sandbox_targets_all_submitted(ENG):
         $sandbox_appease_arc(monarchical_great_britain_appeased, sandbox_news.18)
+  elif global.sandbox_scenario == 8:
+    POL:
+      if $sandbox_targets_all_submitted(POL):
+        $sandbox_appease_arc(sanation_revanchism_appeased, sandbox_news.21)
+  elif global.sandbox_scenario == 9:
+    ROM:
+      if $sandbox_targets_all_submitted(ROM):
+        $sandbox_appease_arc(balkan_dominance_appeased, sandbox_news.24)
+  elif global.sandbox_scenario == 10:
+    HUN:
+      if $sandbox_targets_all_submitted(HUN):
+        $sandbox_appease_arc(habsburg_restoration_appeased, sandbox_news.27)
+  elif global.sandbox_scenario == 11:
+    PER:
+      if $sandbox_targets_all_submitted(PER):
+        $sandbox_appease_arc(pahlavi_imperium_appeased, sandbox_news.30)
+  elif global.sandbox_scenario == 12:
+    USA:
+      if $sandbox_targets_all_submitted(USA):
+        $sandbox_appease_arc(communist_america_appeased, sandbox_news.33)
+  elif global.sandbox_scenario == 13:
+    TUR:
+      if $sandbox_targets_all_submitted(TUR):
+        $sandbox_appease_arc(ottoman_restoration_appeased, sandbox_news.36)
+  elif global.sandbox_scenario == 14:
+    BRA:
+      if $sandbox_targets_all_submitted(BRA):
+        $sandbox_appease_arc(estado_novo_appeased, sandbox_news.39)
+  elif global.sandbox_scenario == 15:
+    CHI:
+      if $sandbox_targets_all_submitted(CHI):
+        $sandbox_appease_arc(nationalist_china_appeased, sandbox_news.42)
+  elif global.sandbox_scenario == 16:
+    GER:
+      if $sandbox_targets_all_submitted(GER):
+        $sandbox_appease_arc(kaiser_germany_appeased, sandbox_news.45)
+  elif global.sandbox_scenario == 17:
+    SOV:
+      if $sandbox_targets_all_submitted(SOV):
+        $sandbox_appease_arc(romanov_russia_appeased, sandbox_news.48)
+  elif global.sandbox_scenario == 18:
+    FRA:
+      if $sandbox_targets_all_submitted(FRA):
+        $sandbox_appease_arc(communist_france_appeased, sandbox_news.51)
+  elif global.sandbox_scenario == 19:
+    ENG:
+      if $sandbox_targets_all_submitted(ENG):
+        $sandbox_appease_arc(communist_britain_appeased, sandbox_news.54)
 
 sandbox_log_scenario_success():
   # Issue 01: an arc can also ignite outside the monthly tick, from
@@ -792,6 +1906,54 @@ sandbox_log_scenario_success():
     $sandbox_log_sc(sc_ignite, monarchical_great_britain_war)
     $sandbox_log_sc(sc_success, monarchical_great_britain_war)
     $sandbox_log_sc(sc_end, monarchical_great_britain_war)
+  elif global.sandbox_scenario == 8:
+    $sandbox_log_sc(sc_ignite, sanation_revanchism_war)
+    $sandbox_log_sc(sc_success, sanation_revanchism_war)
+    $sandbox_log_sc(sc_end, sanation_revanchism_war)
+  elif global.sandbox_scenario == 9:
+    $sandbox_log_sc(sc_ignite, balkan_dominance_war)
+    $sandbox_log_sc(sc_success, balkan_dominance_war)
+    $sandbox_log_sc(sc_end, balkan_dominance_war)
+  elif global.sandbox_scenario == 10:
+    $sandbox_log_sc(sc_ignite, habsburg_restoration_war)
+    $sandbox_log_sc(sc_success, habsburg_restoration_war)
+    $sandbox_log_sc(sc_end, habsburg_restoration_war)
+  elif global.sandbox_scenario == 11:
+    $sandbox_log_sc(sc_ignite, pahlavi_imperium_war)
+    $sandbox_log_sc(sc_success, pahlavi_imperium_war)
+    $sandbox_log_sc(sc_end, pahlavi_imperium_war)
+  elif global.sandbox_scenario == 12:
+    $sandbox_log_sc(sc_ignite, communist_america_war)
+    $sandbox_log_sc(sc_success, communist_america_war)
+    $sandbox_log_sc(sc_end, communist_america_war)
+  elif global.sandbox_scenario == 13:
+    $sandbox_log_sc(sc_ignite, ottoman_restoration_war)
+    $sandbox_log_sc(sc_success, ottoman_restoration_war)
+    $sandbox_log_sc(sc_end, ottoman_restoration_war)
+  elif global.sandbox_scenario == 14:
+    $sandbox_log_sc(sc_ignite, estado_novo_war)
+    $sandbox_log_sc(sc_success, estado_novo_war)
+    $sandbox_log_sc(sc_end, estado_novo_war)
+  elif global.sandbox_scenario == 15:
+    $sandbox_log_sc(sc_ignite, nationalist_china_war)
+    $sandbox_log_sc(sc_success, nationalist_china_war)
+    $sandbox_log_sc(sc_end, nationalist_china_war)
+  elif global.sandbox_scenario == 16:
+    $sandbox_log_sc(sc_ignite, kaiser_germany_war)
+    $sandbox_log_sc(sc_success, kaiser_germany_war)
+    $sandbox_log_sc(sc_end, kaiser_germany_war)
+  elif global.sandbox_scenario == 17:
+    $sandbox_log_sc(sc_ignite, romanov_russia_war)
+    $sandbox_log_sc(sc_success, romanov_russia_war)
+    $sandbox_log_sc(sc_end, romanov_russia_war)
+  elif global.sandbox_scenario == 18:
+    $sandbox_log_sc(sc_ignite, communist_france_war)
+    $sandbox_log_sc(sc_success, communist_france_war)
+    $sandbox_log_sc(sc_end, communist_france_war)
+  elif global.sandbox_scenario == 19:
+    $sandbox_log_sc(sc_ignite, communist_britain_war)
+    $sandbox_log_sc(sc_success, communist_britain_war)
+    $sandbox_log_sc(sc_end, communist_britain_war)
 
 # docs/gdd/Scenarios.md "Lifecycle": any war between declared scenario
 # enemies ignites the arc (symmetric). Two paths share the log table:
@@ -819,6 +1981,42 @@ sandbox_scenario_check_ignite_by_war():
     elif global.sandbox_scenario == 6:
       ENG:
         sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 8:
+      POL:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 9:
+      ROM:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 10:
+      HUN:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 11:
+      PER:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 12:
+      USA:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 13:
+      TUR:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 14:
+      BRA:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 15:
+      CHI:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 16:
+      GER:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 17:
+      SOV:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 18:
+      FRA:
+        sandbox_ignite_if_at_war()
+    elif global.sandbox_scenario == 19:
+      ENG:
+        sandbox_ignite_if_at_war()
 
 # docs/gdd/Scenarios.md "Lifecycle": an aggressor stuck in a civil war
 # cannot prosecute its arc, so the director derails after 12 months of it.
@@ -840,6 +2038,42 @@ sandbox_scenario_check_civil_war_derail():
       FRA:
         $sandbox_check_aggressor_civil_war()
     elif global.sandbox_scenario == 6:
+      ENG:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 8:
+      POL:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 9:
+      ROM:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 10:
+      HUN:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 11:
+      PER:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 12:
+      USA:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 13:
+      TUR:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 14:
+      BRA:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 15:
+      CHI:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 16:
+      GER:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 17:
+      SOV:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 18:
+      FRA:
+        $sandbox_check_aggressor_civil_war()
+    elif global.sandbox_scenario == 19:
       ENG:
         $sandbox_check_aggressor_civil_war()
 
@@ -871,6 +2105,42 @@ sandbox_log_peak_timeout_detail():
       FRA:
         sandbox_log_peak_timeout_actor()
     elif global.sandbox_scenario == 6:
+      ENG:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 8:
+      POL:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 9:
+      ROM:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 10:
+      HUN:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 11:
+      PER:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 12:
+      USA:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 13:
+      TUR:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 14:
+      BRA:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 15:
+      CHI:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 16:
+      GER:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 17:
+      SOV:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 18:
+      FRA:
+        sandbox_log_peak_timeout_actor()
+    elif global.sandbox_scenario == 19:
       ENG:
         sandbox_log_peak_timeout_actor()
 
@@ -911,3 +2181,58 @@ sandbox_scenario_check_derail():
     gen_napoleonic_france_scenario_derail()
   elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 6:
     gen_monarchical_great_britain_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 8:
+    gen_sanation_revanchism_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 9:
+    gen_balkan_dominance_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 10:
+    gen_habsburg_restoration_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 11:
+    gen_pahlavi_imperium_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 12:
+    gen_communist_america_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 13:
+    gen_ottoman_restoration_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 14:
+    gen_estado_novo_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 15:
+    gen_nationalist_china_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 16:
+    gen_kaiser_germany_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 17:
+    gen_romanov_russia_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 18:
+    gen_communist_france_scenario_derail()
+  elif global.sandbox_scenario_phase < 3 and global.sandbox_scenario == 19:
+    gen_communist_britain_scenario_derail()
+
+# The immediate block of mtg_usa_civil_war_fascists.20 (events/MTG_USA.include),
+# the game's lines behind the civil-war gate (docs/adr/0019). THIS = the
+# USA. While the cap holds it, the AI tries again in a week and nothing is split
+# off. A focus that called .2 directly, and a human, are never held back.
+sandbox_usa_uprising_20():
+  if sandbox_usa_uprising_deferred():
+    $sandbox_log_cw_defer(mtg_usa_civil_war_fascists.20)
+    country_event:
+      id(mtg_usa_civil_war_fascists.20)
+      days(7)
+  else:
+    $sandbox_log_cw_event(mtg_usa_civil_war_fascists.20)
+    CSA:
+      inherit_technology(ROOT)
+    random_owned_state:
+      limit:
+        is_csa_state()
+      CSA:
+        transfer_state(PREV)
+        add_state_core(PREV)
+      save_event_target_as(CSAcapital)
+      USA:
+        remove_state_core(PREV)
+        add_state_claim(PREV)
+        USA_congress_remove_state()
+    country_event:
+      id(mtg_usa_civil_war_fascists.21)
+      days(3)
+    if not has_completed_focus(USA_guarantee_the_american_dream):
+      country_event(mtg_usa_civil_war_fascists.22)

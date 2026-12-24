@@ -1,0 +1,210 @@
+# docs/gdd/Scenarios Catalog.md: arc events for nationalist_china.
+add_namespace(sandbox_nationalist_china)
+
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge
+# follows the live variant: variant A heats SIK, variant B heats MAN.
+country_event:
+  id(sandbox_nationalist_china.1)
+  title(sandbox_nationalist_china_1_t)
+  desc(sandbox_nationalist_china_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(CHI)
+  option:
+    name(sandbox_nationalist_china_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, nationalist_china_crisis)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(SIK, 10)
+    else:
+      $sandbox_add_rivalry_vs(MAN, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_nationalist_china_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, nationalist_china_crisis_declined)
+
+# Ultimatum 2 (SIK): the unification demand. Sinkiang accepting Nanjing
+# authority is the demand, so submission is puppeting outright - the
+# soft form of the annexation the note threatens.
+country_event:
+  id(sandbox_nationalist_china.2)
+  title(sandbox_nationalist_china_2_t)
+  desc(sandbox_nationalist_china_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(SIK)
+  option:
+    name(sandbox_nationalist_china_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_2_submit)
+  option:
+    name(sandbox_nationalist_china_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_2_defy)
+
+# Ultimatum 3 (XSM): the Ma clique on the same terms - submission is
+# puppeting outright.
+country_event:
+  id(sandbox_nationalist_china.3)
+  title(sandbox_nationalist_china_3_t)
+  desc(sandbox_nationalist_china_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(XSM)
+  option:
+    name(sandbox_nationalist_china_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_3_submit)
+  option:
+    name(sandbox_nationalist_china_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_3_defy)
+
+# Ultimatum 5 (TIB): Tibet alone (variant A fields three targets), on
+# the same puppet terms.
+country_event:
+  id(sandbox_nationalist_china.5)
+  title(sandbox_nationalist_china_5_t)
+  desc(sandbox_nationalist_china_5_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(TIB)
+  option:
+    name(sandbox_nationalist_china_5_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_5_submit)
+  option:
+    name(sandbox_nationalist_china_5_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_5_defy)
+
+# Ultimatum 2b (MAN): Manchuria back under Nanjing - puppeting is the
+# soft form of the reclamation the note demands.
+country_event:
+  id(sandbox_nationalist_china.6)
+  title(sandbox_nationalist_china_6_t)
+  desc(sandbox_nationalist_china_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(MAN)
+  option:
+    name(sandbox_nationalist_china_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_6_submit)
+  option:
+    name(sandbox_nationalist_china_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_6_defy)
+
+# Ultimatum 3b (JAP): Tokyo is a major-power target, so the price is
+# the power arm - concessions, transferred industry and dropped
+# guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_nationalist_china.7)
+  title(sandbox_nationalist_china_7_t)
+  desc(sandbox_nationalist_china_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(JAP)
+  option:
+    name(sandbox_nationalist_china_7_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(CHI)
+    $sandbox_submit_drop_guarantees(CHI)
+    $sandbox_mutual_nap(CHI)
+    $sandbox_submit_record()
+    CHI:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_7_submit)
+  option:
+    name(sandbox_nationalist_china_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    CHI:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, nationalist_china_ult_7_defy)
+
+# Peak phase: a top-2 same-continent candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_nationalist_china.4)
+  title(sandbox_nationalist_china_4_t)
+  desc(sandbox_nationalist_china_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(CHI)
+  option:
+    name(sandbox_nationalist_china_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(CHI)
+    $sandbox_log_sc(sc_join, nationalist_china_joined)
+  option:
+    name(sandbox_nationalist_china_4_b)
+    ai_chance:
+      factor(10)

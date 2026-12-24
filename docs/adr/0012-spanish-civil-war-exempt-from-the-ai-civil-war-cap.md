@@ -1,6 +1,6 @@
 # The Spanish Civil War is exempt from the AI civil-war cap
 
-Status: accepted
+Status: accepted, superseded in part by ADR-0015
 
 ## Context
 

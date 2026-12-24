@@ -261,20 +261,40 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost()
+      +modifier:
         $root_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_dang_guo)
+
   focus[id = CHI_prepare_for_a_change_in_leadership]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_prepare_for_a_change_in_leadership)
+
   focus[id = CHI_avoid_another_crisis]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(b)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_avoid_another_crisis)
+
 
   focus[id = CHI_lay_the_foundation_for_a_united_china]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_lay_the_foundation_for_a_united_china)
+
 
   focus[id = CHI_preempt_the_inevitable]:
     available:
@@ -283,6 +303,8 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(b)
+      +modifier:
         $ai_war_support_modifier()
       +modifier:
         $ai_antagonism_modifier($JAP)
@@ -290,6 +312,9 @@ focus_tree[id = china_nationalist_sea_focus]:
         $ai_rivalry_modifier($JAP)
       +modifier:
         $ai_betrayal_modifier_vs($JAP)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_preempt_the_inevitable)
+
 
   focus[id = CHI_utilize_german_contacts]:
     ai_will_do:
@@ -300,21 +325,41 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_look_for_allies)
+
 
   focus[id = CHI_infiltrate_the_examination_yuan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_infiltrate_the_examination_yuan)
+
 
   focus[id = CHI_take_control_of_the_executive_yuan]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_take_control_of_the_executive_yuan)
+
 
   focus[id = CHI_our_people_in_the_legislative]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_our_people_in_the_legislative)
+
 
   focus[id = CHI_clear_out_sycophants]:
     ai_will_do:
@@ -325,16 +370,31 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_impair_the_control_yuan)
+
 
   focus[id = CHI_appoint_sympathetic_judges]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_appoint_sympathetic_judges)
+
 
   focus[id = CHI_close_whampoa]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_close_whampoa)
+
 
   focus[id = CHI_censure_the_opposition]:
     ai_will_do:
@@ -345,6 +405,11 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_the_freedom_to_abject)
+
 
   focus[id = CHI_expropriate_industrialists]:
     ai_will_do:
@@ -355,10 +420,20 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_politicise_the_process)
+
   focus[id = CHI_a_functioning_bureaucracy_first]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_a_functioning_bureaucracy_first)
+
   focus[id = CHI_extend_jurisdiction_to_the_provinces]:
     ai_will_do:
       +modifier:
@@ -368,6 +443,11 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_affirm_civilian_primacy)
+
 
   focus[id = CHI_proclaim_a_new_chapter]:
     ai_will_do:
@@ -440,10 +520,20 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_denounce_feudalism)
+
   focus[id = CHI_one_nation_undivided]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_one_nation_undivided)
+
 
   focus[id = CHI_decree_the_end_to_corruption]:
     ai_will_do:
@@ -460,14 +550,24 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_introduce_the_baojia_system)
+
 
   focus[id = CHI_expand_the_tongzi_jun]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_expand_the_tongzi_jun)
+
 
   focus[id = CHI_demonstrate_our_resolve]:
     ai_will_do:
@@ -492,7 +592,12 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_inspect_the_troops)
+
 
   focus[id = CHI_secure_the_soviet_border]:
     ai_will_do:
@@ -545,6 +650,11 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_from_many_to_one)
+
 
   focus[id = CHI_request_soviet_advisors]:
     ai_will_do:
@@ -618,16 +728,26 @@ focus_tree[id = china_nationalist_sea_focus]:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
       +modifier:
         $ai_mic_modifier()
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_towards_a_professional_army)
+
 
   focus[id = CHI_towards_a_popular_army]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
       +modifier:
+        $ai_scenario_focus_boost_variant(a)
+      +modifier:
         $crossroad_modifier(2)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_towards_a_popular_army)
+
 
   focus[id = CHI_the_hanoi_route]:
     ai_will_do:
@@ -658,6 +778,11 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_the_sky_cannot_have_two_suns)
+
 
   focus[id = CHI_preemptive_strike]:
     available:
@@ -679,6 +804,8 @@ focus_tree[id = china_nationalist_sea_focus]:
     ai_will_do:
       +modifier:
         $ai_sandbox_modifier()
+      +modifier:
+        $ai_scenario_focus_boost_variant(a)
       +modifier:
         $ai_war_support_modifier()
       +modifier:
@@ -740,6 +867,9 @@ focus_tree[id = china_nationalist_sea_focus]:
           $KUM->is_friend_of_PREV()
           $RNG->is_friend_of_PREV()
           $HBC->is_friend_of_PREV()
+    +completion_reward:
+      $sandbox_log_sc_focus(CHI_preemptive_strike)
+
 
   focus[id = CHI_tour_the_north]:
     ai_will_do:

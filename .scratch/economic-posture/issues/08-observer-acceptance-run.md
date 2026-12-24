@@ -1,6 +1,6 @@
 # 08 - Observer acceptance run
 
-Status: ready-for-human
+Status: resolved
 Type: task
 Blocked by: 02, 03, 04, 05, 07
 
@@ -24,7 +24,8 @@ written reason.
 
 - [ ] All three configurations run at least five in-game years from 1936.
       Configuration 3 ran six (1936-1941); 1, 2 and 4 ran three each
-      (1936-1938), so their five-year mark is still owed.
+      (1936-1938), so their five-year mark was waived
+      (see Comments).
 - [x] Every `spec.md` acceptance box is ticked or carries a written reason it
       cannot be: all boxes are ticked, and the licence half of the base-game item
       carries the Death or Dishonor integration reason.
@@ -109,3 +110,11 @@ free and part of the base game in patch 1.14.3 and this game is 1.19.3.0, so the
 licence guard passes through while the By Blood Alone and Arms Against Tyranny
 guards hold. The base-game acceptance item is therefore met for embargoes and the
 market and unobservable for licences; ADR-0008 gained a second amendment.
+
+## Comments
+
+### 2026-12-23: closed
+
+Decided by the user: three years are enough for configurations 1, 2 and 4.
+Configuration 3 ran six years without a posture line in `error.log`. The
+five-year mark is waived, so the first criterion stays unticked.

@@ -1,0 +1,13 @@
+# ADR-0020 marks (docs/gdd/Honor System.md): this script ends a guarantee or a
+# pact without the decision of a country it bound, so that country is released.
+country_event[id = bftb_turkey.77]:
+  option[name = bftb_turkey.77.a]:
+    if:
+      TUR:
+        $lapse_guarantee(THIS, $IRQ, bftb_turkey.77)
+    if[1]:
+      GER:
+        $lapse_guarantee(THIS, $IRQ, bftb_turkey.77)
+    if[2]:
+      ITA:
+        $lapse_guarantee(THIS, $IRQ, bftb_turkey.77)

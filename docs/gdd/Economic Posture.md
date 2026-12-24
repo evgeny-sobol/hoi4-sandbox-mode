@@ -11,8 +11,7 @@ stops buying from them.
 Posture is **not**:
 
 - A new friendship system. There is no friend list and no new relationship
-  model: the positive side is the engine's own opinion-driven behaviour plus one
-  seller channel.
+  model: the positive side is the engine's own opinion-driven behaviour.
 - A player-facing mechanic. The player keeps the vanilla diplomatic actions;
   only the AI's decisions change.
 - A trade rebalance. No engine define is edited, so a country with no rivals
@@ -156,9 +155,8 @@ keyword rather than a temp.
    `rival_contain` / `rival_feud`.
 2. **Licensed production** - shipped: the grant side, under its Death or
    Dishonor guard.
-3. **Trade agreement** - half shipped: denying market access to Feud targets is
-   in `rival_feud`; the positive seller channel is deferred (see "Not yet
-   verified").
+3. **Trade agreement** - shipped: denying market access to Feud targets is in
+   `rival_feud`. The positive seller channel is dropped (see "Not yet verified").
 
 Each wave stands on its own; the spec (`.scratch/economic-posture/spec.md`) is
 the design record, and each wave has its own issue: waves 1 and 2 close issues
@@ -209,8 +207,6 @@ duration, but no free text, so what has no field travels in the event name:
 - `ec_license_granted_infantry_equipment_3` (and `_2`, `_1`) - receiver is
   `other`, the equipment is the name's suffix, `new` is the tier code,
   `age` is the months since the previous grant.
-- `ec_channel_unavailable` - reserved for the wave 3 seller channel (see "Not
-  yet verified"); nothing emits it yet.
 - `ec_alert_embargo` - the incoming-embargo notice of the second iteration.
   Actor is the line's tag (the embargoing country), `other` is the embargoed
   human, `old`/`new`/`delta` are `0`/`1`/`1` because the notice is an act rather
@@ -220,16 +216,15 @@ duration, but no free text, so what has no field travels in the event name:
 ## Not yet verified
 
 What follows separates the engine behaviours this design depends on from their
-current status. Items 2-4 are settled; item 1 is the only remaining assumption,
-and it is not shipped:
+current status. Items 2-4 are settled; item 1 was never tested, and
+nothing depends on it, because the channel is dropped:
 
-1. A scoped variable accepted as `equipment_market_buy`'s `seller`: **not
-   shipped**. The positive seller channel is deferred rather than guessed: the
-   picking half needs a monthly scan of the country's best-opinion partner,
-   which is exactly the O(n) scan this design refuses everywhere else
-   (`docs/adr/0007-economic-bias-inside-rival-plans.md`), and the engine half is
-   unverified. The denial half of wave 3 (no market access to a Feud target) did
-   ship, folded into `rival_feud`.
+1. A scoped variable accepted as `equipment_market_buy`'s `seller`: **dropped**.
+   The positive seller channel needs a monthly scan for the country's
+   best-opinion partner, which is exactly the O(n) scan this design refuses
+   everywhere else (`docs/adr/0007-economic-bias-inside-rival-plans.md`), for a
+   nudge of +30. The denial half of wave 3 (no market access to a Feud target)
+   ships, folded into `rival_feud`.
 2. `send_embargo` needing no threat threshold: **settled in game** (1936-38
    run, 2026-10-18): 200 embargoes were sent and logged, the first ETH -> ITA on
    1936.07.01 at band 80, with no script error from the call.

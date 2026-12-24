@@ -209,6 +209,23 @@ focus_tree[id = finnish_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+    completion_reward:
+      hidden_effect:
+        else_if[1]:
+          EST:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_baltic_countries)
+        else_if[3]:
+          LAT:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_baltic_countries)
+        else_if[5]:
+          LIT:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_baltic_countries)
 
   focus[id = FIN_red_finland]:
     available:
@@ -660,6 +677,38 @@ focus_tree[id = finnish_focus]:
     +ai_will_do:
       modifier:
         $ai_sandbox_modifier()
+    completion_reward:
+      hidden_effect:
+        else_if[1]:
+          SMI:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_north)
+        else_if[3]:
+          KAR:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_north)
+        else_if[5]:
+          ICE:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_north)
+        else_if[7]:
+          SWE:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_north)
+        else_if[9]:
+          NOR:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_north)
+        else_if[11]:
+          DEN:
+            ROOT:
+              if:
+                $release_pact(PREV, THIS, FIN_keepers_of_the_north)
 
   focus[id = FIN_patriotic_peoples_movement]:
     +ai_will_do:

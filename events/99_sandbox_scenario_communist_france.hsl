@@ -1,0 +1,179 @@
+# docs/gdd/Scenarios Catalog.md: arc events for communist_france.
+add_namespace(sandbox_communist_france)
+
+# Crisis: provocation lands on the aggressor's desk. The rivalry charge
+# follows the live variant: variant A heats ENG, variant B heats ITA.
+country_event:
+  id(sandbox_communist_france.1)
+  title(sandbox_communist_france_1_t)
+  desc(sandbox_communist_france_1_d)
+  picture(GFX_news_event_002)
+  is_triggered_only(yes)
+  trigger:
+    tag(FRA)
+  option:
+    name(sandbox_communist_france_1_a)
+    ai_chance:
+      factor(85)
+    $sandbox_log_sc(sc_crisis, communist_france_crisis)
+    if global.sandbox_target_variant == 0:
+      $sandbox_add_rivalry_vs(ENG, 10)
+    else:
+      $sandbox_add_rivalry_vs(ITA, 10)
+    add_war_support(0.05)
+  option:
+    name(sandbox_communist_france_1_b)
+    ai_chance:
+      factor(15)
+    $sandbox_log_sc(sc_crisis, communist_france_crisis_declined)
+
+# Ultimatum 2 (ENG): London is a major-power target, so the price is
+# the power arm - concessions, transferred industry and dropped
+# guarantees, behind the mutual pact.
+country_event:
+  id(sandbox_communist_france.2)
+  title(sandbox_communist_france_2_t)
+  desc(sandbox_communist_france_2_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(ENG)
+  option:
+    name(sandbox_communist_france_2_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(FRA)
+    $sandbox_submit_drop_guarantees(FRA)
+    $sandbox_mutual_nap(FRA)
+    $sandbox_submit_record()
+    FRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_2_submit)
+  option:
+    name(sandbox_communist_france_2_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    FRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_2_defy)
+
+# Ultimatum 3 (GER): Berlin pays the same power price.
+country_event:
+  id(sandbox_communist_france.3)
+  title(sandbox_communist_france_3_t)
+  desc(sandbox_communist_france_3_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(GER)
+  option:
+    name(sandbox_communist_france_3_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(FRA)
+    $sandbox_submit_drop_guarantees(FRA)
+    $sandbox_mutual_nap(FRA)
+    $sandbox_submit_record()
+    FRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_3_submit)
+  option:
+    name(sandbox_communist_france_3_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    FRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_3_defy)
+
+# Ultimatum 2b (ITA): Rome pays the power price across the Alps.
+country_event:
+  id(sandbox_communist_france.6)
+  title(sandbox_communist_france_6_t)
+  desc(sandbox_communist_france_6_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(ITA)
+  option:
+    name(sandbox_communist_france_6_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_concessions(FRA)
+    $sandbox_submit_drop_guarantees(FRA)
+    $sandbox_mutual_nap(FRA)
+    $sandbox_submit_record()
+    FRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_6_submit)
+  option:
+    name(sandbox_communist_france_6_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    FRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_6_defy)
+
+# Ultimatum 3b (SPR): Spain is the smaller prize - submission is
+# puppeting outright, the soft form of the toppling the note demands.
+country_event:
+  id(sandbox_communist_france.7)
+  title(sandbox_communist_france_7_t)
+  desc(sandbox_communist_france_7_d)
+  picture(GFX_news_event_005)
+  is_triggered_only(yes)
+  trigger:
+    tag(SPR)
+  option:
+    name(sandbox_communist_france_7_a)
+    $sandbox_submit_ai_chance()
+    $sandbox_submit_puppet(FRA)
+    $sandbox_mutual_nap(FRA)
+    $sandbox_submit_record()
+    FRA:
+      add_war_support(0.05)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_7_submit)
+  option:
+    name(sandbox_communist_france_7_b)
+    ai_chance:
+      factor(70)
+    add_war_support(0.10)
+    FRA:
+      add_war_support(0.05)
+      $sandbox_add_rivalry_vs(PREV, 15)
+      $create_wargoal(PREV, topple_government)
+    $sandbox_log_sc(sc_crisis, communist_france_ult_7_defy)
+
+# Peak phase: a top-2 same-ideology candidate is offered a place in the
+# bloc. Accepting enrolls the joiner in `global.sandbox_joiners[]` with
+# mutual access, a mutual pact and the bloc opinion (issue 09); the
+# `Ignition` call to arms reads that ledger and sends `sandbox_join.1`.
+# No faction is formed. The exit from any old faction is Honor-free
+# (one-shot skip flag, like a released nation).
+country_event:
+  id(sandbox_communist_france.4)
+  title(sandbox_communist_france_4_t)
+  desc(sandbox_communist_france_4_d)
+  picture(GFX_news_event_004)
+  is_triggered_only(yes)
+  trigger:
+    is_ai(yes)
+    not is_in_faction_with(FRA)
+  option:
+    name(sandbox_communist_france_4_a)
+    ai_chance:
+      factor(90)
+    if is_in_faction(yes):
+      set_country_flag(sandbox_honor_scenario_exit)
+      leave_faction(yes)
+    $sandbox_joiner_enroll(FRA)
+    $sandbox_log_sc(sc_join, communist_france_joined)
+  option:
+    name(sandbox_communist_france_4_b)
+    ai_chance:
+      factor(10)
