@@ -569,6 +569,18 @@ sandbox_is_ignored_enemy:
   not sandbox_is_civil_war_opponent()
 
 
+# THIS = a faction leader at war. Every war it fights is one it started: it
+# defends in none, it is in no civil war of its own, and a present enemy records
+# it as its attacker (sandbox_remember_attack()). With no such record it only
+# joined an ally's attack, or the war is older than the record
+# (docs/gdd/Honor System.md "Leaving a faction").
+sandbox_only_own_war:
+  not has_defensive_war()
+  not sandbox_in_civil_war()
+  any_enemy_country:
+    PREV in sandbox_attackers[]
+
+
 # THIS = an enemy of PREV: is it the other side of PREV's own civil war? Every
 # side of one engine civil war shares an original tag (Spain has several); the
 # listed pairs (docs/adr/0018) and the marked war (docs/adr/0019) do not.

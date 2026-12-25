@@ -1199,7 +1199,8 @@ sandbox_honor_remember_overlord():
 # A member's walk-out is charged an hour after the call, because what forced it
 # may only show by then (docs/gdd/Honor System.md "Leaving a faction").
 # THIS = the leaver, FROM = the leader; the hook sets probe_overlord (0 when the
-# leaver is nobody's subject).
+# leaver is nobody's subject) and probe_war (0 peace, 1 war, 2 only wars the
+# leader started).
 sandbox_honor_book_exit():
   set_country_flag(sandbox_honor_exit_pending)
   # The charge expires with this flag, which lives a day like the marks the
@@ -1216,9 +1217,7 @@ sandbox_honor_book_exit():
   &sandbox_exit_gov_changed = 0
   if has_country_flag(sandbox_honor_gov_changed):
     &sandbox_exit_gov_changed = 1
-  &sandbox_exit_war = 0
-  if FROM->has_war():
-    &sandbox_exit_war = 1
+  &sandbox_exit_war = probe_war
   country_event:
     id(sandbox_honor_exit.1)
     hours(1)
@@ -1295,6 +1294,9 @@ sandbox_honor_settle_exit():
   elif sandbox_exit_war == 1:
     sandbox_log_other = probe_from
     $add_honor(-30, honor_leave_faction_war)
+  elif sandbox_exit_war == 2:
+    sandbox_log_other = probe_from
+    $add_honor(-10, honor_leave_faction_own_war)
   else:
     sandbox_log_other = probe_from
     $add_honor(-10, honor_leave_faction_peace)

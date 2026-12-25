@@ -65,25 +65,38 @@ The AI typically removes a pact or guarantee, *then* justifies a wargoal for wee
 
 A withdrawn guarantee is charged -10 **and** recorded in `dropped_guarantees[]`; a cancelled pact is recorded in `dropped_pacts[]` with the `honor_pact_dropped` line and no immediate charge. The drop is skipped when the partner vanished for a reason outside our control: it does not exist, capitulated, became our subject, joined our faction, or we are already at war with it (`apply_honor_for_dropped_obligations()` tests all five before recording). A treaty ended by a status change is skipped too ("Obligations ended by a change of status").
 
-### Leaving a faction: -30 at war, -10 in peace
+### Leaving a faction: -30 in a war, -10 in peace or in the leader's own war
 
-`on_leave_faction` (ROOT = leaving country, FROM = faction leader; events `honor_leave_faction_war` / `honor_leave_faction_peace`). "At war" means the faction leader `has_war()` at the moment of leaving. The charge is for walking out on a faction that goes on existing.
+`on_leave_faction` (ROOT = leaving country, FROM = faction leader; events `honor_leave_faction_war` / `honor_leave_faction_own_war` / `honor_leave_faction_peace`). The charge is for walking out on a faction that goes on existing.
 
-**A member's charge lands one hour after the exit.** The call alone does not tell a member that walked out from a subject following its overlord or a country being set free: an overlord can still be in the faction at its subject's call, the order of `on_subject_free` and the exit is not known, and `end_puppet` shows nothing at all, and a disbanding faction calls its members before its leader. So the hook books the charge on ROOT (the leader, war or peace, the overlord if ROOT is a subject) and the hidden event `sandbox_honor_exit.1` settles it an hour later.
+**What the leader's war costs** (decided 2026-12-25). A leader that is only in wars it started itself costs -10 to leave, as in peace. If anybody attacked the leader and that war goes on, it stays -30. The state is read at the moment of leaving. A leader that has a war is only in wars it started (`sandbox_only_own_war`) when all of these hold:
+- it is in no defensive war (`not has_defensive_war()`), so nobody attacked it and it defends nobody;
+- it is in no civil war of its own (`not sandbox_in_civil_war()`, which counts an engine civil war, the listed pairs of ADR-0018 and the war the mod marks itself, ADR-0019);
+- at least one present enemy records it as its attacker (`sandbox_attackers[]`, "Only defensive wars count" below), so it did not merely join an ally's attack.
+
+Every other leader at war costs -30: one that was attacked, that joined a defender (the decision does not cover a joiner) or only an ally's attack, one in a civil war (not covered either), and one whose war is older than the attack record or was declared without `on_declare_war`. The countries that join the defender do not change the answer: one enemy with the record is enough.
+
+What the test cannot tell apart:
+- A leader that started a war of its own and also joined an ally's attack costs -10.
+- A leader whose own target is annexed while the target's allies fight on costs -30, because no present enemy keeps the record.
+- A record lives until the weekly pass after the war ends, so a leader that joins an ally's attack on the country it has just made peace with can cost -10 for those days.
+
+**A member's charge lands one hour after the exit.** The call alone does not tell a member that walked out from a subject following its overlord or a country being set free: an overlord can still be in the faction at its subject's call, the order of `on_subject_free` and the exit is not known, and `end_puppet` shows nothing at all, and a disbanding faction calls its members before its leader. So the hook books the charge on ROOT (the leader, the state of its wars, the overlord if ROOT is a subject) and the hidden event `sandbox_honor_exit.1` settles it an hour later.
 
 At the call, the branches are tested in this order, and the first match ends the hook:
 
-| Case                               | How the hook tells it                                              | Charge and line                         | `branch=`       |
-|------------------------------------|--------------------------------------------------------------------|-----------------------------------------|-----------------|
-| A released nation's automatic exit | ROOT has `sandbox_honor_skip_leave_faction` (`on_release_as_free`) | none                                    | `released`      |
-| An exit made by a scenario join    | ROOT or FROM has `sandbox_honor_scenario_exit` (join events)       | none, `honor_leave_skip_join`           | `scenario_join` |
-| A subject of the leader            | `is_subject_of(FROM)`                                              | none                                    | `subject`       |
-| The leader has capitulated         | `FROM->has_capitulated()`                                          | none                                    | `capitulated`   |
-| A leader leaves its own faction    | ROOT is FROM (`tag(FROM)`)                                         | none, `honor_leave_skip_leader`         | `leader`        |
-| An expelled member                 | ROOT has `expelled_by_leader`                                      | -15 to the leader, `honor_expel_member` | `expelled`      |
-| The faction is dissolved           | FROM no longer leads a faction (`FROM->is_faction_leader(no)`)     | none, `honor_leave_skip_dissolved`      | `dissolved`     |
-| A member leaves, leader at war     | `FROM->has_war()`                                                  | booked: -30 in an hour                  | `booked_war`    |
-| A member leaves, leader at peace   | anything else                                                      | booked: -10 in an hour                  | `booked_peace`  |
+| Case                               | How the hook tells it                                              | Charge and line                         | `branch=`        |
+|------------------------------------|--------------------------------------------------------------------|-----------------------------------------|------------------|
+| A released nation's automatic exit | ROOT has `sandbox_honor_skip_leave_faction` (`on_release_as_free`) | none                                    | `released`       |
+| An exit made by a scenario join    | ROOT or FROM has `sandbox_honor_scenario_exit` (join events)       | none, `honor_leave_skip_join`           | `scenario_join`  |
+| A subject of the leader            | `is_subject_of(FROM)`                                              | none                                    | `subject`        |
+| The leader has capitulated         | `FROM->has_capitulated()`                                          | none                                    | `capitulated`    |
+| A leader leaves its own faction    | ROOT is FROM (`tag(FROM)`)                                         | none, `honor_leave_skip_leader`         | `leader`         |
+| An expelled member                 | ROOT has `expelled_by_leader`                                      | -15 to the leader, `honor_expel_member` | `expelled`       |
+| The faction is dissolved           | FROM no longer leads a faction (`FROM->is_faction_leader(no)`)     | none, `honor_leave_skip_dissolved`      | `dissolved`      |
+| A member leaves, leader in own war | `FROM->has_war()` and `FROM->sandbox_only_own_war()`               | booked: -10 in an hour                  | `booked_own_war` |
+| A member leaves, leader at war     | `FROM->has_war()`, any other war                                   | booked: -30 in an hour                  | `booked_war`     |
+| A member leaves, leader at peace   | anything else                                                      | booked: -10 in an hour                  | `booked_peace`   |
 
 At the event, a booked charge is settled, again first match first:
 
@@ -94,8 +107,9 @@ At the event, a booked charge is settled, again first match first:
 | The country stopped being a subject recently | ROOT is no subject, was one within 8 days, and left its former overlord's faction (below) | none, `honor_leave_skip_former_subject`    |
 | A subject followed its overlord out          | the overlord it had at the call has left FROM's faction (below)                           | none, `honor_leave_skip_overlord`          |
 | A subject whose government changed           | its ruling party changed in the hour of the exit (below)                                  | none, `honor_leave_skip_government_change` |
-| A walk-out, leader at war                    | war or peace as stored at the call                                                        | -30, `honor_leave_faction_war`             |
-| A walk-out, leader at peace                  | war or peace as stored at the call                                                        | -10, `honor_leave_faction_peace`           |
+| A walk-out, leader at war                    | the state of the leader's wars as stored at the call                                      | -30, `honor_leave_faction_war`             |
+| A walk-out, leader in own war                | the state of the leader's wars as stored at the call                                      | -10, `honor_leave_faction_own_war`         |
+| A walk-out, leader at peace                  | the state of the leader's wars as stored at the call                                      | -10, `honor_leave_faction_peace`           |
 
 **A disbanded faction.** When a leader takes its faction down, the engine calls the members first, while FROM still leads it (`from_leads=1`), and the leader after them in the same hour, so the `dissolved` branch does not see it. The leader's own call (ROOT is FROM) therefore runs `sandbox_honor_excuse_members()`: every country whose booked charge names this leader gets `sandbox_exit_disbanded`. The event tests it first, like the `dissolved` branch at the call, so it uses up no freed or subject mark and the result does not depend on which call comes first. It writes `honor_leave_skip_dissolved` as well; the `branch=` of the probe an hour earlier (`booked_*` or `dissolved`) tells the two apart. The event does not read the leader's `sandbox_honor_left_faction` instead: that flag lives a day, so it would also excuse a walk-out from a faction the leader founds after leaving the old one (5 vanilla and 9 Rt56 script blocks hold both calls; a text count), and the leader may be annexed by then.
 
@@ -159,7 +173,8 @@ Not established:
 | Event                                | Written when                                                                                               |
 |--------------------------------------|------------------------------------------------------------------------------------------------------------|
 | `honor_leave_faction_war`            | a member is charged -30, an hour after its exit                                                            |
-| `honor_leave_faction_peace`          | a member is charged -10, an hour after its exit                                                            |
+| `honor_leave_faction_own_war`        | a member is charged -10, an hour after its exit from a leader in its own war                               |
+| `honor_leave_faction_peace`          | a member is charged -10, an hour after its exit from a leader at peace                                     |
 | `honor_expel_member`                 | the leader is charged -15 for expelling a member                                                           |
 | `honor_leave_skip_join`              | no charge: the exit comes from a scenario join                                                             |
 | `honor_leave_skip_leader`            | no charge: a leader leaves its own faction                                                                 |
@@ -362,7 +377,7 @@ No caller reads `&honor` directly. Everything goes through these entry points, a
 - `apply_honor_on_declare_war()`, `apply_honor_for_dropped_obligations()`, `apply_honor_for_unmet_obligations()`, `expire_dropped_obligations()`, `forget_dropped_pact_with_FROM()`, `forget_dropped_guarantee_of_FROM()`, `sandbox_lapse_guarantee()`, `sandbox_release_pact()`, `sandbox_release_treaties_after_rebel_victory()`: the on_action and monthly bodies.
 - `sandbox_on_ruling_party_change()`, `inherit_honor_on_ruling_party_change()`, `reset_honor_for_new_ruler()`: the leader-change rules.
 
-The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_guarantee_lapsed`, `honor_pact_released`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_enemy`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_leave_skip_join`, `honor_leave_skip_leader`, `honor_leave_skip_dissolved`, `honor_leave_skip_freed`, `honor_leave_skip_former_subject`, `honor_leave_skip_overlord`, `honor_leave_skip_government_change`, `honor_leave_probe`, `honor_autonomy_probe`, `honor_subject_start`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
+The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_guarantee_lapsed`, `honor_pact_released`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_enemy`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_own_war`, `honor_leave_faction_peace`, `honor_leave_skip_join`, `honor_leave_skip_leader`, `honor_leave_skip_dissolved`, `honor_leave_skip_freed`, `honor_leave_skip_former_subject`, `honor_leave_skip_overlord`, `honor_leave_skip_government_change`, `honor_leave_probe`, `honor_autonomy_probe`, `honor_subject_start`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_party_reroll`, `honor_party_skip`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
 
 ## Tooltips
 
@@ -459,6 +474,7 @@ Log-first: a box is ticked only when the corresponding `#sandbox honor_*` line (
 - [x] The monthly factor shown in `LocKey_honor_tt` does not grow week over week when the diplomatic situation is unchanged (regression test for the array-clear bug).
 - [ ] A faction disbanded by its leader's own exit charges no member: each logs `honor_leave_skip_dissolved` within an hour.
 - [ ] A booked charge whose event does not run logs `honor_leave_skip_expired` and costs nothing.
+- [ ] A member that walks out on a leader that attacked somebody logs `branch=booked_own_war` and `honor_leave_faction_own_war` (-10); on a leader under attack it logs `booked_war` and -30.
 - [ ] A subject that follows its overlord out of a faction, and a country set free and taken out of its faction, log `honor_leave_skip_overlord` / `honor_leave_skip_freed` / `honor_leave_skip_former_subject` an hour later and no charge; a member that walks out on its own logs `honor_leave_faction_*` an hour later.
 
 ## Second iteration (specified in `.scratch/salient-mechanics/spec.md`)

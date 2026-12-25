@@ -340,7 +340,16 @@ on_actions:
         else:
           # A member walked out, or something made it: book the charge and
           # decide an hour later.
+          # probe_war: 0 = the leader is at peace, 1 = at war, 2 = only in
+          # wars it started itself, which costs as peace does.
+          probe_war = 0
           if FROM->has_war():
+            probe_war = 1
+            if FROM->sandbox_only_own_war():
+              probe_war = 2
+          if probe_war == 2:
+            $sandbox_log_leave_probe(booked_own_war)
+          elif probe_war == 1:
             $sandbox_log_leave_probe(booked_war)
           else:
             $sandbox_log_leave_probe(booked_peace)
