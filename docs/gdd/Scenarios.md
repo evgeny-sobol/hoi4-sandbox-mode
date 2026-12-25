@@ -56,7 +56,7 @@ unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
 - A derail repicks the same way over the never-derailed arcs (`sandbox_scenario_maybe_repick()`); a derailed arc never re-enters the pool in the same session.
 - Target variants are rolled evenly at pick (`randi(0, key_count - 1)` in the generated `roll_variant`) and remain fixed for the session. Every arc's roll function runs, so a repick re-rolls the variant.
-- After the roll the pick clears the four counters (`arc_months`, `peak_months`, `civil_war_months`, `hold_months`), sets the targets, seeds the actors, logs `sc_pick` and `sc_variant`, and logs `sc_phase smolder`.
+- After the roll the pick clears the four counters (`arc_months`, `peak_months`, `civil_war_months`, `hold_months`), drops the support-hold latch (`hold_passed`), sets the targets, seeds the actors, logs `sc_pick` and `sc_variant`, and logs `sc_phase smolder`.
 
 ### Excluded majors
 
@@ -132,12 +132,22 @@ require = ["same_ideology", "same_continent"]  # optional subset of {"same_ideol
 # Derail pair (optional): park the arc when the aggressor is off ideology.
 ideology = "fascism"
 at_phase = "crises"
-# Hold set (optional, all three together): freeze the arc clock while the
-# aggressor is not yet on hold_ideology, then run the ladder; if it never
-# changes, park the arc after hold_max_months months with hold_reason.
+# Hold set, ideology form (optional, all three together): freeze the arc clock
+# while the aggressor is not yet on hold_ideology, then run the ladder; if it
+# never changes, park the arc after hold_max_months months with hold_reason.
 hold_ideology = "neutrality"
 hold_max_months = 30
 hold_reason = "no_regime_change"
+# Support form of the hold (instead of hold_ideology, never both; all five
+# together): the clock stands still until the aggressor's support for
+# hold_support (democratic, communism, fascism or neutrality) is above
+# hold_support_min (0 to 1) or hold_support_focus, the focus that asks for
+# that support, is completed. Once passed, the hold does not come back.
+# hold_support = "communism"
+# hold_support_min = 0.3
+# hold_support_focus = "USA_end_monarchism"
+# hold_max_months = 30
+# hold_reason = "no_communist_support"
 civil_war_max_months = 18  # optional: civil-war derail cap (integer >= 12, default 12)
 
 [grant]                     # optional: story flags the pick gives the aggressor
@@ -207,14 +217,30 @@ and `$ai_scenario_focus_suppress_arc(N)`) so every boost and suppress
 holds only under its own arc: a focus may be boosted by one arc and
 suppressed by another without either leaking across. There
 is no `type`, `block` or `content_refs` field. The optional `gate` table either
-holds the arc until a regime flip (the `hold_*` trio) or carries the derail
-pair (`ideology`/`at_phase`); the hold freezes `arc_months` at zero while the
-aggressor is off `hold_ideology` and parks the arc with `hold_reason` once
-`hold_max_months` held months pass, so a ladder whose premise is a regime
-change never fires into the old regime. A hold needs the ladder content pair
-(its tick is where the rungs live). The builder validates `gate.at_phase` as a
-string but does not consume it: the generated derail arm only uses the
-`hold_*` trio, and the `ideology`/`at_phase` pair is implemented by the generic
+holds the arc (the hold set, in one of two forms) or carries the derail pair
+(`ideology`/`at_phase`). The ideology form (`hold_ideology`, `hold_max_months`,
+`hold_reason`) freezes `arc_months` at zero while the aggressor is off
+`hold_ideology` and parks the arc with `hold_reason` once `hold_max_months`
+held months pass, so a ladder whose premise is a regime change never fires into
+the old regime. The support form (`hold_support`, `hold_support_min`,
+`hold_support_focus`, `hold_max_months`, `hold_reason`) is for a premise that
+is popular support, not a government. It stops the arc clock while the arc is
+in `smolder`, the aggressor's support is not above `hold_support_min` (the
+strict comparison a focus `available` uses) and `hold_support_focus` is not
+completed. The first month either condition gives way sets
+`global.sandbox_scenario_hold_passed`, and the hold is over for that arc: a
+later drop neither stops nor resets the clock nor parks it. `hold_max_months`
+held months park the arc with `hold_reason`. An arc already past `smolder` is
+never held. Support is read once a month, at the arc tick. A pinned session
+goes through the same hold and, once parked, stays parked with no repick, as
+under the ideology form. The builder writes the condition as the scripted
+trigger `sandbox_<key>_hold_passed`, so this form needs `key`; it rejects a mix
+of the two forms, an incomplete set, an unknown ideology name, a threshold
+outside 0 to 1 and a focus that is not in the aggressor's graph. Either form of
+the hold needs the ladder content pair (its tick is where the rungs live). The
+builder validates `gate.at_phase` as a
+string but does not consume it: the generated derail arm only uses the `hold_*`
+keys, and the `ideology`/`at_phase` pair is implemented by the generic
 `$sandbox_check_flip_gate1/2` / `$sandbox_check_flip_gate_inv` macros in
 `common/macros.hml`, which no shipped arc calls. A spec that relies on the pair
 is authoring-only until a mod's catalog adds that call. The optional
@@ -442,8 +468,9 @@ the aggressor no longer existing (`<agg>_gone`), the aggressor having capitulate
 (`<agg>_capitulated`), and two target arms per variant:
 `targets_gone` when no declared target exists, and `targets_neutralized` when
 every target is gone, a subject of the aggressor, or in its faction. A spec's
-`gate` table adds one more: the `hold_*` trio parks the arc with `hold_reason`
-after `hold_max_months` months off the required ideology, and the
+`gate` table adds one more: the hold parks the arc with `hold_reason` after
+`hold_max_months` held months (off the required ideology, or short of the
+required support in `smolder`), and the
 `ideology`/`at_phase` pair (via `$sandbox_check_flip_gate1/2` and
 `$sandbox_check_flip_gate_inv`) parks it when the aggressor is on the wrong
 ideology at the given phase. No shipped spec uses the flip pair today; the

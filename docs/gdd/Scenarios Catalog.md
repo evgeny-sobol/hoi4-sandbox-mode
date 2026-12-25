@@ -77,9 +77,12 @@ group while communist support builds past the threshold the later
 focuses demand, ends monarchism abroad and shatters the empires. The
 variant roll picks the Atlantic pair (ENG, FRA) or the Pacific pair
 (JAP, GER); the ladder releases claims and incidents at the crises rung
-and ultimatums plus join offers at peak. No hold gate: the trunk runs
-under a democratic government and the gate focuses ask for communist
-support, not a communist government.
+and ultimatums plus join offers at peak. The trunk runs under a
+democratic government and USA_end_monarchism asks for communist support,
+not a communist government, so the hold is on support: the arc clock
+stands still until communism is above 0.3 or that focus is completed,
+and the arc is parked if that takes 30 months. Once passed, the hold
+does not come back.
 
 **Telemetry labels**: `sc_goal`: eng_on_usa, fra_on_usa, ger_on_usa, jap_on_usa, usa_on_eng, usa_on_fra, usa_on_ger, usa_on_jap; `sc_justify`: usa_on_eng, usa_on_fra, usa_on_ger, usa_on_jap.
 

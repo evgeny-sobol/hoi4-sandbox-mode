@@ -1988,19 +1988,31 @@ gen_communist_america_scenario_telemetry():
         $sandbox_log_sc(sc_justify, usa_on_ger)
 
 gen_communist_america_scenario_derail():
-  if not country_exists(USA):
-    global.&sandbox_scenario_phase = 3
-    $sandbox_log_sc(sc_derail, usa_gone)
-    $sandbox_log_sc(sc_end, usa_gone)
-  elif USA->has_capitulated():
-    global.&sandbox_scenario_phase = 3
-    $sandbox_log_sc(sc_derail, usa_capitulated)
-    $sandbox_log_sc(sc_end, usa_capitulated)
-  else:
-    if global.sandbox_target_variant == 0:
-      $sandbox_check_targets_derail2(USA, ENG, FRA)
+  if global.sandbox_scenario_phase == 0 and global.sandbox_scenario_hold_passed == 0 and country_exists(USA):
+    if USA->sandbox_communist_america_hold_passed():
+      global.&sandbox_scenario_hold_passed = 1
+      global.&sandbox_scenario_hold_months = 0
     else:
-      $sandbox_check_targets_derail2(USA, JAP, GER)
+      global.&sandbox_scenario_hold_months += 1
+      global.&sandbox_scenario_arc_months -= 1
+      if global.sandbox_scenario_hold_months >= 30:
+        global.&sandbox_scenario_phase = 3
+        $sandbox_log_sc(sc_derail, no_communist_support)
+        $sandbox_log_sc(sc_end, no_communist_support)
+  if global.sandbox_scenario_phase < 3:
+    if not country_exists(USA):
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, usa_gone)
+      $sandbox_log_sc(sc_end, usa_gone)
+    elif USA->has_capitulated():
+      global.&sandbox_scenario_phase = 3
+      $sandbox_log_sc(sc_derail, usa_capitulated)
+      $sandbox_log_sc(sc_end, usa_capitulated)
+    else:
+      if global.sandbox_target_variant == 0:
+        $sandbox_check_targets_derail2(USA, ENG, FRA)
+      else:
+        $sandbox_check_targets_derail2(USA, JAP, GER)
 
 gen_communist_america_scenario_pin():
   if sandbox_scenario_pin_is_communist_america():

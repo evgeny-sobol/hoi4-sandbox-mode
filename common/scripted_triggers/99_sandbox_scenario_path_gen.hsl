@@ -374,6 +374,11 @@ sandbox_pahlavi_imperium_path_closed():
       progress > 0
     }
 
+sandbox_communist_america_hold_passed():
+  OR:
+    has_completed_focus(USA_end_monarchism)
+    raw communism > 0.3
+
 sandbox_communist_america_path_closed():
   OR:
     has_completed_focus(USA_reestablish_the_gold_standard)

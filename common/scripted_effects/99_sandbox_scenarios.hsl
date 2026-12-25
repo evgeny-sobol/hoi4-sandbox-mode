@@ -125,6 +125,7 @@ sandbox_pick_scenario():
   global.&sandbox_scenario_peak_months = 0
   global.&sandbox_scenario_arc_months = 0
   global.&sandbox_scenario_hold_months = 0
+  global.&sandbox_scenario_hold_passed = 0
   global.&sandbox_scenario_repick_pending = 0
   # Issue 08 / 09: both ledgers belong to one arc.
   sandbox_clear_arc_ledgers()
@@ -271,6 +272,7 @@ sandbox_scenario_maybe_repick():
       global.&sandbox_scenario_peak_months = 0
       global.&sandbox_scenario_arc_months = 0
       global.&sandbox_scenario_hold_months = 0
+      global.&sandbox_scenario_hold_passed = 0
       global.&sandbox_scenario_repick_pending = 0
       # Issue 08 / 09: both ledgers belong to one arc.
       sandbox_clear_arc_ledgers()
