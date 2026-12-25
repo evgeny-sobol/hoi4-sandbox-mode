@@ -3,10 +3,7 @@ update_EST_national_focuses():
 
     if not has_completed_focus(EST_unite_karelia):
       &EST_unite_karelia_targets[].clear()
-      $add_state_owner_to_targets(EST_unite_karelia_targets, 147)
-      $add_state_owner_to_targets(EST_unite_karelia_targets, 216)
-      $add_state_owner_to_targets(EST_unite_karelia_targets, 215)
-      $add_state_owner_to_targets(EST_unite_karelia_targets, 146)
+      $sandbox_states_EST_unite_karelia()
       unique_owners[].clear()
       sum_f = 0
       n = 0

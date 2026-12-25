@@ -1,0 +1,336 @@
+# State ids of the owner lists that update_<TAG>_national_focuses() fills
+# (docs/gdd/National Focuses.md "owners of listed states"). Each mod holds its
+# own copy, never synced: these are vanilla ids.
+# The focus include tests targets[0] to targets[n-1], so its lines must match the
+# length of the list here (check_acceptance_static.py, check 11).
+# The file sorts after macros.hml, whose add_state_owner_to_targets it calls.
+
+macro sandbox_states_CHI_overlordship_over_indochina():
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 671)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 670)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 286)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 741)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1017)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1066)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1067)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1068)
+  $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1069)
+
+macro sandbox_states_CHI_sea_guidance_and_support():
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 671)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 670)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 286)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 741)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1017)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1066)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1067)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1069)
+  $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1068)
+
+macro sandbox_states_CHI_sea_overlordship_over_indochina():
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 671)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 670)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 286)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 741)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1017)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1066)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1067)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1068)
+  $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1069)
+
+macro sandbox_states_CHL_taking_back_patagonia():
+  $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 512)
+  $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 955)
+  $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 954)
+  $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 953)
+
+macro sandbox_states_CHL_enter_patagonia():
+  $add_state_owner_to_targets(CHL_enter_patagonia_targets, 512)
+  $add_state_owner_to_targets(CHL_enter_patagonia_targets, 955)
+  $add_state_owner_to_targets(CHL_enter_patagonia_targets, 954)
+  $add_state_owner_to_targets(CHL_enter_patagonia_targets, 953)
+
+macro sandbox_states_COG_uniao_dos_povos_do_norte_de_angola():
+  $add_state_owner_to_targets(COG_uniao_dos_povos_do_norte_de_angola_targets, 540)
+  $add_state_owner_to_targets(COG_uniao_dos_povos_do_norte_de_angola_targets, 796)
+  $add_state_owner_to_targets(COG_uniao_dos_povos_do_norte_de_angola_targets, 892)
+  $add_state_owner_to_targets(COG_uniao_dos_povos_do_norte_de_angola_targets, 891)
+
+macro sandbox_states_CONGO_great_war_of_africa():
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 891)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 892)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 540)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 796)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 295)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 888)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 889)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 890)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 538)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 718)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 769)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 768)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 772)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 539)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 297)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 705)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 773)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 660)
+  $add_state_owner_to_targets(CONGO_great_war_of_africa_targets, 774)
+
+macro sandbox_states_ENG_consolidate_the_british_isles():
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 113)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 134)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 135)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 119)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 122)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 133)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 121)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 136)
+  $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 120)
+
+macro sandbox_states_EST_unite_karelia():
+  $add_state_owner_to_targets(EST_unite_karelia_targets, 147)
+  $add_state_owner_to_targets(EST_unite_karelia_targets, 216)
+  $add_state_owner_to_targets(EST_unite_karelia_targets, 215)
+  $add_state_owner_to_targets(EST_unite_karelia_targets, 146)
+
+macro sandbox_states_GER_realize_mittelafrika():
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 904)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 547)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 905)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 903)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 897)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 896)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 544)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 891)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 892)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 540)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 796)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 295)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 888)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 889)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 890)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 718)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 538)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 708)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 543)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 542)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 268)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 297)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 705)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 781)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 778)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 779)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 780)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 700)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 298)
+  $add_state_owner_to_targets(GER_realize_mittelafrika_targets, 296)
+
+macro sandbox_states_GER_carve_up_czechoslovakia():
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 70)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 664)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 72)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 71)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 73)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 69)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 9)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 75)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 74)
+  $add_state_owner_to_targets(GER_carve_up_czechoslovakia_targets, 972)
+
+macro sandbox_states_GER_demand_slovenia():
+  $add_state_owner_to_targets(GER_demand_slovenia_targets, 102)
+  $add_state_owner_to_targets(GER_demand_slovenia_targets, 853)
+
+macro sandbox_states_HOL_taking_back_french_flanders():
+  $add_state_owner_to_targets(HOL_taking_back_french_flanders_targets, 29)
+
+macro sandbox_states_HUN_take_austria_by_force():
+  $add_state_owner_to_targets(HUN_take_austria_by_force_targets, 4)
+
+macro sandbox_states_HUN_demand_the_vojvodina():
+  $add_state_owner_to_targets(HUN_demand_the_vojvodina_targets, 45)
+
+macro sandbox_states_wuw_HUN_reintigrate_slovakia():
+  $add_state_owner_to_targets(wuw_HUN_reintigrate_slovakia_targets, 664)
+  $add_state_owner_to_targets(wuw_HUN_reintigrate_slovakia_targets, 70)
+  $add_state_owner_to_targets(wuw_HUN_reintigrate_slovakia_targets, 71)
+  $add_state_owner_to_targets(wuw_HUN_reintigrate_slovakia_targets, 73)
+  $add_state_owner_to_targets(wuw_HUN_reintigrate_slovakia_targets, 72)
+
+macro sandbox_states_wuw_HUN_the_triple_kingdom():
+  $add_state_owner_to_targets(wuw_HUN_the_triple_kingdom_targets, 109)
+  $add_state_owner_to_targets(wuw_HUN_the_triple_kingdom_targets, 103)
+
+macro sandbox_states_wuw_HUN_restore_the_lombardo_venetian_kingdom():
+  $add_state_owner_to_targets(wuw_HUN_restore_the_lombardo_venetian_kingdom_targets, 160)
+  $add_state_owner_to_targets(wuw_HUN_restore_the_lombardo_venetian_kingdom_targets, 850)
+  $add_state_owner_to_targets(wuw_HUN_restore_the_lombardo_venetian_kingdom_targets, 159)
+
+macro sandbox_states_wuw_HUN_undoing_the_yugoslav_mistake():
+  $add_state_owner_to_targets(wuw_HUN_undoing_the_yugoslav_mistake_targets, 109)
+  $add_state_owner_to_targets(wuw_HUN_undoing_the_yugoslav_mistake_targets, 103)
+  $add_state_owner_to_targets(wuw_HUN_undoing_the_yugoslav_mistake_targets, 45)
+  $add_state_owner_to_targets(wuw_HUN_undoing_the_yugoslav_mistake_targets, 764)
+
+macro sandbox_states_wuw_HUN_reclaim_the_slovak_possessions():
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_slovak_possessions_targets, 664)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_slovak_possessions_targets, 70)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_slovak_possessions_targets, 71)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_slovak_possessions_targets, 73)
+
+macro sandbox_states_wuw_HUN_revenge_for_1919():
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_1919_targets, 82)
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_1919_targets, 83)
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_1919_targets, 84)
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_1919_targets, 76)
+
+macro sandbox_states_wuw_HUN_demand_the_vojvodina():
+  $add_state_owner_to_targets(wuw_HUN_demand_the_vojvodina_targets, 45)
+
+macro sandbox_states_wuw_HUN_reclaim_the_pannonian_steppe():
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 73)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 664)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 71)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 70)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 76)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 84)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 83)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 82)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 764)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 45)
+  $add_state_owner_to_targets(wuw_HUN_reclaim_the_pannonian_steppe_targets, 975)
+
+macro sandbox_states_wuw_HUN_the_second_northern_campaign():
+  $add_state_owner_to_targets(wuw_HUN_the_second_northern_campaign_targets, 73)
+  $add_state_owner_to_targets(wuw_HUN_the_second_northern_campaign_targets, 664)
+  $add_state_owner_to_targets(wuw_HUN_the_second_northern_campaign_targets, 71)
+  $add_state_owner_to_targets(wuw_HUN_the_second_northern_campaign_targets, 70)
+
+macro sandbox_states_wuw_HUN_revenge_for_the_romanian_humiliations():
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_the_romanian_humiliations_targets, 76)
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_the_romanian_humiliations_targets, 84)
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_the_romanian_humiliations_targets, 83)
+  $add_state_owner_to_targets(wuw_HUN_revenge_for_the_romanian_humiliations_targets, 82)
+
+macro sandbox_states_wuw_HUN_march_south():
+  $add_state_owner_to_targets(wuw_HUN_march_south_targets, 764)
+  $add_state_owner_to_targets(wuw_HUN_march_south_targets, 45)
+
+macro sandbox_states_HUN_balkan_ambitions():
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 109)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 103)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 104)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 804)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 105)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 107)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 108)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 802)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 803)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 106)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 970)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 934)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 44)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 805)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 48)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 212)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 801)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 211)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 81)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 46)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 77)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 971)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 79)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 78)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 766)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 80)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 163)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 764)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 45)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 82)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 84)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 76)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 83)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 974)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 973)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 154)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 43)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 155)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 184)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 731)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 185)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 47)
+  $add_state_owner_to_targets(HUN_balkan_ambitions_targets, 186)
+
+macro sandbox_states_JAP_occupy_indochina():
+  $add_state_owner_to_targets(JAP_occupy_indochina_targets, 670)
+  $add_state_owner_to_targets(JAP_occupy_indochina_targets, 286)
+  $add_state_owner_to_targets(JAP_occupy_indochina_targets, 1017)
+  $add_state_owner_to_targets(JAP_occupy_indochina_targets, 741)
+  $add_state_owner_to_targets(JAP_occupy_indochina_targets, 728)
+
+macro sandbox_states_JAP_democratic_war_with_china():
+  $add_state_owner_to_targets(JAP_democratic_war_with_china_targets, 613)
+
+macro sandbox_states_NOR_swedish_claims():
+  $add_state_owner_to_targets(NOR_swedish_claims_targets, 916)
+  $add_state_owner_to_targets(NOR_swedish_claims_targets, 917)
+
+macro sandbox_states_NOR_bjarmeland():
+  $add_state_owner_to_targets(NOR_bjarmeland_targets, 214)
+  $add_state_owner_to_targets(NOR_bjarmeland_targets, 215)
+
+macro sandbox_states_NOR_claims_on_scotland():
+  $add_state_owner_to_targets(NOR_claims_on_scotland_targets, 120)
+  $add_state_owner_to_targets(NOR_claims_on_scotland_targets, 933)
+
+macro sandbox_states_NOR_old_vinland():
+  $add_state_owner_to_targets(NOR_old_vinland_targets, 331)
+  $add_state_owner_to_targets(NOR_old_vinland_targets, 332)
+
+macro sandbox_states_POL_support_monarchy_in_CZE():
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 664)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 69)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 972)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 70)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 71)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 72)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 73)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 74)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 75)
+  $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 9)
+
+macro sandbox_states_POL_reclaim_west_slavia():
+  $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 66)
+  $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 67)
+  $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 68)
+  $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 63)
+  $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 5)
+  $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 763)
+
+macro sandbox_states_rightful_heir_to_empire():
+  $add_state_owner_to_targets(rightful_heir_to_empire_targets, 2)
+  $add_state_owner_to_targets(rightful_heir_to_empire_targets, 454)
+  $add_state_owner_to_targets(rightful_heir_to_empire_targets, 797)
+
+macro sandbox_states_SPA_claim_west_africa():
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 557)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 272)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 780)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 556)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 779)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 778)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 781)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 777)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 776)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 773)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 774)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 660)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 539)
+  $add_state_owner_to_targets(SPA_claim_west_africa_targets, 772)
+
+macro sandbox_states_USA_seize_cuba():
+  $add_state_owner_to_targets(USA_seize_cuba_targets, 315)
+
+macro sandbox_states_USA_pacific_decolonisation():
+  $add_state_owner_to_targets(USA_pacific_decolonisation_targets, 523)

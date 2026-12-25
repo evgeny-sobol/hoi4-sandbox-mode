@@ -3,8 +3,7 @@ update_NOR_national_focuses():
 
     if not has_completed_focus(NOR_swedish_claims):
       &NOR_swedish_claims_targets[].clear()
-      $add_state_owner_to_targets(NOR_swedish_claims_targets, 916)
-      $add_state_owner_to_targets(NOR_swedish_claims_targets, 917)
+      $sandbox_states_NOR_swedish_claims()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -23,8 +22,7 @@ update_NOR_national_focuses():
 
     if not has_completed_focus(NOR_bjarmeland):
       &NOR_bjarmeland_targets[].clear()
-      $add_state_owner_to_targets(NOR_bjarmeland_targets, 214)
-      $add_state_owner_to_targets(NOR_bjarmeland_targets, 215)
+      $sandbox_states_NOR_bjarmeland()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -43,8 +41,7 @@ update_NOR_national_focuses():
 
     if not has_completed_focus(NOR_claims_on_scotland):
       &NOR_claims_on_scotland_targets[].clear()
-      $add_state_owner_to_targets(NOR_claims_on_scotland_targets, 120)
-      $add_state_owner_to_targets(NOR_claims_on_scotland_targets, 933)
+      $sandbox_states_NOR_claims_on_scotland()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -63,8 +60,7 @@ update_NOR_national_focuses():
 
     if not has_completed_focus(NOR_old_vinland):
       &NOR_old_vinland_targets[].clear()
-      $add_state_owner_to_targets(NOR_old_vinland_targets, 331)
-      $add_state_owner_to_targets(NOR_old_vinland_targets, 332)
+      $sandbox_states_NOR_old_vinland()
       unique_owners[].clear()
       sum_f = 0
       n = 0

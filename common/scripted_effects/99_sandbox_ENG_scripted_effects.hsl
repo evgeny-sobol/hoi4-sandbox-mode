@@ -4,15 +4,7 @@ update_ENG_national_focuses():
     # Helper for (focus) ENG_consolidate_the_british_isles `available` / AI
     if not has_completed_focus(ENG_consolidate_the_british_isles):
       &ENG_consolidate_the_british_isles_targets[].clear()
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 113)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 134)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 135)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 119)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 122)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 133)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 121)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 136)
-      $add_state_owner_to_targets(ENG_consolidate_the_british_isles_targets, 120)
+      $sandbox_states_ENG_consolidate_the_british_isles()
       unique_owners[].clear()
       sum_f = 0
       n = 0

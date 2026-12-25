@@ -5,9 +5,7 @@ update_SOV_national_focuses():
     if not has_completed_focus(SOV_the_path_of_marxism_leninism |
         SOV_panslavic_nationalism | SOV_the_rightful_heir_to_the_empire):
       &rightful_heir_to_empire_targets[].clear()
-      $add_state_owner_to_targets(rightful_heir_to_empire_targets, 2)
-      $add_state_owner_to_targets(rightful_heir_to_empire_targets, 454)
-      $add_state_owner_to_targets(rightful_heir_to_empire_targets, 797)
+      $sandbox_states_rightful_heir_to_empire()
       unique_owners[].clear()
       sum_f = 0
       n = 0

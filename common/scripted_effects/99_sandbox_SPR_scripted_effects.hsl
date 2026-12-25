@@ -3,20 +3,7 @@ update_SPR_national_focuses():
 
     if not has_completed_focus(SPA_claim_west_africa):
       &SPA_claim_west_africa_targets[].clear()
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 557)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 272)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 780)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 556)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 779)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 778)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 781)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 777)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 776)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 773)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 774)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 660)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 539)
-      $add_state_owner_to_targets(SPA_claim_west_africa_targets, 772)
+      $sandbox_states_SPA_claim_west_africa()
       unique_owners[].clear()
       sum_f = 0
       n = 0

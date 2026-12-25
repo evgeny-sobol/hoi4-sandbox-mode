@@ -3,16 +3,7 @@ update_POL_national_focuses():
 
     if not has_completed_focus(POL_support_monarchy_in_CZE):
       &POL_support_monarchy_in_CZE_targets[].clear()
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 664)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 69)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 972)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 70)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 71)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 72)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 73)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 74)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 75)
-      $add_state_owner_to_targets(POL_support_monarchy_in_CZE_targets, 9)
+      $sandbox_states_POL_support_monarchy_in_CZE()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -31,12 +22,7 @@ update_POL_national_focuses():
 
     if not has_completed_focus(POL_reclaim_west_slavia):
       &POL_reclaim_west_slavia_targets[].clear()
-      $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 66)
-      $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 67)
-      $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 68)
-      $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 63)
-      $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 5)
-      $add_state_owner_to_targets(POL_reclaim_west_slavia_targets, 763)
+      $sandbox_states_POL_reclaim_west_slavia()
       unique_owners[].clear()
       sum_f = 0
       n = 0

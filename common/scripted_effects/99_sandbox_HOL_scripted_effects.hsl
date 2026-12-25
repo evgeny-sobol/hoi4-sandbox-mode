@@ -3,7 +3,7 @@ update_HOL_national_focuses():
 
     if not has_completed_focus(HOL_taking_back_french_flanders):
       &HOL_taking_back_french_flanders_targets[].clear()
-      $add_state_owner_to_targets(HOL_taking_back_french_flanders_targets, 29)
+      $sandbox_states_HOL_taking_back_french_flanders()
       unique_owners[].clear()
       sum_f = 0
       n = 0

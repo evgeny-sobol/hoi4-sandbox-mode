@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard: the iteration-2 invariants that compile clean when broken (issue 10).
 
-Nine checks, each one asserting a decision recorded in an ADR or the spec:
+Eleven checks, each one asserting a decision recorded in an ADR or the spec:
 
 1. ADR-0010: zero `*.gui` files in the mod (no `interface/` overrides, no
    `scripted_gui` panels). A `.gui` copy silently couples both mods to upstream
@@ -27,6 +27,15 @@ Nine checks, each one asserting a decision recorded in an ADR or the spec:
    or a diplomacy weight at its own country. `$PREV` and `$ROOT` at the level of
    a focus block are the country that takes the focus, so such a gate tests
    itself and the AI weight reads an opinion of itself.
+10. Ticket scenario-engine-regressions/78: a state id in our sources names the
+    land we mean in the game of that mod. It exists in `history/states`; an id
+    whose state file has another name in Rt56 than in vanilla is never written in
+    a file synced from core; and a `_sandbox-r56` file does not repeat such an id
+    from the same block of the `_sandbox` file of the same name, which is how a
+    vanilla id gets copied over.
+11. Ticket scenario-engine-regressions/78: a focus include tests `targets[0]` to
+    `targets[n-1]` of an owner list, where n is what the mod's
+    `sandbox_state_lists.hml` and the updater put into it.
 
 Usage:
     check_acceptance_static.py [mod_dir ...] [--self-test]
@@ -44,6 +53,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
 MODS = [
@@ -290,6 +300,120 @@ def self_target_problems(mod: pathlib.Path) -> list[str]:
     return out
 
 
+STATE_DIRS = {"vanilla": VANILLA_FOCUS.parents[1] / "history/states",
+              "rt56": RT56_FOCUS.parents[1] / "history/states"}
+STATE_REFS = (
+    # a macro or trigger that takes a state id, alone or after one name
+    re.compile(r"(?:\$\w*state(?!craft)\w*|\b(?:owns_state|controls_state|state|transfer_state"
+               r"|has_full_control_of_state|add_state_claim|remove_state_claim|add_state_core"
+               r"|remove_state_core|capital))\s*(?:\(|=)\s*(?:[A-Za-z_]\w*\s*,\s*)?(\d+)\b"),
+    re.compile(r"(?<![\w.^@$?:\[])(\d+)\s*->"),
+)
+STATE_SCOPE = re.compile(r"^(\s*)(\d+)\s*(?::|=\s*\{)\s*$")
+# (file, top-level block, state id) `_sandbox-r56` shares with `_sandbox` on
+# purpose. The Rt56 reward of the two CHI sea focuses names 1017 itself
+# (Beersheba there), so the war goal goes to its owner and the gate follows.
+COPIED_STATE_OK = {
+    ("common/sandbox_state_lists.hml", f"macro sandbox_states_{name}():", 1017)
+    for name in ("CHI_sea_guidance_and_support", "CHI_sea_overlordship_over_indochina")
+}
+LIST_MACRO = re.compile(r"(?m)^macro sandbox_states_(\w+)\(\):\n((?:  .*\n?)+)")
+
+
+def state_names(game: str) -> dict[int, str]:
+    """State id -> state file name, folded so that spelling marks do not count."""
+    out = {}
+    for path in STATE_DIRS[game].glob("*.txt"):
+        found = re.search(r"\bid\s*=\s*(\d+)",
+                          re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig", errors="replace")))
+        if found:
+            name = unicodedata.normalize("NFKD", re.sub(r"^\d+\s*-\s*", "", path.stem)).lower()
+            out[int(found.group(1))] = re.sub(r"[^a-z0-9]", "", name)
+    return out
+
+
+def state_refs(path: pathlib.Path) -> list[tuple[int, str, int]]:
+    """(line number, top-level block, state id) of every state a file names."""
+    out, parents = [], []
+    for no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        code = line.split("#")[0].rstrip()
+        if not code:
+            continue
+        indent = len(code) - len(code.lstrip())
+        parents = [(i, text) for i, text in parents if i < indent]
+        scope = STATE_SCOPE.match(code)
+        block = parents[0][1] if parents else code
+        # a number heading a block is a state, except a weight of random_list
+        if scope and not (parents and "random_list" in parents[-1][1]):
+            out.append((no, block, int(scope.group(2))))
+        out += [(no, block, int(n)) for pattern in STATE_REFS for n in pattern.findall(code)]
+        parents.append((indent, code))
+    return out
+
+
+def sources(mod: pathlib.Path) -> list[pathlib.Path]:
+    return [p for sub in ("common", "events") for p in sorted((mod / sub).rglob("*"))
+            if p.suffix in (".hsl", ".hml", ".include")]
+
+
+def state_id_problems(mod: pathlib.Path) -> list[str]:
+    if not all(d.is_dir() for d in STATE_DIRS.values()):
+        return [f"{mod.name}: history/states of a game not found"]
+    vanilla, rt56 = state_names("vanilla"), state_names("rt56")
+    here = rt56 if "r56" in mod.name else vanilla
+    other_land = {i for i in here if vanilla.get(i) != rt56.get(i)}
+    out = []
+    for path in sources(mod):
+        rel = path.relative_to(mod).as_posix()
+        refs = state_refs(path)
+        shared = path.suffix != ".include" and (mod / "core" / rel).is_file()
+        sibling = mod.parent / "_sandbox" / rel
+        copied = ({(block, i) for _, block, i in state_refs(sibling)}
+                  if "r56" in mod.name and not shared and sibling.is_file() else set())
+        for no, block, i in refs:
+            at = f"{mod.name}: {rel}:{no} state {i}"
+            if i not in here:
+                out.append(f"{at} does not exist in this game")
+            elif i in other_land and shared:
+                out.append(f"{at} is other land in the other game ({vanilla.get(i)} / "
+                           f"{rt56.get(i)}) and the file is synced from core")
+            elif (i in other_land and (block, i) in copied
+                  and (rel, block, i) not in COPIED_STATE_OK):
+                out.append(f"{at} is a vanilla id copied from _sandbox: '{vanilla.get(i)}' "
+                           f"there, '{rt56.get(i)}' in Rt56")
+    return out
+
+
+def list_index_problems(mod: pathlib.Path) -> list[str]:
+    lists = mod / "common/sandbox_state_lists.hml"
+    if not lists.is_file():
+        return []
+    size = {name: body.count("$add_state_owner_to_targets(")
+            for name, body in LIST_MACRO.findall(lists.read_text(encoding="utf-8"))}
+    # entries the updater adds itself, besides the states
+    for path in (mod / "common/scripted_effects").glob("99_sandbox_???_scripted_effects.hsl"):
+        for name in re.findall(r"(\w+)_targets\[\]\.add\(", path.read_text(encoding="utf-8")):
+            if name in size:
+                size[name] += 1
+    out, gated = [], set()
+    for path in sorted((mod / "common/national_focus").glob("*.include")):
+        tests: dict[tuple[str, str], list[int]] = {}
+        focus = ""
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            head = re.match(r"\s*\w*focus\[id\s*=\s*([^\]\s]+)\]", line)
+            if head:
+                focus = head.group(1)
+            for name, index in re.findall(r"var:(\w+)_targets\[(\d+)\]", line.split("#")[0]):
+                tests.setdefault((focus, name), []).append(int(index))
+        for (focus, name), found in tests.items():
+            gated.add(name)
+            if sorted(found) != list(range(size.get(name, 0))):
+                out.append(f"{mod.name}: {path.name} {focus} tests {len(found)} entries of "
+                           f"{name}_targets, the list holds {size.get(name, 0)}")
+    out += [f"{mod.name}: no include tests {name}_targets" for name in size if name not in gated]
+    return out
+
+
 CHECKS = (
     ("gui", gui_problems),
     ("targeted_modifier", targeted_modifier_problems),
@@ -300,6 +424,8 @@ CHECKS = (
     ("catalog", catalog_problems),
     ("focus_gate", focus_gate_problems),
     ("self_target", self_target_problems),
+    ("state_id", state_id_problems),
+    ("list_index", list_index_problems),
 )
 CHECKS_BY_NAME = dict(CHECKS)
 
@@ -390,6 +516,42 @@ def negative_self_test() -> int:
         broken("crisis_log", "crisis_taken",
                strip("$sandbox_log_sc(sc_crisis, nazi_germany_crisis)", ""))
         broken("ultimatum", "ultimatum_submit", strip("$sandbox_submit_state(T, 1)", "add_war_support(0.1)"))
+
+        def tree(label: str, files: dict[str, str]) -> pathlib.Path:
+            base = root / "states" / label
+            for rel, text in files.items():
+                target = base / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+            return base / "_sandbox-r56"
+
+        def caught(check: str, label: str, files: dict[str, str], expected: bool = True) -> None:
+            nonlocal failures
+            if bool(CHECKS_BY_NAME[check](tree(label, files))) != expected:
+                print(f"SELFTEST FAIL {check}: {label}")
+                failures += 1
+
+        # 972 is South Sudetenland in vanilla and the Virgin Islands in Rt56
+        use = "x():\n  $add_state_owner_to_targets(L, 972)\n"
+        caught("state_id", "shared", {"_sandbox-r56/common/x.hsl": use,
+                                      "_sandbox-r56/core/common/x.hsl": use})
+        caught("state_id", "copied", {"_sandbox-r56/events/x.hsl": use, "_sandbox/events/x.hsl": use})
+        caught("state_id", "own", {"_sandbox-r56/events/x.hsl": use}, expected=False)
+        caught("state_id", "missing", {"_sandbox-r56/events/x.hsl": "x():\n  99999->owner->y()\n"})
+        caught("state_id", "weight", {"_sandbox-r56/events/x.hsl":
+                                      "x():\n  random_list:\n    99999:\n      y()\n"}, expected=False)
+        lists = ("macro sandbox_states_L():\n"
+                 "  $add_state_owner_to_targets(L_targets, 1)\n"
+                 "  $add_state_owner_to_targets(L_targets, 2)\n")
+        gate = "  focus[id = X]:\n    available:\n" + "".join(
+            f"      var:L_targets[{k}]->y()\n" for k in range(2))
+        caught("list_index", "fit", {"_sandbox-r56/common/sandbox_state_lists.hml": lists,
+                                     "_sandbox-r56/common/national_focus/x.include": gate},
+               expected=False)
+        caught("list_index", "short", {"_sandbox-r56/common/sandbox_state_lists.hml": lists,
+                                       "_sandbox-r56/common/national_focus/x.include":
+                                       gate.replace("      var:L_targets[1]->y()\n", "")})
+        caught("list_index", "ungated", {"_sandbox-r56/common/sandbox_state_lists.hml": lists})
 
         # The subprocess checks are proven against a tree that has nothing they
         # need: no plans, no specs, nothing synced, no includes.

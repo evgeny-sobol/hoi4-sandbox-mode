@@ -4,11 +4,7 @@ update_JAP_national_focuses():
     # Helper for (focus) JAP_occupy_indochina `available` / AI
     if not has_completed_focus(JAP_occupy_indochina):
       &JAP_occupy_indochina_targets[].clear()
-      $add_state_owner_to_targets(JAP_occupy_indochina_targets, 670)
-      $add_state_owner_to_targets(JAP_occupy_indochina_targets, 286)
-      $add_state_owner_to_targets(JAP_occupy_indochina_targets, 1017)
-      $add_state_owner_to_targets(JAP_occupy_indochina_targets, 741)
-      $add_state_owner_to_targets(JAP_occupy_indochina_targets, 728)
+      $sandbox_states_JAP_occupy_indochina()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -28,7 +24,7 @@ update_JAP_national_focuses():
     # Helper for (focus) JAP_democratic_war_with_china `available` / AI
     if not has_completed_focus(JAP_democratic_war_with_china):
       &JAP_democratic_war_with_china_targets[].clear()
-      $add_state_owner_to_targets(JAP_democratic_war_with_china_targets, 613)
+      $sandbox_states_JAP_democratic_war_with_china()
       unique_owners[].clear()
       sum_f = 0
       n = 0

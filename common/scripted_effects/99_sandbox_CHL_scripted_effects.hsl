@@ -3,10 +3,7 @@ update_CHL_national_focuses():
 
     if not has_completed_focus(CHL_taking_back_patagonia):
       &CHL_taking_back_patagonia_targets[].clear()
-      $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 512)
-      $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 955)
-      $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 954)
-      $add_state_owner_to_targets(CHL_taking_back_patagonia_targets, 953)
+      $sandbox_states_CHL_taking_back_patagonia()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -25,10 +22,7 @@ update_CHL_national_focuses():
 
     if not has_completed_focus(CHL_enter_patagonia):
       &CHL_enter_patagonia_targets[].clear()
-      $add_state_owner_to_targets(CHL_enter_patagonia_targets, 512)
-      $add_state_owner_to_targets(CHL_enter_patagonia_targets, 955)
-      $add_state_owner_to_targets(CHL_enter_patagonia_targets, 954)
-      $add_state_owner_to_targets(CHL_enter_patagonia_targets, 953)
+      $sandbox_states_CHL_enter_patagonia()
       unique_owners[].clear()
       sum_f = 0
       n = 0

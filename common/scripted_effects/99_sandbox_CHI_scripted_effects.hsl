@@ -3,15 +3,7 @@ update_CHI_national_focuses():
 
     if not has_completed_focus(CHI_overlordship_over_indochina):
       &CHI_overlordship_over_indochina_targets[].clear()
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 671)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 670)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 286)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 741)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1017)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1066)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1067)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1068)
-      $add_state_owner_to_targets(CHI_overlordship_over_indochina_targets, 1069)
+      $sandbox_states_CHI_overlordship_over_indochina()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -30,15 +22,7 @@ update_CHI_national_focuses():
 
     if not has_completed_focus(CHI_sea_guidance_and_support):
       &CHI_sea_guidance_and_support_targets[].clear()
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 671)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 670)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 286)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 741)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1017)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1066)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1067)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1069)
-      $add_state_owner_to_targets(CHI_sea_guidance_and_support_targets, 1068)
+      $sandbox_states_CHI_sea_guidance_and_support()
       unique_owners[].clear()
       sum_f = 0
       n = 0
@@ -57,15 +41,7 @@ update_CHI_national_focuses():
 
     if not has_completed_focus(CHI_sea_overlordship_over_indochina):
       &CHI_sea_overlordship_over_indochina_targets[].clear()
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 671)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 670)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 286)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 741)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1017)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1066)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1067)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1068)
-      $add_state_owner_to_targets(CHI_sea_overlordship_over_indochina_targets, 1069)
+      $sandbox_states_CHI_sea_overlordship_over_indochina()
       unique_owners[].clear()
       sum_f = 0
       n = 0
