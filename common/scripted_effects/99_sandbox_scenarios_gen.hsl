@@ -2023,8 +2023,12 @@ gen_communist_america_scenario_eligible():
   if country_exists(USA) and USA->is_ai(yes) and not USA->has_war_with(ENG) and not USA->has_war_with(FRA) and not USA->has_war_with(JAP) and not USA->has_war_with(GER) and has_dlc("Man the Guns"):
     if USA->has_capitulated():
       $sandbox_log_sc(sc_skip_capitulated, communist_america)
+    elif USA->sandbox_usa_rule_against_communism():
+      $sandbox_log_sc(sc_skip_usa_rule, communist_america)
+    elif USA->sandbox_usa_no_slot_for_browder():
+      $sandbox_log_sc(sc_skip_advisor_slots, communist_america)
     else:
-      if USA->sandbox_communist_america_path_closed():
+      if USA->sandbox_communist_america_path_closed() or USA->sandbox_usa_browder_way_closed():
         $sandbox_log_sc(sc_skip, communist_america)
       else:
         sandbox_variant_dead = 0

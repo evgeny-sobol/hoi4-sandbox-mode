@@ -2,6 +2,7 @@ v0.7.1:
 * fix: Honor, Tyranny and the personal rival are now rerolled only when the ruling party really changes; before, a country could get new ones while the same party stayed in power
 * feat: leaving a faction whose leader is only fighting wars it started itself now costs 10 Honor, as in peace, instead of 30; it still costs 30 when the leader was attacked, joined somebody else's war or is in a civil war
 * fix: the Communist America scenario now waits until communist support in the USA is above 30% before it moves on, and gives way to another scenario if that does not happen within 30 months
+* feat: the Communist America scenario now puts an AI USA on the communist path with the advisor Earl Browder, so that communist support can grow; it is not chosen when the game rules set the USA to a fascist or democratic path (unless you pick the scenario yourself) or when Browder can no longer take office
 
 v0.7.0:
 * feat: twelve new scenarios join the six existing ones, each with its own crisis, ultimatums and war: Poland's Sanation revanchism, Romania's Balkan dominance, Hungary's Habsburg restoration, Persia's Pahlavi imperium, Turkey's Ottoman restoration, Brazil's Estado Novo, Nationalist China, Kaiser Germany, Romanov Russia, Communist America, Communist France and Communist Britain

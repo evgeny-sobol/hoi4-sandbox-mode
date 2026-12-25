@@ -1,6 +1,6 @@
 # 75 - Give arc 12 a way to communist support
 
-Status: ready-for-agent
+Status: ready-for-human
 Type: feature
 Blocked by: none (72 is implemented; its game run is still open)
 
@@ -28,6 +28,13 @@ Rt56 run to 1940-10-01, version 0.7.0: the arc was picked on 1939-03-01. On 1940
 1. When arc 12 is picked, the USA gets the communist line, and Browder with it.
 2. If the way to Browder is already closed, the director does not offer the arc.
 3. If the arc is parked after all, the USA keeps the line and Browder.
+4. With the USA AI rule set to a fixed path other than the communist one (FASCIST, DEMOCRATIC_HISTORICAL,
+   DEMOCRATIC_ALTERNATE), the director does not offer arc 12 at the pick or at a repick, and logs the skip.
+   COMMUNIST, DEFAULT and RANDOM do not block it.
+5. Arc 12 chosen by the player in the scenario game rule (pinned): the USA gets the communist line and Browder in
+   any case, also against such a USA rule. The pin wins.
+6. `USA_suspend_the_presecution` completed, Browder not in office and every political advisor slot taken: the arc is
+   not offered. No advisor is dismissed.
 
 ## Notes
 
@@ -56,6 +63,52 @@ Rt56 run to 1940-10-01, version 0.7.0: the arc was picked on 1939-03-01. On 1940
 - [ ] Browder comes into office when `USA_suspend_the_presecution` is completed, or at the pick if it already is.
 - [ ] With the way to Browder closed, the arc is skipped at the pick and at the repick with an `sc_skip` line.
 - [ ] After arc 12 is parked, the USA still has the line and Browder.
-- [ ] Other arcs, other countries and a human USA are not changed.
-- [ ] GDD and changelog are updated in both mods; both compile; the static checks report no problems.
+- [x] Other arcs, other countries and a human USA are not changed.
+- [x] GDD and changelog are updated in both mods; both compile; the static checks report no problems.
 - [ ] Game run: with arc 12 picked, communism in the USA rises, the hold ends and the crisis fires.
+
+## Comments
+
+### 2026-12-25
+
+Implemented, not run in the game.
+
+- Startup order: the game's roll and the director's pick are both `on_startup` effects, in `00_on_actions` and
+  `99_sandbox_on_actions`. The game files do not document the order between files, so it is not relied on: the pick
+  sets the line and the arc's first monthly tick sets it again.
+- Flags: in sandbox mode both mods switch off every USA strategy plan (`is_sandbox_mode_on = no` in `enable`), so a
+  flag enables no plan and two flags would not enable two plans (the first note above does not hold there). The
+  flags still drive the free advisor of `USA_suspend_the_presecution` and of the fascist focus, a few event weights
+  and `USA_is_on_historical_plan_trigger`. Vanilla and Rt56 have the same option names. The weight effects the
+  vanilla roll calls only balance later rolls, so the pick does not call them.
+- Advisor: the game's own reward uses `add_ideas = earl_browder`, so the pick does too. A free slot is tested as
+  vanilla tests it, `amount_taken_ideas` on `political_advisor`; both games have three such slots. In office is
+  `has_idea = earl_browder`.
+- Leaving office: no focus, event or effect found in either game removes him. The two focuses only limit hiring, and
+  their spirits carry no drift penalty. Once he is in office both focuses are unavailable, so neither is in
+  `suppress`. The closed-path test comes from `paths`, not from `suppress`.
+- Closed way, as built: `USA_suspend_the_presecution` completed, Browder not in office, support not above 30%,
+  `USA_end_monarchism` not completed, and `USA_neutrality_act` or `USA_limited_intervention` completed or in
+  progress. Before the persecution focus is completed nothing is closed.
+- The slot skip also lets an arc through once support is above 30% or `USA_end_monarchism` is completed, following
+  the note that an arc whose USA passed the hold must not be skipped. The rule skip has no such exception.
+- A pin with no free slot dismisses nobody: the USA gets the line only, logged as `browder_no_slot`.
+- A save with arc 12 already live gets no line and no Browder on load.
+- Builder: a `skip_reasons` table (label = trigger) gives the two new skips their own lines, `sc_skip_usa_rule` and
+  `sc_skip_advisor_slots`. The closed way uses `skip_if` and logs `sc_skip`.
+- The pick logs `sc_usa_line` with `browder_given`, `browder_with_focus`, `browder_in_office`, `browder_no_slot` or
+  `browder_not_added`.
+
+| Claim                                            | Status   | Basis                                                 |
+|--------------------------------------------------|----------|-------------------------------------------------------|
+| Builder accepts and rejects `skip_reasons`       | proven   | 117 of 117 builder tests (114 before)                 |
+| Only arc 12 changes in the generated files       | proven   | diff of both mods against HEAD                        |
+| Effects and triggers compile as written          | proven   | compiled `.txt` of both mods read                     |
+| A human USA gets nothing                         | proven   | `is_ai` gate in the compiled effects                  |
+| Static checks report no problems                 | proven   | with the `core` pin on this ticket's core commit      |
+| `add_ideas` seats him whatever `available` says  | inferred | the game's reward relies on it; not run               |
+| The reward still gives him after a locking focus | inferred | rests on the row above                                |
+| He stays in office when a locking focus is taken | inferred | `available` gates hiring; no removal found            |
+| The line holds against the startup roll          | inferred | set again at the first tick; not run in game          |
+| `amount_taken_ideas` counts the three slots      | inferred | vanilla uses the same form; not run in game           |
+| Support reaches 30% with him in office           | inferred | 0.1 drift a day from about 1%; not run in game        |

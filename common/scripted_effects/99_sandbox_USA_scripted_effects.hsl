@@ -43,3 +43,49 @@ update_USA_national_focuses():
         $sandbox_fold_dynamic_force_assessment(USA_pacific_decolonisation_antagonism)
       else:
         &USA_pacific_decolonisation_antagonism = 1
+
+# communist_america (docs/gdd/Scenarios.md "Arc 12 communist line"): the pick
+# gives an AI USA the communist line and Earl Browder. Nothing is taken back when
+# the arc ends.
+
+# USA scope. The game's startup roll sets one of four line flags, so the pick
+# replaces the rolled one.
+sandbox_usa_set_communist_line():
+  clr_country_flag(USA_AI_RANDOM_DEMOCRATIC_ALTERNATE)
+  clr_country_flag(USA_AI_DEMOCRATIC_HISTORICAL)
+  clr_country_flag(USA_AI_RANDOM_FASCIST)
+  set_country_flag(USA_AI_RANDOM_COMMUNIST)
+
+# USA scope. Before USA_suspend_the_presecution is completed its own reward
+# gives him; after it, the pick does, into a free slot only.
+sandbox_usa_give_browder():
+  if has_idea(earl_browder):
+    $sandbox_log_sc(sc_usa_line, browder_in_office)
+  elif not has_completed_focus(USA_suspend_the_presecution):
+    $sandbox_log_sc(sc_usa_line, browder_with_focus)
+  elif sandbox_usa_advisor_slots_full():
+    $sandbox_log_sc(sc_usa_line, browder_no_slot)
+  else:
+    add_ideas(earl_browder)
+    if has_idea(earl_browder):
+      $sandbox_log_sc(sc_usa_line, browder_given)
+    else:
+      $sandbox_log_sc(sc_usa_line, browder_not_added)
+
+# From sandbox_seed_actors(): the first pick, a repick and a pinned arc.
+sandbox_communist_america_seed_line():
+  global.&sandbox_usa_line_pending = 0
+  if country_exists(USA) and USA->is_ai(yes):
+    global.&sandbox_usa_line_pending = 1
+    USA:
+      sandbox_usa_set_communist_line()
+      sandbox_usa_give_browder()
+
+# The game rolls its line flag in an on_startup effect of its own, which may run
+# after the pick, so the line is set once more at the arc's first monthly tick.
+sandbox_communist_america_line_tick():
+  if global.sandbox_usa_line_pending == 1:
+    global.&sandbox_usa_line_pending = 0
+    if country_exists(USA) and USA->is_ai(yes):
+      USA:
+        sandbox_usa_set_communist_line()

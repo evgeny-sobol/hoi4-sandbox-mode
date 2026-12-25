@@ -68,17 +68,16 @@ Implemented, not run in the game.
 - Support is read once a month. A rise above 30% that falls back between two ticks is not seen, unless
   `USA_end_monarchism` was completed.
 
-| Claim                                                          | Status     | Basis                                            |
-|----------------------------------------------------------------|------------|--------------------------------------------------|
-| Builder accepts and rejects the new set                        | proven     | 114 of 114 builder tests (108 before)            |
-| Only arc 12 changes in the generated files                     | proven     | diff of both mods against HEAD                   |
-| Compiled condition is `communism > 0.3`                        | proven     | compiled `.txt` of both mods                     |
-| Both mods compile                                              | proven     | compiler exit 0                                  |
-| Static checks report no problems                               | proven     | with the `core` pin on this ticket's core commit |
-| No crisis, ultimatum or fallback while held                    | inferred   | all three read `arc_months`; not run in game     |
-| The park is followed by a repick                               | inferred   | tick order: derail, then repick; not run in game |
-| The trigger reads party support as the focus does              | inferred   | same line as the focus; not run in game          |
-| An AI USA seldom or never reaches 30% with historical focus on | inferred   | see below                                        |
+| Claim                                             | Status   | Basis                                            |
+|---------------------------------------------------|----------|--------------------------------------------------|
+| Builder accepts and rejects the new set           | proven   | 114 of 114 builder tests (108 before)            |
+| Only arc 12 changes in the generated files        | proven   | diff of both mods against HEAD                   |
+| Compiled condition is `communism > 0.3`           | proven   | compiled `.txt` of both mods                     |
+| Both mods compile                                 | proven   | compiler exit 0                                  |
+| Static checks report no problems                  | proven   | with the `core` pin on this ticket's core commit |
+| No crisis, ultimatum or fallback while held       | inferred | all three read `arc_months`; not run in game     |
+| The park is followed by a repick                  | inferred | tick order: derail, then repick; not run in game |
+| The trigger reads party support as the focus does | inferred | same line as the focus; not run in game          |
 
 #### Can the AI reach 30%
 
@@ -91,9 +90,9 @@ Read from the vanilla and Rt56 game files; nothing was changed for it.
   government.
 - The source found is the advisor Earl Browder (`communism_drift = 0.1`, about 3 points a month), open after
   `USA_suspend_the_presecution`. The AI gets him free only with `USA_AI_RANDOM_COMMUNIST` or the COMMUNIST game
-  rule. Otherwise it has to hire him, and his `ai_will_do` is 0 with historical focus on and the default USA rule.
-- So in that setting the arc will most likely park after 30 months. With the drift, 30% takes about 10 months after
-  he is hired.
+  rule. Otherwise it has to hire him, with an `ai_will_do` of 10. The director only runs with historical focus off,
+  so the zero weight of historical focus does not apply to a session with arcs.
+- With the drift, 30% takes about 10 months after he is in office.
 - Not checked: events, decisions, other countries' influence and every other source outside `usa.txt` focuses and
   this advisor. The 1.5% of the run above agrees, but one run proves no rate.
 

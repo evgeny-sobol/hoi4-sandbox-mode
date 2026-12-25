@@ -379,6 +379,7 @@ sandbox_seed_actors():
     gen_pahlavi_imperium_scenario_seed()
   if global.sandbox_scenario == 12:
     gen_communist_america_scenario_seed()
+    sandbox_communist_america_seed_line()
   if global.sandbox_scenario == 13:
     gen_ottoman_restoration_scenario_seed()
   if global.sandbox_scenario == 14:
@@ -407,6 +408,7 @@ sandbox_scenario_tick():
   if global.sandbox_scenario == 0:
     pass
   else:
+    sandbox_communist_america_line_tick()
     if global.sandbox_scenario_phase < 3:
       global.&sandbox_scenario_arc_months += 1
     # Issue 01: both an ignition and a derail end an arc, and an ignition sets

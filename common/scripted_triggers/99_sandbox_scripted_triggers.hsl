@@ -501,6 +501,41 @@ sandbox_eng_refused_to_abdicate:
   has_country_flag(edward_viii_refused_to_abdicate_flag)
   not has_country_flag(ENG_abdication_crisis_changed_mind)
 
+# communist_america: a USA path the player fixed in the game rules, other than
+# the communist one, keeps the arc out of the pool. A pinned arc is not tested.
+sandbox_usa_rule_against_communism:
+  OR:
+    raw has_game_rule: { rule = USA_ai_behavior option = FASCIST }
+    raw has_game_rule: { rule = USA_ai_behavior option = DEMOCRATIC_HISTORICAL }
+    raw has_game_rule: { rule = USA_ai_behavior option = DEMOCRATIC_ALTERNATE }
+
+# All three political advisor slots are taken.
+sandbox_usa_advisor_slots_full:
+  amount_taken_ideas:
+    raw amount > 2
+    raw slots: { political_advisor }
+
+# communist_america: Earl Browder is still to be handed over and there is no
+# slot for him. The director dismisses nobody.
+sandbox_usa_no_slot_for_browder:
+  has_completed_focus(USA_suspend_the_presecution)
+  not has_idea(earl_browder)
+  not sandbox_communist_america_hold_passed()
+  sandbox_usa_advisor_slots_full()
+
+# communist_america: the way to hire Earl Browder is closed. Until
+# USA_suspend_the_presecution is completed it is open whatever the other two
+# focuses say: that focus's reward gives him to an AI with the communist line.
+sandbox_usa_browder_way_closed:
+  has_completed_focus(USA_suspend_the_presecution)
+  not has_idea(earl_browder)
+  not sandbox_communist_america_hold_passed()
+  OR:
+    has_completed_focus(USA_neutrality_act)
+    raw focus_progress: { focus = USA_neutrality_act progress > 0 }
+    has_completed_focus(USA_limited_intervention)
+    raw focus_progress: { focus = USA_limited_intervention progress > 0 }
+
 
 # The one country that runs the global upkeep (docs/gdd/Scenarios.md "Monthly
 # host chain"): HAI while it exists, else the next existing country of the

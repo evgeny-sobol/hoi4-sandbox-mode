@@ -50,7 +50,7 @@ unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
 - If the pin is unset (`0`), the pick is a **uniform roll over eligible arcs**, not a scan in id order: each arc appends its id to `eligible[]` when it passes that predicate, then the size is copied into a plain temp variable (`eligible_last = eligible[].size()`, `eligible_last -= 1`) and `roll = randi(0, eligible_last)`. Do not inline the size into a math block: `{ value = eligible^num subtract = 1 }` fails to parse in the engine ("Errors occurred while reading math expression defaulting to 0") and the roll silently collapses to index 0. The repick uses the same form. An empty pool sets `sandbox_scenario = 0` (no arc).
 - An arc already at war is kept out of the pool (issue 04). Strict: the aggressor must not be at war with **any** declared target of **any** variant, so a half-spent arc is skipped rather than handed a war the director did not ignite. The target variant is rolled after the arc is drawn, so this is the only form the filter can take; with it, every variant of a drawable arc is unpressed by construction and the variant roll needs no war test of its own. A skipped arc is not marked derailed, so it returns to the pool on a later repick.
 - An arc with a closed path is kept out of the pool. A path is closed when at least one key focus can no longer be completed because of a focus the aggressor has already taken or is taking now: a mutually exclusive focus, on the key focus itself or higher up its prerequisite tree (every `prerequisite` block must stay satisfiable; one focus inside a block is enough), or a focus that the `available` block of an uncompleted focus rules out with `NOT = { has_completed_focus }`. Flags, government and conditional parts of `available` (under `OR` or `if`) are not part of the test. The builder derives it from the compiled focus tree into `sandbox_<arc>_path_closed()` (`common/scripted_triggers/99_sandbox_scenario_path_gen.hsl`); if the path of any target variant is closed, the whole arc is not eligible. The test runs at the startup pick and at every repick. A skip logs one `sc_skip <arc>` line and stores no state, so the arc is tested again next time. A pinned session is unaffected.
-- A spec may name a hand-written scripted trigger in `skip_if` for a condition the focus tree cannot show: a counter, a war or an event outcome that shuts the path for good. While it holds, the arc is skipped and logged the same way.
+- A spec may name a hand-written scripted trigger in `skip_if` for a condition the focus tree cannot show: a counter, a war or an event outcome that shuts the path for good. While it holds, the arc is skipped and logged the same way. A condition that needs its own log line goes into the spec's `[skip_reasons]` table as `label = "trigger"`: it is logged as `sc_skip_<label> <arc>` and tested after the capitulation and before everything else. A pinned session ignores both. Arc 12 uses both ("Arc 12 communist line").
 - An arc whose targets are already gone is kept out of the pool. A target is **dead** when it no longer exists, is a subject of the aggressor, or is in the aggressor's faction. The arc is skipped when every target of **any** variant is dead: the target derail of that variant would fire on the next tick and spend the arc for the session. Every variant is tested because the variant is rolled after the draw; one living target per variant is enough. The derail arms and the generated gate count with the same `sandbox_count_dead_target()` (core `common/macros.hml`). The test runs at the startup pick and at every repick. A skip logs one `sc_skip_targets <arc>` line, apart from the `sc_skip <arc>` of a closed path or `skip_if`, and stores no state, so the arc is tested again next time. An arc already out for another reason logs no such line. A pinned session is unaffected.
 - An arc whose aggressor has capitulated is kept out of the pool (issue 52): the capitulated derail would fire on the next tick and spend the arc for the session. The builder writes the gate and the `<agg>_capitulated` derail arm from one test (`_capitulated()` in `core/tools/build_scenario_catalog.py`, `has_capitulated()`). The test runs at the startup pick and at every repick, before the closed-path and dead-target tests, so only this reason is logged: one `sc_skip_capitulated <arc>` line. It stores no state, so the arc is tested again next time. An arc already out because of its aggressor's existence, human control, a declared war or a missing DLC logs nothing. A pinned session is unaffected.
 - The war tests are chained with `and` on the `if` line. HSL compiles a body-level bare condition - including a `NOT:` sub-block - outside the `limit` block, where it gates nothing; the checks only hold when they are part of the `if` expression itself.
@@ -69,6 +69,68 @@ unaffected: the pin bypasses the pool entirely (and the DLC gate with it).
   the regime-flip design is reworked. The shipped USA arc is Arc 12 (communist America),
   and HUN ships as Arc 10, so no aggressor is excluded from the pool any
   more; a country may carry more than one arc (ADR-0014).
+
+### Arc 12 communist line
+
+Arc 12 (`communist_america`) waits for communist support above 30% (the hold,
+"Arc schema"), and its key focuses raise none. The source is the political
+advisor Earl Browder (`communism_drift = 0.1`, about 3 points a month), so the
+pick gives him.
+
+**What the pick does** (`sandbox_communist_america_seed_line()` in core; the
+first pick, a repick and a pin), for an AI USA only:
+
+- Line. Of the four flags the game rolls at the start
+  (`USA_AI_RANDOM_COMMUNIST`, `USA_AI_RANDOM_DEMOCRATIC_ALTERNATE`,
+  `USA_AI_DEMOCRATIC_HISTORICAL`, `USA_AI_RANDOM_FASCIST`) only the communist
+  one stays. The roll is another `on_startup` effect and its place before or
+  after the pick is not established, so the arc's first monthly tick sets the
+  line once more.
+- In sandbox mode the line selects no AI strategy plan: the mod switches the USA
+  plans off. It decides which focus rewards hand out a free advisor and weighs a
+  few events.
+- Browder. The reward of `USA_suspend_the_presecution` gives him to an AI with
+  this flag. If that focus is already done and he is not in office, the pick
+  adds him itself, only into a free political advisor slot.
+
+**What keeps the arc out of the pool** (the startup pick and a repick, never a
+pin):
+
+| Condition                                                                                 | Log line                                  |
+|-------------------------------------------------------------------------------------------|-------------------------------------------|
+| The USA AI game rule is set to FASCIST, DEMOCRATIC_HISTORICAL or DEMOCRATIC_ALTERNATE     | `sc_skip_usa_rule communist_america`      |
+| `USA_suspend_the_presecution` done, Browder not in office, no free political advisor slot | `sc_skip_advisor_slots communist_america` |
+| `USA_suspend_the_presecution` done, Browder not in office, and the way to hire him closed | `sc_skip communist_america`               |
+
+The way to hire him is closed when `USA_neutrality_act` or
+`USA_limited_intervention` is completed or in progress. The last two rows do not
+apply once communism is above 0.3 or `USA_end_monarchism` is completed.
+`sc_skip` also stands for a closed path, as for any arc. The COMMUNIST, DEFAULT
+and RANDOM rules do not keep the arc out.
+
+Before `USA_suspend_the_presecution` is completed the two focuses close nothing,
+because its reward gives Browder anyway. Once he is in office both are
+unavailable (`NOT = { has_idea_with_trait = communist_revolutionary }`), so they
+are not in `suppress`.
+
+**Pinned arc.** The pin wins over the USA AI rule: the line and Browder are
+given. With no free slot nobody is dismissed and only the line is given.
+
+**Afterwards.** Nothing is taken back when the arc is parked, ends in war or is
+appeased.
+
+**Old save.** A save where arc 12 is already running gets nothing on load: no
+line and no Browder.
+
+**Log.** An AI USA gets one `sc_usa_line` line per pick of the arc:
+
+- `browder_given` - the pick added him;
+- `browder_with_focus` - `USA_suspend_the_presecution` is not done yet;
+- `browder_in_office` - he is already there;
+- `browder_no_slot` - line only, no free slot;
+- `browder_not_added` - the pick tried to add him and the game did not.
+
+A human USA gets nothing and writes no line.
 
 ## Arc schema
 
@@ -149,6 +211,9 @@ hold_reason = "no_regime_change"
 # hold_max_months = 30
 # hold_reason = "no_communist_support"
 civil_war_max_months = 18  # optional: civil-war derail cap (integer >= 12, default 12)
+
+[skip_reasons]              # optional: skips that log their own sc_skip_<label>
+usa_rule = "sandbox_usa_rule_against_communism"
 
 [grant]                     # optional: story flags the pick gives the aggressor
 flags = ["TUR_ottoman_officers_invited_back"]
@@ -537,7 +602,7 @@ All hooks live in the core skeleton `core/common/on_actions/99_sandbox_core_on_a
 - Monthly host chain: `on_weekly` and `on_monthly` run per country, so the global upkeep runs in exactly one host country (`sandbox_is_host`). HAI is primary; if HAI does not exist the chain falls through GER, SOV, JAP, ITA, ENG, USA, and finally `sandbox_arc_tick_hosts` (the per-mod trigger, never true in vanilla, FRA-then-HUN in Rt56). The host runs the weekly civil-war recount, backing sweep and `cw_pulse`; monthly it advances `global.sandbox_host_months` and runs `sandbox_civil_war_cooldown_tick()`, `sandbox_cw_backing_monthly()` and the scenario tick. After the host changes, the new one stays idle until 7 days (weekly steps) or 31 days (monthly steps) have passed since the last run, so no step runs twice; one period may pass without a run.
 - Weekly: `sandbox_arc_on_weekly()` (`pass` in vanilla) for extra fuse retries.
 - Reactions: `on_declare_war` (`sandbox_scenario_ignite()`), `on_wargoal_expire` (`sandbox_arc_wargoal_expire_hook()`, gated on `sandbox_scenario_phase < 3`). The scenario director has **no** `on_annex` / `on_capitulation` / `on_join_allies` / `on_join_faction` hooks: derail detection is entirely monthly (`sandbox_scenario_check_derail()`), and the join lever is tracked by the invitation event's own `sc_join` line, not by a faction hook (no faction is formed).
-- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
+- Telemetry: `sc_pick`, `sc_variant`, `sc_seed`, `sc_phase`, `sc_crisis`, `sc_target`, `sc_power`, `sc_goal`, `sc_justify`, `sc_goal_end`, `sc_focus`, `sc_offer`, `sc_ignite`, `sc_success`, `sc_join`, `sc_join_call_accept`, `sc_join_call_shirk`, `sc_end`, `sc_derail`, `sc_repick`, `sc_skip`, `sc_skip_targets`, `sc_skip_capitulated`, `sc_skip_usa_rule`, `sc_skip_advisor_slots`, `sc_usa_line`, `sc_submit`, `sc_appeased`. Per-actor lines are gated on `is_scenario_actor` (aggressor or a declared target), so an unrelated country's focus does not pollute the arc.
 - `peak_timeout` is the one derail reason whose line is emitted by the mod, not by the shared macro: `sandbox_check_peak_timeout()` cannot scope into the aggressor, so it calls `sandbox_log_peak_timeout_detail()`, which each mod defines (the same contract as `sandbox_log_scenario_success()`). The line carries `ai=0/1`, `alive=N` (declared targets still in the world), `wgo=N` (of those, how many the aggressor holds or is justifying a wargoal against) and the four `t0..t3` tags, so a timeout reads without the `sc_goal` history. That separates the three cases: `ai=1` a human taking its time, design-compliant; `ai=0 wgo>0` levers that produced goals nobody pressed; `ai=0 wgo=0` ultimatums that never landed. Core must NOT also emit a generic pair - that would print two lines per timeout (`.scratch/scripts/check_peak_timeout_detail.py` guards both directions).
 
 The `#sandbox` gate is `sandbox_log_scenarios`, raised by default in `on_startup` (it is the only system whose log gate is up out of the box). `sc_crisis` and `sc_join` are emitted from the arc events in `events/`, everything else from the effect files.
