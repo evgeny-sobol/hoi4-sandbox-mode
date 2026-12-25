@@ -217,6 +217,61 @@ macro ai_betrayal_modifier_vs(_tag_):
 
 Если возможен только один владелец, достаточно одного `var:focus_targets[0]->can_PREV_get_wargoal_on_THIS()`. Использовать `+available:`, если у ванильного фокуса нет блока `available`. State-owner фокусы учитывают rivalry только через opinion; rivalry-фактор по динамическим целям - follow-up (`docs/gdd/Rivals System.md`, "Out of scope").
 
+**Антагонизм** с *владельцами перечисленных стейтов, проверяемыми прямо в стейте* (без списка владельцев). Фокусу на перечисленные стейты не нужен еженедельный апдейт: владелец проверяется прямо в скопе стейта, по одной строке на стейт. Внутри `PREV` - это стейт, поэтому гейт - `sandbox_can_ROOT_get_wargoal_on_THIS` (то же правило, что у `can_PREV_get_wargoal_on_THIS`, одно тело в `macros.hml`; ванильный `can_ROOT_get_wargoal_on_THIS` - другая, более узкая проверка, и он остается как есть). Тултип при этом называет блокирующего владельца:
+```
+    available:
+      856->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      857->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+    ai_will_do:
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          856->owner->is_betrayal_target_of_ROOT()
+          857->owner->is_betrayal_target_of_ROOT()
+```
+Антагонизма и rivalry здесь нет: для таких фокусов ИИ не сравнивает ни силу, ни opinion. Если награда целится в контроллера, использовать `controller`. Если награда пропускает часть стран (`NOT = { is_subject_of = ROOT }` и подобное), это условие повторяется: триггер `sandbox_war_gate_*` выполняет гейт под ним, а `sandbox_war_betray_*` добавляет его в проверку предательства. Списки владельцев выше остаются для фокусов, которые их уже используют.
+
+**Антагонизм** с *открытым множеством* (все страны, подходящие под условие: континент, идеология, соседи, core-стейты). Фокус закрыт, когда одна из его текущих целей - друг, которого диапазон Honor атаковать не позволяет. Гейт задает условие награды каждой стране:
+```
+# common/scripted_triggers/99_sandbox_war_targets.hsl
+sandbox_war_target_<focus>:          # THIS = candidate, the reward limit
+  capital_scope:
+    is_on_continent(europe)
+  has_government(fascism)
+
+sandbox_war_open_<focus>:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_<focus>()
+
+sandbox_war_friend_<focus>:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_<focus>()
+
+# the focus include
+    available:
+      sandbox_war_open_<focus>()
+    ai_will_do:
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_<focus>()
+```
+- Триггер цели повторяет limit награды. Если ветка награды выполняется только при условии, то же условие стоит перед ее гейтом (`sandbox_war_guard_*`).
+- Следовать итератору: `all_neighbor_country` для `every_neighbor_country`. Внутри `ENG = {}` гейт использует `sandbox_can_ROOT_get_wargoal_on_THIS`, потому что `PREV` там - `ENG`.
+- `tooltip(...)` обязателен: без него невыполненная строка печатает сырое условие.
+- Блоки вынесены в скриптовые триггеры, потому что `.include` читает строку `name:` как путь внутрь существующего блока.
+- Если сама награда пропускает все виды друзей (союзник, гарантируемый, пакт о ненападении), гейт не ставится.
+
+Фокус, называющий фиксированные теги с условием (правительство, нет войны), сохраняет полную схему по каждому тегу, а каждый гейт стоит под этим условием (`sandbox_war_tag_gate_*`). Никогда не направлять гейт или вес на `$PREV` или `$ROOT` на уровне фокуса: это сама страна, и `check_acceptance_static.py` на этом падает.
+
 **Антагонизм** с *алиасом тега*. Некоторые теги ванильных деревьев фокусов - не страны, а алиасы из `common/country_tag_aliases/tag_aliases.txt` (`SPA`, `SPB`, `SPC`, `SPD`, `VIC`, `SOU`, `SOB`, `SOS`, `SOT`, `SOP`, `BUF`, `BUZ`, `FGR`, `FNO`, `MOT`, `RDS`, `RSI`, `SB1`-`SB4`). Алиас резолвится в страну, только пока держится его триггер (например `SOS` - сталинистская половина советской гражданской войны); иначе это `None`, и вход в него как в скоп (`$SOS->...`) логирует `Invalid Scope` в `error.log` при каждом вычислении блока. Обычные теги безопасны, даже если страны нет на карте. Для алиасов никогда не входить в скоп без гейта:
 ```
     available:

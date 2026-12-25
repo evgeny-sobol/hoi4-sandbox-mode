@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard: the iteration-2 invariants that compile clean when broken (issue 10).
 
-Eight checks, each one asserting a decision recorded in an ADR or the spec:
+Nine checks, each one asserting a decision recorded in an ADR or the spec:
 
 1. ADR-0010: zero `*.gui` files in the mod (no `interface/` overrides, no
    `scripted_gui` panels). A `.gui` copy silently couples both mods to upstream
@@ -23,6 +23,10 @@ Eight checks, each one asserting a decision recorded in an ADR or the spec:
 8. Every option of every crisis event (`sandbox_<arc>.1`) writes its
    `sc_crisis` line: `<arc>_crisis` for option a, `<arc>_crisis_declined` for
    the others. Without it a refusal reads like an event that never fired.
+9. Ticket scenario-engine-regressions/77: no focus include aims a war goal gate
+   or a diplomacy weight at its own country. `$PREV` and `$ROOT` at the level of
+   a focus block are the country that takes the focus, so such a gate tests
+   itself and the AI weight reads an opinion of itself.
 
 Usage:
     check_acceptance_static.py [mod_dir ...] [--self-test]
@@ -66,6 +70,13 @@ SUBMIT_PRICE = ("$sandbox_submit_state(", "$sandbox_submit_puppet(",
                 "sandbox_appeasement_concessions")
 DEFY_PRICE = ("$create_wargoal(", "create_wargoal = {")
 OPTION = re.compile(r"(?m)^  option:\n")
+SELF = r"\$(?:PREV|ROOT)\b"
+SELF_TARGET = re.compile(
+    SELF + r"\s*->\s*(?:can_PREV_get_wargoal_on_THIS|is_friend_of_PREV)\b"
+    + "|" + SELF + r"\s+in\s+rivals\[\]"
+    + r"|\$(?:ai_antagonism_modifier|ai_rivalry_modifier(?:_max)?|ai_betrayal_modifier_vs"
+    r"|ai_cooperation_modifier|not_rival_of_PREV|can_get_wargoal_on|opinion_factor"
+    r"|rivalry_vs_into|force_assessment_target_into)\([^)]*" + SELF)
 
 
 def peak_ultimatums(catalog: str) -> dict[str, list[str]]:
@@ -266,6 +277,19 @@ def rt56_focus_coverage(mod: pathlib.Path) -> list[str]:
     return out
 
 
+def self_target_problems(mod: pathlib.Path) -> list[str]:
+    out = []
+    for path in sorted((mod / "common/national_focus").glob("*.include")):
+        focus = None
+        for no, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            head = re.match(r"\s*\w*focus\[id\s*=\s*([^\]\s]+)\]", line)
+            if head:
+                focus = head.group(1)
+            elif not line.lstrip().startswith("#") and SELF_TARGET.search(line):
+                out.append(f"{mod.name}: {path.name}:{no} {focus} targets itself: {line.strip()}")
+    return out
+
+
 CHECKS = (
     ("gui", gui_problems),
     ("targeted_modifier", targeted_modifier_problems),
@@ -275,6 +299,7 @@ CHECKS = (
     ("sync", sync_problems),
     ("catalog", catalog_problems),
     ("focus_gate", focus_gate_problems),
+    ("self_target", self_target_problems),
 )
 CHECKS_BY_NAME = dict(CHECKS)
 
@@ -344,6 +369,18 @@ def negative_self_test() -> int:
                 p = m / EVENTS / "99_sandbox_scenario_nazi_germany.hsl"
                 p.write_text(p.read_text(encoding="utf-8").replace(token, repl), encoding="utf-8")
             return mutate
+
+        def add_self_target(line: str):
+            def mutate(m: pathlib.Path) -> None:
+                (m / "common/national_focus").mkdir(parents=True, exist_ok=True)
+                (m / "common/national_focus/x.include").write_text(
+                    f"  focus[id = X_y-z]:\n    available:\n      {line}\n", encoding="utf-8")
+            return mutate
+
+        broken("self_target", "self_gate", add_self_target("$PREV->can_PREV_get_wargoal_on_THIS()"))
+        broken("self_target", "self_weight", add_self_target("$ai_antagonism_modifier($ROOT)"))
+        broken("self_target", "self_mixed", add_self_target("$ai_rivalry_modifier_max($TUR, $PREV)"))
+        broken("self_target", "self_rival", add_self_target("$ROOT in rivals[]"))
 
         broken("gui", "gui", add_gui)
         broken("targeted_modifier", "targeted_modifier", add_targeted)

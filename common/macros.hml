@@ -819,6 +819,32 @@ macro can_get_wargoal_on(_tag_):
     not country_exists(_tag_)
     _tag_->can_PREV_get_wargoal_on_THIS()
 
+# The one body of `can_PREV_get_wargoal_on_THIS` and
+# `sandbox_can_ROOT_get_wargoal_on_THIS`: THIS = target, _attacker_ = would-be
+# attacker. Required Honor band depends on the relation: NAP -> Inglorious or
+# worse, guarantee -> Dishonorable or worse, faction -> Treacherous.
+# Non-friends are always allowed.
+macro wargoal_allowed_for(_attacker_):
+  # A country never blocks its own focus: land of its own puts it in a list
+  # of owners. An `if`, not one more OR branch, so no unmet line names it.
+  if not tag(_attacker_):
+    OR:
+      # Declared scenario enemies never need a band (docs/gdd/Scenarios.md).
+      THIS in _attacker_.scenario_enemies[]
+      is_friend_of_{_attacker_}(no)
+      AND:
+        is_ally_with(_attacker_)
+        _attacker_->is_treacherous_leader()
+      AND:
+        not is_ally_with(_attacker_)
+        is_guaranteed_by(_attacker_)
+        _attacker_->is_dishonorable_leader()
+      AND:
+        not is_ally_with(_attacker_)
+        not is_guaranteed_by(_attacker_)
+        has_non_aggression_pact_with(_attacker_)
+        _attacker_->is_honored_leader(no)
+
 macro ai_high_tyranny_tilt():
   f = 1 + mtth:high_tyranny_factor
   factor(f)

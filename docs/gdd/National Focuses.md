@@ -247,6 +247,61 @@ If there is only one possible owner, a single `var:focus_targets[0]->can_PREV_ge
 
 The owner lists are built weekly, not per focus evaluation. Each `update_<TAG>_national_focuses()` in `core/common/scripted_effects/99_sandbox_<TAG>_scripted_effects.hsl` runs from `on_startup` and from the per-tag weekly hook (one `99_sandbox_<TAG>_on_actions.hsl` per tagged focus family: AFG, CHI, CHL, COG, ENG, EST, GER, HOL, HUN, JAP, NOR, POL, SOV, SPR, USA). The CHI file is the exception that proves the pattern: it registers eight `on_weekly_*` hooks (CHI, PRC, MAN, YUN, GXC, SHX, XSM, SIK) because the Chinese focus families share one updater. The updater clears the focus's `*_targets[]`, appends each listed state's owner via `$add_state_owner_to_targets(...)`, then computes the antagonism factor over **unique other-country owners** into a single country variable (`GER_demand_slovenia_antagonism`, `GER_carve_up_czechoslovakia_antagonism`, `GER_realize_mittelafrika_antagonism`, ...) as `1 - sum_f / n`, defaulting to `1` when no other owner exists. When `n > 0`, `$sandbox_fold_dynamic_force_assessment(<var>)` computes the deduplicated Defensive coalition union across all unique non-self target owners and folds the `0.0 -> 1.0 -> 1.25` Force assessment multiplier into the stored antagonism variable for AI countries. The focus then reads that variable with a plain `factor(...)`; it never re-walks the states.
 
+**Antagonism** with *owners of listed states, tested in the state* (no owner list). A focus on listed states needs no weekly update: test the owner straight in the state scope, one line per state. Inside it `PREV` is the state, so the gate is `sandbox_can_ROOT_get_wargoal_on_THIS` (the same rule as `can_PREV_get_wargoal_on_THIS`, one body in `macros.hml`; vanilla's own `can_ROOT_get_wargoal_on_THIS` is a different, narrower test and must stay as it is). The tooltip then names the owner that blocks:
+```
+    available:
+      856->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+      857->owner->sandbox_can_ROOT_get_wargoal_on_THIS()
+    ai_will_do:
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        or:
+          856->owner->is_betrayal_target_of_ROOT()
+          857->owner->is_betrayal_target_of_ROOT()
+```
+No antagonism and no rivalry here: for these focuses the AI does not compare strength or opinion. Use `controller` where the reward targets the controller. Where the reward skips some countries (`NOT = { is_subject_of = ROOT }` and the like), repeat that limit: a `sandbox_war_gate_*` trigger runs the gate under it and a `sandbox_war_betray_*` trigger adds it to the betrayal test. The owner lists above stay for the focuses that already use them.
+
+**Antagonism** with an *open set* (every country that meets a limit: a continent, an ideology, neighbours, core states). The focus is closed when one of its current targets is a friend the Honor band does not allow it to attack. The gate asks the reward limit of every country:
+```
+# common/scripted_triggers/99_sandbox_war_targets.hsl
+sandbox_war_target_<focus>:          # THIS = candidate, the reward limit
+  capital_scope:
+    is_on_continent(europe)
+  has_government(fascism)
+
+sandbox_war_open_<focus>:
+  custom_trigger_tooltip:
+    tooltip(sandbox_war_target_friend_tt)
+    all_other_country:
+      OR:
+        can_PREV_get_wargoal_on_THIS()
+        not sandbox_war_target_<focus>()
+
+sandbox_war_friend_<focus>:
+  any_other_country:
+    is_betrayal_target_of_ROOT()
+    sandbox_war_target_<focus>()
+
+# the focus include
+    available:
+      sandbox_war_open_<focus>()
+    ai_will_do:
+      +modifier:
+        $ai_war_support_modifier()
+      +modifier:
+        $ai_betrayal_modifier()
+        sandbox_war_friend_<focus>()
+```
+- The target trigger repeats the reward limit. A branch of the reward that runs only under a condition puts the same condition before its gate (`sandbox_war_guard_*`).
+- Follow the iterator: `all_neighbor_country` for `every_neighbor_country`. Nested under `ENG = {}` the gate uses `sandbox_can_ROOT_get_wargoal_on_THIS`, because `PREV` is then `ENG`.
+- Keep `tooltip(...)`: without it the unmet line prints the raw condition.
+- The blocks are scripted triggers because an `.include` reads a `name:` line as a path into an existing block.
+- Where the reward itself skips every kind of friend (ally, guaranteed country, non-aggression pact), leave the gate out.
+
+A focus that names fixed tags under a limit (a government, not at war) keeps the full pattern per tag, with each gate under that limit (`sandbox_war_tag_gate_*`). Never aim a gate or a weight at `$PREV` or `$ROOT` at focus level: that is the country itself, and `check_acceptance_static.py` fails on it.
+
 **Antagonism** with a *tag alias*. Some tags used by vanilla focus trees are not countries but aliases from `common/country_tag_aliases/tag_aliases.txt` (`SPA`, `SPB`, `SPC`, `SPD`, `VIC`, `SOU`, `SOB`, `SOS`, `SOT`, `SOP`, `BUF`, `BUZ`, `FGR`, `FNO`, `MOT`, `RDS`, `RSI`, `SB1`-`SB4`). An alias resolves to a country only while its trigger holds (e.g. `SOS` is the Stalinist half of a Soviet civil war); otherwise it is `None`, and entering it as a scope (`$SOS->...`) logs `Invalid Scope` in `error.log` every time the block is evaluated. Ordinary tags are safe even when the country does not exist on the map. For aliases, never enter the scope unguarded:
 ```
     available:

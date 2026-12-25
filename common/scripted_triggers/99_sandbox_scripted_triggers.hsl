@@ -13,29 +13,23 @@ is_sandbox_census_country:
     tag(FIN)
     tag(HUN)
 
-# THIS = target, PREV = would-be attacker. Required Honor band depends on
-# the relation: NAP → Inglorious or worse, guarantee → Dishonorable or worse,
-# faction → Treacherous. Non-friends are always allowed.
+# May the attacker take a war goal on THIS? The rule is in macros.hml,
+# `wargoal_allowed_for`. PREV = attacker; ROOT = attacker for a test made
+# inside a state scope, where PREV is the state.
 can_PREV_get_wargoal_on_THIS:
-  # A country never blocks its own focus: land of its own puts it in a list
-  # of owners. An `if`, not one more OR branch, so no unmet line names it.
-  if not tag(PREV):
-    OR:
-      # Declared scenario enemies never need a band (docs/gdd/Scenarios.md).
-      THIS in PREV.scenario_enemies[]
-      is_friend_of_PREV(no)
-      AND:
-        is_ally_with(PREV)
-        PREV->is_treacherous_leader()
-      AND:
-        not is_ally_with(PREV)
-        is_guaranteed_by(PREV)
-        PREV->is_dishonorable_leader()
-      AND:
-        not is_ally_with(PREV)
-        not is_guaranteed_by(PREV)
-        has_non_aggression_pact_with(PREV)
-        PREV->is_honored_leader(no)
+  $wargoal_allowed_for(PREV)
+
+# Vanilla owns the name `can_ROOT_get_wargoal_on_THIS` (a narrower test that
+# its own focus trees use), so ours carries the prefix.
+sandbox_can_ROOT_get_wargoal_on_THIS:
+  $wargoal_allowed_for(ROOT)
+
+# THIS is a friend of ROOT that a betrayal focus of ROOT can hit: the AI
+# weighs its Honor. Declared scenario enemies are no betrayal.
+is_betrayal_target_of_ROOT:
+  not tag(ROOT)
+  is_friend_of_ROOT()
+  not THIS in ROOT.scenario_enemies[]
 
 has_same_ideology_as_PREV:
   custom_trigger_tooltip:
