@@ -391,14 +391,15 @@ Shipped. Each Honor band has its own meaning, and the required band depends on t
 - **Dishonorable or worse** (`honor < -25`): may additionally attack a country it guarantees.
 - **Treacherous** (`honor < -75`): may additionally attack a faction ally it fights alongside.
 
-Implementation: `can_PREV_get_wargoal_on_THIS` in `core/common/scripted_triggers/99_sandbox_scripted_triggers.hsl` is tier-aware. Its `OR` is ordered and evaluated as written:
+Implementation: `can_PREV_get_wargoal_on_THIS` in `core/common/scripted_triggers/99_sandbox_scripted_triggers.hsl` is tier-aware. It tests another country only: a country never blocks its own focus. Focuses that read the owners of a list of states put the country itself in that list when it holds one of them, and the game counts a country as its own friend. The check is an `if`, not one more `OR` branch, so a tooltip shows no unmet line about the country itself. Inside it the `OR` is ordered and evaluated as written:
 
 ```
-THIS in PREV.scenario_enemies[]          # declared scenario enemies: always allowed
-is_friend_of_PREV(no)                    # a non-friend is always allowed
-AND: is_ally_with(PREV)      + PREV->is_treacherous_leader()
-AND: not ally, is_guaranteed_by(PREV) + PREV->is_dishonorable_leader()
-AND: not ally, not guaranteed, has_non_aggression_pact_with(PREV) + PREV->is_honored_leader(no)
+if not tag(PREV):                          # a country never blocks its own focus
+  THIS in PREV.scenario_enemies[]          # declared scenario enemies: always allowed
+  is_friend_of_PREV(no)                    # a non-friend is always allowed
+  AND: is_ally_with(PREV)      + PREV->is_treacherous_leader()
+  AND: not ally, is_guaranteed_by(PREV) + PREV->is_dishonorable_leader()
+  AND: not ally, not guaranteed, has_non_aggression_pact_with(PREV) + PREV->is_honored_leader(no)
 ```
 
 The triggers `is_dishonorable_leader` (Dishonorable or Treacherous) and `is_treacherous_leader` (Treacherous only) live beside `is_honored_leader` (Honorable or Righteous) and carry `LocKey_is_*_leader_tt` / `_tt_NOT` tooltip keys. The alias-safe wrapper `$can_get_wargoal_on($TAG)` (in `common/macros.hml`, `OR: not country_exists / $TAG->can_PREV_get_wargoal_on_THIS`) is what focus files should call for a tag that may be an alias; the `docs/gdd/National Focuses.md` "Antagonism" patterns already use the tiered trigger.

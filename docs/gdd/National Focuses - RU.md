@@ -143,7 +143,7 @@ macro ai_betrayal_modifier_vs(_tag_):
 
 Сам Honor-штраф никогда не пишется в блоке фокуса. Ванильные фокусы снимают пакты своим `diplomatic_relation`, который include заменить не может; -50 charged by `on_declare_war` через недельный снимок и 6-месячное dropped-obligation окно (`docs/gdd/Honor System.md`, "Honor losses"). Только sandbox-авторские фокусы, снимающие пакт, используют `$break_non_aggression_pact_with($TAG)`, который применяет `$add_honor(-50)` напрямую. Войны на гарантируемые страны и выходы из фракций аналогично charged by on_actions.
 
-**Антагонизм** с *одной* страной (для фокуса, ведущего к войнам). `can_PREV_get_wargoal_on_THIS` тирирован по Honor (см. `docs/gdd/Honor System.md`): NAP требует Inglorious или хуже, гарантия - Dishonorable или хуже, союзник по фракции - Treacherous; не-друг разрешен всегда.
+**Антагонизм** с *одной* страной (для фокуса, ведущего к войнам). `can_PREV_get_wargoal_on_THIS` тирирован по Honor (см. `docs/gdd/Honor System.md`): NAP требует Inglorious или хуже, гарантия - Dishonorable или хуже, союзник по фракции - Treacherous; не-друг разрешен всегда, как и сама страна.
 ```
     available:
       $TAG->can_PREV_get_wargoal_on_THIS()

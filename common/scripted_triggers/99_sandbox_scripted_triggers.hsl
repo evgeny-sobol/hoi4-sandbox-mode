@@ -17,22 +17,25 @@ is_sandbox_census_country:
 # the relation: NAP → Inglorious or worse, guarantee → Dishonorable or worse,
 # faction → Treacherous. Non-friends are always allowed.
 can_PREV_get_wargoal_on_THIS:
-  OR:
-    # Declared scenario enemies never need a band (docs/gdd/Scenarios.md).
-    THIS in PREV.scenario_enemies[]
-    is_friend_of_PREV(no)
-    AND:
-      is_ally_with(PREV)
-      PREV->is_treacherous_leader()
-    AND:
-      not is_ally_with(PREV)
-      is_guaranteed_by(PREV)
-      PREV->is_dishonorable_leader()
-    AND:
-      not is_ally_with(PREV)
-      not is_guaranteed_by(PREV)
-      has_non_aggression_pact_with(PREV)
-      PREV->is_honored_leader(no)
+  # A country never blocks its own focus: land of its own puts it in a list
+  # of owners. An `if`, not one more OR branch, so no unmet line names it.
+  if not tag(PREV):
+    OR:
+      # Declared scenario enemies never need a band (docs/gdd/Scenarios.md).
+      THIS in PREV.scenario_enemies[]
+      is_friend_of_PREV(no)
+      AND:
+        is_ally_with(PREV)
+        PREV->is_treacherous_leader()
+      AND:
+        not is_ally_with(PREV)
+        is_guaranteed_by(PREV)
+        PREV->is_dishonorable_leader()
+      AND:
+        not is_ally_with(PREV)
+        not is_guaranteed_by(PREV)
+        has_non_aggression_pact_with(PREV)
+        PREV->is_honored_leader(no)
 
 has_same_ideology_as_PREV:
   custom_trigger_tooltip:
