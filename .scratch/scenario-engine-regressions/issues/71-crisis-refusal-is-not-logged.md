@@ -1,6 +1,6 @@
 # 71 - An aggressor that declines its arc crisis leaves no log line
 
-Status: ready-for-human
+Status: resolved
 Type: telemetry
 Blocked by: none
 
@@ -25,7 +25,7 @@ Declining writes a line too: `sc_crisis <arc>_crisis_declined`.
 - [x] A static check fails when an option of a crisis event writes no `sc_crisis` line.
 - [x] Whatever reads `sc_crisis` (scripts, generated telemetry labels, GDD) knows the new label.
 - [x] The GDD and the changelog describe it; both mods compile; the static checks report no problems.
-- [ ] Game run: a declined crisis logs the line.
+- [x] Game run: a declined crisis logs the line.
 
 ## Comments
 
@@ -48,3 +48,8 @@ now names the two labels.
 
 **Checks.** Both mods compile. The static checks pass except the expected `[sync]` drift of
 `check_acceptance_static.py` until core is committed, so that criterion is left unticked.
+
+### 2026-12-25: confirmed in the game
+
+Rt56 run to 1940-10-01, version 0.7.0. COL declined on 1937-01-01: `sc_crisis gran_colombia_crisis_declined`. The USA
+accepted on 1940-07-01: `sc_crisis communist_america_crisis`.

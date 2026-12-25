@@ -1,6 +1,6 @@
 # 70 - A side of a multi-sided civil war is rerolled while it still fights
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -40,7 +40,7 @@ Honor, Tyranny and the personal rival are rerolled only for a side that has no o
 - [x] The treaty release, the recount, the `cw_end` line and the human backing menu still run for every side.
 - [x] The GDD (Honor System, Tyranny System, both mods) and the changelog describe the rule; both mods compile; the
       static checks report no problems.
-- [ ] Game run: a Spanish side is removed while others fight on, and no `honor_civil_war` line follows for them.
+- [x] Game run: a Spanish side is removed while others fight on, and no `honor_civil_war` line follows for them.
 
 ## Comments
 
@@ -84,3 +84,14 @@ is committed. That criterion is left unticked for that reason.
 **Two-sided rows re-checked** against the extract of the first half of the same run (to 1939-01-01): POL on 1937-05-08 is
 a victory of the original government, D05 (HUN) on 1938-06-26 a victory of the rebels. Both logged `cw_count 1->0` inside
 the hook, so the trigger was false for the winner in both cases.
+
+### 2026-12-25: confirmed in the game
+
+Rt56 run to 1940-10-01, version 0.7.0. On 1938-08-07 D02 was removed from the Spanish Civil War, and `cw_end` was logged
+for SPR, D01 and D03. The autosave of 1940-07-01 still has the three at war with each other. None of them got an
+`honor_civil_war` or `tyranny_civil_war` line.
+
+The winners of the two-sided wars were rerolled once each: MEN 1937-09-22, D08 (FRA) 1938-04-18, SOV 1938-10-01 (human,
+set to 0). The last side left of a war with three or more sides was not seen: the Spanish war had not ended.
+
+D03 was rerolled in the same hour by another rule, `honor_ruling_party`: see ticket 73.
