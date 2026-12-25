@@ -167,7 +167,7 @@ The tooltip `LocKey_honor_tt` displays `tyranny_gain_monthly_factor` beside `hon
 
 Tyranny is a property of the regime more than of the person, so inertia is stronger than for Honor.
 
-- Peaceful ruling-party change (`on_ruling_party_change`): `tyranny = 0.5 * tyranny + 0.5 * randi(min, max)` using the new government's row of the table; `tyranny_home` is recomputed. Institutions persist, ideology changes direction.
+- Peaceful ruling-party change (`on_ruling_party_change`, only when the ruling party really changed; see `docs/gdd/Honor System.md`, "Leader change"): `tyranny = 0.5 * tyranny + 0.5 * randi(min, max)` using the new government's row of the table; `tyranny_home` is recomputed. Institutions persist, ideology changes direction.
 - Civil-war victory (`on_civil_war_end`, ROOT = winner): full `randi(min, max)` for the new government. The old apparatus is gone. A side that still has an opponent in the civil war is not a winner yet and keeps its Tyranny (see `docs/gdd/Honor System.md`, "Leader change").
 - Rebel tags and coup regimes are new countries: they are initialised lazily by the weekly `sandbox_initialized` guard (see `docs/gdd/Honor System.md`, "Leader change") and roll like a startup country. `on_coup_succeeded` is not used because its ROOT is the country the coup was staged against.
 
@@ -203,7 +203,7 @@ All three are `base(0)` plus one `is_sandbox_mode_on()` modifier, so outside san
 
 Hooks (from vanilla `common/on_actions/00_on_actions.txt`):
 - `on_new_term_election`: ROOT = country holding the election; `$add_tyranny(-5, tyranny_election)`.
-- `on_ruling_party_change`: `inherit_honor_on_ruling_party_change()`, which calls `inherit_tyranny_on_ruling_party_change()` after the Honor roll.
+- `on_ruling_party_change`: `sandbox_on_ruling_party_change()`; on a real change, `inherit_honor_on_ruling_party_change()`, which calls `inherit_tyranny_on_ruling_party_change()` after the Honor roll.
 - `on_civil_war_end` (ROOT winner, FROM loser): `reset_honor_for_new_ruler()`, which calls `reset_tyranny_for_new_ruler()`.
 - `on_weekly`: `update_tyranny_gain_monthly_factor()` recomputes the factor; `update_country_leader_traits()` re-applies band traits; the `sandbox_initialized` guard lazily initialises late-created countries.
 - `on_monthly`: `$add_tyranny(tyranny_gain_monthly_factor)` applies the factor; the census line reports `tyr=`, `tfac=`, `war=`, `stab=` and `law=` so the four terms are separable in `game.log`.

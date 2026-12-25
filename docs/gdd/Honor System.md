@@ -105,7 +105,7 @@ At the event, a booked charge is settled, again first match first:
 
 A subject that leaves a faction its overlord stays in is charged, including a scripted exit of the subject alone (SIA in `INS_martial_law_events.9.b`): it counts as a betrayal. The one exception is a change of government in the hour of the exit, below.
 
-**A government changed under a subject.** A subject whose ruling party changed in the hour of its exit did not decide to leave (ADR-0020), so the booked charge is skipped. Either may come first. `on_ruling_party_change` calls `sandbox_honor_note_government_change()`: it sets `sandbox_honor_gov_changed`, which the booking reads and the hidden event `sandbox_honor_exit.2` clears an hour later, and it marks a charge already booked. The booking rewrites the mark, so it cannot excuse a later exit. A country that is no subject at the exit is charged as before. Seen once without the rule (D10, 2026-12-22); what took D10 out of its faction is not known.
+**A government changed under a subject.** A subject whose ruling party changed in the hour of its exit did not decide to leave (ADR-0020), so the booked charge is skipped. Either may come first. `on_ruling_party_change` calls `sandbox_honor_note_government_change()` unless the stored ruling party already rules ("Leader change"): a call for the same party is no change of government. With no party stored a change cannot be ruled out, so it is called then too. It sets `sandbox_honor_gov_changed`, which the booking reads and the hidden event `sandbox_honor_exit.2` clears an hour later, and it marks a charge already booked. The booking rewrites the mark, so it cannot excuse a later exit. A country that is no subject at the exit is charged as before. Seen once without the rule (D10, 2026-12-22); what took D10 out of its faction is not known.
 
 A country has at most one booked charge. The data is stored on the leaver, so two countries never share it, and a second exit that finds a charge still booked settles it at once, before anything is overwritten (or drops it, if it has expired). The first booked event then settles the second one, less than an hour after it.
 
@@ -327,7 +327,18 @@ The tooltip `LocKey_honor_tt` shows `honor_gain_monthly_factor` (formatted `|.2=
 
 ## Leader change
 
-Honor belongs to the ruler, not the state. On `on_ruling_party_change` (`inherit_honor_on_ruling_party_change()`):
+Honor belongs to the ruler, not the state. The reroll needs a ruling party that really changed (decided 2026-12-25). The game also calls `on_ruling_party_change` when a script sets the party that already rules, and can call it twice in an hour, so `sandbox_on_ruling_party_change()` compares the ruling party with the one the mod stored last (`sandbox_ruling_party`): `has_government = var:sandbox_ruling_party` is true while the same party rules. It is stored when a country is initialised, at every call of the hook, for a civil-war winner and on each weekly pass, so a save made earlier gets it on its first weekly pass.
+
+| Call                                                                   | Log line                                | Honor, Tyranny, personal rival |
+|------------------------------------------------------------------------|-----------------------------------------|--------------------------------|
+| The stored party differs from the ruling one                           | `honor_party_reroll old= new=`          | rerolled                       |
+| The stored party rules already                                         | `honor_party_skip reason=same_party`    | kept                           |
+| No party is stored: a new country, or a save before its weekly pass    | `honor_party_skip reason=no_record`     | kept                           |
+| A party is stored, but the country is not initialised yet              | `honor_party_skip reason=new_country`   | kept                           |
+
+A skipped call on an initialised country puts the band traits on the leader again (`prev_honor` / `prev_tyranny` reset to `999`), so a new leader of the same party carries the right ones; `tyranny_home` is not recomputed. A country that is not initialised has no ruler to inherit from: its first weekly pass rolls one.
+
+A reroll (`inherit_honor_on_ruling_party_change()`):
 
 A human country keeps half the signed value (`honor = 0.5 * honor`): 60 becomes 30, -80 becomes -40. An AI country keeps that half and adds the new ruler's disposition, `clamp(0.5 * honor + randi(0, 100) - 50, -100, 100)`. `prev_honor` is reset to the `999` "no previous value" sentinel first, so the band logger reports the whole change as one step. Then `update_country_leader_traits()` runs and `reroll_leader_rival()` gives the new ruler a fresh personal rival (`docs/gdd/Rivals System.md`).
 
@@ -337,7 +348,7 @@ In a civil war with three or more sides the engine runs the hook for every side 
 
 Rebel tags, coup regimes, and released nations are created after startup and never saw `on_startup`. They are initialised lazily: `on_weekly` runs `initialize_country_for_sandbox_mode()` for any country without the `sandbox_initialized` flag, which rolls Honor/Tyranny exactly like a startup country. `on_coup_succeeded` is deliberately not used: its ROOT is the country the coup was staged *against*, not the new regime.
 
-A new character installed without a party change (a civil-war split, a `promote_leader`) is caught by `on_government_change`, which re-runs `update_country_leader_traits()`. That function is guarded by `has_ruling_country_leader()` (exists, and has a `is_country_leader()` character), because `add_country_leader_trait` is invalid without one; a missing band trait forces `prev_honor` / `prev_tyranny` back to `999`, so the next tick applies the right trait from scratch.
+A new character installed without a party change (a civil-war split, a `promote_leader`) is caught by the skip above and by `on_government_change`, which re-runs `update_country_leader_traits()`. That function is guarded by `has_ruling_country_leader()` (exists, and has a `is_country_leader()` character), because `add_country_leader_trait` is invalid without one; a missing band trait forces `prev_honor` / `prev_tyranny` back to `999`, so the next tick applies the right trait from scratch.
 
 ## Programmatic surface
 
@@ -349,7 +360,7 @@ No caller reads `&honor` directly. Everything goes through these entry points, a
 - `sandbox_log_honor_band_if_changed()` / `sandbox_log_tyranny_band_if_changed()`: emit `honor_band_*` / `tyranny_band_*` only on a band crossing, which is the only place the 0.25 monthly drift becomes visible (the `|d| >= 2` rule in `$add_honor` suppresses it).
 - `update_honor_gain_monthly_factor()` and `update_tyranny_gain_monthly_factor()`: recompute the monthly factors on `on_weekly`.
 - `apply_honor_on_declare_war()`, `apply_honor_for_dropped_obligations()`, `apply_honor_for_unmet_obligations()`, `expire_dropped_obligations()`, `forget_dropped_pact_with_FROM()`, `forget_dropped_guarantee_of_FROM()`, `sandbox_lapse_guarantee()`, `sandbox_release_pact()`, `sandbox_release_treaties_after_rebel_victory()`: the on_action and monthly bodies.
-- `inherit_honor_on_ruling_party_change()`, `reset_honor_for_new_ruler()`: the leader-change rules.
+- `sandbox_on_ruling_party_change()`, `inherit_honor_on_ruling_party_change()`, `reset_honor_for_new_ruler()`: the leader-change rules.
 
 The change log has two layers. Every discrete act above has its own event name in the `#sandbox honor_*` line: `honor_init`, `honor_war_break_pact`, `honor_war_break_pact_window`, `honor_war_attack_guaranteed`, `honor_war_attack_dropped_guarantee`, `honor_withdraw_guarantee`, `honor_pact_dropped`, `honor_guarantee_lapsed`, `honor_pact_released`, `honor_window_hit`, `honor_window_expire`, `honor_justify_friend_start`, `honor_justify_friend`, `honor_ignore_guarantee`, `honor_ignore_call`, `honor_ignore_enemy`, `honor_ignore_skip_subject`, `honor_honor_guarantee`, `honor_join_allies_guarantee`, `honor_join_allies_call`, `honor_leave_faction_war`, `honor_leave_faction_peace`, `honor_leave_skip_join`, `honor_leave_skip_leader`, `honor_leave_skip_dissolved`, `honor_leave_skip_freed`, `honor_leave_skip_former_subject`, `honor_leave_skip_overlord`, `honor_leave_skip_government_change`, `honor_leave_probe`, `honor_autonomy_probe`, `honor_subject_start`, `honor_expel_member`, `honor_release`, `honor_liberate`, `honor_break_pact_focus`, `honor_scenario_exempt`, `honor_ruling_party`, `honor_civil_war`, `honor_factor_change` and the `honor_band_*` set. The `#sandbox` gate is `sandbox_log_honor`, off by default; the monthly cross-system census (`sandbox_log_census()`, the nine `is_sandbox_census_country()` tags) prints honor, factor, obligation gain, tyranny, the two tyranny rates, obligations, justification pulses, all three rival slots and the civil-war count in one line whenever any of the honor/tyranny/rivals gates is up.
 

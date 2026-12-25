@@ -1,5 +1,6 @@
 initialize_country_for_sandbox_mode():
   set_country_flag(sandbox_initialized)
+  sandbox_store_ruling_party()
   &rivals[].resize(3)
   &rivalry[].resize(3)
   # Economic posture state (spec .scratch/economic-posture, "State and limits"):
@@ -1032,6 +1033,52 @@ sandbox_forget_ended_attacks():
     &sandbox_attackers[].add(v)
 
 
+# The ruling party as last seen, which on_ruling_party_change is compared with.
+# Stored at initialisation, at every hook call, on a civil-war victory and on each
+# weekly pass, which also gives it to a save made before it was recorded.
+sandbox_store_ruling_party():
+  &sandbox_ruling_party = current_party_ideology_group
+
+
+# on_ruling_party_change. The game also calls the hook when a script sets the
+# party that already rules, and can call it twice in an hour, so the reroll needs
+# a stored party that differs from the one ruling now. It is tested with
+# has_government on the stored token, as the game's operations do. A country not
+# initialised yet has no ruler to inherit from: its first weekly pass rolls one.
+sandbox_on_ruling_party_change():
+  sandbox_party_new = current_party_ideology_group
+  sandbox_party_known = 0
+  sandbox_party_same = 0
+  if has_variable(sandbox_ruling_party):
+    sandbox_party_known = 1
+    sandbox_party_old = sandbox_ruling_party
+    if has_government(var:sandbox_ruling_party):
+      sandbox_party_same = 1
+  sandbox_store_ruling_party()
+  if sandbox_party_known == 1 and sandbox_party_same == 0 and has_country_flag(sandbox_initialized):
+    if has_global_flag(sandbox_log_honor):
+      log("#sandbox [GetDateText] [THIS.GetTag] honor_party_reroll old=[?sandbox_party_old.GetTokenKey] new=[?sandbox_party_new.GetTokenKey] t=[?months_elapsed]")
+    inherit_honor_on_ruling_party_change()
+  else:
+    if has_global_flag(sandbox_log_honor):
+      if sandbox_party_same == 1:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_party_skip reason=same_party old=[?sandbox_party_old.GetTokenKey] new=[?sandbox_party_new.GetTokenKey] t=[?months_elapsed]")
+      elif sandbox_party_known == 1:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_party_skip reason=new_country old=[?sandbox_party_old.GetTokenKey] new=[?sandbox_party_new.GetTokenKey] t=[?months_elapsed]")
+      else:
+        log("#sandbox [GetDateText] [THIS.GetTag] honor_party_skip reason=no_record old=none new=[?sandbox_party_new.GetTokenKey] t=[?months_elapsed]")
+    # A new leader of the same party may carry no band trait, or a stale one.
+    if has_country_flag(sandbox_initialized):
+      &prev_honor = 999
+      &prev_tyranny = 999
+      update_country_leader_traits()
+  # The faction-exit exemption is for a government that changed (ADR-0020), so a
+  # call for the party that already ruled does not give it. Without a stored party
+  # a change cannot be ruled out, and the exemption stands.
+  if sandbox_party_same == 0:
+    sandbox_honor_note_government_change()
+
+
 inherit_honor_on_ruling_party_change():
   old = honor
   &prev_honor = 999
@@ -1073,6 +1120,7 @@ inherit_tyranny_on_ruling_party_change():
 
 
 reset_honor_for_new_ruler():
+  sandbox_store_ruling_party()
   sandbox_log_old = honor
   &prev_honor = 999
   # Human winner starts the new regime at 0. AI winner rolls a fresh ruler.
@@ -1252,11 +1300,12 @@ sandbox_honor_settle_exit():
     $add_honor(-10, honor_leave_faction_peace)
 
 
-# THIS = a country whose ruling party just changed. Whether it comes before or
-# after the leave call of the same hour is up to the engine: before, the flag is
-# read at the booking; after, the pending charge is marked here. The flag is
-# cleared an hour later (sandbox_honor_exit.2); its day is only a backstop, and
-# the booking rewrites sandbox_exit_gov_changed, so no mark outlives its exit.
+# THIS = a country whose ruling party changed, or may have. Whether it comes
+# before or after the leave call of the same hour is up to the engine: before,
+# the flag is read at the booking; after, the pending charge is marked here. The
+# flag is cleared an hour later (sandbox_honor_exit.2); its day is only a
+# backstop, and the booking rewrites sandbox_exit_gov_changed, so no mark
+# outlives its exit.
 sandbox_honor_note_government_change():
   set_country_flag:
     flag(sandbox_honor_gov_changed)

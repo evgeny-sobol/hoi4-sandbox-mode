@@ -63,6 +63,7 @@ on_actions:
         # never went through on_startup: initialise them on their first week.
         if not has_country_flag(sandbox_initialized):
           initialize_country_for_sandbox_mode()
+        sandbox_store_ruling_party()
         # Guards for one faction exit, set by on_release_as_free and by the
         # scenario-join events; they must not outlive the week.
         clr_country_flag(sandbox_honor_skip_leave_faction)
@@ -141,8 +142,7 @@ on_actions:
   on_ruling_party_change:
     effect:
       if is_sandbox_mode_on():
-        inherit_honor_on_ruling_party_change()
-        sandbox_honor_note_government_change()
+        sandbox_on_ruling_party_change()
 
   # Civil-war splits and ideology swaps often install a new character without
   # initialize_new_country_leader (the initialized flag copies with the tag).
