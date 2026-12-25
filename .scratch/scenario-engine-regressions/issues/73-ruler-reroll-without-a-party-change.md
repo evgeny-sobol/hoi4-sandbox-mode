@@ -1,6 +1,6 @@
 # 73 - Honor, Tyranny and the rival are rerolled without a party change
 
-Status: ready-for-human
+Status: resolved
 Type: bug
 Blocked by: none
 
@@ -52,10 +52,10 @@ Reroll only when the ruling party really changed.
 - [x] A hook call with an unchanged ruling party leaves Honor, Tyranny and the personal rival alone. The band traits are
       still correct for the new leader.
 - [x] A real change is rerolled once, also when the hook fires twice in the hour.
-- [ ] The log tells a skipped call from a reroll and names the old and the new party.
+- [x] The log tells a skipped call from a reroll and names the old and the new party.
 - [x] GDD (Honor, Tyranny, Rivals) and changelog are updated in both mods; both compile; the static checks report no
       problems.
-- [ ] Game run: skipped calls appear, and no reroll line has the same old and new party.
+- [x] Game run: skipped calls appear, and no reroll line has the same old and new party.
 
 ## Comments
 
@@ -107,3 +107,10 @@ Checks: both mods compile. `check_if_else` and `check_rival_slot_uniqueness` rep
 `check_acceptance_static` reports no problems once each mod's `core` pin is on the core commit of this ticket.
 
 Open: the log criterion (the rendering of the party names) and the game run.
+
+### 2026-12-25: confirmed in the game
+
+Rt56 run to 1939-10-26. The hook logged 85 calls: 38 rerolls and 47 skips (32 `same_party`, 15 `no_record`). Every
+reroll names two different parties, for example `honor_party_reroll old=democratic new=communism` for PAR on
+1936-02-21, and no country was rerolled twice in an hour. The party names print as written, so `[?var.GetTokenKey]`
+works in `log`.
